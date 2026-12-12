@@ -27,3 +27,23 @@ describe('costumes de todos os meses', () => {
     expect(days.filter((c) => c.costumes.length > 0).length).toBeGreaterThan(15)
   })
 })
+
+describe('dias da Quaresma', () => {
+  it('sexta-feira comum da Quaresma mostra a Via-Sacra', () => {
+    const card = dayCard(liturgicalDay(utc(2027, 2, 19)))
+    expect(card.costumes.some((c) => c.texto.includes('Via-Sacra'))).toBe(true)
+  })
+
+  it('dia de semana comum da Quaresma mostra a procissão dos Passos', () => {
+    const card = dayCard(liturgicalDay(utc(2027, 2, 23)))
+    expect(card.costumes.some((c) => c.texto.includes('Passos'))).toBe(true)
+  })
+
+  it('todo dia da Quaresma tem costume com fonte', () => {
+    const vazios = Array.from({ length: 60 }, (_, i) => liturgicalDay(utc(2027, 2, 10 + i)))
+      .filter((d) => d.season === 'quaresma')
+      .filter((d) => dayCard(d).costumes.length === 0)
+      .map((d) => d.key)
+    expect(vazios).toEqual([])
+  })
+})

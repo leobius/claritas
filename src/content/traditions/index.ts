@@ -3,7 +3,7 @@ import type { Costume } from '../types'
 import { DEZEMBRO } from './dezembro'
 import { JANEIRO } from './janeiro'
 import { FEVEREIRO } from './fevereiro'
-import { MARCO } from './marco'
+import { MARCO, QUARESMA_DIAS, QUARESMA_SEXTA } from './marco'
 import { ABRIL } from './abril'
 import { MAIO } from './maio'
 import { JUNHO } from './junho'
@@ -36,7 +36,10 @@ export function monthDayKey(date: Date): string {
   return `${month}-${day}`
 }
 
+const FRIDAY = 5
+
 export function seasonDayCostumes(day: LiturgicalDay): readonly Costume[] | undefined {
+  if (day.season === 'quaresma') return day.date.getUTCDay() === FRIDAY ? QUARESMA_SEXTA : QUARESMA_DIAS
   const month = day.date.getUTCMonth()
   const isChristmasCycleMonth = month === 0 || month === 11
   if (isChristmasCycleMonth && day.season !== 'advento' && day.season !== 'natal') return undefined

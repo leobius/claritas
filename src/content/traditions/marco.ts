@@ -1,3 +1,4 @@
+import type { Costume } from '../types'
 import { type MonthTraditions, cascudo, diretorio } from './fontes'
 import {
   guerangerPaixao,
@@ -6,6 +7,28 @@ import {
   guerangerSeptuagesima,
   ritualTitulo,
 } from './fontes-fev-abr'
+
+const VIA_SACRA: Costume = {
+  texto:
+    'Toda sexta-feira da Quaresma é, desde a antiguidade, memória da Paixão do Senhor. O exercício mais amado desses dias é a Via-Sacra, que segue Jesus do Getsêmani ao sepulcro e tem catorze estações desde meados do século XVII. São Leonardo de Porto Maurício foi o seu grande propagador.',
+  fonte: diretorio('127, 131-133'),
+}
+
+const PROCISSAO_DOS_PASSOS: Costume = {
+  texto:
+    'Uma das procissões mais concorridas da Quaresma no Brasil é a dos Passos. Oito dias antes da Paixão, armam-se nas cidades os passos, pequenos altares com cenas do caminho do Calvário, e as casas enfeitam as janelas com colchas bordadas e flores. A imagem do Senhor carregando a Cruz para diante de cada passo, e depois do último há o encontro com Nossa Senhora da Soledade, chorando com um lencinho na mão, e um sermão. Depois se visitam os sete passos, rezando em cada um um pai-nosso, uma ave-maria e uma salve-rainha.',
+  fonte: cascudo('Passo', '586'),
+}
+
+const ENCOMENDACAO_DAS_ALMAS: Costume = {
+  texto:
+    'Até meados do século XIX, nas sextas-feiras da Quaresma, saíam à noite as procissões da encomendação das almas, em sufrágio das almas do purgatório. Homens de cogulas brancas, com lanternas, seguiam uma grande cruz cantando ladainhas e rezando o rosário, e paravam diante dos cruzeiros. As casas ficavam fechadas e de luzes apagadas. O costume veio de Portugal e hoje praticamente desapareceu.',
+  fonte: cascudo('Encomendação das Almas', '306-307'),
+}
+
+export const QUARESMA_SEXTA: readonly Costume[] = [VIA_SACRA, ENCOMENDACAO_DAS_ALMAS]
+
+export const QUARESMA_DIAS: readonly Costume[] = [PROCISSAO_DOS_PASSOS]
 
 export const MARCO: MonthTraditions = {
   celebracoes: {
@@ -20,21 +43,9 @@ export const MARCO: MonthTraditions = {
           'No começo, as cinzas eram só para os penitentes públicos: vestiam-se de saco e recebiam a cinza na cabeça, eram postos para fora da Igreja como Adão expulso do paraíso, e só voltavam na Quinta-feira Santa, para receber a absolvição. A partir do século XI, a cinza passou a ser imposta a todos os fiéis. No século XII o próprio Papa ia descalço da Igreja de Santa Anastácia até Santa Sabina, onde se fazia a estação do dia.',
         fonte: `${guerangerSeptuagesima('204-205')}; ${diretorio('125')}`,
       },
-      {
-        texto:
-          'Toda sexta-feira da Quaresma é, desde a antiguidade, memória da Paixão do Senhor. O exercício mais amado desses dias é a Via-Sacra, que segue Jesus do Getsêmani ao sepulcro e tem catorze estações desde meados do século XVII. São Leonardo de Porto Maurício foi o seu grande propagador.',
-        fonte: diretorio('127, 131-133'),
-      },
-      {
-        texto:
-          'Uma das procissões mais concorridas da Quaresma no Brasil é a dos Passos. Oito dias antes da Paixão, armam-se nas cidades os passos, pequenos altares com cenas do caminho do Calvário, e as casas enfeitam as janelas com colchas bordadas e flores. A imagem do Senhor carregando a Cruz para diante de cada passo, e depois do último há o encontro com Nossa Senhora da Soledade, chorando com um lencinho na mão, e um sermão. Depois se visitam os sete passos, rezando em cada um um pai-nosso, uma ave-maria e uma salve-rainha.',
-        fonte: cascudo('Passo', '586'),
-      },
-      {
-        texto:
-          'Até meados do século XIX, nas sextas-feiras da Quaresma, saíam à noite as procissões da encomendação das almas, em sufrágio das almas do purgatório. Homens de cogulas brancas, com lanternas, seguiam uma grande cruz cantando ladainhas e rezando o rosário, e paravam diante dos cruzeiros. As casas ficavam fechadas e de luzes apagadas. O costume veio de Portugal e hoje praticamente desapareceu.',
-        fonte: cascudo('Encomendação das Almas', '306-307'),
-      },
+      VIA_SACRA,
+      PROCISSAO_DOS_PASSOS,
+      ENCOMENDACAO_DAS_ALMAS,
     ],
     'domingo-de-ramos': [
       {
