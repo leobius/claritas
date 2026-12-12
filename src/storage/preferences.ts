@@ -5,7 +5,6 @@ export type WidgetId =
   | 'devocao'
   | 'reflexao'
   | 'novenas'
-  | 'tradicao'
   | 'oracao-do-dia'
   | 'proxima-festa'
   | 'santo-do-dia'
@@ -15,7 +14,6 @@ export const WIDGET_IDS: readonly WidgetId[] = [
   'devocao',
   'reflexao',
   'novenas',
-  'tradicao',
   'oracao-do-dia',
   'proxima-festa',
   'santo-do-dia',

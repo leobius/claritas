@@ -1,0 +1,88 @@
+import type { ArtImage } from '../images'
+
+const COMMONS = 'https://commons.wikimedia.org/wiki/File:'
+const DOMINIO_PUBLICO = 'Domínio público'
+
+export const ART_SETEMBRO: Readonly<Record<string, ArtImage>> = {
+  'santa-teresa-de-calcuta': {
+    arquivo: '/imagens/santa-teresa-de-calcuta.jpg',
+    titulo: 'Madre Teresa de Calcutá na Casa Branca (detalhe)',
+    autor: 'Fotógrafo da Casa Branca',
+    data: '16 de dezembro de 1985',
+    fonte: `${COMMONS}Meeting_with_Mother_Teresa_of_Calcutta_with_Sister_Priscilla_in_Oval_Office_-_DPLA_-_8eecb8f96742ffa50f67ef956b8f2e35.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '40% 25%',
+  },
+  'natividade-de-nossa-senhora': {
+    arquivo: '/imagens/natividade-de-nossa-senhora.jpg',
+    titulo: 'O nascimento da Virgem',
+    autor: 'Bartolomé Esteban Murillo',
+    data: '1660',
+    fonte: `${COMMONS}Bartolom%C3%A9_Esteban_Perez_Murillo_-_Birth_of_the_Virgin_-_WGA16372.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '58% 65%',
+  },
+  'nossa-senhora-das-dores': {
+    arquivo: '/imagens/nossa-senhora-das-dores.jpg',
+    titulo: 'Mater Dolorosa',
+    autor: 'Segundo Sassoferrato',
+    data: 'séculos XVII-XVIII',
+    fonte: `${COMMONS}After_Sassoferrato_(1609-85)_-_The_Mater_Dolorosa_-_RCIN_402614_-_Royal_Collection.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 35%',
+  },
+  'sao-mateus': {
+    arquivo: '/imagens/sao-mateus.jpg',
+    titulo: 'A inspiração de São Mateus',
+    autor: 'Caravaggio',
+    data: '1602',
+    fonte: `${COMMONS}The_Inspiration_of_Saint_Matthew_by_Caravaggio.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 40%',
+  },
+  'padre-pio': {
+    arquivo: '/imagens/padre-pio.jpg',
+    titulo: 'Padre Pio com os estigmas',
+    autor: 'Placido Bux',
+    data: '19 de agosto de 1919',
+    fonte: `${COMMONS}Padre-Pio-young.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '45% 15%',
+  },
+  'cosme-e-damiao': {
+    arquivo: '/imagens/cosme-e-damiao.jpg',
+    titulo: 'A cura do diácono Justiniano por São Cosme e São Damião',
+    autor: 'Fra Angelico',
+    data: 'c. 1438–1440',
+    fonte: `${COMMONS}Fra_Angelico_-_The_Healing_of_Justinian_by_Saint_Cosmas_and_Saint_Damian_-_WGA00519.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '45% 55%',
+  },
+  'sao-vicente-de-paulo': {
+    arquivo: '/imagens/sao-vicente-de-paulo.jpg',
+    titulo: 'Retrato de São Vicente de Paulo',
+    autor: 'Simon François de Tours',
+    data: 'século XVII',
+    fonte: `${COMMONS}Simon_Fran%C3%A7ois_de_Tours_-_Portrait_Vincent_de_Paul_(4x5_cropped).jpeg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 30%',
+  },
+  arcanjos: {
+    arquivo: '/imagens/arcanjos.jpg',
+    titulo: 'São Miguel Arcanjo',
+    autor: 'Guido Reni',
+    data: 'c. 1636',
+    fonte: `${COMMONS}Guido_Reni_031.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 20%',
+  },
+  'sao-jeronimo': {
+    arquivo: '/imagens/sao-jeronimo.jpg',
+    titulo: 'São Jerônimo escrevendo',
+    autor: 'Caravaggio',
+    data: 'c. 1605–1606',
+    fonte: `${COMMONS}Saint_Jerome_Writing-Caravaggio_(1605-6).jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '72% 35%',
+  },
+}

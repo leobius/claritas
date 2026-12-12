@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { greeting } from './greeting'
-import { normalize, searchEntries, type SearchEntry } from './search'
+import { matchesQuery, normalize, searchEntries, type SearchEntry } from './search'
 
 const ENTRIES: readonly SearchEntry[] = [
   { kind: 'oracao', id: 'ave', title: 'Ave-Maria', detail: 'Marianas', text: 'Ave Maria, cheia de graça' },
@@ -30,5 +30,14 @@ describe('saudação', () => {
     expect(greeting(14, '')).toBe('Boa tarde')
     expect(greeting(22, '')).toBe('Boa noite')
     expect(greeting(3, '')).toBe('Boa noite')
+  })
+})
+
+describe('filtro simples', () => {
+  it('aceita tudo com consulta vazia e exige todos os termos', () => {
+    expect(matchesQuery(['Santa Luzia', 'protetora dos olhos'], '')).toBe(true)
+    expect(matchesQuery(['Santa Luzia', 'protetora dos olhos'], 'luzia OLHOS')).toBe(true)
+    expect(matchesQuery(['São José', '19 de março'], 'jose marco')).toBe(true)
+    expect(matchesQuery(['São José'], 'luzia')).toBe(false)
   })
 })

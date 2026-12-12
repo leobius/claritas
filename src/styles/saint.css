@@ -22,7 +22,7 @@
   border-radius: var(--radius);
   background: var(--card);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--frame), var(--shadow-soft);
 }
 
 .saint-section h2 {
@@ -30,7 +30,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 14px;
-  font-size: 1.1rem;
+  font-size: 1.5rem;
 }
 
 .saint-section h2::after {
@@ -112,4 +112,57 @@
   font-size: 0.85rem;
   text-align: center;
   color: var(--ink-faint);
+}
+
+.saint-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.saint-facts div {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--frame);
+}
+
+.saint-facts dt {
+  font-family: var(--font-caps);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.saint-facts dd {
+  margin: 4px 0 0;
+}
+
+.saint-prayer-card {
+  padding: 24px 22px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #fffaee, #f8eed8);
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 5px #fffaee, inset 0 0 0 6px var(--line);
+  text-align: center;
+}
+
+.saint-prayer-card .saint-prayer {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.sources summary {
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sources[open] summary {
+  margin-bottom: 10px;
 }

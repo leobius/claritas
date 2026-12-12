@@ -8,11 +8,9 @@ import { NovenasWidget } from './NovenasWidget'
 import { PrayerOfDayWidget } from './PrayerOfDayWidget'
 import { ReflectionWidget } from './ReflectionWidget'
 import { SaintOfDayWidget } from './SaintOfDayWidget'
-import { TraditionWidget } from './TraditionWidget'
 
 const COMPONENTS: Readonly<Record<WidgetId, (props: { readonly day: LiturgicalDay }) => ReactNode>> = {
   'dia-liturgico': LiturgicalDayWidget,
-  tradicao: TraditionWidget,
   devocao: DevotionWidget,
   reflexao: ReflectionWidget,
   novenas: NovenasWidget,

@@ -1,3 +1,16 @@
+import { ART_JANEIRO } from './art/janeiro'
+import { ART_FEVEREIRO } from './art/fevereiro'
+import { ART_MARCO } from './art/marco'
+import { ART_ABRIL } from './art/abril'
+import { ART_MAIO } from './art/maio'
+import { ART_JUNHO } from './art/junho'
+import { ART_JULHO } from './art/julho'
+import { ART_AGOSTO } from './art/agosto'
+import { ART_SETEMBRO } from './art/setembro'
+import { ART_OUTUBRO } from './art/outubro'
+import { ART_NOVEMBRO } from './art/novembro'
+import { ART_DEZEMBRO } from './art/dezembro'
+
 export interface ArtImage {
   readonly arquivo: string
   readonly titulo: string
@@ -11,7 +24,7 @@ export interface ArtImage {
 const COMMONS = 'https://commons.wikimedia.org/wiki/File:'
 const DOMINIO_PUBLICO = 'Domínio público'
 
-export const IMAGES: Readonly<Record<string, ArtImage>> = {
+const CURATED: Readonly<Record<string, ArtImage>> = {
   'nossa-senhora-de-guadalupe': {
     arquivo: '/imagens/nossa-senhora-de-guadalupe.jpg',
     titulo: 'Nossa Senhora de Guadalupe (imagem original na tilma)',
@@ -255,4 +268,20 @@ export const IMAGES: Readonly<Record<string, ArtImage>> = {
     licenca: DOMINIO_PUBLICO,
     posicao: '50% 40%',
   },
+}
+
+export const IMAGES: Readonly<Record<string, ArtImage>> = {
+  ...ART_JANEIRO,
+  ...ART_FEVEREIRO,
+  ...ART_MARCO,
+  ...ART_ABRIL,
+  ...ART_MAIO,
+  ...ART_JUNHO,
+  ...ART_JULHO,
+  ...ART_AGOSTO,
+  ...ART_SETEMBRO,
+  ...ART_OUTUBRO,
+  ...ART_NOVEMBRO,
+  ...ART_DEZEMBRO,
+  ...CURATED,
 }

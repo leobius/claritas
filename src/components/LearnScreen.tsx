@@ -1,9 +1,7 @@
-import { lazy, Suspense } from 'react'
+import { Suspense, useState } from 'react'
+import { ANIMATIONS, LazyAnimationPlayer } from '../animations/registry'
+import '../styles/animations.css'
 import { PageHeader } from './ui/PageHeader'
-
-const GenuflectionPlayer = lazy(() =>
-  import('./GenuflectionPlayer').then((module) => ({ default: module.GenuflectionPlayer })),
-)
 
 const STEPS = [
   'Ao entrar na igreja, procure o sacrário: a caixa dourada, quase sempre com uma lamparina vermelha acesa ao lado. A luz acesa indica que Jesus está presente na Eucaristia.',
@@ -20,26 +18,54 @@ const UPCOMING = [
   'Os sacramentos, a confissão e a comunhão',
 ]
 
-export function LearnScreen() {
+function Gestures() {
+  const [selectedId, setSelectedId] = useState(ANIMATIONS[0].id)
+  const entry = ANIMATIONS.find((a) => a.id === selectedId) ?? ANIMATIONS[0]
   return (
-    <section className="page learn">
-      <PageHeader eyebrow="Catequese do zero" title="Aprender" intro="Para quem está chegando e quer aprender a tradição: o que se faz, como e por quê." />
-      <article className="panel">
-        <p className="eyebrow">Gestos</p>
-        <h2 className="panel-heading">A genuflexão</h2>
-        <p className="reading">
-          Genuflexão é dobrar o joelho direito até o chão diante de Jesus no Santíssimo Sacramento. É o gesto mais
-          antigo de adoração que se faz com o corpo: diz sem palavras que ali está o Senhor.
-        </p>
-        <Suspense fallback={<p className="animation-fallback">Carregando a animação…</p>}>
-          <GenuflectionPlayer />
-        </Suspense>
+    <article className="panel gestures">
+      <p className="eyebrow">Gestos e posturas</p>
+      <h2 className="panel-heading">{entry.title}</h2>
+      <div className="gesture-picker" role="tablist" aria-label="Gestos e posturas">
+        {ANIMATIONS.map((a) => (
+          <button
+            key={a.id}
+            type="button"
+            role="tab"
+            aria-selected={a.id === entry.id}
+            className="gesture-chip"
+            onClick={() => setSelectedId(a.id)}
+          >
+            {a.title}
+          </button>
+        ))}
+      </div>
+      <p className="reading">{entry.description}</p>
+      <Suspense fallback={<p className="animation-fallback">Carregando a animação…</p>}>
+        <LazyAnimationPlayer key={entry.id} entry={entry} />
+      </Suspense>
+      {entry.notes.length > 0 && (
+        <ul className="gesture-notes">
+          {entry.notes.map((note) => (
+            <li key={note}>{note}</li>
+          ))}
+        </ul>
+      )}
+      {entry.id === 'genuflexao' && (
         <ol className="steps">
           {STEPS.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
-      </article>
+      )}
+    </article>
+  )
+}
+
+export function LearnScreen() {
+  return (
+    <section className="page learn">
+      <PageHeader eyebrow="Catequese do zero" title="Aprender" intro="Para quem está chegando e quer aprender a tradição: o que se faz, como e por quê." />
+      <Gestures />
       <section className="panel">
         <h2 className="panel-title">Em preparação</h2>
         <ul className="coming-list">

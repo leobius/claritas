@@ -38,9 +38,9 @@ describe('preferências', () => {
   })
 
   it('liga e desliga um widget sem alterar o original', () => {
-    const next = toggleWidget(DEFAULT_PREFERENCES, 'tradicao')
-    expect(enabledWidgets(next)).not.toContain('tradicao')
-    expect(enabledWidgets(DEFAULT_PREFERENCES)).toContain('tradicao')
+    const next = toggleWidget(DEFAULT_PREFERENCES, 'reflexao')
+    expect(enabledWidgets(next)).not.toContain('reflexao')
+    expect(enabledWidgets(DEFAULT_PREFERENCES)).toContain('reflexao')
   })
 
   it('move widgets para cima e para baixo respeitando os limites', () => {

@@ -23,15 +23,13 @@ import {
   WebGLRenderer,
 } from 'three'
 import { buildChurch } from './churchModel'
+import type { Choreography } from './choreography'
 import { applyPose, buildFigure } from './figureModel'
 import { merge, paint, radial } from './geometryKit'
-import { fadeAt, poseAt } from './genuflectionPose'
 import { LAMP_POSITION } from './sanctuaryModel'
 
 const MAX_PIXEL_RATIO = 1.5
 const HAZE = '#f4ecdf'
-const CAMERA_BASE = new Vector3(-2.5, 1.75, -3.0)
-const LOOK_BASE = new Vector3(0.35, 1.22, 1.4)
 
 export interface SceneHandle {
   readonly render: (seconds: number) => void
@@ -52,7 +50,7 @@ function flameMeshes(points: readonly Vector3[]) {
   return { flames, halos }
 }
 
-function shadowBlob(): Mesh {
+function shadowBlobs(count: number): InstancedMesh {
   const geometry = new CircleGeometry(0.42, 12)
   const position = geometry.getAttribute('position')
   const colors = new Float32Array(position.count * 4)
@@ -61,14 +59,11 @@ function shadowBlob(): Mesh {
     colors.set([0.35, 0.27, 0.18, 0.32 * (1 - r) ** 1.4], i * 4)
   }
   geometry.setAttribute('color', new BufferAttribute(colors, 4))
-  const blob = new Mesh(geometry, new MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }))
-  blob.rotation.x = -Math.PI / 2
-  blob.scale.set(0.8, 1.25, 1)
-  blob.position.y = 0.016
-  return blob
+  geometry.rotateX(-Math.PI / 2)
+  return new InstancedMesh(geometry, new MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }), count)
 }
 
-export function createGenuflectionScene(canvas: HTMLCanvasElement): SceneHandle {
+export function createChurchScene(canvas: HTMLCanvasElement, choreography: Choreography): SceneHandle {
   const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'low-power' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO))
   const scene = new Scene()
@@ -90,17 +85,23 @@ export function createGenuflectionScene(canvas: HTMLCanvasElement): SceneHandle 
   const { flames, halos } = flameMeshes(church.flames)
   scene.add(flames, halos)
 
-  const figure = buildFigure(solidMaterial)
-  const blob = shadowBlob()
-  scene.add(figure.root, blob)
+  const hostMaterial = new MeshBasicMaterial({ vertexColors: true })
+  const figures = choreography.cast.map((style) => buildFigure(style, solidMaterial, hostMaterial))
+  figures.forEach((f) => scene.add(f.mesh))
+  const blobs = shadowBlobs(figures.length)
+  scene.add(blobs)
 
-  const camera = new PerspectiveCamera(50, 4 / 3, 0.1, 40)
+  const camera = new PerspectiveCamera(50, 4 / 3, 0.05, 40)
   const fade = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ color: HAZE, transparent: true, depthTest: false, depthWrite: false, fog: false }))
   fade.position.z = -0.2
   fade.renderOrder = 10
   camera.add(fade)
   scene.add(camera)
 
+  const fitFade = () => {
+    const h = 2 * 0.2 * Math.tan((camera.fov * Math.PI) / 360) * 1.2
+    fade.scale.set(h * camera.aspect, h, 1)
+  }
   const dummy = new Object3D()
   const look = new Vector3()
   const haloSpin = new Quaternion()
@@ -126,21 +127,30 @@ export function createGenuflectionScene(canvas: HTMLCanvasElement): SceneHandle 
 
   return {
     render(seconds) {
-      const pose = poseAt(seconds)
-      applyPose(figure, pose)
-      blob.position.z = pose.rootZ + 0.08
-      camera.position.set(
-        CAMERA_BASE.x + 0.35 * Math.sin(seconds * 0.19),
-        CAMERA_BASE.y + 0.06 * Math.sin(seconds * 0.13),
-        CAMERA_BASE.z + 0.2 * Math.sin(seconds * 0.11) + 0.25 * pose.rootZ,
-      )
-      look.set(LOOK_BASE.x, LOOK_BASE.y, LOOK_BASE.z + 0.35 * pose.rootZ)
-      camera.lookAt(look)
+      const frame = choreography.frame(seconds)
+      figures.forEach((figure, i) => {
+        const pose = frame.actors[i] ?? null
+        applyPose(figure, pose)
+        if (figure.host) figure.host.visible = frame.hostVisible ?? false
+        dummy.position.set(pose?.x ?? 0, pose ? 0.016 : -10, pose?.z ?? 0)
+        dummy.rotation.set(0, pose?.yaw ?? 0, 0)
+        dummy.scale.set(0.8, 1, 1.25)
+        dummy.updateMatrix()
+        blobs.setMatrixAt(i, dummy.matrix)
+      })
+      blobs.instanceMatrix.needsUpdate = true
+      const { position, target, fov } = frame.shot
+      camera.position.set(position.x, position.y, position.z)
+      camera.lookAt(look.set(target.x, target.y, target.z))
+      if (camera.fov !== fov) {
+        camera.fov = fov
+        camera.updateProjectionMatrix()
+        fitFade()
+      }
       haloSpin.copy(camera.quaternion)
       animateFlames(seconds)
-      const fadeAmount = fadeAt(seconds)
-      fade.visible = fadeAmount > 0.001
-      ;(fade.material as MeshBasicMaterial).opacity = fadeAmount
+      fade.visible = frame.fade > 0.001
+      ;(fade.material as MeshBasicMaterial).opacity = frame.fade
       renderer.render(scene, camera)
     },
     resize(width, height) {
@@ -148,8 +158,7 @@ export function createGenuflectionScene(canvas: HTMLCanvasElement): SceneHandle 
       renderer.setSize(width, height, false)
       camera.aspect = width / height
       camera.updateProjectionMatrix()
-      const h = 2 * 0.2 * Math.tan((camera.fov * Math.PI) / 360) * 1.2
-      fade.scale.set(h * camera.aspect, h, 1)
+      fitFade()
     },
     dispose() {
       const materials = new Set<Material>()
@@ -161,6 +170,7 @@ export function createGenuflectionScene(canvas: HTMLCanvasElement): SceneHandle 
         if (object instanceof InstancedMesh) object.dispose()
       })
       materials.forEach((m) => m.dispose())
+      figures.forEach((f) => f.mesh.skeleton.dispose())
       renderer.dispose()
     },
   }

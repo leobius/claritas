@@ -1,0 +1,88 @@
+import type { ArtImage } from '../images'
+
+const COMMONS = 'https://commons.wikimedia.org/wiki/File:'
+const DOMINIO_PUBLICO = 'Domínio público'
+
+export const ART_JULHO: Readonly<Record<string, ArtImage>> = {
+  'sao-tome': {
+    arquivo: '/imagens/sao-tome.jpg',
+    titulo: 'O apóstolo São Tomé',
+    autor: 'Anthony van Dyck',
+    data: 'século XVII',
+    fonte: `${COMMONS}Van_Dyck_-_BUST_OF_THE_APOSTLE_THOMAS.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '45% 20%',
+  },
+  'sao-bento': {
+    arquivo: '/imagens/sao-bento.jpg',
+    titulo: 'São Bento',
+    autor: 'Pietro Perugino',
+    data: 'c. 1495–1498',
+    fonte: `${COMMONS}Pietro_Perugino_-_Saint_Benedict_-_WGA17310.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 18%',
+  },
+  'nossa-senhora-do-carmo': {
+    arquivo: '/imagens/nossa-senhora-do-carmo.jpg',
+    titulo: 'Nossa Senhora do Carmo entrega o escapulário',
+    autor: 'Sebastian Stettner',
+    data: '1740',
+    fonte: `${COMMONS}Stetner_-_Madonna_with_the_Scapular,_1740.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '60% 30%',
+  },
+  'santa-maria-madalena': {
+    arquivo: '/imagens/santa-maria-madalena.jpg',
+    titulo: 'Santa Maria Madalena',
+    autor: 'Bernardino Campi',
+    data: 'século XVI',
+    fonte: `${COMMONS}Bernardino_Campi_-_Mary_Magdalene_-_Google_Art_Project.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '55% 15%',
+  },
+  'sao-tiago': {
+    arquivo: '/imagens/sao-tiago.jpg',
+    titulo: 'São Tiago Maior',
+    autor: 'Alonso Cano',
+    data: 'c. 1625–1650',
+    fonte: `${COMMONS}Alonso_Cano_-_St_James_the_Greater_-_WGA4002.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 18%',
+  },
+  'joaquim-e-ana': {
+    arquivo: '/imagens/joaquim-e-ana.jpg',
+    titulo: "Encontro de São Joaquim e Sant'Ana na Porta Dourada",
+    autor: 'Hans von Kulmbach',
+    data: 'início do século XVI',
+    fonte: `${COMMONS}Hans_von_Kulmbach_-_Meeting_of_Joachim_and_Anna_at_the_Golden_Gate_-_BF871_-_Barnes_Foundation.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 18%',
+  },
+  'santo-inacio': {
+    arquivo: '/imagens/santo-inacio.jpg',
+    titulo: 'Santo Inácio de Loyola',
+    autor: 'Peter Paul Rubens',
+    data: 'c. 1610–1612',
+    fonte: `${COMMONS}St._Ignatius_of_Loyola_by_Peter_Paul_Rubens.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 10%',
+  },
+  'sao-camilo-de-lelis': {
+    arquivo: '/imagens/sao-camilo-de-lelis.jpg',
+    titulo: 'São Camilo de Lélis',
+    autor: 'Pintor não identificado',
+    data: 'sem data',
+    fonte: `${COMMONS}Lellis2.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '45% 15%',
+  },
+  'sao-cristovao': {
+    arquivo: '/imagens/sao-cristovao.jpg',
+    titulo: 'São Cristóvão',
+    autor: 'Konrad Witz',
+    data: 'c. 1435',
+    fonte: `${COMMONS}Konrad_Witz_-_Saint_Christopher_-_WGA25848.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '78% 40%',
+  },
+}

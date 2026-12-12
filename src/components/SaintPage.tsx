@@ -37,11 +37,6 @@ function Story({ saint }: { readonly saint: Saint }) {
           <p>{saint.comoReconhecer}</p>
         </Section>
       )}
-      {saint.padroeiro && (
-        <Section title="Padroeira de">
-          <p>{saint.padroeiro}</p>
-        </Section>
-      )}
     </>
   )
 }
@@ -53,21 +48,35 @@ export function SaintPage({ saint }: { readonly saint: Saint }) {
       <PageHeader showBack eyebrow={`Festa em ${saint.dataFesta}`} title={saint.nome} intro={saint.subtitulo} action={<SaveButton type="santo" id={saint.id} />} />
       {arte && <ArchImage art={arte} className="saint-art" credit />}
       <p className="saint-lead">{saint.resumo}</p>
+      <dl className="saint-facts">
+        <div>
+          <dt>Festa</dt>
+          <dd>{saint.dataFesta}</dd>
+        </div>
+        {saint.padroeiro && (
+          <div>
+            <dt>Padroeiro de</dt>
+            <dd>{saint.padroeiro}</dd>
+          </div>
+        )}
+      </dl>
       <Story saint={saint} />
       {saint.oracao && (
-        <Section title="Oração">
+        <section className="saint-prayer-card">
+          <p className="card-section-label">Oração</p>
           <p className="saint-prayer">{saint.oracao}</p>
-        </Section>
+        </section>
       )}
       {saint.nota && <p className="saint-note">{saint.nota}</p>}
       {saint.fontes.length > 0 && (
-        <Section title="Fontes">
+        <details className="saint-section sources">
+          <summary>Fontes ({saint.fontes.length})</summary>
           <ul className="saint-sources">
             {saint.fontes.map((fonte) => (
               <li key={fonte}>{fonte}</li>
             ))}
           </ul>
-        </Section>
+        </details>
       )}
     </article>
   )

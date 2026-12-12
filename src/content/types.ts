@@ -25,6 +25,7 @@ export interface DayCard {
   readonly faixa: string
   readonly texto: string
   readonly pratica?: string
+  readonly tradicao: string
   readonly oracao?: string
   readonly ilustracao: Illustration
   readonly arte?: ArtImage

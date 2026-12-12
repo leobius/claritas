@@ -22,3 +22,10 @@ export function searchEntries(entries: readonly SearchEntry[], query: string, li
   })
   return scored.toSorted((a, b) => b.score - a.score).slice(0, limit).map((item) => item.entry)
 }
+
+export function matchesQuery(fields: readonly string[], query: string): boolean {
+  const terms = normalize(query).split(/\s+/).filter(Boolean)
+  if (terms.length === 0) return true
+  const haystack = normalize(fields.join(' '))
+  return terms.every((term) => haystack.includes(term))
+}

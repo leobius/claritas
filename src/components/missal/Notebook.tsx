@@ -1,4 +1,5 @@
 import { NOTE_FIELDS, type MassNote, type NoteField } from '../../storage/notes'
+import { Icon } from '../ui/Icon'
 
 const FIELD_INFO: Readonly<Record<NoteField, { readonly label: string; readonly hint: string }>> = {
   antes: { label: 'Antes da Missa', hint: 'Uma intenção, algo para entregar, como você chega hoje.' },
@@ -9,25 +10,36 @@ const FIELD_INFO: Readonly<Record<NoteField, { readonly label: string; readonly 
 interface Props {
   readonly note: MassNote
   readonly onChange: (field: NoteField, value: string) => void
+  readonly onDelete?: () => void
 }
 
-export function Notebook({ note, onChange }: Props) {
+function savedLabel(updatedAt: string): string {
+  if (!updatedAt) return 'Escreva e o caderno guarda sozinho'
+  const time = new Date(updatedAt)
+  return `Salvo às ${String(time.getHours()).padStart(2, '0')}:${String(time.getMinutes()).padStart(2, '0')}`
+}
+
+export function Notebook({ note, onChange, onDelete }: Props) {
   return (
     <section className="panel notebook" aria-labelledby="notebook-title">
-      <p className="eyebrow">Caderno</p>
-      <h2 id="notebook-title" className="panel-heading">Anotações da Missa</h2>
-      <p className="panel-intro">Salvas automaticamente, só neste aparelho.</p>
+      <div className="notebook-head">
+        <h2 id="notebook-title" className="panel-title">Caderno da Missa</h2>
+        <p className={note.updatedAt ? 'save-state is-saved' : 'save-state'} role="status">
+          {note.updatedAt && <Icon name="check" />}
+          {savedLabel(note.updatedAt)}
+        </p>
+      </div>
       {NOTE_FIELDS.map((field) => (
         <label key={field} className="note-field">
           <span className="note-label">{FIELD_INFO[field].label}</span>
-          <textarea
-            rows={3}
-            value={note[field]}
-            placeholder={FIELD_INFO[field].hint}
-            onChange={(event) => onChange(field, event.target.value)}
-          />
+          <textarea rows={3} value={note[field]} placeholder={FIELD_INFO[field].hint} onChange={(event) => onChange(field, event.target.value)} />
         </label>
       ))}
+      {onDelete && (
+        <button type="button" className="button secondary small delete-note" onClick={onDelete}>
+          Apagar as anotações deste dia
+        </button>
+      )}
     </section>
   )
 }

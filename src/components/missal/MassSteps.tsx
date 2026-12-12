@@ -25,14 +25,14 @@ export function MassSteps({ parts }: { readonly parts: readonly MassPart[] }) {
   const groups = groupByRite(parts)
   return (
     <section className="panel" aria-labelledby="mass-title">
-      <p className="eyebrow">Passo a passo</p>
-      <h2 id="mass-title" className="panel-heading">A Missa, parte por parte</h2>
+      <h2 id="mass-title" className="panel-title">A Missa, parte por parte</h2>
+      <p className="panel-intro">Toque num rito para ver o que acontece, a postura e a resposta.</p>
       {groups.length === 0 ? (
         <p className="reading soft">O passo a passo da Missa, com a postura e a resposta de cada momento, está sendo preparado.</p>
       ) : (
         <div className="accordion">
-          {groups.map(([rito, list], groupIndex) => (
-            <details key={rito} className="accordion-item" open={groupIndex === 0}>
+          {groups.map(([rito, list]) => (
+            <details key={rito} className="accordion-item">
               <summary>
                 <span>{rito}</span>
                 <small>{list.length} {list.length === 1 ? 'parte' : 'partes'}</small>

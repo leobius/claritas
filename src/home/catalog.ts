@@ -7,7 +7,6 @@ export interface WidgetInfo {
 
 export const WIDGET_INFO: Readonly<Record<WidgetId, WidgetInfo>> = {
   'dia-liturgico': { label: 'Dia litúrgico', description: 'O tempo, a cor e o sentido da semana.' },
-  tradicao: { label: 'Tradição do dia', description: 'Um costume ou uma prática para viver hoje.' },
   devocao: { label: 'Meu santo de devoção', description: 'A pintura e quantos dias faltam para a festa.' },
   reflexao: { label: 'Reflexão da semana', description: 'O sentido da semana litúrgica e como vivê-la.' },
   novenas: { label: 'Suas novenas', description: 'Em que dia está cada novena que você começou.' },

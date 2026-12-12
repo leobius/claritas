@@ -1,35 +1,11 @@
-import { useState } from 'react'
 import { prayerById } from '../../prayers'
-import type { Prayer } from '../../prayers/types'
+import { AudioSoon } from '../ui/AudioSoon'
 import { EmptyState } from '../ui/EmptyState'
 import { PageHeader } from '../ui/PageHeader'
 import { SaveButton } from '../ui/SaveButton'
 import { CATEGORY_INFO, savedTypeOf } from './categories'
 import { NovenaControl } from './NovenaControl'
-
-function PrayerText({ prayer }: { readonly prayer: Prayer }) {
-  const [latin, setLatin] = useState(false)
-  const lines = latin && prayer.latim ? prayer.latim : prayer.texto
-  return (
-    <section className="prayer-text" aria-label="Texto da oração">
-      {prayer.latim && (
-        <div className="segmented small" role="group" aria-label="Idioma">
-          <button type="button" className={latin ? 'segment' : 'segment is-active'} aria-pressed={!latin} onClick={() => setLatin(false)}>
-            Português
-          </button>
-          <button type="button" className={latin ? 'segment is-active' : 'segment'} aria-pressed={latin} onClick={() => setLatin(true)}>
-            Latim
-          </button>
-        </div>
-      )}
-      <div className="prayer-lines" lang={latin ? 'la' : 'pt-BR'}>
-        {lines.map((line, index) => (
-          <p key={`${index}-${line.slice(0, 12)}`}>{line}</p>
-        ))}
-      </div>
-    </section>
-  )
-}
+import { PrayerText } from './PrayerText'
 
 export function PrayerDetail({ id }: { readonly id: string }) {
   const prayer = prayerById(id)
@@ -44,6 +20,7 @@ export function PrayerDetail({ id }: { readonly id: string }) {
   return (
     <article className="page">
       <PageHeader showBack eyebrow={CATEGORY_INFO[prayer.categoria].label} title={prayer.titulo} intro={prayer.resumo} action={<SaveButton type={savedTypeOf(prayer)} id={prayer.id} />} />
+      <AudioSoon />
       {prayer.categoria === 'novenas' && <NovenaControl prayerId={prayer.id} />}
       <div className="info-pair">
         <div className="info-card">

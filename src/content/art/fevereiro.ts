@@ -1,0 +1,78 @@
+import type { ArtImage } from '../images'
+
+const DOMINIO_PUBLICO = 'Domínio público'
+
+export const ART_FEVEREIRO: Readonly<Record<string, ArtImage>> = {
+  'nossa-senhora-dos-navegantes': {
+    arquivo: '/imagens/nossa-senhora-dos-navegantes.jpg',
+    titulo: 'Virgem dos Navegantes',
+    autor: 'Alejo Fernández',
+    data: 'c. 1531–1536',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Fernandez-Virgin_of_the_Navigators_(proper_inversion).jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 12%',
+  },
+  'sao-bras': {
+    arquivo: '/imagens/sao-bras.jpg',
+    titulo: 'São Brás',
+    autor: 'Pere Fernández',
+    data: 'c. 1517',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Pere_Fern%C3%A1ndez_-_Saint_Blaise_-_Google_Art_Project.jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 12%',
+  },
+  'santa-agueda': {
+    arquivo: '/imagens/santa-agueda.jpg',
+    titulo: 'Santa Águeda',
+    autor: 'Francisco de Zurbarán',
+    data: 'c. 1630–1633',
+    fonte: 'https://commons.wikimedia.org/wiki/File:PeinturesMus%C3%A9eFabre126_Zurbaran_Ste_Agathe.jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 25%',
+  },
+  'paulo-miki': {
+    arquivo: '/imagens/paulo-miki.jpg',
+    titulo: 'Martírio de São Paulo Miki e companheiros em Nagasaki',
+    autor: 'Pintor japonês anônimo',
+    data: 'c. 1635',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Martyrdom-of-Paul-Miki-and-Companions-in-Nagasaki-(made-c1635).png',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 50%',
+  },
+  'santa-josefina-bakhita': {
+    arquivo: '/imagens/santa-josefina-bakhita.jpg',
+    titulo: 'Santa Josefina Bakhita',
+    autor: 'Fotógrafo desconhecido',
+    data: 'c. 1910',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Photograph_of_Saint_Josephine_Bakhita_(c._1910).jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '60% 35%',
+  },
+  'santa-escolastica': {
+    arquivo: '/imagens/santa-escolastica.jpg',
+    titulo: 'Santa Escolástica (gravura)',
+    autor: 'Gravador anônimo (Rijksmuseum)',
+    data: '1611–1647',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Portret_van_H._Scholastica_Heiligen_(serietitel),_RP-P-1908-2148.jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 35%',
+  },
+  'nossa-senhora-de-lourdes': {
+    arquivo: '/imagens/nossa-senhora-de-lourdes.jpg',
+    titulo: 'Imagem de Nossa Senhora na gruta de Lourdes (fotografia)',
+    autor: 'Fotógrafo desconhecido',
+    data: '1908',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Statue_of_Our_Lady_of_Lourdes.jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 30%',
+  },
+  'catedra-de-sao-pedro': {
+    arquivo: '/imagens/catedra-de-sao-pedro.jpg',
+    titulo: 'São Pedro entronizado',
+    autor: 'Rodrigo de Osona',
+    data: 'c. 1475–1485',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Roderic_d\'Osona_-_Saint_Peter_Enthroned_-_Google_Art_Project.jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 25%',
+  },
+}

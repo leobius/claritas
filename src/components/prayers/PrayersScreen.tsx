@@ -1,37 +1,59 @@
+import { useState } from 'react'
 import { useApp } from '../../app/context'
-import { PRAYER_GUIDE, PRAYERS } from '../../prayers'
+import { matchesQuery } from '../../home/search'
+import { PRAYERS } from '../../prayers'
+import type { PrayerCategory } from '../../prayers/types'
 import { EmptyState } from '../ui/EmptyState'
 import { Icon } from '../ui/Icon'
 import { PageHeader } from '../ui/PageHeader'
-import { CATEGORY_INFO, groupPrayers } from './categories'
-import { PrayerGuide } from './PrayerGuide'
+import { SearchField } from '../ui/SearchField'
+import { CATEGORY_INFO, CATEGORY_ORDER, groupPrayers } from './categories'
+import { GuideSheet } from './GuideSheet'
 import { RosaryTeaser } from './RosaryTeaser'
+
+type Filter = PrayerCategory | 'todas'
+
+function CategoryChips({ value, onChange }: { readonly value: Filter; readonly onChange: (f: Filter) => void }) {
+  const present = CATEGORY_ORDER.filter((c) => PRAYERS.some((p) => p.categoria === c))
+  const options: readonly Filter[] = ['todas', ...present]
+  return (
+    <div className="filter-chips" role="group" aria-label="Categorias">
+      {options.map((option) => (
+        <button key={option} type="button" className={option === value ? 'filter-chip is-active' : 'filter-chip'} aria-pressed={option === value} onClick={() => onChange(option)}>
+          {option === 'todas' ? 'Todas' : CATEGORY_INFO[option].short}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 export function PrayersScreen() {
   const { open } = useApp()
-  const groups = groupPrayers(PRAYERS)
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<Filter>('todas')
+  const [guideOpen, setGuideOpen] = useState(false)
+  const visible = PRAYERS.filter((p) => (filter === 'todas' || p.categoria === filter) && matchesQuery([p.titulo, p.resumo, p.quando, ...(p.latim?.slice(0, 1) ?? [])], query))
+  const groups = groupPrayers(visible)
+  const help = (
+    <button type="button" className="icon-button" aria-label="Por que, como e quando rezar" onClick={() => setGuideOpen(true)}>
+      <Icon name="ajuda" />
+    </button>
+  )
   return (
     <div className="page">
-      <PageHeader
-        eyebrow="Conversar com Deus"
-        title="Orações"
-        intro="Por que rezar, como, quando e por onde começar. Depois, as orações da Igreja com o texto e a explicação de cada uma."
-      />
-      <PrayerGuide sections={PRAYER_GUIDE} />
+      <PageHeader eyebrow="Conversar com Deus" title="Orações" action={help} />
       <RosaryTeaser />
-      {groups.length === 0 && (
-        <EmptyState icon="oracoes" title="Em preparação">
-          As orações, do Sinal da Cruz ao Rosário, com o texto em português e em latim, estão sendo preparadas.
-        </EmptyState>
-      )}
+      <SearchField value={query} onChange={setQuery} placeholder="Buscar uma oração ou salmo" />
+      <CategoryChips value={filter} onChange={setFilter} />
+      {PRAYERS.length === 0 && <EmptyState icon="oracoes" title="Em preparação">As orações estão sendo preparadas.</EmptyState>}
+      {PRAYERS.length > 0 && groups.length === 0 && <p className="card-text center-text">Nenhuma oração encontrada para “{query.trim()}”.</p>}
       {groups.map(([category, list]) => (
         <section key={category} className="prayer-group" aria-labelledby={`cat-${category}`}>
           <h2 id={`cat-${category}`} className="group-title">{CATEGORY_INFO[category].label}</h2>
-          <p className="group-intro">{CATEGORY_INFO[category].intro}</p>
-          <ul className="list">
+          <ul className="compact-list">
             {list.map((prayer) => (
               <li key={prayer.id}>
-                <button type="button" className="list-item with-arrow" onClick={() => open({ kind: 'oracao', id: prayer.id })}>
+                <button type="button" className="compact-item" onClick={() => open({ kind: 'oracao', id: prayer.id })}>
                   <span>
                     <strong>{prayer.titulo}</strong>
                     <small>{prayer.resumo}</small>
@@ -43,6 +65,7 @@ export function PrayersScreen() {
           </ul>
         </section>
       ))}
+      <GuideSheet open={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   )
 }

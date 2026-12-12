@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { loadNotes, noteFor, parseNotes, pastNotes, persistNotes, updateNote } from './notes'
+import { deleteNote, loadNotes, noteFor, parseNotes, pastNotes, persistNotes, searchNotes, updateNote } from './notes'
 import { memoryStore } from './store'
 
 const NOW = new Date('2026-12-13T12:00:00Z')
@@ -44,5 +44,20 @@ describe('caderno da Missa', () => {
     const book = updateNote({}, '2026-12-13', 'antes', 'Confessar', NOW)
     persistNotes(book, store)
     expect(loadNotes(store)).toEqual(book)
+  })
+
+  it('apaga uma data sem mexer nas outras', () => {
+    const book = updateNote(updateNote({}, '2026-12-06', 'antes', 'a', NOW), '2026-12-13', 'antes', 'b', NOW)
+    expect(Object.keys(deleteNote(book, '2026-12-06'))).toEqual(['2026-12-13'])
+    expect(Object.keys(book)).toHaveLength(2)
+  })
+
+  it('busca no texto e na data, sem acentos', () => {
+    const book = updateNote(updateNote({}, '2026-12-06', 'durante', 'Homilia sobre João Batista', NOW), '2026-12-13', 'depois', 'Visitar a avó', NOW)
+    const notes = pastNotes(book)
+    expect(searchNotes(notes, 'joao').map((n) => n.date)).toEqual(['2026-12-06'])
+    expect(searchNotes(notes, 'AVO').map((n) => n.date)).toEqual(['2026-12-13'])
+    expect(searchNotes(notes, 'domingo', (d) => (d === '2026-12-13' ? 'Domingo, 13 de dezembro' : d))).toHaveLength(1)
+    expect(searchNotes(notes, '  ')).toHaveLength(2)
   })
 })

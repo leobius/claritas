@@ -3,8 +3,8 @@ import { dayCard } from '../content/dayCard'
 import { MONTH_SHORT } from '../liturgy/format'
 import type { LiturgicalDay } from '../liturgy/types'
 import { saintForCelebration } from '../saints'
-import { Illustration } from './Illustration'
-import { Ribbon, TitleFrame, WaxSeal } from './Ornaments'
+import { CardContentView } from './card/CardContentView'
+import { ShareCardButton } from './card/ShareCardButton'
 
 interface Props {
   readonly day: LiturgicalDay | null
@@ -37,53 +37,18 @@ export function DayCardDialog({ day, onClose, onOpenSaint }: Props) {
     >
       {day && card && (
         <article className="parchment">
-          <div className="parchment-inner">
-            <div className="medallion">
-              {card.arte ? (
-                <img src={card.arte.arquivo} alt={card.arte.titulo} style={{ objectPosition: card.arte.posicao }} />
-              ) : (
-                <Illustration id={card.ilustracao} />
-              )}
-            </div>
-            <Ribbon text={card.faixa} />
-            <TitleFrame>
-              <h2 id="day-card-title">
-                {day.date.getUTCDate()} {MONTH_SHORT[day.date.getUTCMonth()]} · {card.titulo}
-              </h2>
-            </TitleFrame>
-            <p className={`liturgical-line color-${day.color}`}>
-              <span className="color-dot" aria-hidden="true" />
-              {day.title}
-            </p>
-            <div className="card-body">
-              <p>{card.texto}</p>
-              {card.pratica && (
-                <>
-                  <p className="divider" aria-hidden="true">✦</p>
-                  <p>{card.pratica}</p>
-                </>
-              )}
-              {card.oracao && (
-                <p className="prayer">
-                  <strong>Oração:</strong> “{card.oracao}”
-                </p>
-              )}
-            </div>
-            <WaxSeal />
-            {card.arte && (
-              <p className="art-credit">
-                {card.arte.titulo}, {card.arte.autor} ({card.arte.data}). {card.arte.licenca}.
-              </p>
+          <CardContentView day={day} card={card} />
+          <div className="card-actions">
+            {saint && (
+              <button type="button" className="button primary" onClick={() => onOpenSaint(saint.id)}>
+                História de {saint.nome}
+              </button>
             )}
-          </div>
-          {saint && (
-            <button type="button" className="button primary saint-button" onClick={() => onOpenSaint(saint.id)}>
-              História e milagres de {saint.nome}
+            <ShareCardButton card={card} dateLabel={`${day.date.getUTCDate()} ${MONTH_SHORT[day.date.getUTCMonth()]}`} liturgicalLine={day.title} />
+            <button type="button" className="button secondary" onClick={onClose}>
+              Fechar
             </button>
-          )}
-          <button type="button" className="button secondary close-button" onClick={onClose}>
-            Fechar
-          </button>
+          </div>
         </article>
       )}
     </dialog>

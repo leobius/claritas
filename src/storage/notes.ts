@@ -45,12 +45,29 @@ export function noteFor(book: NoteBook, date: string): MassNote {
 
 export function updateNote(book: NoteBook, date: string, field: NoteField, value: string, now: Date = new Date()): NoteBook {
   const next = { ...noteFor(book, date), [field]: value, updatedAt: now.toISOString() }
-  if (isEmpty(next)) return Object.fromEntries(Object.entries(book).filter(([key]) => key !== date))
+  if (isEmpty(next)) return deleteNote(book, date)
   return { ...book, [date]: next }
 }
 
 export function pastNotes(book: NoteBook): readonly MassNote[] {
   return Object.values(book).toSorted((a, b) => b.date.localeCompare(a.date))
+}
+
+export function deleteNote(book: NoteBook, date: string): NoteBook {
+  return Object.fromEntries(Object.entries(book).filter(([key]) => key !== date))
+}
+
+function fold(text: string): string {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+}
+
+export function searchNotes(notes: readonly MassNote[], query: string, dateLabel: (date: string) => string = (d) => d): readonly MassNote[] {
+  const terms = fold(query).split(/\s+/).filter(Boolean)
+  if (terms.length === 0) return notes
+  return notes.filter((note) => {
+    const haystack = fold([dateLabel(note.date), note.date, ...NOTE_FIELDS.map((field) => note[field])].join(' '))
+    return terms.every((term) => haystack.includes(term))
+  })
 }
 
 export function loadNotes(store: KeyValueStore | undefined = browserStore()): NoteBook {

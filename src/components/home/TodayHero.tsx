@@ -1,6 +1,7 @@
 import { useApp } from '../../app/context'
 import { dayCard } from '../../content/dayCard'
 import { teaser } from '../../home/daily'
+import { RANK_LABEL, weekLine } from '../../liturgy/labels'
 import type { LiturgicalDay } from '../../liturgy/types'
 import { saintForCelebration } from '../../saints'
 
@@ -12,32 +13,33 @@ export function TodayHero({ day }: { readonly day: LiturgicalDay }) {
   const title = featured ? featured.name.split(',')[0] : card.titulo
   const art = card.arte
   return (
-    <section className="card hero" aria-labelledby="hero-title">
+    <section className="holy-card" aria-labelledby="hero-title">
       {art && (
-        <figure className="hero-media">
-          <div className="dotted-panel hero-panel">
+        <figure className="niche">
+          <div className="niche-arch">
             <img src={art.arquivo} alt={art.titulo} style={{ objectPosition: art.posicao }} />
           </div>
           <figcaption>
-            <strong>{art.titulo.split('(')[0].trim()}</strong> · {art.autor}
+            {art.titulo.split('(')[0].trim()} · {art.autor}
           </figcaption>
         </figure>
       )}
-      <div className="hero-body">
-        <p className="hero-kicker">
-          <span className="star" aria-hidden="true" />
-          Aprenda algo novo hoje
-        </p>
+      <div className="holy-card-body">
+        <p className="eyebrow">{featured ? `Hoje a Igreja celebra · ${RANK_LABEL[featured.rank]}` : 'O dia na Igreja'}</p>
         <h2 id="hero-title" className="hero-title">{title}</h2>
+        <p className="hero-week">{weekLine(day.season, day.week)}</p>
+        <div className="ornament" aria-hidden="true">
+          <span className="lozenge" />
+        </div>
         <p className="hero-teaser">{teaser(saint?.resumo ?? card.texto, 240)}</p>
         <div className="button-row">
           {saint && (
             <button type="button" className="button primary" onClick={() => open({ kind: 'santo', id: saint.id })}>
-              Conhecer a história
+              Ler a história
             </button>
           )}
           <button type="button" className={saint ? 'button secondary' : 'button primary'} onClick={() => openDay(day)}>
-            Abrir o cartão do dia
+            Cartão do dia
           </button>
         </div>
       </div>

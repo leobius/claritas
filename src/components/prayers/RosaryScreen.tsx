@@ -3,6 +3,7 @@ import { fromIsoKey } from '../../liturgy/dates'
 import { WEEKDAY_NAMES } from '../../liturgy/titles'
 import { mysteriesForWeekday, ROSARY_MYSTERIES, ROSARY_STEPS } from '../../prayers'
 import type { RosaryMysterySet } from '../../prayers/types'
+import { AudioSoon } from '../ui/AudioSoon'
 import { EmptyState } from '../ui/EmptyState'
 import { PageHeader } from '../ui/PageHeader'
 
@@ -37,6 +38,7 @@ export function RosaryScreen() {
   return (
     <div className="page">
       <PageHeader showBack eyebrow="Com Nossa Senhora" title="Como rezar o terço" intro="Cinquenta Ave-Marias meditando a vida de Jesus com os olhos de Maria. Cada dia da semana tem os seus mistérios." />
+      <AudioSoon />
       {empty && <EmptyState icon="oracoes" title="Em preparação">O passo a passo do terço e os mistérios de cada dia estão sendo preparados.</EmptyState>}
       {ROSARY_STEPS.length > 0 && (
         <section className="panel">
