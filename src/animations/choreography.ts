@@ -1,7 +1,7 @@
 import type { BodyPose, Vec3 } from './body'
-import { easeInOut } from './motion'
+import { easeInOut, wrap } from './motion'
 
-export type ActorStyle = 'faithful' | 'woman' | 'priest'
+export type ActorStyle = 'faithful' | 'woman' | 'priest' | 'celebrant'
 
 export interface Shot {
   readonly position: Vec3
@@ -14,6 +14,7 @@ export interface Frame {
   readonly shot: Shot
   readonly fade: number
   readonly hostVisible?: boolean
+  readonly vestment?: string
 }
 
 export interface Choreography {
@@ -23,6 +24,8 @@ export interface Choreography {
   readonly cast: readonly ActorStyle[]
   readonly frame: (seconds: number) => Frame
   readonly caption: (seconds: number) => string
+  readonly stillAt?: (seconds: number) => number
+  readonly chapters?: readonly number[]
 }
 
 const FADE_SECONDS = 0.6
@@ -44,4 +47,13 @@ export function drift(base: Vec3, t: number, amount = 1): Vec3 {
     y: base.y + 0.05 * amount * Math.sin(t * 0.13),
     z: base.z + 0.15 * amount * Math.sin(t * 0.11),
   }
+}
+
+export function chapterAt(chapters: readonly number[], duration: number, seconds: number): number {
+  const t = wrap(seconds, duration)
+  let index = 0
+  chapters.forEach((start, i) => {
+    if (t >= start) index = i
+  })
+  return index
 }

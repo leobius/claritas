@@ -66,8 +66,14 @@ function lapHand(side: Side): Vec3 {
   return vec(side * 0.1, 0.0, 0.3)
 }
 
-export function bodyInPew(p: Posture, row = ROW_Z, x = PEW_X): BodyPose {
-  const hand = (side: Side) => mixVec(prayingHand(side, p.lap > 0 ? 0 : 0.02), lapHand(side), p.lap)
+export interface HandOverride {
+  readonly left?: Vec3
+  readonly right?: Vec3
+}
+
+export function bodyInPew(p: Posture, row = ROW_Z, x = PEW_X, override: HandOverride = {}): BodyPose {
+  const rest = (side: Side) => mixVec(prayingHand(side, p.lap > 0 ? 0 : 0.02), lapHand(side), p.lap)
+  const hand = (side: Side) => (side === 1 ? override.left : override.right) ?? rest(side)
   return makeBody({
     origin: { x, z: row },
     along: p.hipZ,

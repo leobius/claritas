@@ -24,7 +24,7 @@ import {
 } from 'three'
 import { buildChurch } from './churchModel'
 import type { Choreography } from './choreography'
-import { applyPose, buildFigure } from './figureModel'
+import { applyPose, buildFigure, setVestment } from './figureModel'
 import { merge, paint, radial } from './geometryKit'
 import { LAMP_POSITION } from './sanctuaryModel'
 
@@ -106,6 +106,7 @@ export function createChurchScene(canvas: HTMLCanvasElement, choreography: Chore
   const look = new Vector3()
   const haloSpin = new Quaternion()
   const matrix = new Matrix4()
+  let vestment: string | undefined
 
   const animateFlames = (t: number) => {
     church.flames.forEach((p, i) => {
@@ -139,6 +140,10 @@ export function createChurchScene(canvas: HTMLCanvasElement, choreography: Chore
         blobs.setMatrixAt(i, dummy.matrix)
       })
       blobs.instanceMatrix.needsUpdate = true
+      if (frame.vestment && frame.vestment !== vestment) {
+        vestment = frame.vestment
+        figures.forEach((figure) => setVestment(figure, frame.vestment!))
+      }
       const { position, target, fov } = frame.shot
       camera.position.set(position.x, position.y, position.z)
       camera.lookAt(look.set(target.x, target.y, target.z))

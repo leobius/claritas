@@ -2,6 +2,7 @@ import {
   Bone,
   BoxGeometry,
   CircleGeometry,
+  Color,
   CylinderGeometry,
   Float32BufferAttribute,
   IcosahedronGeometry,
@@ -92,9 +93,16 @@ const PALETTES: Record<ActorStyle, Palette> = {
   faithful: { top: '#3f5476', trim: '#56698c', bottom: '#3b3a40', shoes: '#3a281c', skin: '#d9a982', hair: '#3b2a1d' },
   woman: { top: '#9a5a55', trim: '#f4efe4', bottom: '#4f5d78', shoes: '#2f2622', skin: '#e3b894', hair: '#5a3a24' },
   priest: { top: '#f7f4ec', trim: '#c9a24a', bottom: '#f7f4ec', shoes: '#2a2420', skin: '#d6a57e', hair: '#8d8780' },
+  celebrant: { top: '#f7f4ec', trim: '#c9a24a', bottom: '#f7f4ec', shoes: '#2a2420', skin: '#d6a57e', hair: '#8d8780' },
 }
 
 type Part = readonly [B, BufferGeometry]
+
+export const VESTMENT_BASE = '#4f7a3a'
+
+function isClergy(style: ActorStyle): boolean {
+  return style === 'priest' || style === 'celebrant'
+}
 
 function cyl(top: number, bottom: number, height: number, sides: number, color: string, place: Place): BufferGeometry {
   return paint(new CylinderGeometry(top, bottom, height, sides), color, place)
@@ -168,9 +176,9 @@ function torsoParts(p: Palette, style: ActorStyle): Part[] {
     parts.push([B.Root, cyl(0.17, 0.27, 0.72, 8, p.bottom, { y: -0.3, sz: 0.85 })])
     parts.push([B.Spine, cyl(0.07, 0.08, 0.04, 7, p.trim, { y: 0.49 })])
   }
-  if (style === 'priest') {
+  if (isClergy(style)) {
     parts.push([B.Root, cyl(0.18, 0.3, 0.9, 8, p.top, { y: -0.42, sz: 0.85 })])
-    parts.push([B.Spine, cyl(0.2, 0.42, 1.0, 8, '#4f7a3a', { y: -0.04, sz: 0.42 })])
+    parts.push([B.Spine, cyl(0.2, 0.42, 1.0, 8, VESTMENT_BASE, { y: -0.04, sz: 0.42 })])
     parts.push([B.Spine, box(0.07, 0.98, 0.012, '#d9b556', { y: -0.03, z: 0.09 })])
     parts.push([B.Spine, box(0.4, 0.06, 0.012, '#d9b556', { y: 0.3, z: 0.084 })])
     parts.push([B.Spine, box(0.07, 0.98, 0.012, '#d9b556', { y: -0.03, z: -0.09 })])
@@ -211,6 +219,29 @@ export interface Figure {
   readonly mesh: SkinnedMesh
   readonly bones: readonly Bone[]
   readonly host: Mesh | null
+  readonly vestment: readonly number[]
+}
+
+function vestmentVertices(geometry: BufferGeometry, clergy: boolean): number[] {
+  if (!clergy) return []
+  const base = new Color(VESTMENT_BASE)
+  const colors = geometry.getAttribute('color')
+  const out: number[] = []
+  for (let i = 0; i < colors.count; i++) {
+    const close = Math.abs(colors.getX(i) - base.r) + Math.abs(colors.getY(i) - base.g) + Math.abs(colors.getZ(i) - base.b) < 1e-3
+    if (close) out.push(i)
+  }
+  return out
+}
+
+const tint = new Color()
+
+export function setVestment(figure: Figure, color: string): void {
+  if (figure.vestment.length === 0) return
+  const colors = figure.mesh.geometry.getAttribute('color')
+  tint.set(color)
+  for (const i of figure.vestment) colors.setXYZ(i, tint.r, tint.g, tint.b)
+  colors.needsUpdate = true
 }
 
 export function buildFigure(style: ActorStyle, material: Material, hostMaterial: Material): Figure {
@@ -231,10 +262,10 @@ export function buildFigure(style: ActorStyle, material: Material, hostMaterial:
   const parts: Part[] = [
     ...torsoParts(p, style),
     ...headParts(p, style),
-    ...legParts(B.HipL, B.KneeL, B.FootL, p, style === 'priest'),
-    ...legParts(B.HipR, B.KneeR, B.FootR, p, style === 'priest'),
-    ...armParts(B.ShoulderL, B.ElbowL, B.HandL, 1, p, robed && style === 'priest'),
-    ...armParts(B.ShoulderR, B.ElbowR, B.HandR, -1, p, robed && style === 'priest'),
+    ...legParts(B.HipL, B.KneeL, B.FootL, p, isClergy(style)),
+    ...legParts(B.HipR, B.KneeR, B.FootR, p, isClergy(style)),
+    ...armParts(B.ShoulderL, B.ElbowL, B.HandL, 1, p, robed && isClergy(style)),
+    ...armParts(B.ShoulderR, B.ElbowR, B.HandR, -1, p, robed && isClergy(style)),
     ...propParts(style),
   ]
   const mesh = new SkinnedMesh(skin(parts, rest), material)
@@ -244,12 +275,12 @@ export function buildFigure(style: ActorStyle, material: Material, hostMaterial:
   bones[B.Root].rotation.order = 'YXZ'
   bones[B.Head].rotation.order = 'YXZ'
   let host: Mesh | null = null
-  if (style === 'priest') {
+  if (isClergy(style)) {
     host = new Mesh(paint(new CircleGeometry(0.036, 10), '#fffdf5', { rx: -Math.PI / 2 }), hostMaterial)
     host.position.set(0, -0.11, 0.02)
     bones[B.HandR].add(host)
   }
-  return { mesh, bones, host }
+  return { mesh, bones, host, vestment: vestmentVertices(mesh.geometry, isClergy(style)) }
 }
 
 const inverse = new Quaternion()

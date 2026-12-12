@@ -1,7 +1,18 @@
 import { Suspense, useState } from 'react'
 import { ANIMATIONS, LazyAnimationPlayer } from '../animations/registry'
 import '../styles/animations.css'
+import { LiturgicalYear } from './learn/LiturgicalYear'
+import { MassGuide } from './learn/MassGuide'
 import { PageHeader } from './ui/PageHeader'
+import { Segmented } from './ui/Segmented'
+
+type Topic = 'missa' | 'ano' | 'gestos'
+
+const TOPICS: readonly { readonly id: Topic; readonly label: string }[] = [
+  { id: 'missa', label: 'A Missa' },
+  { id: 'ano', label: 'Ano e cores' },
+  { id: 'gestos', label: 'Gestos' },
+]
 
 const STEPS = [
   'Ao entrar na Igreja, procure o sacrário: a caixa dourada, quase sempre com uma lamparina vermelha acesa ao lado. A luz acesa indica que Jesus está presente na Eucaristia.',
@@ -11,8 +22,6 @@ const STEPS = [
 ]
 
 const UPCOMING = [
-  'A Missa parte por parte: o que acontece, o que se responde, quando ficar de pé, sentar e ajoelhar',
-  'O ano litúrgico e as cores',
   'Como rezar o terço e o rosário',
   'O que é uma novena e como fazer',
   'Os sacramentos, a confissão e a comunhão',
@@ -62,10 +71,14 @@ function Gestures() {
 }
 
 export function LearnScreen() {
+  const [topic, setTopic] = useState<Topic>('missa')
   return (
     <section className="page learn">
       <PageHeader eyebrow="Catequese do zero" title="Aprender" intro="Para quem está chegando e quer aprender a tradição: o que se faz, como e por quê." />
-      <Gestures />
+      <Segmented label="Temas" options={TOPICS} value={topic} onChange={setTopic} />
+      {topic === 'missa' && <MassGuide />}
+      {topic === 'ano' && <LiturgicalYear />}
+      {topic === 'gestos' && <Gestures />}
       <section className="panel">
         <h2 className="panel-title">Em preparação</h2>
         <ul className="coming-list">

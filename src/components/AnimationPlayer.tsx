@@ -8,9 +8,17 @@ const MAX_FRAME_STEP = 0.1
 
 interface Props {
   readonly entry: AnimationEntry
+  readonly seekTo?: number
+  readonly onProgress?: (seconds: number) => void
+  readonly onLoad?: (choreography: Choreography) => void
 }
 
-export function AnimationPlayer({ entry }: Props) {
+function stillTime(choreography: Choreography, elapsed: number | null): number {
+  if (elapsed === null) return choreography.staticTime
+  return choreography.stillAt ? choreography.stillAt(elapsed) : elapsed
+}
+
+export function AnimationPlayer({ entry, seekTo, onProgress, onLoad }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [playing, setPlaying] = useState(() => !prefersReducedMotion())
   const [failed, setFailed] = useState(false)
@@ -18,6 +26,14 @@ export function AnimationPlayer({ entry }: Props) {
   const [choreography, setChoreography] = useState<Choreography | null>(null)
   const sceneRef = useRef<SceneHandle | null>(null)
   const elapsedRef = useRef<number | null>(null)
+  const seekRef = useRef(seekTo)
+  const progressRef = useRef(onProgress)
+  const loadRef = useRef(onLoad)
+  useEffect(() => {
+    progressRef.current = onProgress
+    loadRef.current = onLoad
+    seekRef.current = seekTo
+  })
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -26,7 +42,7 @@ export function AnimationPlayer({ entry }: Props) {
     let current: Choreography | null = null
     const draw = () => {
       if (!current || !sceneRef.current) return
-      const t = elapsedRef.current ?? current.staticTime
+      const t = stillTime(current, elapsedRef.current)
       sceneRef.current.render(t)
       setCaption(current.caption(t))
     }
@@ -42,8 +58,10 @@ export function AnimationPlayer({ entry }: Props) {
         current = loaded
         sceneRef.current = createChurchScene(canvas, loaded)
         resizer.observe(canvas)
+        if (elapsedRef.current === null && seekRef.current !== undefined) elapsedRef.current = seekRef.current
         fit()
         setChoreography(loaded)
+        loadRef.current?.(loaded)
       })
       .catch(() => setFailed(true))
 
@@ -55,6 +73,15 @@ export function AnimationPlayer({ entry }: Props) {
       setChoreography(null)
     }
   }, [entry])
+
+  useEffect(() => {
+    if (seekTo === undefined) return
+    elapsedRef.current = seekTo
+    if (!choreography || !sceneRef.current || playing) return
+    const t = stillTime(choreography, seekTo)
+    sceneRef.current.render(t)
+    setCaption(choreography.caption(t))
+  }, [seekTo, choreography, playing])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -69,6 +96,7 @@ export function AnimationPlayer({ entry }: Props) {
         const t = (elapsedRef.current ?? 0) + Math.min(MAX_FRAME_STEP, (now - last) / 1000)
         elapsedRef.current = t
         sceneRef.current.render(t)
+        progressRef.current?.(t)
         const next = choreography.caption(t)
         if (next !== shown) {
           shown = next

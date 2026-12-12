@@ -10,6 +10,7 @@ export function easeInOut(x: number): number {
 }
 
 export function wrap(seconds: number, period: number): number {
+  if (seconds >= 0 && seconds < period) return seconds
   return ((seconds % period) + period) % period
 }
 
