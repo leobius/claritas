@@ -34,13 +34,14 @@
 
 .costume-source {
   margin-top: 6px !important;
+  overflow-wrap: anywhere;
   font-family: var(--font-body);
   font-size: 0.98rem;
   line-height: 1.35;
   color: #4d3d26;
 }
 
-.costume-source span {
+.costume-source .source-label {
   font-family: var(--font-caps);
   font-size: 0.66rem;
   font-weight: 600;

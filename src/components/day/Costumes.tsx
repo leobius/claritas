@@ -1,4 +1,5 @@
 import type { Costume } from '../../content/types'
+import { SourceText } from '../ui/SourceText'
 
 export function Costumes({ costumes, headingLevel = 'h3' }: { readonly costumes: readonly Costume[]; readonly headingLevel?: 'h2' | 'h3' }) {
   if (costumes.length === 0) return null
@@ -11,7 +12,10 @@ export function Costumes({ costumes, headingLevel = 'h3' }: { readonly costumes:
           {costume.lenda && <span className="legend-tag">Lenda piedosa</span>}
           <p className="costume-text">{costume.texto}</p>
           <p className="costume-source">
-            <span>Fonte:</span> <cite>{costume.fonte}</cite>
+            <span className="source-label">Fonte:</span>{' '}
+            <cite>
+              <SourceText source={costume.fonte} />
+            </cite>
           </p>
         </div>
       ))}

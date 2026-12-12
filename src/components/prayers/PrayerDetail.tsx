@@ -1,4 +1,5 @@
 import { prayerById } from '../../prayers'
+import { SourceText } from '../ui/SourceText'
 import { AudioSoon } from '../ui/AudioSoon'
 import { EmptyState } from '../ui/EmptyState'
 import { PageHeader } from '../ui/PageHeader'
@@ -43,7 +44,9 @@ export function PrayerDetail({ id }: { readonly id: string }) {
         </section>
       )}
       <PrayerText prayer={prayer} />
-      <p className="source">Fonte: {prayer.fonte}</p>
+      <p className="source">
+        Fonte: <SourceText source={prayer.fonte} />
+      </p>
     </article>
   )
 }

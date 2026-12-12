@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SourceText } from './ui/SourceText'
 import { IMAGES } from '../content/images'
 import type { Saint } from '../saints/types'
 import { ArchImage } from './ui/ArchImage'
@@ -73,7 +74,9 @@ export function SaintPage({ saint }: { readonly saint: Saint }) {
           <summary>Fontes ({saint.fontes.length})</summary>
           <ul className="saint-sources">
             {saint.fontes.map((fonte) => (
-              <li key={fonte}>{fonte}</li>
+              <li key={fonte}>
+                <SourceText source={fonte} />
+              </li>
             ))}
           </ul>
         </details>
