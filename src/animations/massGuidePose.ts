@@ -1,4 +1,4 @@
-import { ANKLE_HEIGHT, STAND_HIP, makeBody, mixVec, prayingHand, vec, type BodyPose, type Vec3 } from './body'
+import { ANKLE_HEIGHT, SIGN_OF_CROSS, STAND_HIP, makeBody, mixVec, pathAt, prayingHand, vec, type BodyPose, type HandKeys, type Vec3 } from './body'
 import { cutFade, cycleFade, drift, type Choreography, type Frame, type Shot } from './choreography'
 import { MAIN_TIMES, communion } from './communionPose'
 import { captionAt, clamp, easeInOut, wrap } from './motion'
@@ -121,36 +121,13 @@ function pewPostureAt(w: Window, t: number): Posture {
   return w.stage.postura === 'de joelhos' && w.stage.id === 'acao-de-gracas' ? { ...posture, head: 0.35 } : posture
 }
 
-type HandKeys = readonly (readonly [number, Vec3])[]
-
-function pathAt(keys: HandKeys, t: number): Vec3 {
-  if (t <= keys[0][0]) return keys[0][1]
-  for (let i = 1; i < keys.length; i++) {
-    if (t <= keys[i][0]) return mixVec(keys[i - 1][1], keys[i][1], easeInOut((t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])))
-  }
-  return keys[keys.length - 1][1]
-}
-
 const JOINED_R = prayingHand(-1)
 const FOREHEAD = vec(0, 0.655, 0.115)
 const LIPS = vec(0, 0.57, 0.125)
 const CHEST = vec(0, 0.24, 0.13)
-const LEFT_SHOULDER = vec(0.16, 0.37, 0.09)
-const RIGHT_SHOULDER = vec(-0.16, 0.37, 0.09)
 const LEFT_REST = vec(0.02, 0.13, 0.16)
 
-const CROSS: HandKeys = [
-  [0, JOINED_R],
-  [0.6, FOREHEAD],
-  [1.1, FOREHEAD],
-  [1.6, CHEST],
-  [2.0, CHEST],
-  [2.5, LEFT_SHOULDER],
-  [2.9, LEFT_SHOULDER],
-  [3.4, RIGHT_SHOULDER],
-  [3.8, RIGHT_SHOULDER],
-  [4.4, JOINED_R],
-]
+const CROSS = SIGN_OF_CROSS
 
 const SMALL_CROSSES: HandKeys = [
   [0, JOINED_R],

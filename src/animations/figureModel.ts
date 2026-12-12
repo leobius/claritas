@@ -92,8 +92,8 @@ interface Palette {
 const PALETTES: Record<ActorStyle, Palette> = {
   faithful: { top: '#3f5476', trim: '#56698c', bottom: '#3b3a40', shoes: '#3a281c', skin: '#d9a982', hair: '#3b2a1d' },
   woman: { top: '#9a5a55', trim: '#f4efe4', bottom: '#4f5d78', shoes: '#2f2622', skin: '#e3b894', hair: '#5a3a24' },
-  priest: { top: '#f7f4ec', trim: '#c9a24a', bottom: '#f7f4ec', shoes: '#2a2420', skin: '#d6a57e', hair: '#8d8780' },
-  celebrant: { top: '#f7f4ec', trim: '#c9a24a', bottom: '#f7f4ec', shoes: '#2a2420', skin: '#d6a57e', hair: '#8d8780' },
+  priest: { top: '#f7f4ec', trim: '#c9a24a', bottom: '#f7f4ec', shoes: '#2a2420', skin: '#dcae8c', hair: '#2e2620' },
+  celebrant: { top: '#f7f4ec', trim: '#c9a24a', bottom: '#f7f4ec', shoes: '#2a2420', skin: '#dcae8c', hair: '#2e2620' },
 }
 
 type Part = readonly [B, BufferGeometry]
@@ -137,11 +137,24 @@ function armParts(shoulder: B, elbow: B, hand: B, side: number, p: Palette, wide
   ]
 }
 
+const FRAME = '#8f877d'
+
+function glasses(): Part[] {
+  const bar = (w: number, h: number, x: number, y: number, z = 0.103): Part => [B.Head, box(w, h, 0.006, FRAME, { x, y, z })]
+  const parts: Part[] = [bar(0.016, 0.005, 0, 0.13)]
+  for (const side of [1, -1]) {
+    const x = side * 0.036
+    parts.push(bar(0.05, 0.006, x, 0.141), bar(0.05, 0.004, x, 0.111), bar(0.005, 0.03, side * 0.061, 0.126))
+    parts.push([B.Head, box(0.005, 0.005, 0.09, FRAME, { x: side * 0.087, y: 0.136, z: 0.058 })])
+  }
+  return parts
+}
+
 function headParts(p: Palette, style: ActorStyle): Part[] {
   const parts: Part[] = [
     [B.Spine, cyl(0.045, 0.05, 0.11, 6, p.skin, { y: NECK + 0.02 })],
     [B.Head, paint(new IcosahedronGeometry(0.105, 1), p.skin, { y: 0.11, sx: 0.86, sy: 1.08, sz: 0.98 })],
-    [B.Head, paint(new IcosahedronGeometry(0.108, 1), p.hair, { y: 0.15, z: -0.025, sx: 0.91, sy: 0.86, sz: 0.97 })],
+    [B.Head, paint(new IcosahedronGeometry(0.108, 1), p.hair, isClergy(style) ? { y: 0.168, z: -0.02, sx: 0.9, sy: 0.72, sz: 0.95 } : { y: 0.15, z: -0.025, sx: 0.91, sy: 0.86, sz: 0.97 })],
     [B.Head, box(0.028, 0.042, 0.04, p.skin, { y: 0.1, z: 0.098, rx: 0.3 })],
     [B.Head, box(0.03, 0.05, 0.03, p.skin, { x: 0.09, y: 0.11 })],
     [B.Head, box(0.03, 0.05, 0.03, p.skin, { x: -0.09, y: 0.11 })],
@@ -151,6 +164,7 @@ function headParts(p: Palette, style: ActorStyle): Part[] {
     [B.Head, box(0.03, 0.008, 0.01, p.hair, { x: -0.034, y: 0.148, z: 0.094 })],
     [B.Head, box(0.032, 0.007, 0.01, '#a8615a', { y: 0.062, z: 0.09 })],
   ]
+  if (isClergy(style)) parts.push(...glasses())
   if (style === 'woman') {
     parts.push([B.Head, box(0.2, 0.26, 0.07, p.hair, { y: 0.03, z: -0.07 })])
     parts.push([B.Head, paint(new IcosahedronGeometry(0.122, 1), p.trim, { y: 0.15, z: -0.035, sx: 0.95, sy: 0.85, sz: 0.95 })])

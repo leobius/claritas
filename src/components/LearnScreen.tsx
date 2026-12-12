@@ -3,16 +3,21 @@ import { ANIMATIONS, LazyAnimationPlayer } from '../animations/registry'
 import '../styles/animations.css'
 import { LiturgicalYear } from './learn/LiturgicalYear'
 import { MassGuide } from './learn/MassGuide'
+import { ConfessionGuide } from './learn/ConfessionGuide'
+import { NovenaGuide } from './learn/NovenaGuide'
 import { RosaryGuide } from './learn/RosaryGuide'
+import { SacramentsGuide } from './learn/SacramentsGuide'
 import { PageHeader } from './ui/PageHeader'
-import { Segmented } from './ui/Segmented'
 
-type Topic = 'missa' | 'ano' | 'terco' | 'gestos'
+type Topic = 'missa' | 'ano' | 'terco' | 'confissao' | 'sacramentos' | 'novena' | 'gestos'
 
 const TOPICS: readonly { readonly id: Topic; readonly label: string }[] = [
-  { id: 'missa', label: 'Missa' },
-  { id: 'ano', label: 'Ano' },
+  { id: 'missa', label: 'A Missa' },
+  { id: 'ano', label: 'Ano e cores' },
   { id: 'terco', label: 'Terço' },
+  { id: 'confissao', label: 'Confissão' },
+  { id: 'sacramentos', label: 'Sacramentos' },
+  { id: 'novena', label: 'Novena' },
   { id: 'gestos', label: 'Gestos' },
 ]
 
@@ -21,11 +26,6 @@ const STEPS = [
   'De pé, voltado para o sacrário, leve o joelho direito até o chão, ao lado do calcanhar esquerdo. O corpo fica ereto.',
   'Fique um instante assim, em silêncio. Depois levante-se, sem pressa, e siga para o banco.',
   'Faça a genuflexão ao chegar e ao sair do banco, e sempre que passar diante do sacrário. Quem não consegue dobrar o joelho por idade ou saúde faz uma inclinação profunda com o corpo.',
-]
-
-const UPCOMING = [
-  'O que é uma novena e como fazer',
-  'Os sacramentos, a confissão e a comunhão',
 ]
 
 function Gestures() {
@@ -76,19 +76,20 @@ export function LearnScreen() {
   return (
     <section className="page learn">
       <PageHeader eyebrow="Catequese do zero" title="Aprender" intro="Para quem está chegando e quer aprender a tradição: o que se faz, como e por quê." />
-      <Segmented label="Temas" options={TOPICS} value={topic} onChange={setTopic} />
+      <div className="gesture-picker topic-picker" role="tablist" aria-label="Temas">
+        {TOPICS.map((t) => (
+          <button key={t.id} type="button" role="tab" aria-selected={t.id === topic} className="gesture-chip" onClick={() => setTopic(t.id)}>
+            {t.label}
+          </button>
+        ))}
+      </div>
       {topic === 'missa' && <MassGuide />}
       {topic === 'ano' && <LiturgicalYear />}
       {topic === 'terco' && <RosaryGuide />}
+      {topic === 'confissao' && <ConfessionGuide />}
+      {topic === 'sacramentos' && <SacramentsGuide />}
+      {topic === 'novena' && <NovenaGuide />}
       {topic === 'gestos' && <Gestures />}
-      <section className="panel">
-        <h2 className="panel-title">Em preparação</h2>
-        <ul className="coming-list">
-          {UPCOMING.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </section>
     </section>
   )
 }

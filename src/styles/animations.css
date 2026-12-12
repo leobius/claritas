@@ -305,3 +305,241 @@
 .rosary-step .mass-guide-meta {
   margin-bottom: 4px;
 }
+
+.rosary-dock {
+  position: sticky;
+  bottom: calc(var(--tabbar-space) + 6px);
+  z-index: 5;
+  display: grid;
+  gap: 8px;
+  margin: 16px -6px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(60 40 20 / 0.14);
+}
+
+.rosary-dock-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rosary-dock-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+}
+
+.rosary-drawing.is-mini {
+  flex: none;
+  width: 38px;
+  margin: 0;
+}
+
+.rosary-drawing.is-mini .rosary-glow {
+  r: 26px;
+}
+
+.rosary-dock-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.rosary-dock-text small {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.rosary-dock-text strong {
+  font-size: 1rem;
+}
+
+.rosary-step {
+  scroll-margin-top: 12px;
+}
+
+.topic-picker {
+  margin-bottom: 16px;
+}
+
+.confession-steps li p {
+  margin-top: 4px;
+}
+
+.exam {
+  margin: 16px 0;
+}
+
+.exam-list {
+  margin: 0;
+  padding: 4px 16px 12px 34px;
+}
+
+.exam-list li {
+  margin-bottom: 10px;
+}
+
+.exam-list p {
+  margin-top: 2px;
+  color: var(--ink-soft);
+}
+
+.sacrament-group {
+  margin-top: 12px;
+}
+
+.sacrament-group-label {
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.sacrament-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sacrament-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 4px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.sacrament-tile[aria-selected='true'] {
+  border-color: var(--gold);
+  background: var(--gold-pale);
+  color: var(--gold-text);
+  font-weight: 600;
+}
+
+.sacrament-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.sacrament-icon path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wheel-draw 0.9s ease-out forwards;
+}
+
+.sacrament-detail {
+  margin-top: 16px;
+}
+
+.sacrament-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.sacrament-detail-head .sacrament-icon {
+  width: 52px;
+  height: 52px;
+}
+
+.sacrament-detail p {
+  margin-bottom: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sacrament-icon path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.novena-candles {
+  display: block;
+  width: 100%;
+  margin: 4px 0 2px;
+}
+
+.candle-wax {
+  fill: var(--surface);
+  stroke: var(--gold-light);
+  stroke-width: 1.2;
+}
+
+.candle-flame {
+  fill: #f2b84b;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scale(0.3);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.candle-glow {
+  fill: #ffd889;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.novena-candle.is-lit .candle-flame {
+  opacity: 1;
+  transform: scale(1);
+  animation: flame-flicker 1.6s ease-in-out infinite;
+}
+
+.novena-candle.is-lit .candle-glow {
+  opacity: 0.35;
+}
+
+.candle-day {
+  font-size: 11px;
+  fill: var(--ink-soft);
+}
+
+@keyframes flame-flicker {
+  50% {
+    transform: scale(0.92, 1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .novena-candle.is-lit .candle-flame {
+    animation: none;
+  }
+}
+
+.novena-count {
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--gold-text);
+}
+
+.novena-subtitle {
+  margin: 16px 0 8px;
+}
+
+.novena-links {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}

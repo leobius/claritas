@@ -23,6 +23,7 @@ import {
   WebGLRenderer,
 } from 'three'
 import { buildChurch } from './churchModel'
+import { buildConfessional } from './confessionalModel'
 import type { Choreography } from './choreography'
 import { applyPose, buildFigure, setVestment } from './figureModel'
 import { merge, paint, radial } from './geometryKit'
@@ -77,6 +78,7 @@ export function createChurchScene(canvas: HTMLCanvasElement, choreography: Chore
   const solidMaterial = new MeshLambertMaterial({ vertexColors: true, flatShading: true })
   const church = buildChurch()
   scene.add(new Mesh(merge(church.solid), solidMaterial))
+  if (choreography.props?.includes('confessional')) scene.add(new Mesh(merge(buildConfessional()), solidMaterial))
   scene.add(new Mesh(merge(church.glow), new MeshBasicMaterial({ vertexColors: true })))
   const shafts = new Mesh(merge(church.light), additive())
   shafts.renderOrder = 1

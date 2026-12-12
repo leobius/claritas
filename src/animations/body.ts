@@ -1,4 +1,4 @@
-import { clamp } from './motion'
+import { clamp, easeInOut } from './motion'
 
 export interface Vec3 {
   readonly x: number
@@ -171,3 +171,26 @@ export function mixVec(a: Vec3, b: Vec3, k: number): Vec3 {
 export function distance(a: Vec3, b: Vec3): number {
   return length(sub(a, b))
 }
+
+export type HandKeys = readonly (readonly [number, Vec3])[]
+
+export function pathAt(keys: HandKeys, t: number): Vec3 {
+  if (t <= keys[0][0]) return keys[0][1]
+  for (let i = 1; i < keys.length; i++) {
+    if (t <= keys[i][0]) return mixVec(keys[i - 1][1], keys[i][1], easeInOut((t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])))
+  }
+  return keys[keys.length - 1][1]
+}
+
+export const SIGN_OF_CROSS: HandKeys = [
+  [0, prayingHand(-1)],
+  [0.6, vec(0, 0.655, 0.115)],
+  [1.1, vec(0, 0.655, 0.115)],
+  [1.6, vec(0, 0.24, 0.13)],
+  [2.0, vec(0, 0.24, 0.13)],
+  [2.5, vec(0.16, 0.37, 0.09)],
+  [2.9, vec(0.16, 0.37, 0.09)],
+  [3.4, vec(-0.16, 0.37, 0.09)],
+  [3.8, vec(-0.16, 0.37, 0.09)],
+  [4.4, prayingHand(-1)],
+]

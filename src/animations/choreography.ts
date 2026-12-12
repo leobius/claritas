@@ -26,6 +26,7 @@ export interface Choreography {
   readonly caption: (seconds: number) => string
   readonly stillAt?: (seconds: number) => number
   readonly chapters?: readonly number[]
+  readonly props?: readonly 'confessional'[]
 }
 
 const FADE_SECONDS = 0.6

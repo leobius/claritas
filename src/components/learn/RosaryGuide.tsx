@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useApp } from '../../app/context'
 import { BEADS, rosaryWalk } from '../../content/learn/rosaryWalk'
 import { fromIsoKey } from '../../liturgy/dates'
@@ -10,10 +10,10 @@ const LOOP_PATH = BEADS.filter((b) => b.id >= 6)
   .map((b, i) => `${i === 0 ? 'M' : 'L'} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`)
   .join(' ')
 
-function RosaryDrawing({ current, done }: { readonly current: number; readonly done: ReadonlySet<number> }) {
+function RosaryDrawing({ current, done, mini = false }: { readonly current: number; readonly done: ReadonlySet<number>; readonly mini?: boolean }) {
   const bead = BEADS[current]
   return (
-    <svg className="rosary-drawing" viewBox="0 0 300 420" aria-hidden="true">
+    <svg className={mini ? 'rosary-drawing is-mini' : 'rosary-drawing'} viewBox="0 0 300 420" aria-hidden="true">
       <path className="rosary-chain" d={`${LOOP_PATH} Z`} />
       <line className="rosary-chain" x1={150} y1={268} x2={150} y2={385} />
       <circle className="rosary-glow" r={18} style={{ transform: `translate(${bead.x}px, ${bead.y}px)` }} />
@@ -49,12 +49,22 @@ export function RosaryGuide() {
     setSet(next)
     setIndex(0)
   }
+  const stepRef = useRef<HTMLDivElement>(null)
+  const firstRender = useRef(true)
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    const el = stepRef.current
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }, [index])
   return (
     <article className="panel rosary-guide">
       <p className="eyebrow">O terço, conta por conta</p>
       <h2 className="panel-heading">Reze comigo</h2>
       <p className="reading">
-        Siga a conta que se acende. Cada toque em "Próxima" leva à oração seguinte. Hoje a Igreja sugere os {todaySet.nome.toLowerCase()}, mas você pode escolher outros.
+        Se tiver um terço, reze com ele nas mãos e use a tela só como guia. Hoje a Igreja sugere os {todaySet.nome.toLowerCase()}.
       </p>
       <div className="gesture-picker" role="tablist" aria-label="Mistérios">
         {ROSARY_MYSTERIES.map((m) => (
@@ -64,8 +74,7 @@ export function RosaryGuide() {
           </button>
         ))}
       </div>
-      <RosaryDrawing current={step.bead} done={done} />
-      <div className="rosary-step" aria-live="polite">
+      <div ref={stepRef} className="rosary-step" aria-live="polite">
         <p className="mass-guide-meta">
           <span>
             Passo {index + 1} de {walk.length}
@@ -74,20 +83,6 @@ export function RosaryGuide() {
         </p>
         <h3>{step.titulo}</h3>
         <p className="season-when">{step.detalhe}</p>
-      </div>
-      <div className="mass-guide-nav">
-        <button type="button" className="button secondary" onClick={() => setIndex(Math.max(0, index - 1))} disabled={index === 0}>
-          Anterior
-        </button>
-        {index < walk.length - 1 ? (
-          <button type="button" className="button primary" onClick={() => setIndex(index + 1)}>
-            Próxima
-          </button>
-        ) : (
-          <button type="button" className="button primary" onClick={() => setIndex(0)}>
-            Recomeçar
-          </button>
-        )}
       </div>
       {!prayer && mystery && (
         <section className="season-detail color-roxo">
@@ -99,6 +94,32 @@ export function RosaryGuide() {
         </section>
       )}
       {prayer && <PrayerText prayer={prayer} />}
+      <div className="rosary-dock">
+        <div className="rosary-dock-info">
+          <RosaryDrawing current={step.bead} done={done} mini />
+          <div className="rosary-dock-text">
+            <small>
+              {index + 1} de {walk.length}
+              {step.misterio !== undefined ? ` · ${step.misterio + 1}ª dezena` : ''}
+            </small>
+            <strong>{step.titulo}</strong>
+          </div>
+        </div>
+        <div className="rosary-dock-buttons">
+          <button type="button" className="button secondary" onClick={() => setIndex(Math.max(0, index - 1))} disabled={index === 0}>
+            Anterior
+          </button>
+          {index < walk.length - 1 ? (
+            <button type="button" className="button primary" onClick={() => setIndex(index + 1)}>
+              Próxima
+            </button>
+          ) : (
+            <button type="button" className="button primary" onClick={() => setIndex(0)}>
+              Recomeçar
+            </button>
+          )}
+        </div>
+      </div>
     </article>
   )
 }
