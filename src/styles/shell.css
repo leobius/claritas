@@ -447,3 +447,92 @@ html.has-player {
   stroke-width: 2;
   stroke-linecap: round;
 }
+
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+
+.tour-hole {
+  position: fixed;
+  border-radius: 20px;
+  box-shadow: 0 0 0 9999px rgb(30 24 16 / 0.6);
+  outline: 2px solid var(--gold);
+  pointer-events: none;
+  transition: all 0.35s ease;
+}
+
+.tour-dim {
+  position: fixed;
+  inset: 0;
+  background: rgb(30 24 16 / 0.6);
+}
+
+.tour-card {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  display: grid;
+  gap: 12px;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid var(--gold-light);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+  animation: tour-pop 0.3s ease-out;
+}
+
+.tour-text {
+  font-size: 1rem;
+  line-height: 1.45;
+  animation: tour-fade 0.3s ease-out;
+}
+
+.tour-mark {
+  margin-right: 8px;
+  color: var(--gold);
+}
+
+.tour-nav,
+.tour-left,
+.tour-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tour-nav {
+  justify-content: space-between;
+}
+
+.tour-count {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+@keyframes tour-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes tour-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-hole {
+    transition: none;
+  }
+
+  .tour-card,
+  .tour-text {
+    animation: none;
+  }
+}

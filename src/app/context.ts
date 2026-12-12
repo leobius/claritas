@@ -16,6 +16,7 @@ export interface AppApi {
   readonly prefs: Preferences
   readonly updatePrefs: (update: (prefs: Preferences) => Preferences) => void
   readonly showOnboarding: () => void
+  readonly replayTours: () => void
   readonly novenas: readonly NovenaProgress[]
   readonly startNovena: (prayerId: string) => void
   readonly stopNovena: (prayerId: string) => void

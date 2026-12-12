@@ -24,7 +24,7 @@ function CurrentDevotion() {
 }
 
 export function SettingsScreen() {
-  const { prefs, showOnboarding } = useApp()
+  const { prefs, showOnboarding, replayTours } = useApp()
   return (
     <div className="page">
       <PageHeader showBack eyebrow="Perfil e preferências" title="Ajustes" />
@@ -49,6 +49,9 @@ export function SettingsScreen() {
         <h2 className="panel-title">Apresentação</h2>
         <button type="button" className="button secondary" onClick={showOnboarding}>
           Ver apresentação de novo
+        </button>
+        <button type="button" className="button secondary" onClick={replayTours}>
+          Rever o tutorial das telas
         </button>
       </section>
       <section className="panel about">

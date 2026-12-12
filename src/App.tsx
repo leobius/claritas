@@ -15,13 +15,15 @@ import { SaintsList } from './components/SaintsList'
 import { SavedScreen } from './components/saved/SavedScreen'
 import { TabBar } from './components/ui/TabBar'
 import { MiniPlayer } from './components/chants/MiniPlayer'
+import { Tour } from './components/ui/Tour'
+import { TOURS, TOUR_LABEL } from './home/tours'
 import { ChantPlayerProvider } from './chants/player'
 import { fromIsoKey, todayKey as computeTodayKey } from './liturgy/dates'
 import type { MonthRef } from './liturgy/month'
 import type { LiturgicalDay } from './liturgy/types'
 import { currentPage, goBack, INITIAL_NAV, openPage, selectTab, type NavState, type Page } from './navigation/routes'
 import { saintById } from './saints'
-import { loadPreferences, savePreferences, setOnboardingSeen } from './storage/preferences'
+import { loadPreferences, markTourSeen, resetTours, savePreferences, setOnboardingSeen } from './storage/preferences'
 import { loadNovenas, persistNovenas, startNovena, stopNovena } from './storage/novenas'
 import { loadSaved, persistSaved, toggleSaved } from './storage/saved'
 import { usePersisted } from './storage/usePersisted'
@@ -51,6 +53,10 @@ export default function App() {
   const [saved, updateSaved] = usePersisted(loadSaved, persistSaved)
   const [novenas, updateNovenas] = usePersisted(loadNovenas, persistNovenas)
   const page = currentPage(nav)
+  const tourTab = !page && prefs.onboardingSeen && !selected && !prefs.toursSeen.includes(nav.tab) ? nav.tab : null
+  const finishTour = useCallback(() => {
+    if (tourTab) updatePrefs((p) => markTourSeen(p, tourTab))
+  }, [tourTab, updatePrefs])
 
   const open = useCallback((next: Page) => {
     setSelected(null)
@@ -73,6 +79,11 @@ export default function App() {
       prefs,
       updatePrefs,
       showOnboarding: () => updatePrefs((p) => setOnboardingSeen(p, false)),
+      replayTours: () => {
+        updatePrefs(resetTours)
+        setNav(INITIAL_NAV)
+        window.scrollTo({ top: 0 })
+      },
       novenas,
       startNovena: (id) => updateNovenas((items) => startNovena(items, id, todayKey)),
       stopNovena: (id) => updateNovenas((items) => stopNovena(items, id)),
@@ -83,6 +94,10 @@ export default function App() {
   useBackButton(() => {
     if (!prefs.onboardingSeen) {
       updatePrefs((p) => setOnboardingSeen(p, true))
+      return true
+    }
+    if (tourTab) {
+      finishTour()
       return true
     }
     if (selected) {
@@ -112,6 +127,7 @@ export default function App() {
       <DayCardDialog day={selected} onClose={() => setSelected(null)} onOpenSaint={(id) => open({ kind: 'santo', id })} />
       {!prefs.onboardingSeen && <Onboarding onFinish={() => updatePrefs((p) => setOnboardingSeen(p, true))} />}
       <MiniPlayer />
+      {tourTab && <Tour key={tourTab} label={TOUR_LABEL[tourTab]} steps={TOURS[tourTab]} onDone={finishTour} />}
       </ChantPlayerProvider>
     </AppContext>
   )

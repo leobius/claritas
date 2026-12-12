@@ -35,6 +35,7 @@ export interface Preferences {
   readonly devotionId: string | null
   readonly onboardingSeen: boolean
   readonly name: string
+  readonly toursSeen: readonly string[]
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -42,6 +43,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   devotionId: null,
   onboardingSeen: false,
   name: '',
+  toursSeen: [],
 }
 
 const KEY = 'preferencias'
@@ -72,7 +74,16 @@ export function parsePreferences(raw: unknown): Preferences {
     devotionId: typeof raw.devotionId === 'string' && raw.devotionId.length > 0 ? raw.devotionId : null,
     onboardingSeen: raw.onboardingSeen === true,
     name: cleanName(raw.name),
+    toursSeen: Array.isArray(raw.toursSeen) ? [...new Set(raw.toursSeen.filter((id): id is string => typeof id === 'string'))] : [],
   }
+}
+
+export function markTourSeen(prefs: Preferences, id: string): Preferences {
+  return prefs.toursSeen.includes(id) ? prefs : { ...prefs, toursSeen: [...prefs.toursSeen, id] }
+}
+
+export function resetTours(prefs: Preferences): Preferences {
+  return { ...prefs, toursSeen: [] }
 }
 
 export function toggleWidget(prefs: Preferences, id: WidgetId): Preferences {
