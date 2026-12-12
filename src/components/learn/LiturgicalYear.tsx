@@ -5,6 +5,7 @@ import { useApp } from '../../app/context'
 import { COLORS, COLORS_SOURCE, YEAR_PARTS, liturgicalYearMap, type YearPartId } from '../../content/learn/liturgicalYear'
 import { addDays, fromIsoKey } from '../../liturgy/dates'
 import { shortDate } from '../../liturgy/labels'
+import { MONTH_NAMES } from '../../liturgy/titles'
 import { YearWheel } from './YearWheel'
 
 const COLORS_ENTRY: AnimationEntry = {
@@ -16,6 +17,10 @@ const COLORS_ENTRY: AnimationEntry = {
   load: () => import('../../animations/vestmentColorsPose').then((m) => m.vestmentColors),
 }
 
+function compactDate(date: Date): string {
+  return `${date.getUTCDate()} ${MONTH_NAMES[date.getUTCMonth()].slice(0, 3)}`
+}
+
 function Seasons() {
   const { todayKey } = useApp()
   const map = useMemo(() => liturgicalYearMap(fromIsoKey(todayKey)), [todayKey])
@@ -23,6 +28,7 @@ function Seasons() {
   const segment = map.segments.find((s) => s.part.id === selected) ?? map.segments[0]
   const part = segment.part
   const range = `${shortDate(segment.start)} a ${shortDate(addDays(segment.end, -1))}`
+  const compact = `${compactDate(segment.start)} a ${compactDate(addDays(segment.end, -1))}`
   return (
     <article className="panel liturgical-year">
       <p className="eyebrow">O ano litúrgico</p>
@@ -31,7 +37,7 @@ function Seasons() {
         A Igreja vive o ano em tempos, cada um com a sua cor. Ao longo dele celebramos toda a vida de Jesus, do anúncio da sua vinda até Pentecostes, e depois a vida da Igreja que caminha
         com Ele. O ponto marca o dia de hoje.
       </p>
-      <YearWheel map={map} selected={selected} onSelect={setSelected} centerTitle={part.nome} centerLine={range} />
+      <YearWheel map={map} selected={selected} onSelect={setSelected} centerTitle={part.nome} centerLine={compact} />
       <div className="gesture-picker" role="tablist" aria-label="Tempos do ano litúrgico">
         {YEAR_PARTS.map((p) => (
           <button key={p.id} type="button" role="tab" aria-selected={p.id === selected} className={`gesture-chip season-chip color-${p.cor}`} onClick={() => setSelected(p.id)}>

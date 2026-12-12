@@ -46,9 +46,10 @@ export const ANIMATIONS: readonly AnimationEntry[] = [
   {
     id: 'comunhao',
     title: 'Comunhão com reverência',
-    description: 'Na fila, uma breve inclinação antes de receber; depois, de volta ao banco, a ação de graças.',
-    label: 'Animação de uma pessoa que recebe a comunhão na língua e volta ao banco para rezar de joelhos',
+    description: 'Na fila, uma breve inclinação; de joelhos, recebe-se na língua; depois, de volta ao banco, a ação de graças.',
+    label: 'Animação de uma pessoa que recebe a comunhão de joelhos e na língua e volta ao banco para rezar de joelhos',
     notes: [
+      'O ideal é comungar de joelhos e na língua, a forma tradicional. Receber de pé também é permitido: nesse caso, faça uma inclinação antes.',
       'Também se pode receber na mão: a mão esquerda sobre a direita, formando um trono; comungue ali mesmo, diante do ministro, antes de voltar.',
       'Quem não pode comungar pode se aproximar com os braços cruzados sobre o peito para receber uma bênção, onde for costume.',
     ],

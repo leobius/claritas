@@ -20,9 +20,23 @@
   cursor: pointer;
 }
 
+.day-picker-label {
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.day-picker-weekday {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
 .day-picker-text {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .day-picker-label input {

@@ -101,3 +101,17 @@ describe('comunhão', () => {
     expect(communion.frame(MAIN_TIMES.cut).fade).toBeGreaterThan(0.9)
   })
 })
+
+describe('comunhão de joelhos', () => {
+  it('recebe ajoelhado, com os joelhos no chão', () => {
+    const body = communion.frame(MAIN_TIMES.receive).actors[0]!
+    for (const side of ['left', 'right'] as const) expect(legJoints(body, side).knee.y).toBeCloseTo(KNEE_RADIUS, 1)
+    expect(body.hipY).toBeLessThan(0.55)
+  })
+
+  it('o sacerdote se inclina e a mão desce até quem está de joelhos', () => {
+    const priest = communion.frame(MAIN_TIMES.receive - 0.2).actors[2]!
+    expect(priest.torsoPitch).toBeGreaterThan(0.15)
+    expect(communion.caption(MAIN_TIMES.receive - 1.5)).toMatch(/joelhos/)
+  })
+})

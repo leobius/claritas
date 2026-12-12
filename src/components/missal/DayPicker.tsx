@@ -1,5 +1,6 @@
 import { addDays, fromIsoKey, isoKey } from '../../liturgy/dates'
-import { longDate } from '../../liturgy/labels'
+import { shortDate } from '../../liturgy/labels'
+import { WEEKDAY_NAMES } from '../../liturgy/titles'
 import { Icon } from '../ui/Icon'
 
 interface Props {
@@ -17,7 +18,8 @@ export function DayPicker({ dateKey, todayKey, onChange }: Props) {
         <Icon name="voltar" />
       </button>
       <label className="day-picker-label">
-        <span className="day-picker-text">{longDate(date)}</span>
+        <span className="day-picker-weekday">{WEEKDAY_NAMES[date.getUTCDay()]}</span>
+        <span className="day-picker-text">{shortDate(date)}</span>
         <input
           type="date"
           value={dateKey}
