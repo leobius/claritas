@@ -61,3 +61,12 @@ Recomendação: Three.js com as regras acima para as animações em que a intera
 5. Imagens: escolher as pinturas de domínio público dos santos de dezembro e janeiro.
 6. Protótipo de uma animação low poly (genuflexão), medida num celular fraco.
 7. Textos do cartão do dia para todo o ano de 2027, mês a mês, conferidos com o Ordo e revisados.
+
+## Terços e orações narrados
+
+Pedido do autor em 12 de dezembro de 2026, para uma próxima etapa. As telas de oração e do terço já reservam um espaço discreto para o áudio.
+
+- **Voz humana gravada** (recomendado): uma voz calma, com o terço completo, as orações principais em português e em latim, e um som ambiente opcional de igreja. É o que combina com a atmosfera do app. Arquivos em Opus ou AAC de baixa taxa ficam leves (um terço inteiro com cerca de 20 minutos ocupa de 5 a 8 MB) e funcionam sem internet.
+- **Voz sintética**: as vozes neurais de hoje são boas, mas soam artificiais em oração longa e erram a pronúncia do latim. Serve como rascunho, não como versão final.
+- **Leitura pelo próprio Android (TTS)**: é gratuita e não ocupa espaço, mas a qualidade varia de aparelho para aparelho. Fica como reserva de acessibilidade.
+- Recursos: tocar com a tela apagada, avançar e voltar por mistério, acompanhar o texto destacado enquanto a voz reza.
