@@ -2,15 +2,17 @@ import { useEffect, useRef } from 'react'
 import { dayCard } from '../content/dayCard'
 import { MONTH_SHORT } from '../liturgy/format'
 import type { LiturgicalDay } from '../liturgy/types'
+import { saintForCelebration } from '../saints'
 import { Illustration } from './Illustration'
 import { Ribbon, TitleFrame, WaxSeal } from './Ornaments'
 
 interface Props {
   readonly day: LiturgicalDay | null
   readonly onClose: () => void
+  readonly onOpenSaint: (saintId: string) => void
 }
 
-export function DayCardDialog({ day, onClose }: Props) {
+export function DayCardDialog({ day, onClose, onOpenSaint }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -21,6 +23,7 @@ export function DayCardDialog({ day, onClose }: Props) {
   }, [day])
 
   const card = day ? dayCard(day) : null
+  const saint = saintForCelebration(day?.celebration?.id ?? day?.commemorations[0]?.id)
 
   return (
     <dialog
@@ -64,6 +67,11 @@ export function DayCardDialog({ day, onClose }: Props) {
             </div>
             <WaxSeal />
           </div>
+          {saint && (
+            <button type="button" className="saint-button" onClick={() => onOpenSaint(saint.id)}>
+              História e milagres de {saint.nome}
+            </button>
+          )}
           <button type="button" className="close-button" onClick={onClose}>
             Fechar
           </button>
