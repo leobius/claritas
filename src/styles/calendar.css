@@ -55,8 +55,14 @@
   color: var(--ink-faint);
 }
 
+.days-grid > * {
+  min-width: 0;
+}
+
 .day-cell {
   position: relative;
+  min-width: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -90,6 +96,9 @@
   overflow: hidden;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   font-size: 0.64rem;
   font-weight: 500;
   line-height: 1.2;
@@ -146,7 +155,7 @@
   }
 
   .day-feast {
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     font-size: 0.54rem;
   }
 }

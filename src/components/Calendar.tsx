@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { monthDays } from '../liturgy/calendar'
-import { shortCelebrationName, WEEKDAY_SHORT } from '../liturgy/format'
+import { calendarLabel, WEEKDAY_SHORT } from '../liturgy/format'
 import { shiftMonth, type MonthRef } from '../liturgy/month'
 import { MONTH_NAMES, WEEKDAY_NAMES } from '../liturgy/titles'
 import type { LiturgicalDay } from '../liturgy/types'
@@ -27,7 +27,7 @@ function DayCell({ day, isToday, onSelect }: { day: LiturgicalDay; isToday: bool
       <span className="day-number">{day.date.getUTCDate()}</span>
       {featured && (
         <span className={day.celebration ? 'day-feast' : 'day-feast is-optional'}>
-          {shortCelebrationName(featured.name)}
+          {calendarLabel(featured.name)}
         </span>
       )}
       <span className="color-bar" aria-hidden="true" />

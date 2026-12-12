@@ -18,7 +18,7 @@ describe('costumes do dia', () => {
     expect(renderToStaticMarkup(<LiveToday />)).toBe('')
   })
 
-  it('marca a sugestão como do Claritas', () => {
-    expect(renderToStaticMarkup(<LiveToday text="Visitar alguém" />)).toContain('Sugestão do Claritas')
+  it('marca a sugestão como da Claritas', () => {
+    expect(renderToStaticMarkup(<LiveToday text="Visitar alguém" />)).toContain('Sugestão da Claritas')
   })
 })

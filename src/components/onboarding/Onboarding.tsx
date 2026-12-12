@@ -8,7 +8,7 @@ interface Props {
 }
 
 const STEPS = [
-  { id: 'intro', title: 'Bem-vindo ao Claritas', body: null },
+  { id: 'intro', title: 'Bem-vindo à Claritas', body: null },
   { id: 'cartao', title: 'Um dia de cada vez', body: null },
   {
     id: 'devocao',
