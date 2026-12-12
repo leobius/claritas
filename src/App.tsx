@@ -1,15 +1,28 @@
-import { useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
+import { AppContext, type AppApi } from './app/context'
 import { Calendar } from './components/Calendar'
-import { ComingSoon } from './components/ComingSoon'
+import { CustomizeScreen } from './components/customize/CustomizeScreen'
 import { DayCardDialog } from './components/DayCardDialog'
+import { HomeScreen } from './components/home/HomeScreen'
 import { LearnScreen } from './components/LearnScreen'
+import { MissalScreen } from './components/missal/MissalScreen'
+import { Onboarding } from './components/onboarding/Onboarding'
+import { PrayerDetail } from './components/prayers/PrayerDetail'
+import { PrayersScreen } from './components/prayers/PrayersScreen'
+import { RosaryScreen } from './components/prayers/RosaryScreen'
 import { SaintPage } from './components/SaintPage'
 import { SaintsList } from './components/SaintsList'
-import { TabBar, type Tab } from './components/TabBar'
+import { SavedScreen } from './components/saved/SavedScreen'
+import { TabBar } from './components/ui/TabBar'
 import { fromIsoKey, todayKey as computeTodayKey } from './liturgy/dates'
 import type { MonthRef } from './liturgy/month'
 import type { LiturgicalDay } from './liturgy/types'
+import { currentPage, goBack, INITIAL_NAV, openPage, selectTab, type NavState, type Page } from './navigation/routes'
 import { saintById } from './saints'
+import { loadPreferences, savePreferences, setOnboardingSeen } from './storage/preferences'
+import { loadNovenas, persistNovenas, startNovena, stopNovena } from './storage/novenas'
+import { loadSaved, persistSaved, toggleSaved } from './storage/saved'
+import { usePersisted } from './storage/usePersisted'
 import { useBackButton } from './useBackButton'
 
 function monthOf(key: string): MonthRef {
@@ -17,88 +30,84 @@ function monthOf(key: string): MonthRef {
   return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1 }
 }
 
-const PLANNED: Readonly<Record<Exclude<Tab, 'calendario' | 'santos' | 'aprender'>, { title: string; intro: string; items: string[] }>> = {
-  missario: {
-    title: 'Missário',
-    intro: 'Para ler antes da Missa, acompanhar a liturgia do dia e anotar o que ficou no coração.',
-    items: [
-      'A liturgia do dia: tempo, cor, celebração e ciclo de leituras',
-      'Preparar-se: o que fazer antes de sair de casa e ao chegar na igreja',
-      'Caderno da Missa: anotações de antes, durante e depois',
-      'A Missa tridentina: o calendário e o Ordinário de 1962',
-    ],
-  },
-  oracoes: {
-    title: 'Orações',
-    intro: 'As orações da Igreja, do sinal da cruz ao rosário, com o texto e a explicação de cada uma.',
-    items: [
-      'Orações básicas: Sinal da Cruz, Pai-Nosso, Ave-Maria, Glória, Credo',
-      'Salve-Rainha, Angelus, Regina Caeli, Santo Anjo, São Miguel',
-      'Ato de contrição e exame de consciência',
-      'Novenas tradicionais',
-      'Salmos',
-    ],
-  },
+function PageView({ page }: { readonly page: Page }) {
+  if (page.kind === 'santos') return <SaintsList />
+  if (page.kind === 'salvos') return <SavedScreen />
+  if (page.kind === 'personalizar') return <CustomizeScreen />
+  if (page.kind === 'terco') return <RosaryScreen />
+  if (page.kind === 'oracao') return <PrayerDetail key={page.id} id={page.id} />
+  const saint = saintById(page.id)
+  return saint ? <SaintPage key={saint.id} saint={saint} /> : <SaintsList />
 }
 
 export default function App() {
   const [todayKey] = useState(() => computeTodayKey())
-  const [tab, setTab] = useState<Tab>('calendario')
+  const [nav, setNav] = useState<NavState>(INITIAL_NAV)
   const [month, setMonth] = useState<MonthRef>(() => monthOf(todayKey))
   const [selected, setSelected] = useState<LiturgicalDay | null>(null)
-  const [saintId, setSaintId] = useState<string | null>(null)
-  const saint = saintId ? saintById(saintId) : undefined
+  const [prefs, updatePrefs] = usePersisted(loadPreferences, savePreferences)
+  const [saved, updateSaved] = usePersisted(loadSaved, persistSaved)
+  const [novenas, updateNovenas] = usePersisted(loadNovenas, persistNovenas)
+  const page = currentPage(nav)
 
-  const openSaint = (id: string) => {
+  const open = useCallback((next: Page) => {
     setSelected(null)
-    setSaintId(id)
-  }
+    setNav((state) => openPage(state, next))
+    window.scrollTo({ top: 0 })
+  }, [])
+
+  const api = useMemo<AppApi>(
+    () => ({
+      todayKey,
+      open,
+      back: () => setNav((state) => goBack(state) ?? state),
+      selectTab: (tab) => {
+        setNav((state) => selectTab(state, tab))
+        window.scrollTo({ top: 0 })
+      },
+      openDay: setSelected,
+      saved,
+      toggleSaved: (type, id) => updateSaved((items) => toggleSaved(items, type, id)),
+      prefs,
+      updatePrefs,
+      showOnboarding: () => updatePrefs((p) => setOnboardingSeen(p, false)),
+      novenas,
+      startNovena: (id) => updateNovenas((items) => startNovena(items, id, todayKey)),
+      stopNovena: (id) => updateNovenas((items) => stopNovena(items, id)),
+    }),
+    [todayKey, open, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas],
+  )
 
   useBackButton(() => {
+    if (!prefs.onboardingSeen) {
+      updatePrefs((p) => setOnboardingSeen(p, true))
+      return true
+    }
     if (selected) {
       setSelected(null)
       return true
     }
-    if (saintId) {
-      setSaintId(null)
-      return true
-    }
-    if (tab !== 'calendario') {
-      setTab('calendario')
-      return true
-    }
-    return false
+    const previous = goBack(nav)
+    if (previous) setNav(previous)
+    return previous !== null
   })
 
-  const changeTab = (next: Tab) => {
-    setSaintId(null)
-    setTab(next)
-  }
-
   const renderTab = () => {
-    if (saint) return <SaintPage saint={saint} onBack={() => setSaintId(null)} />
-    if (tab === 'santos') return <SaintsList onOpen={openSaint} />
-    if (tab === 'aprender') return <LearnScreen />
-    if (tab !== 'calendario') return <ComingSoon {...PLANNED[tab]} />
-    return (
-      <Calendar
-        month={month}
-        todayKey={todayKey}
-        onChangeMonth={setMonth}
-        onToday={() => setMonth(monthOf(todayKey))}
-        onSelectDay={setSelected}
-      />
-    )
+    if (nav.tab === 'calendario') {
+      return <Calendar month={month} todayKey={todayKey} onChangeMonth={setMonth} onToday={() => setMonth(monthOf(todayKey))} onSelectDay={setSelected} />
+    }
+    if (nav.tab === 'missario') return <MissalScreen />
+    if (nav.tab === 'oracoes') return <PrayersScreen />
+    if (nav.tab === 'aprender') return <LearnScreen />
+    return <HomeScreen />
   }
 
   return (
-    <>
-      <main className="app">
-        <p className="app-mark">Missário</p>
-        {renderTab()}
-      </main>
-      <TabBar active={tab} onChange={changeTab} />
-      <DayCardDialog day={selected} onClose={() => setSelected(null)} onOpenSaint={openSaint} />
-    </>
+    <AppContext value={api}>
+      <main className="app">{page ? <PageView page={page} /> : renderTab()}</main>
+      <TabBar active={nav.tab} onChange={api.selectTab} />
+      <DayCardDialog day={selected} onClose={() => setSelected(null)} onOpenSaint={(id) => open({ kind: 'santo', id })} />
+      {!prefs.onboardingSeen && <Onboarding onFinish={() => updatePrefs((p) => setOnboardingSeen(p, true))} />}
+    </AppContext>
   )
 }

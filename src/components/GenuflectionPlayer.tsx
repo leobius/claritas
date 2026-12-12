@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { kneelAmount } from '../animations/genuflectionPose'
+import { KNEEL_TIME } from '../animations/genuflectionPose'
 import type { SceneHandle } from '../animations/genuflectionScene'
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -7,52 +7,65 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 export function GenuflectionPlayer() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [playing, setPlaying] = useState(() => !prefersReducedMotion())
+  const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const sceneRef = useRef<SceneHandle | null>(null)
+  const elapsedRef = useRef(playing ? 0 : KNEEL_TIME)
 
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
     let cancelled = false
-    let frame = 0
-    let visible = true
-    let started = performance.now()
-
-    const fit = () => sceneRef.current?.resize(canvas.clientWidth, canvas.clientHeight)
-    const tick = (now: number) => {
-      if (cancelled) return
-      if (visible && !document.hidden) sceneRef.current?.render(kneelAmount((now - started) / 1000))
-      frame = requestAnimationFrame(tick)
+    const fit = () => {
+      sceneRef.current?.resize(canvas.clientWidth, canvas.clientHeight)
+      sceneRef.current?.render(elapsedRef.current)
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-    })
+    const resizer = new ResizeObserver(fit)
 
     import('../animations/genuflectionScene')
       .then(({ createGenuflectionScene }) => {
         if (cancelled) return
         sceneRef.current = createGenuflectionScene(canvas)
+        resizer.observe(canvas)
         fit()
-        observer.observe(canvas)
-        if (playing) {
-          started = performance.now()
-          frame = requestAnimationFrame(tick)
-        } else {
-          sceneRef.current.render(1)
-        }
+        setReady(true)
       })
       .catch(() => setFailed(true))
 
-    window.addEventListener('resize', fit)
     return () => {
       cancelled = true
-      cancelAnimationFrame(frame)
-      observer.disconnect()
-      window.removeEventListener('resize', fit)
+      resizer.disconnect()
       sceneRef.current?.dispose()
       sceneRef.current = null
+      setReady(false)
     }
-  }, [playing])
+  }, [])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!ready || !playing || !canvas) return
+    let frame = 0
+    let visible = true
+    let last = performance.now()
+    const tick = (now: number) => {
+      const active = visible && !document.hidden
+      if (active) {
+        elapsedRef.current += Math.min(0.1, (now - last) / 1000)
+        sceneRef.current?.render(elapsedRef.current)
+      }
+      last = now
+      frame = requestAnimationFrame(tick)
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+    })
+    observer.observe(canvas)
+    frame = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
+  }, [ready, playing])
 
   if (failed) {
     return <p className="animation-fallback">Não foi possível carregar a animação neste aparelho. Siga os passos abaixo.</p>
@@ -60,7 +73,7 @@ export function GenuflectionPlayer() {
 
   return (
     <figure className="animation">
-      <canvas ref={canvasRef} className="animation-canvas" aria-label="Animação de uma pessoa fazendo a genuflexão diante do sacrário" role="img" />
+      <canvas ref={canvasRef} className="animation-canvas" aria-label="Animação de uma pessoa que caminha pela nave da igreja e faz a genuflexão diante do sacrário" role="img" />
       <button type="button" className="animation-toggle" onClick={() => setPlaying((p) => !p)}>
         {playing ? 'Pausar' : 'Ver em movimento'}
       </button>

@@ -1,0 +1,62 @@
+import { browserStore, isRecord, readJson, writeJson, type KeyValueStore } from './store'
+
+export type NoteField = 'antes' | 'durante' | 'depois'
+
+export const NOTE_FIELDS: readonly NoteField[] = ['antes', 'durante', 'depois']
+
+export interface MassNote {
+  readonly date: string
+  readonly antes: string
+  readonly durante: string
+  readonly depois: string
+  readonly updatedAt: string
+}
+
+export type NoteBook = Readonly<Record<string, MassNote>>
+
+const KEY = 'caderno'
+const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/
+
+function text(value: unknown): string {
+  return typeof value === 'string' ? value : ''
+}
+
+function isEmpty(note: MassNote): boolean {
+  return NOTE_FIELDS.every((field) => note[field].trim().length === 0)
+}
+
+export function emptyNote(date: string): MassNote {
+  return { date, antes: '', durante: '', depois: '', updatedAt: '' }
+}
+
+export function parseNotes(raw: unknown): NoteBook {
+  if (!isRecord(raw)) return {}
+  const entries = Object.entries(raw).flatMap(([date, value]): [string, MassNote][] => {
+    if (!DATE_KEY.test(date) || !isRecord(value)) return []
+    const note = { date, antes: text(value.antes), durante: text(value.durante), depois: text(value.depois), updatedAt: text(value.updatedAt) }
+    return isEmpty(note) ? [] : [[date, note]]
+  })
+  return Object.fromEntries(entries)
+}
+
+export function noteFor(book: NoteBook, date: string): MassNote {
+  return book[date] ?? emptyNote(date)
+}
+
+export function updateNote(book: NoteBook, date: string, field: NoteField, value: string, now: Date = new Date()): NoteBook {
+  const next = { ...noteFor(book, date), [field]: value, updatedAt: now.toISOString() }
+  if (isEmpty(next)) return Object.fromEntries(Object.entries(book).filter(([key]) => key !== date))
+  return { ...book, [date]: next }
+}
+
+export function pastNotes(book: NoteBook): readonly MassNote[] {
+  return Object.values(book).toSorted((a, b) => b.date.localeCompare(a.date))
+}
+
+export function loadNotes(store: KeyValueStore | undefined = browserStore()): NoteBook {
+  return parseNotes(readJson(store, KEY))
+}
+
+export function persistNotes(book: NoteBook, store: KeyValueStore | undefined = browserStore()): boolean {
+  return writeJson(store, KEY, book)
+}

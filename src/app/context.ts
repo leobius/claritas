@@ -1,0 +1,30 @@
+import { createContext, useContext } from 'react'
+import type { LiturgicalDay } from '../liturgy/types'
+import type { Page, Tab } from '../navigation/routes'
+import type { Preferences } from '../storage/preferences'
+import type { NovenaProgress } from '../storage/novenas'
+import type { SavedItem, SavedType } from '../storage/saved'
+
+export interface AppApi {
+  readonly todayKey: string
+  readonly open: (page: Page) => void
+  readonly back: () => void
+  readonly selectTab: (tab: Tab) => void
+  readonly openDay: (day: LiturgicalDay) => void
+  readonly saved: readonly SavedItem[]
+  readonly toggleSaved: (type: SavedType, id: string) => void
+  readonly prefs: Preferences
+  readonly updatePrefs: (update: (prefs: Preferences) => Preferences) => void
+  readonly showOnboarding: () => void
+  readonly novenas: readonly NovenaProgress[]
+  readonly startNovena: (prayerId: string) => void
+  readonly stopNovena: (prayerId: string) => void
+}
+
+export const AppContext = createContext<AppApi | null>(null)
+
+export function useApp(): AppApi {
+  const api = useContext(AppContext)
+  if (!api) throw new Error('AppContext ausente')
+  return api
+}

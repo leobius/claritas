@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import { PageHeader } from './ui/PageHeader'
 
 const GenuflectionPlayer = lazy(() =>
   import('./GenuflectionPlayer').then((module) => ({ default: module.GenuflectionPlayer })),
@@ -21,28 +22,32 @@ const UPCOMING = [
 
 export function LearnScreen() {
   return (
-    <section className="section-screen learn">
-      <h1>Aprender</h1>
-      <p className="section-intro">Uma catequese do zero, para quem está chegando e quer aprender a tradição.</p>
-      <h2 className="learn-title">A genuflexão</h2>
-      <p>
-        Genuflexão é dobrar o joelho direito até o chão diante de Jesus no Santíssimo Sacramento. É o gesto mais antigo
-        de adoração que se faz com o corpo: diz sem palavras que ali está o Senhor.
-      </p>
-      <Suspense fallback={<p className="animation-fallback">Carregando a animação…</p>}>
-        <GenuflectionPlayer />
-      </Suspense>
-      <ol className="learn-steps">
-        {STEPS.map((step) => (
-          <li key={step}>{step}</li>
-        ))}
-      </ol>
-      <p className="coming-label">Em preparação</p>
-      <ul className="coming-list">
-        {UPCOMING.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+    <section className="page learn">
+      <PageHeader eyebrow="Catequese do zero" title="Aprender" intro="Para quem está chegando e quer aprender a tradição: o que se faz, como e por quê." />
+      <article className="panel">
+        <p className="eyebrow">Gestos</p>
+        <h2 className="panel-heading">A genuflexão</h2>
+        <p className="reading">
+          Genuflexão é dobrar o joelho direito até o chão diante de Jesus no Santíssimo Sacramento. É o gesto mais
+          antigo de adoração que se faz com o corpo: diz sem palavras que ali está o Senhor.
+        </p>
+        <Suspense fallback={<p className="animation-fallback">Carregando a animação…</p>}>
+          <GenuflectionPlayer />
+        </Suspense>
+        <ol className="steps">
+          {STEPS.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      </article>
+      <section className="panel">
+        <h2 className="panel-title">Em preparação</h2>
+        <ul className="coming-list">
+          {UPCOMING.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
     </section>
   )
 }

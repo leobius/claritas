@@ -1,0 +1,160 @@
+.search {
+  position: relative;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink-faint);
+  box-shadow: var(--shadow-soft);
+}
+
+.search-field:focus-within {
+  border-color: var(--ink);
+}
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.search-field input::placeholder {
+  color: var(--ink-faint);
+}
+
+.search-results {
+  margin: 8px 0 0;
+  padding: 6px;
+  list-style: none;
+}
+
+.search-result {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.search-result:hover {
+  background: #f6f5f1;
+}
+
+.search-kind {
+  grid-row: span 2;
+  align-self: start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--gold-text);
+  background: var(--gold-pale);
+}
+
+.search-result small {
+  color: var(--ink-faint);
+}
+
+.search-empty {
+  padding: 12px;
+  color: var(--ink-faint);
+}
+
+.devotion-card {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: #f7f6f2;
+}
+
+.devotion-media {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 96px;
+  height: 124px;
+  border-radius: 48px 48px 12px 12px;
+  overflow: hidden;
+  color: var(--gold-text);
+  background: var(--stone);
+}
+
+.devotion-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.devotion-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.devotion-body .button-row {
+  margin-top: 6px;
+}
+
+.dotted-panel:has(.novena-card) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background-color: #f6eeee;
+}
+
+.novena-card {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  text-align: left;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.novena-card span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.novena-card strong {
+  font-weight: 650;
+}
+
+.novena-squares {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.square {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+
+.square.is-done {
+  background: #8c2f3c;
+  box-shadow: none;
+}

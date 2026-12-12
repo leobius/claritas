@@ -1,13 +1,11 @@
 import type { ReactNode } from 'react'
 import { IMAGES } from '../content/images'
 import type { Saint } from '../saints/types'
+import { ArchImage } from './ui/ArchImage'
+import { PageHeader } from './ui/PageHeader'
+import { SaveButton } from './ui/SaveButton'
 
-interface Props {
-  readonly saint: Saint
-  readonly onBack: () => void
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, children }: { readonly title: string; readonly children: ReactNode }) {
   return (
     <section className="saint-section">
       <h2>{title}</h2>
@@ -16,27 +14,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-export function SaintPage({ saint, onBack }: Props) {
-  const arte = IMAGES[saint.id]
+function Story({ saint }: { readonly saint: Saint }) {
   return (
-    <article className="saint-page">
-      <button type="button" className="back-button" onClick={onBack}>
-        ‹ Voltar
-      </button>
-      {arte && (
-        <figure className="saint-art">
-          <img src={arte.arquivo} alt={arte.titulo} />
-          <figcaption>
-            {arte.titulo}, {arte.autor} ({arte.data}). {arte.licenca}.
-          </figcaption>
-        </figure>
-      )}
-      <header className="saint-header">
-        <p className="saint-feast">Festa em {saint.dataFesta}</p>
-        <h1>{saint.nome}</h1>
-        <p className="saint-subtitle">{saint.subtitulo}</p>
-      </header>
-      <p className="saint-lead">{saint.resumo}</p>
+    <>
       <Section title="A história">
         {saint.historia.map((paragraph) => (
           <p key={paragraph.slice(0, 32)}>{paragraph}</p>
@@ -62,6 +42,18 @@ export function SaintPage({ saint, onBack }: Props) {
           <p>{saint.padroeiro}</p>
         </Section>
       )}
+    </>
+  )
+}
+
+export function SaintPage({ saint }: { readonly saint: Saint }) {
+  const arte = IMAGES[saint.id]
+  return (
+    <article className="page saint-page">
+      <PageHeader showBack eyebrow={`Festa em ${saint.dataFesta}`} title={saint.nome} intro={saint.subtitulo} action={<SaveButton type="santo" id={saint.id} />} />
+      {arte && <ArchImage art={arte} className="saint-art" credit />}
+      <p className="saint-lead">{saint.resumo}</p>
+      <Story saint={saint} />
       {saint.oracao && (
         <Section title="Oração">
           <p className="saint-prayer">{saint.oracao}</p>

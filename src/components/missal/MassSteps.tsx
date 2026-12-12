@@ -1,0 +1,51 @@
+import type { MassPart } from '../../missal/types'
+
+function groupByRite(parts: readonly MassPart[]): readonly (readonly [string, readonly MassPart[]])[] {
+  const rites = parts.map((part) => part.rito).filter((rito, index, all) => all.indexOf(rito) === index)
+  return rites.map((rito) => [rito, parts.filter((part) => part.rito === rito)] as const)
+}
+
+function Part({ part, index }: { readonly part: MassPart; readonly index: number }) {
+  return (
+    <li className="mass-part">
+      <span className="mass-index" aria-hidden="true">{index}</span>
+      <div>
+        <div className="mass-part-head">
+          <h4>{part.nome}</h4>
+          <span className={`posture posture-${part.postura.replace(/\s/g, '-')}`}>{part.postura}</span>
+        </div>
+        <p>{part.oQueAcontece}</p>
+        {part.resposta && <p className="mass-response">{part.resposta}</p>}
+      </div>
+    </li>
+  )
+}
+
+export function MassSteps({ parts }: { readonly parts: readonly MassPart[] }) {
+  const groups = groupByRite(parts)
+  return (
+    <section className="panel" aria-labelledby="mass-title">
+      <p className="eyebrow">Passo a passo</p>
+      <h2 id="mass-title" className="panel-heading">A Missa, parte por parte</h2>
+      {groups.length === 0 ? (
+        <p className="reading soft">O passo a passo da Missa, com a postura e a resposta de cada momento, está sendo preparado.</p>
+      ) : (
+        <div className="accordion">
+          {groups.map(([rito, list], groupIndex) => (
+            <details key={rito} className="accordion-item" open={groupIndex === 0}>
+              <summary>
+                <span>{rito}</span>
+                <small>{list.length} {list.length === 1 ? 'parte' : 'partes'}</small>
+              </summary>
+              <ol className="mass-parts">
+                {list.map((part) => (
+                  <Part key={part.id} part={part} index={parts.indexOf(part) + 1} />
+                ))}
+              </ol>
+            </details>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}

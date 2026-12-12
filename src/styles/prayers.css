@@ -1,0 +1,181 @@
+.guide-body {
+  margin-top: 16px;
+}
+
+.feature-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 92px;
+  padding: 18px 20px;
+  text-align: left;
+  border: 0;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 12% 30%, rgba(255, 255, 255, 0.9), transparent 45%),
+    linear-gradient(135deg, #f6ead0, #e9eef6);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.feature-ornament {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: var(--gold-text);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--hairline-strong), 0 0 24px rgba(255, 240, 200, 0.9);
+}
+
+.feature-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.feature-text strong {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.feature-text small {
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.feature-arrow {
+  color: var(--gold-text);
+}
+
+.prayer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.group-title {
+  font-size: 1.3rem;
+}
+
+.group-intro {
+  margin-bottom: 6px;
+  color: var(--ink-faint);
+}
+
+.info-pair {
+  display: grid;
+  gap: 12px;
+}
+
+.info-card p:last-child {
+  margin-top: 6px;
+  font-size: 1.06rem;
+}
+
+.prayer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 22px;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.95), transparent 70%),
+    linear-gradient(180deg, #fbf4e3, #f5ead2);
+  box-shadow: 0 0 0 1px var(--hairline-strong), inset 0 0 0 6px rgba(255, 255, 255, 0.55), var(--shadow-lift);
+}
+
+.prayer-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.mystery-sets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mystery-set summary > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.mystery-set summary small {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+
+.mystery-set.is-today {
+  background: linear-gradient(150deg, var(--gold-pale), #fff 70%);
+  box-shadow: 0 0 0 1.5px var(--gold), var(--shadow-soft);
+}
+
+.today-badge {
+  margin-left: auto;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--primary);
+}
+
+.mysteries {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 4px 18px 18px 40px;
+}
+
+.mysteries li::marker {
+  font-weight: 700;
+  color: var(--gold-text);
+}
+
+.mysteries strong {
+  font-size: 1rem;
+}
+
+.reference {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--gold-text);
+}
+
+.mysteries p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 760px) {
+  .info-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.saved-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.saved-item .list-item {
+  flex: 1;
+  min-width: 0;
+}

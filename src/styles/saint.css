@@ -1,0 +1,115 @@
+.saint-art {
+  width: min(78vw, 340px);
+  margin: 8px auto 6px;
+}
+
+.saint-art .arch-frame {
+  aspect-ratio: 3 / 4.2;
+}
+
+.saint-lead {
+  padding: 4px 4px 0;
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.saint-section {
+  padding: 22px 20px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.saint-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 1.1rem;
+}
+
+.saint-section h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--hairline-strong), transparent);
+}
+
+.saint-section p {
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.saint-section p:last-child {
+  margin-bottom: 0;
+}
+
+.miracle + .miracle {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.miracle h3 {
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+}
+
+.saint-prayer {
+  font-style: italic;
+  text-align: center;
+}
+
+.saint-note {
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--marian-soft);
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.saint-sources {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+}
+
+.saint-sources li {
+  margin-bottom: 6px;
+}
+
+.arch {
+  position: relative;
+  margin: 0;
+}
+
+.arch-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px 999px 18px 18px;
+  background: var(--stone);
+  box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--line), var(--shadow-lift);
+}
+
+.arch-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.art-caption {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--ink-faint);
+}

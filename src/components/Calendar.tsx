@@ -4,6 +4,7 @@ import { shortCelebrationName, WEEKDAY_SHORT } from '../liturgy/format'
 import { shiftMonth, type MonthRef } from '../liturgy/month'
 import { MONTH_NAMES, WEEKDAY_NAMES } from '../liturgy/titles'
 import type { LiturgicalDay } from '../liturgy/types'
+import { Icon } from './ui/Icon'
 
 interface Props {
   readonly month: MonthRef
@@ -41,19 +42,20 @@ export function Calendar({ month, todayKey, onChangeMonth, onToday, onSelectDay 
   return (
     <section className="calendar" aria-label="Calendário litúrgico">
       <header className="calendar-header">
-        <button type="button" className="nav-button" onClick={() => onChangeMonth(shiftMonth(month, -1))} aria-label="Mês anterior">
-          ‹
+        <button type="button" className="icon-button" onClick={() => onChangeMonth(shiftMonth(month, -1))} aria-label="Mês anterior">
+          <Icon name="voltar" />
         </button>
         <div className="calendar-title">
+          <p className="eyebrow">Calendário litúrgico</p>
           <h1>
             {MONTH_NAMES[month.month - 1]} <span>{month.year}</span>
           </h1>
-          <button type="button" className="today-button" onClick={onToday}>
-            Hoje
+          <button type="button" className="button ghost small" onClick={onToday}>
+            Voltar para hoje
           </button>
         </div>
-        <button type="button" className="nav-button" onClick={() => onChangeMonth(shiftMonth(month, 1))} aria-label="Próximo mês">
-          ›
+        <button type="button" className="icon-button" onClick={() => onChangeMonth(shiftMonth(month, 1))} aria-label="Próximo mês">
+          <Icon name="avancar" />
         </button>
       </header>
       <div className="weekdays" aria-hidden="true">

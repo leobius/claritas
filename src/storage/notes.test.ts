@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest'
+import { loadNotes, noteFor, parseNotes, pastNotes, persistNotes, updateNote } from './notes'
+import { memoryStore } from './store'
+
+const NOW = new Date('2026-12-13T12:00:00Z')
+
+describe('caderno da Missa', () => {
+  it('devolve nota vazia para uma data sem anotação', () => {
+    expect(noteFor({}, '2026-12-13')).toMatchObject({ date: '2026-12-13', antes: '', durante: '', depois: '' })
+  })
+
+  it('atualiza um campo sem alterar o caderno original', () => {
+    const book = updateNote({}, '2026-12-13', 'durante', 'Gaudete', NOW)
+    expect(noteFor(book, '2026-12-13')).toMatchObject({ durante: 'Gaudete', updatedAt: NOW.toISOString() })
+    const next = updateNote(book, '2026-12-13', 'depois', 'Visitar a avó', NOW)
+    expect(noteFor(next, '2026-12-13').durante).toBe('Gaudete')
+    expect(noteFor(book, '2026-12-13').depois).toBe('')
+  })
+
+  it('remove a data quando todos os campos ficam vazios', () => {
+    const book = updateNote({}, '2026-12-13', 'antes', 'x', NOW)
+    expect(updateNote(book, '2026-12-13', 'antes', '  ', NOW)).toEqual({})
+  })
+
+  it('valida o que vem do armazenamento', () => {
+    const book = parseNotes({
+      '2026-12-06': { antes: 'a', durante: 3 },
+      'ontem': { antes: 'x' },
+      '2026-12-07': 'texto',
+      '2026-12-08': { antes: '' },
+    })
+    expect(Object.keys(book)).toEqual(['2026-12-06'])
+    expect(book['2026-12-06'].durante).toBe('')
+    expect(parseNotes(null)).toEqual({})
+  })
+
+  it('lista as anotações da mais recente para a mais antiga', () => {
+    const book = updateNote(updateNote({}, '2026-11-29', 'antes', 'a', NOW), '2026-12-06', 'antes', 'b', NOW)
+    expect(pastNotes(book).map((n) => n.date)).toEqual(['2026-12-06', '2026-11-29'])
+  })
+
+  it('salva e carrega do armazenamento', () => {
+    const store = memoryStore()
+    const book = updateNote({}, '2026-12-13', 'antes', 'Confessar', NOW)
+    persistNotes(book, store)
+    expect(loadNotes(store)).toEqual(book)
+  })
+})

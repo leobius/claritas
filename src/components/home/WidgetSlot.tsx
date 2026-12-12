@@ -1,0 +1,27 @@
+import type { ReactNode } from 'react'
+import type { LiturgicalDay } from '../../liturgy/types'
+import type { WidgetId } from '../../storage/preferences'
+import { DevotionWidget } from './DevotionWidget'
+import { LiturgicalDayWidget } from './LiturgicalDayWidget'
+import { NextFeastWidget } from './NextFeastWidget'
+import { NovenasWidget } from './NovenasWidget'
+import { PrayerOfDayWidget } from './PrayerOfDayWidget'
+import { ReflectionWidget } from './ReflectionWidget'
+import { SaintOfDayWidget } from './SaintOfDayWidget'
+import { TraditionWidget } from './TraditionWidget'
+
+const COMPONENTS: Readonly<Record<WidgetId, (props: { readonly day: LiturgicalDay }) => ReactNode>> = {
+  'dia-liturgico': LiturgicalDayWidget,
+  tradicao: TraditionWidget,
+  devocao: DevotionWidget,
+  reflexao: ReflectionWidget,
+  novenas: NovenasWidget,
+  'oracao-do-dia': PrayerOfDayWidget,
+  'proxima-festa': NextFeastWidget,
+  'santo-do-dia': SaintOfDayWidget,
+}
+
+export function WidgetSlot({ id, day }: { readonly id: WidgetId; readonly day: LiturgicalDay }) {
+  const Component = COMPONENTS[id]
+  return <Component day={day} />
+}

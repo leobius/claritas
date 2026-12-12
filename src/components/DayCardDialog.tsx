@@ -77,11 +77,11 @@ export function DayCardDialog({ day, onClose, onOpenSaint }: Props) {
             )}
           </div>
           {saint && (
-            <button type="button" className="saint-button" onClick={() => onOpenSaint(saint.id)}>
+            <button type="button" className="button primary saint-button" onClick={() => onOpenSaint(saint.id)}>
               História e milagres de {saint.nome}
             </button>
           )}
-          <button type="button" className="close-button" onClick={onClose}>
+          <button type="button" className="button secondary close-button" onClick={onClose}>
             Fechar
           </button>
         </article>

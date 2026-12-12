@@ -27,7 +27,7 @@ export const MONTH_NAMES = [
   'dezembro',
 ] as const
 
-const SEASON_PHRASE: Readonly<Record<Season, string>> = {
+export const SEASON_PHRASE: Readonly<Record<Season, string>> = {
   advento: 'do Advento',
   natal: 'do Tempo do Natal',
   comum: 'do Tempo Comum',

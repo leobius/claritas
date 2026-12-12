@@ -4,7 +4,7 @@ const config: CapacitorConfig = {
   appId: 'com.leobius.missario',
   appName: 'Missário',
   webDir: 'dist',
-  android: { backgroundColor: '#120c08' },
+  android: { backgroundColor: '#efeee9' },
   plugins: {
     SystemBars: { insetsHandling: 'css', initialViewportFitValueHint: 'cover' },
   },

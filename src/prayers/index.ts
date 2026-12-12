@@ -1,9 +1,16 @@
+import { BASICAS } from './data/basicas'
+import { GUIDE_SECTIONS } from './data/guide'
+import { MARIANAS } from './data/marianas'
+import { MOMENTOS } from './data/momentos'
+import { NOVENAS } from './data/novenas'
+import { MYSTERIES, STEPS } from './data/rosary'
+import { SALMOS } from './data/salmos'
 import type { GuideSection, Prayer, RosaryMysterySet } from './types'
 
-export const PRAYER_GUIDE: readonly GuideSection[] = []
-export const PRAYERS: readonly Prayer[] = []
-export const ROSARY_STEPS: readonly string[] = []
-export const ROSARY_MYSTERIES: readonly RosaryMysterySet[] = []
+export const PRAYER_GUIDE: readonly GuideSection[] = GUIDE_SECTIONS
+export const PRAYERS: readonly Prayer[] = [...BASICAS, ...MARIANAS, ...MOMENTOS, ...SALMOS, ...NOVENAS]
+export const ROSARY_STEPS: readonly string[] = STEPS
+export const ROSARY_MYSTERIES: readonly RosaryMysterySet[] = MYSTERIES
 
 export function prayerById(id: string): Prayer | undefined {
   return PRAYERS.find((prayer) => prayer.id === id)
