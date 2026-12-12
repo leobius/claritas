@@ -1,9 +1,8 @@
 import { Capacitor } from '@capacitor/core'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
-import { APP_INVITE } from './appLinks'
 import { renderCardImage, type CardImageInput } from './cardImage'
-import { shareText } from './wrap'
+import { shareMessage } from './shareMessage'
 
 export type ShareResult = 'compartilhado' | 'copiado' | 'cancelado' | 'falhou'
 
@@ -18,16 +17,16 @@ function toBase64(blob: Blob): Promise<string> {
 
 async function shareNative(blob: Blob | undefined, title: string, text: string): Promise<ShareResult> {
   if (!blob) {
-    await Share.share({ title, text, dialogTitle: 'Compartilhar o cartão do dia' })
+    await Share.share({ title, text, dialogTitle: 'Compartilhar a mensagem do dia' })
     return 'compartilhado'
   }
-  const file = await Filesystem.writeFile({ path: 'cartao-do-dia.png', data: await toBase64(blob), directory: Directory.Cache })
-  await Share.share({ title, text, files: [file.uri], dialogTitle: 'Compartilhar o cartão do dia' })
+  const file = await Filesystem.writeFile({ path: 'mensagem-do-dia.png', data: await toBase64(blob), directory: Directory.Cache })
+  await Share.share({ title, text, files: [file.uri], dialogTitle: 'Compartilhar a mensagem do dia' })
   return 'compartilhado'
 }
 
 async function shareWeb(blob: Blob | undefined, title: string, text: string): Promise<ShareResult> {
-  const file = blob ? new File([blob], 'cartao-do-dia.png', { type: 'image/png' }) : undefined
+  const file = blob ? new File([blob], 'mensagem-do-dia.png', { type: 'image/png' }) : undefined
   if (file && navigator.canShare?.({ files: [file] })) {
     await navigator.share({ title, text, files: [file] })
     return 'compartilhado'
@@ -47,15 +46,13 @@ function isAbort(error: unknown): boolean {
 
 export async function shareDayCard(input: CardImageInput): Promise<ShareResult> {
   const { card } = input
-  const costumes = card.costumes.map((c) => `${c.lenda ? 'Lenda piedosa' : 'Costume tradicional'}: ${c.texto} (Fonte: ${c.fonte})`)
-  const live = card.paraViverHoje ?? card.pratica
-  const text = shareText(`${input.dateLabel} · ${card.titulo}`, [card.texto, ...costumes, live ? `Para viver hoje: ${live}` : '', card.oracao ?? '', APP_INVITE])
+  const text = shareMessage(card)
   try {
     const blob = await renderCardImage(input)
     return Capacitor.isNativePlatform() ? await shareNative(blob, card.titulo, text) : await shareWeb(blob, card.titulo, text)
   } catch (error) {
     if (isAbort(error)) return 'cancelado'
-    console.error('Falha ao compartilhar o cartão', error)
+    console.error('Falha ao compartilhar a mensagem do dia', error)
     return 'falhou'
   }
 }

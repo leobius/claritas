@@ -7,7 +7,3 @@ export function wrapText(text: string, maxWidth: number, measure: (line: string)
     return measure(candidate) <= maxWidth ? [...lines.slice(0, -1), candidate] : [...lines, word]
   }, [])
 }
-
-export function shareText(title: string, lines: readonly string[]): string {
-  return [title, ...lines.filter((line) => line.length > 0)].join('\n\n')
-}

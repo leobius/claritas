@@ -39,7 +39,7 @@ export function TodayHero({ day }: { readonly day: LiturgicalDay }) {
             </button>
           )}
           <button type="button" className={saint ? 'button secondary' : 'button primary'} onClick={() => openDay(day)}>
-            Cartão do dia
+            Mensagem do dia
           </button>
         </div>
       </div>

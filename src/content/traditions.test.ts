@@ -92,7 +92,7 @@ describe('orações sugeridas', () => {
     expect(ids).not.toContain('angelus')
   })
 
-  it('chega ao cartão do dia', () => {
+  it('chega à mensagem do dia', () => {
     expect(cardOf('2027-12-31').oracoes[0]?.prayerId).toBe('te-deum')
   })
 })

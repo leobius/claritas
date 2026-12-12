@@ -16,7 +16,7 @@ export function NextFeastWidget({ day }: { readonly day: LiturgicalDay }) {
     <WidgetFrame
       title="Próxima festa"
       meta={<span className="card-meta">{daysAwayLabel(next.daysAway)}</span>}
-      footer={<button type="button" className="button secondary" onClick={() => openDay(next.day)}>Ver o cartão</button>}
+      footer={<button type="button" className="button secondary" onClick={() => openDay(next.day)}>Ver a mensagem do dia</button>}
     >
       <div className="feast-row large">
         {art && <img src={art.arquivo} alt="" style={{ objectPosition: art.posicao }} />}

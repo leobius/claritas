@@ -16,7 +16,7 @@ export function TraditionBlock({ day, compact = false }: { readonly day: Liturgi
       {card.oracao && <p className="tradition-prayer">“{card.oracao}”</p>}
       {!compact && (
         <button type="button" className="button secondary small" onClick={() => openDay(day)}>
-          Abrir e compartilhar o cartão
+          Abrir e compartilhar a mensagem
         </button>
       )}
     </section>

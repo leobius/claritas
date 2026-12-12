@@ -32,7 +32,7 @@ export function CardStep() {
       <h1 id="onboarding-title" className="onboarding-title">Um dia de cada vez</h1>
       <p className="onboarding-text">
         Todo dia a Igreja celebra algo: um santo, uma festa, um tempo. A página Hoje mostra o que se celebra e uma coisa
-        nova para aprender. No Calendário, cada dia abre um cartão com a tradição daquele dia.
+        nova para aprender. No Calendário, cada dia abre uma mensagem com a tradição daquele dia.
       </p>
     </div>
   )
