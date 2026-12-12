@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Calendar } from './components/Calendar'
 import { ComingSoon } from './components/ComingSoon'
 import { DayCardDialog } from './components/DayCardDialog'
+import { LearnScreen } from './components/LearnScreen'
 import { SaintPage } from './components/SaintPage'
 import { SaintsList } from './components/SaintsList'
 import { TabBar, type Tab } from './components/TabBar'
@@ -15,7 +16,7 @@ function monthOf(key: string): MonthRef {
   return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1 }
 }
 
-const PLANNED: Readonly<Record<Exclude<Tab, 'calendario' | 'santos'>, { title: string; intro: string; items: string[] }>> = {
+const PLANNED: Readonly<Record<Exclude<Tab, 'calendario' | 'santos' | 'aprender'>, { title: string; intro: string; items: string[] }>> = {
   missario: {
     title: 'Missário',
     intro: 'Para ler antes da Missa, acompanhar a liturgia do dia e anotar o que ficou no coração.',
@@ -24,18 +25,6 @@ const PLANNED: Readonly<Record<Exclude<Tab, 'calendario' | 'santos'>, { title: s
       'Preparar-se: o que fazer antes de sair de casa e ao chegar na igreja',
       'Caderno da Missa: anotações de antes, durante e depois',
       'A Missa tridentina: o calendário e o Ordinário de 1962',
-    ],
-  },
-  aprender: {
-    title: 'Aprender',
-    intro: 'Uma catequese do zero, para quem nunca entrou numa igreja católica e quer aprender a tradição.',
-    items: [
-      'A Missa parte por parte: o que acontece, o que se responde, quando ficar de pé, sentar e ajoelhar',
-      'O ano litúrgico e as cores',
-      'Como rezar o terço e o rosário',
-      'O que é uma novena e como fazer',
-      'Os sacramentos, a confissão e a comunhão',
-      'Os gestos: sinal da cruz, genuflexão, inclinação',
     ],
   },
   oracoes: {
@@ -72,6 +61,7 @@ export default function App() {
   const renderTab = () => {
     if (saint) return <SaintPage saint={saint} onBack={() => setSaintId(null)} />
     if (tab === 'santos') return <SaintsList onOpen={openSaint} />
+    if (tab === 'aprender') return <LearnScreen />
     if (tab !== 'calendario') return <ComingSoon {...PLANNED[tab]} />
     return (
       <Calendar
