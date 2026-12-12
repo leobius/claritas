@@ -1,3 +1,78 @@
 import type { ArtImage } from '../images'
 
-export const ART_EXTRA_ABRIL: Readonly<Record<string, ArtImage>> = {}
+const DOMINIO_PUBLICO = 'Domínio público'
+
+export const ART_EXTRA_ABRIL: Readonly<Record<string, ArtImage>> = {
+  'sao-francisco-de-paula': {
+    arquivo: '/imagens/sao-francisco-de-paula.jpg',
+    titulo: 'São Francisco de Paula',
+    autor: 'Atribuído a Giuseppe Angeli',
+    data: 'c. 1745',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Giuseppe_Angeli_-_Saint_Francis_of_Paola_-_1970.5_-_Fogg_Museum.jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 30%',
+  },
+  'santo-isidoro': {
+    arquivo: '/imagens/santo-isidoro.jpg',
+    titulo: 'Santo Isidoro de Sevilha',
+    autor: 'Bartolomé Esteban Murillo',
+    data: '1655',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Isidor_von_Sevilla.jpeg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '45% 20%',
+  },
+  'sao-joao-batista-de-la-salle': {
+    arquivo: '/imagens/sao-joao-batista-de-la-salle.jpg',
+    titulo: 'São João Batista de La Salle',
+    autor: 'Pierre Léger',
+    data: 'fim do século XVII',
+    fonte: 'https://commons.wikimedia.org/wiki/File:DeLasalle_Leger.jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 35%',
+  },
+  'santo-estanislau': {
+    arquivo: '/imagens/santo-estanislau.jpg',
+    titulo: 'Santo Estanislau com o rei Sigismundo I (iluminura)',
+    autor: 'Stanisław Samostrzelnik',
+    data: 'c. 1530–1535',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Stanis%C5%82aw_Samostrzelnik,_%C5%9Aw_Stanis%C5%82aw.jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 20%',
+  },
+  'sao-martinho-i': {
+    arquivo: '/imagens/sao-martinho-i.jpg',
+    titulo: 'São Martinho I',
+    autor: 'Artaud de Montor',
+    data: '1842',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Pope_Martin_I_Illustration_(no_border).jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 35%',
+  },
+  'santo-anselmo': {
+    arquivo: '/imagens/santo-anselmo.jpg',
+    titulo: 'Santo Anselmo entrega a sua obra à condessa Matilde (iluminura)',
+    autor: 'Autor desconhecido',
+    data: 'c. 1160',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Anselm_%C3%BCbergibt_Mathilde_sein_Werk_(cropped).jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 20%',
+  },
+  'sao-fidelis-de-sigmaringa': {
+    arquivo: '/imagens/sao-fidelis-de-sigmaringa.jpg',
+    titulo: 'São Fidélis de Sigmaringa (gravura)',
+    autor: 'Gravador anônimo',
+    data: '1690',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Fidelis_von_Sigmaringen_3.jpg',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 25%',
+  },
+  'sao-pedro-chanel': {
+    arquivo: '/imagens/sao-pedro-chanel.jpg',
+    titulo: 'Pedro Chanel jovem (ilustração)',
+    autor: 'Claude Nicolet',
+    data: '1885',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Illustration_de_Pierre_Chanel_jeune_-_Nicolet_1885_(cropped).png',
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 25%',
+  },
+}
