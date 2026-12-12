@@ -12,12 +12,26 @@ export type Illustration =
   | 'vela'
   | 'ramo'
 
+export interface Costume {
+  readonly texto: string
+  readonly fonte: string
+  readonly lenda?: boolean
+}
+
+export interface PrayerSuggestion {
+  readonly prayerId: string
+  readonly motivo: string
+}
+
 export interface CardContent {
   readonly titulo?: string
   readonly texto: string
   readonly pratica?: string
   readonly oracao?: string
   readonly ilustracao?: Illustration
+  readonly costumes?: readonly Costume[]
+  readonly paraViverHoje?: string
+  readonly oracoes?: readonly PrayerSuggestion[]
 }
 
 export interface DayCard {
@@ -29,4 +43,7 @@ export interface DayCard {
   readonly oracao?: string
   readonly ilustracao: Illustration
   readonly arte?: ArtImage
+  readonly costumes: readonly Costume[]
+  readonly paraViverHoje?: string
+  readonly oracoes: readonly PrayerSuggestion[]
 }

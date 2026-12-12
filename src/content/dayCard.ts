@@ -51,5 +51,8 @@ export function dayCard(day: LiturgicalDay): DayCard {
     ilustracao:
       content.ilustracao ?? (featured ? KIND_ILLUSTRATION[featured.kind] : SEASON_ILLUSTRATION[day.season]),
     arte: featured ? IMAGES[featured.id] : IMAGES[day.season],
+    costumes: content.costumes ?? [],
+    paraViverHoje: content.paraViverHoje,
+    oracoes: content.oracoes ?? [],
   }
 }

@@ -1,3 +1,6 @@
+import { ROWS_JAN_ABR } from './rows/janAbr'
+import { ROWS_MAI_AGO } from './rows/maiAgo'
+import { ROWS_SET_DEZ } from './rows/setDez'
 import type { Celebration, CelebrationKind, LiturgicalColor, Rank } from './types'
 
 export interface FixedCelebration extends Celebration {
@@ -5,9 +8,9 @@ export interface FixedCelebration extends Celebration {
   readonly day: number
 }
 
-type Row = readonly [string, number, number, string, Rank, LiturgicalColor, CelebrationKind]
+export type Row = readonly [string, number, number, string, Rank, LiturgicalColor, CelebrationKind]
 
-const ROWS: readonly Row[] = [
+const BASE_ROWS: readonly Row[] = [
   ['santa-maria-mae-de-deus', 1, 1, 'Santa Maria, Mãe de Deus', 'solenidade', 'branco', 'maria'],
   ['basilio-e-gregorio', 1, 2, 'São Basílio Magno e São Gregório Nazianzeno', 'memoria', 'branco', 'santo'],
   ['santissimo-nome-de-jesus', 1, 3, 'Santíssimo Nome de Jesus', 'memoria-facultativa', 'branco', 'senhor'],
@@ -127,6 +130,8 @@ const ROWS: readonly Row[] = [
   ['sao-roque', 8, 16, 'São Roque', 'memoria-facultativa', 'branco', 'santo'],
   ['santa-rosa-de-lima', 8, 23, 'Santa Rosa de Lima', 'memoria-facultativa', 'branco', 'santo'],
 ]
+
+const ROWS: readonly Row[] = [...BASE_ROWS, ...ROWS_JAN_ABR, ...ROWS_MAI_AGO, ...ROWS_SET_DEZ]
 
 const SPECIAL_PRECEDENCE: Readonly<Record<string, number>> = { natal: 2 }
 
