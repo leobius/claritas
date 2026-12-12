@@ -11,6 +11,14 @@ function mediaSession(): Promise<{ readonly plugin: Session } | null> {
   return session
 }
 
+async function askNotificationPermission(): Promise<void> {
+  const { Capacitor } = await import('@capacitor/core')
+  if (Capacitor.getPlatform() !== 'android') return
+  const { LocalNotifications } = await import('@capacitor/local-notifications')
+  const status = await LocalNotifications.checkPermissions()
+  if (status.display === 'prompt' || status.display === 'prompt-with-rationale') await LocalNotifications.requestPermissions()
+}
+
 function report(task: (s: Session) => Promise<void>): void {
   void mediaSession()
     .then((holder) => (holder ? task(holder.plugin) : undefined))
@@ -57,6 +65,7 @@ export function ChantPlayerProvider({ children }: { readonly children: ReactNode
       if (!element.src.endsWith(chant.arquivo)) element.src = chant.arquivo
       setCurrent(chant)
       element.play().catch(() => setFailed(true))
+      void askNotificationPermission().catch(() => undefined)
       report((s) => s.setMetadata({ title: chant.titulo, artist: chant.interprete, album: 'Claritas · Canto gregoriano' }))
     },
     [audio],

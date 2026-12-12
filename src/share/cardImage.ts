@@ -49,7 +49,6 @@ function blocksFor(ctx: CanvasRenderingContext2D, { card, dateLabel, liturgicalL
     ...card.costumes.flatMap((costume) => [
       ...(costume.lenda ? [block(ctx, 'LENDA PIEDOSA', caps(20), '#7a5a22', 30, 12)] : []),
       block(ctx, costume.texto, serif(38), INK, 52, 10),
-      block(ctx, `Fonte: ${costume.fonte}`, serif(28, 500, 'italic'), '#5e4a2f', 38, 6),
     ]),
     ...(live ? [block(ctx, 'PARA VIVER HOJE', caps(24), GOLD, 36, 36), block(ctx, live, serif(36), INK, 50, 10)] : []),
     ...(card.oracao ? [block(ctx, `“${card.oracao}”`, serif(38, 500, 'italic'), INK, 52, 34)] : []),

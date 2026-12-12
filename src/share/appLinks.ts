@@ -6,6 +6,6 @@ export const CARD_FOOTER = 'Claritas · disponível na Google Play'
 
 export const ABOUT_TEXT = [
   'A Claritas é um calendário da tradição católica para quem está chegando à Igreja: o dia litúrgico, os costumes de cada festa, as orações e a Missa explicada parte por parte.',
-  'Os costumes trazem a fonte de onde vêm. O que é sugestão nossa aparece como "Para viver hoje", separado da tradição.',
+  'O que é sugestão nossa aparece como "Para viver hoje", separado da tradição.',
   'O app não tem fins lucrativos. As anotações e preferências ficam só neste aparelho.',
 ] as const

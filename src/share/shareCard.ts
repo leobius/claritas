@@ -46,7 +46,7 @@ function isAbort(error: unknown): boolean {
 
 export async function shareDayCard(input: CardImageInput): Promise<ShareResult> {
   const { card } = input
-  const text = shareMessage(card)
+  const text = shareMessage()
   try {
     const blob = await renderCardImage(input)
     return Capacitor.isNativePlatform() ? await shareNative(blob, card.titulo, text) : await shareWeb(blob, card.titulo, text)
