@@ -1,0 +1,144 @@
+# Missário
+
+App católico para quem está chegando: um misto de **guia para recém-convertidos** com **missal e calendário litúrgico de 2027**.
+
+Este arquivo é o ponto de partida do projeto. Ele registra a ideia, o tom, o que já está decidido e o que ainda precisa ser decidido. A primeira parte implementada é o calendário com o cartão do dia (ver "Estado atual").
+
+O projeto não tem fins lucrativos.
+
+Falar sempre em português com o autor.
+
+## Para quem é
+
+Para o recém-convertido que quer viver a fé com seriedade e se sente perdido: não sabe quando ajoelhar, como rezar o terço, o que é o tempo litúrgico de hoje, onde tem missa perto. O autor do app é um recém-convertido e está fazendo o app que gostaria de ter tido.
+
+O app ensina sem infantilizar e sem pressa. Quem abre deve sentir que entrou numa igreja vazia no fim da tarde.
+
+## Tom e atmosfera
+
+- **Tradicional, etéreo e sério, e ao mesmo tempo aconchegante.**
+- Sensação de sacralidade: luzes baixas, penumbra, brilho de vela.
+- Som ambiente discreto, por exemplo velas queimando e o silêncio de uma igreja.
+- Nada de mascote, gamificação, pontos, sequência de dias ou notificação insistente.
+- Texto sóbrio e acolhedor. O app explica, não cobra.
+
+## O que o app faz
+
+1. **Calendário litúrgico de 2027.** Cada dia tem um cartão que abre como um popup e conta um pouco da tradição daquele dia: santo, festa, tempo litúrgico, cor, costumes. Os exemplos de cartão que o autor enviar ficam em `exemplos/`.
+2. **Missal.** Acompanhar a Missa: as partes, as respostas, as leituras do dia.
+3. **Orações.** Ensinar as orações, do sinal da cruz ao rosário, com o texto e a explicação de cada uma.
+4. **Liturgia explicada.** O que acontece em cada parte da Missa e por quê; os gestos e as posturas.
+5. **Animações em Three.js, low poly e simples,** para ensinar o que se aprende vendo: quando e como fazer a genuflexão, como rezar o terço e o rosário, o sinal da cruz, as posturas na Missa.
+6. **Biblioteca católica.** Bíblia, escritos de santos e clássicos de espiritualidade.
+
+Fora da primeira versão: a busca de paróquia e de Missa mais próximas (ver "Adiado").
+
+## Decisões tomadas
+
+Decididas pelo autor em 12 de dezembro de 2026.
+
+### Rito
+
+- **O app acompanha a Missa atual (forma ordinária), celebrada com reverência**, o mais próxima possível da tradição: é a que o novato encontra na paróquia, e só a Missa tridentina seria de acesso difícil para quem está chegando.
+- **Há uma seção dedicada à Missa tridentina** (Missal de 1962), para quem quer conhecer ou já frequenta.
+- O que se ensina na parte principal privilegia o sacro: genuflexão, silêncio, comunhão com reverência, latim nas orações que a Igreja conserva em latim, canto gregoriano como referência.
+- O app ensina e mostra a beleza da tradição sem atacar ninguém. Os textos não entram em polêmica sobre ritos nem falam mal de outras formas de celebrar.
+
+Consequências práticas:
+
+- O calendário principal é o atual. A seção tridentina tem o calendário de 1962, que é diferente (outras datas de santos, tempos como a Septuagésima). O cartão do dia pode mostrar os dois.
+- As posturas e as respostas mudam de um rito para o outro; as animações precisam dizer a qual rito se referem.
+
+### Textos e traduções
+
+- **O autor decidiu usar as traduções modernas:** para a Bíblia, a Ave Maria ou a da CNBB, a que estiver disponível; para a Missa, a tradução oficial da CNBB. O app é desenvolvido com esses textos enquanto o autor pede a autorização em paralelo.
+- Não existe API paga que resolva os direitos: quem autoriza são as editoras e a CNBB. Pagar por um serviço de dados não dá licença para reproduzir o texto no app.
+- Recomendação registrada: **pedir a autorização antes de publicar na loja**, não depois. Desenvolver com os textos é uma coisa; distribuir sem licença é o que gera o problema. O risco concreto é a editora pedir a retirada do app na Play, e isso conta contra a conta de desenvolvedor da Leobius, que é a mesma do Clarice e do EnQ.
+- O fato de o projeto não ter fins lucrativos ajuda no pedido de autorização, mas não dispensa a autorização.
+
+### Adiado
+
+- **Paróquia e Missa mais próximas** saiu da primeira versão. Volta quando houver uma fonte confiável de horários.
+
+## Decisões em aberto
+
+- **Qual calendário atual?** O romano geral ou o próprio do Brasil (CNBB), que tem santos e solenidades do país. Sugestão: o do Brasil.
+- **De onde vêm os textos da Ave Maria e da CNBB?** Achar uma fonte digital confiável e conferir contra a edição impressa.
+- **Latim lado a lado?** Mostrar as orações também em latim, junto do português.
+- **Plataformas.** Só Android, como o Clarice, ou também iOS e web.
+- **Nome.** "Missário" é o nome de trabalho. Conferir se já existe app com esse nome nas lojas.
+- **Revisão do conteúdo.** Quem confere a doutrina e a liturgia antes de publicar. Um padre ou alguém com formação revisando evita erro num assunto em que erro pesa.
+- **Publicação.** Sai pela Leobius, na mesma conta da Play. Pacote sugerido: `com.leobius.missario`. Definir se terá alguma monetização ou se será gratuito como o Clarice.
+
+## Direitos autorais do conteúdo
+
+É o maior risco do projeto. A obra original ser antiga não libera a tradução: cada tradução para o português tem dono até 70 anos depois da morte do tradutor. A decisão do autor sobre isso está em "Textos e traduções"; esta seção fica como mapa do que depende de autorização.
+
+Fontes a avaliar (de memória, conferir antes de usar): a biblioteca aberta `romcal` gera o calendário litúrgico atual, inclusive o do Brasil; o projeto aberto Divinum Officium reúne os textos do Missal e do Ofício de 1962; a API.Bible oferece versões da Bíblia com licença por versão. Nenhuma delas substitui a autorização para os textos da CNBB.
+
+Protegidos, e portanto só com autorização:
+
+- as traduções modernas da Bíblia (Ave Maria, Jerusalém, CNBB, Pastoral);
+- os textos litúrgicos em português do Missal Romano e do Lecionário (CNBB);
+- o Catecismo da Igreja Católica e os documentos dos papas (Libreria Editrice Vaticana);
+- a maioria das vidas de santos e dos missais de fiéis em edição recente.
+
+Provavelmente livres, a confirmar um por um (tradutor, data da morte e fonte do texto):
+
+- a Bíblia na tradução do Padre António Pereira de Figueiredo (século XVIII, feita da Vulgata);
+- a Vulgata e os textos latinos do Missal de 1962;
+- os Sermões do Padre Antônio Vieira e as obras do Padre Manuel Bernardes;
+- traduções antigas da Imitação de Cristo;
+- as orações tradicionais (Pai-Nosso, Ave-Maria, Credo, Salve-Rainha, mistérios do rosário), que são de uso comum.
+
+Caminhos possíveis: usar só o que é livre, pedir autorização às editoras e à CNBB, ou escrever texto próprio de explicação e apontar para as fontes oficiais onde o texto não puder ser reproduzido. Os textos explicativos do app (o que é cada parte da Missa, a tradição de cada dia) podem ser escritos para o projeto, desde que revisados.
+
+## Como o projeto deve ser construído
+
+A decidir quando o trabalho começar. Pontos de partida, vindos do que já funcionou no Clarice:
+
+- **Mesma base técnica do Clarice** (React, TypeScript, Vite e Capacitor para Android) é o caminho mais curto: o autor já tem o ambiente, a assinatura, o pipeline de release e a conta da Play prontos, e o Three.js roda bem nessa base.
+- **Tudo funciona sem internet.** Calendário, orações, missal e biblioteca ficam no aparelho.
+- **Sem conta, sem anúncios e sem rastreadores,** com os dados só no aparelho.
+- **Calendário gerado por regra, não digitado à mão.** As datas móveis (Páscoa, Cinzas, Pentecostes, Advento) saem de cálculo, com testes para 2027 e para os anos seguintes.
+- **Animações leves.** Low poly, poucos polígonos e sem texturas pesadas, para rodar em celular simples. Cada animação precisa de uma versão parada, em imagens, para quem desliga movimento ou tem aparelho fraco.
+- **Som opcional e desligado por padrão em lugares públicos:** a pessoa pode abrir o app dentro da igreja.
+- **Acessibilidade desde o início:** letra ajustável, contraste suficiente mesmo com as luzes baixas, leitor de tela.
+
+## Preferências do autor já conhecidas
+
+Valem no Clarice e devem valer aqui, até o autor dizer o contrário:
+
+- Conversar em português.
+- Não escrever comentários no código.
+- Ações secundárias são botões de verdade, nunca texto sublinhado com cara de link.
+- Testar antes de cada commit; commit e push depois de cada entrega.
+- Commits sem menção ao Claude e sem linha Co-Authored-By.
+
+## Primeiros passos
+
+1. Fechar as decisões em aberto: calendário do Brasil ou geral, latim lado a lado, quem revisa.
+2. O autor escreve à Editora Ave-Maria e à CNBB (Edições CNBB) pedindo autorização, explicando que o projeto não tem fins lucrativos. A publicação na loja espera a resposta.
+3. Colocar em `exemplos/` os cartões de dia que servem de referência.
+4. Montar a lista do conteúdo da primeira versão e conferir os direitos de cada item.
+5. Definir a direção visual com duas ou três telas de estudo: calendário, cartão do dia e uma animação.
+6. Criar o repositório e a base do projeto.
+
+## Estado atual
+
+Implementado em 12 de dezembro de 2026: o calendário litúrgico e o cartão do dia, em React, TypeScript e Vite.
+
+- `npm install`, depois `npm run dev` para abrir; `npm test` roda os testes; `npm run build` gera a versão final.
+- **Calendário gerado por regra** (`src/liturgy/`): Páscoa por cálculo, tempos, semanas, cores (inclusive o rosa do Gaudete e do Laetare), precedência entre domingo, solenidade, festa e memória, e transferências. Segue o calendário do Brasil, como sugerido: Epifania, Ascensão, São Pedro e São Paulo, Assunção e Todos os Santos no domingo; Aparecida como solenidade. Isso ainda precisa ser conferido com o Diretório Litúrgico da CNBB.
+- **Cartão do dia** (`src/content/`): cada dia busca o texto nesta ordem: texto escrito para a data (`byDate.ts`), texto da celebração, que vale para todos os anos (`byCelebration.ts`), e por fim um texto do tempo litúrgico com uma prática do dia (`fallback.ts`). Assim nenhum dia fica vazio.
+- **Desenhos**: os medalhões usam desenhos próprios, simples, em SVG (`src/components/Illustration.tsx`). Um cartão pode trazer uma imagem própria pelo campo `imagem` (arquivo em `public/`), que substitui o desenho.
+- Os textos escritos até agora são rascunho e precisam da revisão prevista em "Revisão do conteúdo".
+
+O material do "Ordo Doméstica" em `exemplos/` é produto comprado e licenciado para uso pessoal: serve só de referência de estética. As imagens e os textos dele não entram no app, e a pasta fica fora do git.
+
+## Pastas
+
+- `exemplos/`: referências enviadas pelo autor (cartões de dia, imagens, textos). Fora do git.
+- `src/liturgy/`: cálculo do calendário litúrgico, com testes.
+- `src/content/`: textos dos cartões.
+- `src/components/`: calendário, cartão e ornamentos.

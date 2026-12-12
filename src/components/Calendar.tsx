@@ -1,0 +1,74 @@
+import { useMemo } from 'react'
+import { monthDays } from '../liturgy/calendar'
+import { shortCelebrationName, WEEKDAY_SHORT } from '../liturgy/format'
+import { shiftMonth, type MonthRef } from '../liturgy/month'
+import { MONTH_NAMES, WEEKDAY_NAMES } from '../liturgy/titles'
+import type { LiturgicalDay } from '../liturgy/types'
+
+interface Props {
+  readonly month: MonthRef
+  readonly todayKey: string
+  readonly onChangeMonth: (month: MonthRef) => void
+  readonly onToday: () => void
+  readonly onSelectDay: (day: LiturgicalDay) => void
+}
+
+function cellLabel(day: LiturgicalDay): string {
+  const d = day.date
+  return `${WEEKDAY_NAMES[d.getUTCDay()]}, ${d.getUTCDate()} de ${MONTH_NAMES[d.getUTCMonth()]}. ${day.title}. Cor ${day.color}.`
+}
+
+function DayCell({ day, isToday, onSelect }: { day: LiturgicalDay; isToday: boolean; onSelect: () => void }) {
+  const featured = day.celebration ?? day.commemorations[0]
+  const classes = ['day-cell', `color-${day.color}`, isToday ? 'is-today' : '', day.isSunday ? 'is-sunday' : '']
+  return (
+    <button type="button" className={classes.join(' ')} onClick={onSelect} aria-label={cellLabel(day)}>
+      <span className="day-number">{day.date.getUTCDate()}</span>
+      {featured && (
+        <span className={day.celebration ? 'day-feast' : 'day-feast is-optional'}>
+          {shortCelebrationName(featured.name)}
+        </span>
+      )}
+      <span className="color-bar" aria-hidden="true" />
+    </button>
+  )
+}
+
+export function Calendar({ month, todayKey, onChangeMonth, onToday, onSelectDay }: Props) {
+  const days = useMemo(() => monthDays(month.year, month.month), [month])
+  const leading = days[0].date.getUTCDay()
+
+  return (
+    <section className="calendar" aria-label="Calendário litúrgico">
+      <header className="calendar-header">
+        <button type="button" className="nav-button" onClick={() => onChangeMonth(shiftMonth(month, -1))} aria-label="Mês anterior">
+          ‹
+        </button>
+        <div className="calendar-title">
+          <h1>
+            {MONTH_NAMES[month.month - 1]} <span>{month.year}</span>
+          </h1>
+          <button type="button" className="today-button" onClick={onToday}>
+            Hoje
+          </button>
+        </div>
+        <button type="button" className="nav-button" onClick={() => onChangeMonth(shiftMonth(month, 1))} aria-label="Próximo mês">
+          ›
+        </button>
+      </header>
+      <div className="weekdays" aria-hidden="true">
+        {WEEKDAY_SHORT.map((name) => (
+          <span key={name}>{name}</span>
+        ))}
+      </div>
+      <div className="days-grid">
+        {Array.from({ length: leading }, (_, i) => (
+          <span key={`blank-${i}`} className="day-blank" aria-hidden="true" />
+        ))}
+        {days.map((day) => (
+          <DayCell key={day.key} day={day} isToday={day.key === todayKey} onSelect={() => onSelectDay(day)} />
+        ))}
+      </div>
+    </section>
+  )
+}
