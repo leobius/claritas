@@ -1,5 +1,5 @@
 {
-  "name": "missario",
+  "name": "claritas",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "apk": "npm run build && npx cap sync android && cd android && JAVA_HOME=${JAVA_HOME_21:-$HOME/.local/share/clarice-tools/jdk21} ./gradlew assembleDebug -q && cp app/build/outputs/apk/debug/app-debug.apk ../missario-debug.apk"
+    "apk": "npm run build && npx cap sync android && cd android && JAVA_HOME=${JAVA_HOME_21:-$HOME/.local/share/clarice-tools/jdk21} ./gradlew assembleDebug -q && cp app/build/outputs/apk/debug/app-debug.apk ../claritas-debug.apk"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",

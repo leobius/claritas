@@ -7,7 +7,7 @@ export function IntroStep() {
   return (
     <div className="onboarding-step">
       {art && <ArchImage art={art} className="onboarding-art" />}
-      <h1 id="onboarding-title" className="onboarding-title">Bem-vindo ao Missário</h1>
+      <h1 id="onboarding-title" className="onboarding-title">Bem-vindo ao Claritas</h1>
       <p className="onboarding-text">
         Um companheiro para quem está chegando à Igreja. Aqui você aprende a tradição sem pressa: o dia litúrgico, as
         orações, a Missa parte por parte e a vida dos santos.

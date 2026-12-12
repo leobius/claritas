@@ -1,4 +1,4 @@
-package com.leobius.missario;
+package com.leobius.claritas;
 
 import com.getcapacitor.BridgeActivity;
 

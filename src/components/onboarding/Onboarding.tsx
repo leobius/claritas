@@ -8,7 +8,7 @@ interface Props {
 }
 
 const STEPS = [
-  { id: 'intro', title: 'Bem-vindo ao Missário', body: null },
+  { id: 'intro', title: 'Bem-vindo ao Claritas', body: null },
   { id: 'cartao', title: 'Um dia de cada vez', body: null },
   {
     id: 'devocao',
@@ -29,7 +29,7 @@ export function Onboarding({ onFinish }: Props) {
   return (
     <div className="onboarding" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
       <div className="onboarding-top">
-        <p className="wordmark">Missário</p>
+        <p className="wordmark">Claritas</p>
         <button type="button" className="button ghost small" onClick={onFinish}>
           Pular
         </button>

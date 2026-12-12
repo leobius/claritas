@@ -69,10 +69,10 @@ export const ART_EXTRA_JUNHO: Readonly<Record<string, ArtImage>> = {
   },
   'nossa-senhora-do-perpetuo-socorro': {
     arquivo: '/imagens/nossa-senhora-do-perpetuo-socorro.jpg',
-    titulo: 'Ícone original de Nossa Senhora do Perpétuo Socorro (Igreja de Santo Afonso, Roma)',
+    titulo: 'Ícone de Nossa Senhora do Perpétuo Socorro',
     autor: 'Pintor cretense não identificado',
-    data: 'antes de 1499',
-    fonte: `${COMMONS}Original_icon_of_Our_Lady_of_Perpertual_Help_(Succour)_in_Sant'Alfonso_di_Liguori_(Rome).jpg`,
+    data: 'século XV',
+    fonte: `${COMMONS}Perpetual_help_original_icon.jpg`,
     licenca: DOMINIO_PUBLICO,
     posicao: '50% 20%',
   },

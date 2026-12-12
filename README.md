@@ -1,4 +1,4 @@
-# Missário
+# Claritas
 
 App católico para quem está chegando: um misto de **guia para recém-convertidos** com **missal e calendário litúrgico de 2027**.
 
@@ -66,7 +66,7 @@ Consequências práticas:
 - **De onde vêm os textos da Ave Maria e da CNBB?** Achar uma fonte digital confiável e conferir contra a edição impressa.
 - **Latim lado a lado?** Mostrar as orações também em latim, junto do português.
 - **Plataformas.** Só Android, como o Clarice, ou também iOS e web.
-- **Nome.** "Missário" é o nome de trabalho. Conferir se já existe app com esse nome nas lojas.
+- **Nome.** O app se chama Claritas (latim: claridade; na Vulgata, a glória de Deus, Lc 2,9). "Missário" continua como o nome da aba de preparação para a Missa. Identificador Android: `com.leobius.claritas`. Na loja, usar nome composto, por exemplo "Claritas: Calendário Católico": já existe um app "Claritas" na App Store brasileira e há marcas com o nome na classe 41 do INPI. Consultar um agente de propriedade industrial antes de registrar a marca.
 - **Revisão do conteúdo.** Quem confere a doutrina e a liturgia antes de publicar. Um padre ou alguém com formação revisando evita erro num assunto em que erro pesa.
 - **Publicação.** Sai pela Leobius, na mesma conta da Play. Pacote sugerido: `com.leobius.missario`. Definir se terá alguma monetização ou se será gratuito como o Clarice.
 

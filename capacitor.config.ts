@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
-  appId: 'com.leobius.missario',
-  appName: 'Missário',
+  appId: 'com.leobius.claritas',
+  appName: 'Claritas',
   webDir: 'dist',
   android: { backgroundColor: '#efeee9' },
   plugins: {

@@ -25,7 +25,7 @@ export function LiveToday({ text }: { readonly text?: string }) {
     <section className="live-today" aria-label="Para viver hoje">
       <p className="day-section-label">Para viver hoje</p>
       <p>{text}</p>
-      <p className="live-note">Sugestão do Missário</p>
+      <p className="live-note">Sugestão do Claritas</p>
     </section>
   )
 }

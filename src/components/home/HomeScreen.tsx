@@ -18,7 +18,7 @@ function Masthead({ date, season }: { readonly date: Date; readonly season: stri
         <Icon name="santos" />
       </button>
       <div className="masthead-center">
-        <p className="wordmark">Missário</p>
+        <p className="wordmark">Claritas</p>
         <p className="masthead-date">
           {longDate(date)}
           <span>{season}</span>
