@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { LiturgicalDay } from '../../liturgy/types'
 import type { WidgetId } from '../../storage/preferences'
+import { ChantOfDayWidget } from './ChantOfDayWidget'
 import { DevotionWidget } from './DevotionWidget'
 import { LiturgicalDayWidget } from './LiturgicalDayWidget'
 import { NextFeastWidget } from './NextFeastWidget'
@@ -12,6 +13,7 @@ import { SaintOfDayWidget } from './SaintOfDayWidget'
 
 const COMPONENTS: Readonly<Record<WidgetId, (props: { readonly day: LiturgicalDay }) => ReactNode>> = {
   'dia-liturgico': LiturgicalDayWidget,
+  'canto-do-dia': ChantOfDayWidget,
   devocao: DevotionWidget,
   'rezar-hoje': PrayTodayWidget,
   reflexao: ReflectionWidget,

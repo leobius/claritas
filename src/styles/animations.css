@@ -543,3 +543,90 @@
   gap: 8px;
   margin-bottom: 10px;
 }
+
+.chant-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.chant-theme {
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold-text);
+}
+
+.chant-about {
+  margin-bottom: 12px;
+  color: var(--ink-soft);
+}
+
+.chant-hint {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.chant-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chant-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.chant-item.is-current strong {
+  color: var(--marian);
+}
+
+.chant-play {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--gold-pale);
+}
+
+.chant-play svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--gold-text);
+}
+
+.chant-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chant-item-text small {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.chant-item-text p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+.chant-credit {
+  overflow-wrap: anywhere;
+}
+
+.chant-today {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  background: var(--gold-pale);
+  color: var(--gold-text);
+}

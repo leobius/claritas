@@ -3,13 +3,14 @@ import { ANIMATIONS, LazyAnimationPlayer } from '../animations/registry'
 import '../styles/animations.css'
 import { LiturgicalYear } from './learn/LiturgicalYear'
 import { MassGuide } from './learn/MassGuide'
+import { ChantsGuide } from './learn/ChantsGuide'
 import { ConfessionGuide } from './learn/ConfessionGuide'
 import { NovenaGuide } from './learn/NovenaGuide'
 import { RosaryGuide } from './learn/RosaryGuide'
 import { SacramentsGuide } from './learn/SacramentsGuide'
 import { PageHeader } from './ui/PageHeader'
 
-type Topic = 'missa' | 'ano' | 'terco' | 'confissao' | 'sacramentos' | 'novena' | 'gestos'
+type Topic = 'missa' | 'ano' | 'terco' | 'confissao' | 'sacramentos' | 'novena' | 'canto' | 'gestos'
 
 const TOPICS: readonly { readonly id: Topic; readonly label: string }[] = [
   { id: 'missa', label: 'A Missa' },
@@ -18,6 +19,7 @@ const TOPICS: readonly { readonly id: Topic; readonly label: string }[] = [
   { id: 'confissao', label: 'Confissão' },
   { id: 'sacramentos', label: 'Sacramentos' },
   { id: 'novena', label: 'Novena' },
+  { id: 'canto', label: 'Canto gregoriano' },
   { id: 'gestos', label: 'Gestos' },
 ]
 
@@ -89,6 +91,7 @@ export function LearnScreen() {
       {topic === 'confissao' && <ConfessionGuide />}
       {topic === 'sacramentos' && <SacramentsGuide />}
       {topic === 'novena' && <NovenaGuide />}
+      {topic === 'canto' && <ChantsGuide />}
       {topic === 'gestos' && <Gestures />}
     </section>
   )

@@ -14,6 +14,8 @@ import { SaintPage } from './components/SaintPage'
 import { SaintsList } from './components/SaintsList'
 import { SavedScreen } from './components/saved/SavedScreen'
 import { TabBar } from './components/ui/TabBar'
+import { MiniPlayer } from './components/chants/MiniPlayer'
+import { ChantPlayerProvider } from './chants/player'
 import { fromIsoKey, todayKey as computeTodayKey } from './liturgy/dates'
 import type { MonthRef } from './liturgy/month'
 import type { LiturgicalDay } from './liturgy/types'
@@ -104,10 +106,13 @@ export default function App() {
 
   return (
     <AppContext value={api}>
+      <ChantPlayerProvider>
       <main className="app">{page ? <PageView page={page} /> : renderTab()}</main>
       <TabBar active={nav.tab} onChange={api.selectTab} />
       <DayCardDialog day={selected} onClose={() => setSelected(null)} onOpenSaint={(id) => open({ kind: 'santo', id })} />
       {!prefs.onboardingSeen && <Onboarding onFinish={() => updatePrefs((p) => setOnboardingSeen(p, true))} />}
+      <MiniPlayer />
+      </ChantPlayerProvider>
     </AppContext>
   )
 }

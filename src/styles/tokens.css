@@ -40,7 +40,7 @@
   --font-body: 'Cormorant Garamond', Georgia, serif;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --tabbar-space: calc(96px + var(--safe-bottom));
+  --tabbar-space: calc(96px + var(--safe-bottom) + var(--player-space, 0px));
   --font-title: 'Cormorant Garamond', Georgia, serif;
   color-scheme: light;
   font-family: var(--font-ui);
