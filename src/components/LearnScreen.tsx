@@ -3,14 +3,16 @@ import { ANIMATIONS, LazyAnimationPlayer } from '../animations/registry'
 import '../styles/animations.css'
 import { LiturgicalYear } from './learn/LiturgicalYear'
 import { MassGuide } from './learn/MassGuide'
+import { RosaryGuide } from './learn/RosaryGuide'
 import { PageHeader } from './ui/PageHeader'
 import { Segmented } from './ui/Segmented'
 
-type Topic = 'missa' | 'ano' | 'gestos'
+type Topic = 'missa' | 'ano' | 'terco' | 'gestos'
 
 const TOPICS: readonly { readonly id: Topic; readonly label: string }[] = [
-  { id: 'missa', label: 'A Missa' },
-  { id: 'ano', label: 'Ano e cores' },
+  { id: 'missa', label: 'Missa' },
+  { id: 'ano', label: 'Ano' },
+  { id: 'terco', label: 'Terço' },
   { id: 'gestos', label: 'Gestos' },
 ]
 
@@ -22,7 +24,6 @@ const STEPS = [
 ]
 
 const UPCOMING = [
-  'Como rezar o terço e o rosário',
   'O que é uma novena e como fazer',
   'Os sacramentos, a confissão e a comunhão',
 ]
@@ -78,6 +79,7 @@ export function LearnScreen() {
       <Segmented label="Temas" options={TOPICS} value={topic} onChange={setTopic} />
       {topic === 'missa' && <MassGuide />}
       {topic === 'ano' && <LiturgicalYear />}
+      {topic === 'terco' && <RosaryGuide />}
       {topic === 'gestos' && <Gestures />}
       <section className="panel">
         <h2 className="panel-title">Em preparação</h2>
