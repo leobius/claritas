@@ -222,7 +222,7 @@ export const CARDS_BY_CELEBRATION: Readonly<Record<string, CardContent>> = {
   },
   'nossa-senhora-de-guadalupe': {
     texto:
-      'Em 1531, no México, Maria apareceu ao índio Juan Diego e deixou sua imagem estampada no manto dele. É a padroeira da América Latina.',
+      'Em 1531, no México, Maria apareceu ao índio Juan Diego, falou com ele na sua própria língua e deixou a sua imagem estampada no manto dele, que se conserva até hoje. É a padroeira da América Latina.',
     ilustracao: 'lirio',
   },
   'santa-luzia': {
