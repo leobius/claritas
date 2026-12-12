@@ -33,7 +33,7 @@ export const THEMES: readonly Theme[] = [
   },
   {
     texto:
-      'Três vezes ao dia, às seis, ao meio-dia e às dezoito horas, os sinos das igrejas tocavam o Angelus, e o povo parava o trabalho para lembrar a Encarnação. O costume se firmou entre os séculos XIII e XVI e ainda está vivo: o Papa reza o Angelus com os fiéis todo domingo ao meio-dia.',
+      'Três vezes ao dia, às seis, ao meio-dia e às dezoito horas, os sinos das Igrejas tocavam o Angelus, e o povo parava o trabalho para lembrar a Encarnação. O costume se firmou entre os séculos XIII e XVI e ainda está vivo: o Papa reza o Angelus com os fiéis todo domingo ao meio-dia.',
     comoViver: 'Ponha um lembrete para o meio-dia e reze o Angelus todos os dias desta semana, onde estiver.',
   },
   {
@@ -54,7 +54,7 @@ export const THEMES: readonly Theme[] = [
   {
     texto:
       'Entre uma Missa e outra, o Senhor permanece no sacrário, e a lamparina acesa ao lado indica a sua presença. A visita ao Santíssimo, mesmo curta, é uma das devoções mais simples e mais recomendadas pelos santos; Santo Afonso de Ligório escreveu um livro inteiro de visitas para cada dia do mês.',
-    comoViver: 'Entre numa igreja nesta semana fora do horário da Missa, faça a genuflexão e fique alguns minutos em silêncio diante do sacrário.',
+    comoViver: 'Entre numa Igreja nesta semana fora do horário da Missa, faça a genuflexão e fique alguns minutos em silêncio diante do sacrário.',
   },
   {
     texto:

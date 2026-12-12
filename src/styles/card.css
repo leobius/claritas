@@ -188,27 +188,6 @@
   font-weight: 600;
 }
 
-.card-section-label {
-  margin-bottom: 6px !important;
-  font-family: var(--font-caps);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #7a5a22;
-}
-
-.card-tradition {
-  padding: 16px 16px 18px;
-  border-radius: 4px;
-  background: #fffaf0;
-  box-shadow: inset 0 0 0 1px rgba(168, 138, 79, 0.55), inset 0 0 0 4px #fffaf0, inset 0 0 0 5px rgba(168, 138, 79, 0.3);
-}
-
-.card-purpose {
-  padding-top: 2px;
-}
-
 .card-prayer {
   font-style: italic;
   font-weight: 600;

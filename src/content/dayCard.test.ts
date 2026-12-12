@@ -11,7 +11,8 @@ describe('dayCard', () => {
     expect(card.titulo).toBe('Alegria do Advento')
     expect(card.texto).toContain('vela rosa')
     expect(card.pratica).toContain('sozinho')
-    expect(card.tradicao).toContain('Mañanitas')
+    expect(card.tradicao).toBe(card.costumes[0]?.texto)
+    expect(card.tradicao).toContain('Guadalupe')
     expect(card.ilustracao).toBe('coroa-do-advento')
   })
 
@@ -22,7 +23,9 @@ describe('dayCard', () => {
   })
 
   it('cai no texto do tempo litúrgico em dia sem celebração', () => {
-    const card = cardOf('2027-07-13')
+    const free = monthDays(2027, 7).find((day) => day.season === 'comum' && !day.celebration && day.commemorations.length === 0)
+    expect(free).toBeDefined()
+    const card = dayCard(free!)
     expect(card.titulo).toBe('Tempo Comum')
     expect(card.tradicao).toBeTruthy()
     expect(card.ilustracao).toBe('ramo')

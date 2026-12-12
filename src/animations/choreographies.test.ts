@@ -40,7 +40,7 @@ describe('sinal da cruz', () => {
   })
 })
 
-describe('posturas na missa', () => {
+describe('posturas na Missa', () => {
   const body = (t: number) => massPostures.frame(t).actors[0]!
 
   it('fica de pé, senta e ajoelha no genuflexório', () => {

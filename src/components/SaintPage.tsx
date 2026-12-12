@@ -63,7 +63,7 @@ export function SaintPage({ saint }: { readonly saint: Saint }) {
       <Story saint={saint} />
       {saint.oracao && (
         <section className="saint-prayer-card">
-          <p className="card-section-label">Oração</p>
+          <p className="day-section-label">Oração</p>
           <p className="saint-prayer">{saint.oracao}</p>
         </section>
       )}

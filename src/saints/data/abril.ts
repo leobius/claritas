@@ -11,7 +11,7 @@ const SAO_VICENTE_FERRER: Saint = {
   historia: [
     'Vicente nasceu em Valência, em 23 de janeiro de 1350. Entrou na Ordem dos Pregadores aos dezessete anos, estudou filosofia e teologia e se tornou professor e pregador conhecido. Viveu num tempo de crise: desde 1378 a Igreja estava dividida entre papas rivais, em Roma e em Avignon, e os fiéis não sabiam a quem obedecer.',
     'Convencido, como muitos na península Ibérica, de que o papa legítimo era o de Avignon, Vicente foi confessor e conselheiro de Pedro de Luna, que tomou o nome de Bento XIII. Em 1398, gravemente doente em Avignon, teve uma visão de Cristo com São Domingos e São Francisco, que o curou e o enviou a pregar como os apóstolos.',
-    'De 1399 até a morte, vinte anos, caminhou pregando de cidade em cidade. Pregava ao ar livre, porque as igrejas não comportavam o povo; seguiam-no grupos de penitentes, padres para confessar e pessoas reconciliadas com os inimigos. Falava do juízo, da conversão e da misericórdia, e se apresentava com as palavras do Apocalipse: "Temei a Deus e dai-lhe glória, porque chegou a hora do seu juízo" (Ap 14,7).',
+    'De 1399 até a morte, vinte anos, caminhou pregando de cidade em cidade. Pregava ao ar livre, porque as Igrejas não comportavam o povo; seguiam-no grupos de penitentes, padres para confessar e pessoas reconciliadas com os inimigos. Falava do juízo, da conversão e da misericórdia, e se apresentava com as palavras do Apocalipse: "Temei a Deus e dai-lhe glória, porque chegou a hora do seu juízo" (Ap 14,7).',
     'Em 1412 participou do Compromisso de Caspe, que resolveu pacificamente a sucessão do reino de Aragão. Vendo que Bento XIII se recusava a renunciar para restabelecer a unidade, Vicente anunciou em 1416, em Perpignan, que os reinos espanhóis lhe retiravam a obediência, o que contribuiu decisivamente para o fim do Cisma no Concílio de Constança.',
     'Morreu em Vannes, na Bretanha, em 5 de abril de 1419, e está sepultado na catedral da cidade. Foi canonizado em 1455 pelo papa Calisto III, também valenciano.',
   ],
@@ -93,7 +93,7 @@ const SAO_EXPEDITO: Saint = {
   historia: [
     'A única informação antiga é uma linha no chamado Martirológio Jeronimiano, compilado no século V, que no dia 19 de abril lista um grupo de mártires de Melitene, na Armênia, hoje Malatya, na Turquia: Hermógenes, Caio, Expedito, Aristônico, Rufo e Gálata. Não há atas do martírio nem notícias da sua vida. Alguns estudiosos chegaram a sugerir que o nome Expedito pode ter surgido de um erro de copista.',
     'A história que se conta hoje é tardia. Segundo ela, Expedito seria um comandante romano da legião estacionada em Melitene que, ao decidir converter-se, ouviu o demônio, em forma de corvo, gritar "cras, cras", que em latim quer dizer "amanhã". Ele pisou no corvo e respondeu "hodie", "hoje", e se fez cristão imediatamente. Teria sido decapitado na perseguição de Diocleciano, por volta de 303. Essa narrativa não tem base em fontes antigas.',
-    'A devoção se espalhou a partir do século XVIII, primeiro na Sicília e na Alemanha, depois na França e na América Latina, provavelmente por causa do próprio nome, que lembra rapidez. No Brasil cresceu muito no fim do século XX, com novenas, santinhos e igrejas dedicadas a ele.',
+    'A devoção se espalhou a partir do século XVIII, primeiro na Sicília e na Alemanha, depois na França e na América Latina, provavelmente por causa do próprio nome, que lembra rapidez. No Brasil cresceu muito no fim do século XX, com novenas, santinhos e Igrejas dedicadas a ele.',
     'O sentido cristão da devoção está na lição do corvo: a conversão não pode ser adiada. "Hoje, se ouvirdes a sua voz, não endureçais os vossos corações" (Sl 95,7-8). Pedir a ajuda dos santos numa necessidade urgente é legítimo; o mais urgente, porém, é voltar-se para Deus hoje.',
   ],
   milagres: [
@@ -127,11 +127,11 @@ const SAO_JORGE: Saint = {
   resumo:
     'Soldado cristão martirizado em Lida, na Palestina, provavelmente no começo do século IV, venerado no Oriente e no Ocidente desde a Antiguidade. A famosa luta com o dragão é uma lenda medieval que representa a vitória da fé sobre o mal. É um dos santos mais populares do Brasil.',
   historia: [
-    'O culto de Jorge é muito antigo: no século V já havia uma igreja sobre o seu túmulo em Lida, a antiga Dióspolis, perto da atual Tel Aviv, e muitas outras no Oriente. Ele é provavelmente um soldado morto na perseguição de Diocleciano, por volta de 303.',
-    'Os detalhes da sua vida, porém, se perderam cedo. As Paixões que circulavam eram tão cheias de prodígios que um documento romano do fim do século V, o chamado Decreto Gelasiano, as pôs entre os escritos que não deviam ser lidos na igreja, dizendo que Jorge era um dos santos "cujos nomes são justamente venerados entre os homens, mas cujos atos só Deus conhece".',
+    'O culto de Jorge é muito antigo: no século V já havia uma Igreja sobre o seu túmulo em Lida, a antiga Dióspolis, perto da atual Tel Aviv, e muitas outras no Oriente. Ele é provavelmente um soldado morto na perseguição de Diocleciano, por volta de 303.',
+    'Os detalhes da sua vida, porém, se perderam cedo. As Paixões que circulavam eram tão cheias de prodígios que um documento romano do fim do século V, o chamado Decreto Gelasiano, as pôs entre os escritos que não deviam ser lidos na Igreja, dizendo que Jorge era um dos santos "cujos nomes são justamente venerados entre os homens, mas cujos atos só Deus conhece".',
     'A história do dragão aparece séculos depois e foi popularizada pela Legenda Áurea, no século XIII. Segundo ela, um dragão aterrorizava a cidade de Silene, na Líbia, e exigia vítimas humanas; quando a sorte caiu sobre a filha do rei, Jorge apareceu a cavalo, feriu o dragão com a lança em nome de Cristo, e o povo da cidade se converteu e foi batizado. Os cruzados levaram a devoção para a Europa, e Jorge se tornou padroeiro da Inglaterra, de Portugal e de muitos exércitos.',
     'Na reforma do calendário de 1969, a sua memória deixou de ser obrigatória no calendário universal por falta de dados históricos seguros, mas nunca deixou de ser celebrada. Na edição de 2002 do Missal Romano, voltou como memória facultativa em toda a Igreja.',
-    'No Brasil, a devoção chegou com os portugueses e é fortíssima, sobretudo no Rio de Janeiro, onde o dia 23 de abril é feriado estadual e a igreja de São Jorge, no centro, recebe multidões desde a madrugada.',
+    'No Brasil, a devoção chegou com os portugueses e é fortíssima, sobretudo no Rio de Janeiro, onde o dia 23 de abril é feriado estadual e a Igreja de São Jorge, no centro, recebe multidões desde a madrugada.',
   ],
   milagres: [
     {
@@ -248,17 +248,17 @@ const SANTA_CATARINA_DE_SENA: Saint = {
   resumo:
     'Leiga dominicana de Sena, no século XIV, sem estudos formais, que aconselhou papas, pacificou cidades e convenceu Gregório XI a deixar Avignon e voltar a Roma. Ditou o Diálogo e centenas de cartas. Morreu em Roma aos 33 anos e é Doutora da Igreja e padroeira da Itália e da Europa.',
   historia: [
-    'Catarina nasceu em Sena, na Toscana, em 25 de março de 1347, uma das últimas dos mais de vinte filhos de Jacopo Benincasa, tintureiro, e Lapa. Segundo o seu confessor e biógrafo, o beato Raimundo de Cápua, aos seis anos teve uma visão de Cristo sobre a igreja de São Domingos e, aos sete, prometeu a Deus a virgindade. Resistiu à família, que queria casá-la, cortando o cabelo.',
+    'Catarina nasceu em Sena, na Toscana, em 25 de março de 1347, uma das últimas dos mais de vinte filhos de Jacopo Benincasa, tintureiro, e Lapa. Segundo o seu confessor e biógrafo, o beato Raimundo de Cápua, aos seis anos teve uma visão de Cristo sobre a Igreja de São Domingos e, aos sete, prometeu a Deus a virgindade. Resistiu à família, que queria casá-la, cortando o cabelo.',
     'Por volta de 1364 entrou para as Mantellate, leigas ligadas à Ordem Dominicana que viviam em casa. Passou três anos em silêncio e oração num pequeno quarto da casa dos pais. Por volta de 1367 recebeu o que chamou de desposório místico com Cristo, e a partir daí saiu para servir: cuidava de doentes, leprosos e pobres, e em 1374, durante a peste, de muitos moribundos.',
     'Em torno dela se formou uma "família" de discípulos, padres e leigos. Ditava cartas, pois aprendeu a escrever muito tarde, a papas, reis, cardeais, mercenários e gente simples. Em 1375, em Pisa, recebeu os estigmas, que, a pedido dela, ficaram invisíveis até a morte. Em 1376 foi a Avignon e insistiu com o papa Gregório XI para que voltasse a Roma, sede de Pedro; ele voltou em janeiro de 1377.',
-    'Entre 1377 e 1378 ditou o Diálogo da Divina Providência. Quando começou o Grande Cisma, em 1378, o papa Urbano VI a chamou a Roma, onde gastou as últimas forças rezando e escrevendo pela unidade da Igreja. Morreu em Roma em 29 de abril de 1380, aos 33 anos. O corpo está na igreja de Santa Maria sopra Minerva, em Roma, e a cabeça, na basílica de São Domingos, em Sena.',
+    'Entre 1377 e 1378 ditou o Diálogo da Divina Providência. Quando começou o Grande Cisma, em 1378, o papa Urbano VI a chamou a Roma, onde gastou as últimas forças rezando e escrevendo pela unidade da Igreja. Morreu em Roma em 29 de abril de 1380, aos 33 anos. O corpo está na Igreja de Santa Maria sopra Minerva, em Roma, e a cabeça, na basílica de São Domingos, em Sena.',
     'Foi canonizada pelo papa Pio II, também de Sena, em 1461. Pio XII a declarou padroeira da Itália, com São Francisco, em 1939; São Paulo VI a proclamou Doutora da Igreja em 4 de outubro de 1970, junto com Santa Teresa de Ávila, as primeiras mulheres com esse título; e São João Paulo II, copadroeira da Europa em 1999.',
   ],
   milagres: [
     {
       titulo: 'Os estigmas invisíveis',
       texto:
-        'Raimundo de Cápua, testemunha da cena, conta que em 1º de abril de 1375, rezando diante de um crucifixo numa igreja de Pisa, Catarina recebeu as chagas de Cristo, mas pediu que não ficassem visíveis. Disse sentir as dores até o fim da vida.',
+        'Raimundo de Cápua, testemunha da cena, conta que em 1º de abril de 1375, rezando diante de um crucifixo numa Igreja de Pisa, Catarina recebeu as chagas de Cristo, mas pediu que não ficassem visíveis. Disse sentir as dores até o fim da vida.',
     },
     {
       titulo: 'A troca de corações',

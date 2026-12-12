@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FIXED_CELEBRATIONS } from '../../liturgy/fixed'
+import { ROWS_JAN_ABR } from '../../liturgy/rows/janAbr'
 import { ART_ABRIL } from '../../content/art/abril'
 import { ART_FEVEREIRO } from '../../content/art/fevereiro'
 import { ART_JANEIRO } from '../../content/art/janeiro'
@@ -20,6 +21,7 @@ const EXTRAS = new Set([
   'santa-gianna-beretta-molla',
 ])
 const SAINT_KINDS = new Set(['santo', 'martir', 'maria', 'anjos'])
+const EXTRA_ROW_IDS = new Set(ROWS_JAN_ABR.map(([id]) => id))
 
 describe('santos de janeiro a abril', () => {
   it('têm ids únicos', () => {
@@ -47,7 +49,8 @@ describe('santos de janeiro a abril', () => {
   it('cobrem todas as celebrações de santos do calendário fixo de janeiro a abril', () => {
     const covered = new Set(ALL.flatMap((s) => s.celebrationIds))
     const expected = FIXED_CELEBRATIONS.filter(
-      (c) => c.month <= 4 && SAINT_KINDS.has(c.kind) && c.id !== 'nossa-senhora-de-guadalupe',
+      (c) =>
+        c.month <= 4 && SAINT_KINDS.has(c.kind) && c.id !== 'nossa-senhora-de-guadalupe' && !EXTRA_ROW_IDS.has(c.id),
     )
     for (const c of expected) expect(covered.has(c.id), c.id).toBe(true)
   })

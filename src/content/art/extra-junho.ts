@@ -1,0 +1,88 @@
+import type { ArtImage } from '../images'
+
+const COMMONS = 'https://commons.wikimedia.org/wiki/File:'
+const DOMINIO_PUBLICO = 'Domínio público'
+
+export const ART_EXTRA_JUNHO: Readonly<Record<string, ArtImage>> = {
+  'sao-justino': {
+    arquivo: '/imagens/sao-justino.jpg',
+    titulo: 'São Justino, o Filósofo',
+    autor: 'Teófanes, o Cretense',
+    data: '1545–1546',
+    fonte: `${COMMONS}Saint_Justin_Martyr_by_Theophanes_the_Cretan.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 15%',
+  },
+  'sao-norberto': {
+    arquivo: '/imagens/sao-norberto.jpg',
+    titulo: 'São Norberto com a custódia',
+    autor: 'Jan de Hoey',
+    data: 'início do século XVII',
+    fonte: `${COMMONS}Jan_de_Hoey,_Norbert_von_Xanten,_Stiftsmuseum_Xanten,_Objekt_X11-9491.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '55% 25%',
+  },
+  'santo-efrem': {
+    arquivo: '/imagens/santo-efrem.jpg',
+    titulo: 'A morte de Santo Efrém',
+    autor: 'Emanuele Zanfurnari',
+    data: 'século XVII',
+    fonte: `${COMMONS}Death_of_Ephrem_the_Syrian,_by_Emanuele_Zanfurnari,_17th_century,_inv._40022_-_Pinacoteca_Vaticana_-_Vatican_Museums_-_DSC01240.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '45% 80%',
+  },
+  'sao-barnabe': {
+    arquivo: '/imagens/sao-barnabe.jpg',
+    titulo: 'São Paulo e São Barnabé em Listra',
+    autor: 'Bartholomeus Breenbergh',
+    data: '1637',
+    fonte: `${COMMONS}Breenbergh,_Bartholomeus,_Saints_Paul_and_Barnabas_at_Lystra_(Sacrifice_at_Lystra),_1637.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '20% 55%',
+  },
+  'sao-romualdo': {
+    arquivo: '/imagens/sao-romualdo.jpg',
+    titulo: 'São Romualdo',
+    autor: 'Guiduccio Palmerucci',
+    data: 'c. 1320–1330',
+    fonte: `${COMMONS}Saint_Romuald_MET_DT8824.jpg`,
+    licenca: 'CC0 (Metropolitan Museum of Art)',
+    posicao: '45% 25%',
+  },
+  'sao-paulino-de-nola': {
+    arquivo: '/imagens/sao-paulino-de-nola.jpg',
+    titulo: 'Estátua de São Paulino em Nola',
+    autor: 'Fotografia de autor anônimo',
+    data: '2011',
+    fonte: `${COMMONS}StatuadiSanPaolinodaNola.JPG`,
+    licenca: 'CC0',
+    posicao: '50% 25%',
+  },
+  'sao-cirilo-de-alexandria': {
+    arquivo: '/imagens/sao-cirilo-de-alexandria.jpg',
+    titulo: 'São Cirilo de Alexandria',
+    autor: 'Afresco bizantino, Monte Athos',
+    data: '1545',
+    fonte: `${COMMONS}Fresco_Icon_of_Saint_Kyrillos_of_Alexandria_3.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 20%',
+  },
+  'nossa-senhora-do-perpetuo-socorro': {
+    arquivo: '/imagens/nossa-senhora-do-perpetuo-socorro.jpg',
+    titulo: 'Ícone original de Nossa Senhora do Perpétuo Socorro (Igreja de Santo Afonso, Roma)',
+    autor: 'Pintor cretense não identificado',
+    data: 'antes de 1499',
+    fonte: `${COMMONS}Original_icon_of_Our_Lady_of_Perpertual_Help_(Succour)_in_Sant'Alfonso_di_Liguori_(Rome).jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 20%',
+  },
+  'protomartires-de-roma': {
+    arquivo: '/imagens/protomartires-de-roma.jpg',
+    titulo: 'As tochas de Nero',
+    autor: 'Henryk Siemiradzki',
+    data: '1882',
+    fonte: `${COMMONS}Henryk_Siemiradzki_Nero's_torches_1882.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '85% 40%',
+  },
+}

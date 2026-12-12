@@ -119,4 +119,32 @@ export const MARIANAS: readonly Prayer[] = [
     ],
     fonte: 'Oração do século XV, atribuída por tradição a São Bernardo de Claraval e difundida pelo padre Claude Bernard (1588-1641). Texto de uso comum no Brasil; latim tradicional.',
   },
+  {
+    id: 'tota-pulchra',
+    titulo: 'Tota pulchra es (antífonas da Imaculada)',
+    categoria: 'marianas',
+    resumo: 'As antífonas que a Igreja canta nas Vésperas da Imaculada Conceição, começando por "sois toda formosa, ó Maria".',
+    quando: 'No dia 8 de dezembro e na sua novena; nos sábados e nas festas de Nossa Senhora; sempre que se quiser louvar a pureza de Maria.',
+    porque: 'Estas cinco antífonas acompanham os salmos das Vésperas da festa da Imaculada Conceição no Breviário Romano. São quase todas tiradas das Escrituras: o Cântico dos Cânticos (Ct 4,7; 1,3) e os louvores a Judite (Jt 13,23 e 15,10, na Vulgata). A primeira diz em uma frase o que a Igreja crê sobre a Conceição de Maria: nela não há a mancha do pecado original.',
+    comoRezar: [
+      'Diante de uma imagem de Nossa Senhora, se possível.',
+      'Reze as antífonas devagar, uma a uma, como pequenos louvores.',
+      'Pode-se intercalar uma Ave-Maria depois de cada antífona.',
+    ],
+    texto: [
+      'Sois toda formosa, ó Maria, e a mancha original não está em vós.',
+      'A vossa veste é branca como a neve, e o vosso rosto, como o sol.',
+      'Vós sois a glória de Jerusalém, vós a alegria de Israel, vós a honra do nosso povo.',
+      'Bendita sois vós, ó Virgem Maria, pelo Senhor Deus altíssimo, mais que todas as mulheres da terra.',
+      'Atraí-nos, ó Virgem imaculada: correremos atrás de vós, ao perfume dos vossos unguentos.',
+    ],
+    latim: [
+      'Tota pulchra es, Maria, et macula originalis non est in te.',
+      'Vestimentum tuum candidum quasi nix, et facies tua sicut sol.',
+      'Tu gloria Ierusalem, tu laetitia Israel, tu honorificentia populi nostri.',
+      'Benedicta es tu, Virgo Maria, a Domino Deo excelso, prae omnibus mulieribus super terram.',
+      'Trahe nos, Virgo immaculata: post te curremus in odorem unguentorum tuorum.',
+    ],
+    fonte: 'Antífonas das Vésperas da Imaculada Conceição, Breviário Romano (latim tradicional), conferidas em Dom Prosper Guéranger, The Liturgical Year: Advent, trad. Laurence Shepherd, 2.ª ed., Dublin, James Duffy, 1870, p. 406-412 (https://archive.org/details/V01TheLiturgicalYear). A tradução portuguesa é literal, feita para este app, e não é texto litúrgico oficial.',
+  },
 ]

@@ -28,8 +28,8 @@ function Masthead({ date, season }: { readonly date: Date; readonly season: stri
         <button type="button" className="icon-button" aria-label="Salvos" onClick={() => open({ kind: 'salvos' })}>
           <Icon name="salvos" />
         </button>
-        <button type="button" className="icon-button" aria-label="Personalizar" onClick={() => open({ kind: 'personalizar' })}>
-          <Icon name="ajustes" />
+        <button type="button" className="icon-button" aria-label="Ajustes" onClick={() => open({ kind: 'ajustes' })}>
+          <Icon name="engrenagem" />
         </button>
       </div>
     </header>
@@ -57,7 +57,7 @@ export function HomeScreen() {
           <WidgetSlot key={id} id={id} day={day} />
         ))}
       </section>
-      <button type="button" className="button secondary wide-center" onClick={() => open({ kind: 'personalizar' })}>
+      <button type="button" className="button secondary wide-center" onClick={() => open({ kind: 'ajustes' })}>
         <Icon name="ajustes" />
         Escolher o que aparece aqui
       </button>

@@ -3,6 +3,7 @@ import { browserStore, isRecord, readJson, writeJson, type KeyValueStore } from 
 export type WidgetId =
   | 'dia-liturgico'
   | 'devocao'
+  | 'rezar-hoje'
   | 'reflexao'
   | 'novenas'
   | 'oracao-do-dia'
@@ -12,6 +13,7 @@ export type WidgetId =
 export const WIDGET_IDS: readonly WidgetId[] = [
   'dia-liturgico',
   'devocao',
+  'rezar-hoje',
   'reflexao',
   'novenas',
   'oracao-do-dia',

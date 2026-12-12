@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
+import { APP_INVITE } from './appLinks'
 import { renderCardImage, type CardImageInput } from './cardImage'
 import { shareText } from './wrap'
 
@@ -46,7 +47,9 @@ function isAbort(error: unknown): boolean {
 
 export async function shareDayCard(input: CardImageInput): Promise<ShareResult> {
   const { card } = input
-  const text = shareText(`${input.dateLabel} · ${card.titulo}`, [card.texto, `Tradição do dia: ${card.tradicao}`, card.oracao ?? ''])
+  const costumes = card.costumes.map((c) => `${c.lenda ? 'Lenda piedosa' : 'Costume tradicional'}: ${c.texto} (Fonte: ${c.fonte})`)
+  const live = card.paraViverHoje ?? card.pratica
+  const text = shareText(`${input.dateLabel} · ${card.titulo}`, [card.texto, ...costumes, live ? `Para viver hoje: ${live}` : '', card.oracao ?? '', APP_INVITE])
   try {
     const blob = await renderCardImage(input)
     return Capacitor.isNativePlatform() ? await shareNative(blob, card.titulo, text) : await shareWeb(blob, card.titulo, text)

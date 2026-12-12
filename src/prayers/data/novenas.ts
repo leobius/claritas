@@ -1,4 +1,5 @@
 import type { Prayer } from '../types'
+import { VENI_CREATOR_LATIM, VENI_CREATOR_TEXTO } from './veniCreator'
 
 export const NOVENAS: readonly Prayer[] = [
   {
@@ -50,24 +51,8 @@ export const NOVENAS: readonly Prayer[] = [
       'Reze um Pai-Nosso, uma Ave-Maria e um Glória ao Pai.',
       'Termine com o Vinde, Espírito Santo e o sinal da cruz.',
     ],
-    texto: [
-      'Vinde, Espírito Criador, visitai as almas dos vossos fiéis; enchei de graça celeste os corações que vós criastes.',
-      'Vós sois chamado Paráclito, dom do Deus altíssimo, fonte viva, fogo, caridade e unção espiritual.',
-      'Vós sois o dos sete dons, o dedo da mão direita do Pai, o prometido do Pai, que enriqueceis de palavras os lábios.',
-      'Acendei a luz nos sentidos, infundi o amor nos corações, e o que há de fraco em nosso corpo firmai com vossa força constante.',
-      'Afastai para longe o inimigo e dai-nos logo a paz; assim, guiados por vós, evitaremos todo mal.',
-      'Por vós conheçamos o Pai e conheçamos também o Filho; e em vós, Espírito de ambos, creiamos em todo tempo.',
-      'Glória a Deus Pai, e ao Filho, que ressuscitou dos mortos, e ao Paráclito, pelos séculos dos séculos. Amém.',
-    ],
-    latim: [
-      'Veni, Creator Spiritus, mentes tuorum visita, imple superna gratia, quae tu creasti pectora.',
-      'Qui diceris Paraclitus, altissimi donum Dei, fons vivus, ignis, caritas, et spiritalis unctio.',
-      'Tu septiformis munere, digitus paternae dexterae, tu rite promissum Patris, sermone ditans guttura.',
-      'Accende lumen sensibus, infunde amorem cordibus, infirma nostri corporis virtute firmans perpeti.',
-      'Hostem repellas longius, pacemque dones protinus; ductore sic te praevio vitemus omne noxium.',
-      'Per te sciamus da Patrem, noscamus atque Filium; teque utriusque Spiritum credamus omni tempore.',
-      'Deo Patri sit gloria, et Filio, qui a mortuis surrexit, ac Paraclito, in saeculorum saecula. Amen.',
-    ],
+    texto: VENI_CREATOR_TEXTO,
+    latim: VENI_CREATOR_LATIM,
     fonte: 'At 1,12-14; Is 11,2-3; Gl 5,22-23. Leão XIII, encíclica Divinum illud munus (1897). Hino Veni Creator Spiritus, do século IX, atribuído a Rábano Mauro (latim tradicional). A tradução portuguesa é literal, feita para este app, e não é texto litúrgico oficial.',
   },
 ]

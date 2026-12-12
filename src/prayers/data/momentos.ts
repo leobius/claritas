@@ -1,4 +1,5 @@
 import type { Prayer } from '../types'
+import { VENI_CREATOR_LATIM, VENI_CREATOR_TEXTO } from './veniCreator'
 
 export const MOMENTOS: readonly Prayer[] = [
   {
@@ -230,5 +231,20 @@ export const MOMENTOS: readonly Prayer[] = [
       'tuque, Princeps militiae caelestis, Satanam aliosque spiritus malignos, qui ad perditionem animarum pervagantur in mundo, divina virtute in infernum detrude. Amen.',
     ],
     fonte: 'Leão XIII, orações depois da Missa rezada (1884; a oração a São Miguel foi acrescentada em 1886). Ap 12,7-9; Dn 12,1. São João Paulo II, Regina Caeli de 24 de abril de 1994. Texto de uso comum no Brasil; latim tradicional.',
+  },
+  {
+    id: 'veni-creator',
+    titulo: 'Veni Creator Spiritus',
+    categoria: 'momentos',
+    resumo: 'O antigo hino ao Espírito Criador, que a Igreja canta quando pede a vinda do Espírito Santo.',
+    quando: 'No primeiro dia do ano, pedindo que o Espírito Santo guie o ano que começa; na novena de Pentecostes; antes de uma decisão importante.',
+    porque: 'É um hino do século IX, atribuído a Rábano Mauro, que a Igreja canta sempre que pede a vinda do Espírito Santo sobre um começo. A piedade popular o canta no 1.º de janeiro, para pôr o ano novo sob a direção do Espírito, e a Igreja concede indulgência plenária a quem o reza publicamente nesse dia.',
+    comoRezar: [
+      'Reze ou cante de pé, de preferência em latim, com a tradução ao lado para entender.',
+      'No primeiro dia do ano, reze-o em família, entregando a Deus os meses que vêm.',
+    ],
+    texto: VENI_CREATOR_TEXTO,
+    latim: VENI_CREATOR_LATIM,
+    fonte: 'Hino Veni Creator Spiritus, do século IX, atribuído a Rábano Mauro (latim tradicional). A tradução portuguesa é literal, feita para este app, e não é texto litúrgico oficial. Costume do 1.º de janeiro e indulgência: Diretório sobre a piedade popular e a liturgia (2001), n. 116, que remete ao Enchiridion Indulgentiarum, Aliae concessiones, 26.',
   },
 ]

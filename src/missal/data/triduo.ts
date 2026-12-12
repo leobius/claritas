@@ -5,8 +5,8 @@ const HOLY_THURSDAY: Entry = {
   titulo: 'Quinta-feira Santa: a Ceia do Senhor',
   texto: [
     'A manhã de hoje ainda pertence à Quaresma; o Tríduo Pascal começa à tarde, com a Missa da Ceia do Senhor. Ela celebra três dons nascidos na mesma noite: a Eucaristia, o sacerdócio e o mandamento novo do amor. No Glória os sinos tocam pela última vez e depois se calam até a Vigília; em seu lugar, usa-se a matraca de madeira.',
-    'Depois da homilia, o sacerdote pode lavar os pés de alguns fiéis, o rito do Mandatum (Jo 13,1-15). No fim, o Santíssimo é levado em procissão ao altar da reposição, ao canto do Pange lingua de Santo Tomás de Aquino, e o altar-mor é despido. A igreja fica vazia, como o Cenáculo depois que Jesus saiu para o Getsêmani.',
-    'É tradição velar diante do Santíssimo até tarde da noite, respondendo ao pedido do Senhor: "Ficai aqui e vigiai comigo" (Mt 26,38). Em Roma, São Filipe Néri difundiu o costume de visitar sete igrejas nesta noite.',
+    'Depois da homilia, o sacerdote pode lavar os pés de alguns fiéis, o rito do Mandatum (Jo 13,1-15). No fim, o Santíssimo é levado em procissão ao altar da reposição, ao canto do Pange lingua de Santo Tomás de Aquino, e o altar-mor é despido. A Igreja fica vazia, como o Cenáculo depois que Jesus saiu para o Getsêmani.',
+    'É tradição velar diante do Santíssimo até tarde da noite, respondendo ao pedido do Senhor: "Ficai aqui e vigiai comigo" (Mt 26,38). Em Roma, São Filipe Néri difundiu o costume de visitar sete Igrejas nesta noite.',
   ],
   comoViver: 'Vá à Missa da Ceia do Senhor e fique ao menos uma hora em adoração no altar da reposição, lendo devagar os capítulos 14 a 17 de São João.',
 }

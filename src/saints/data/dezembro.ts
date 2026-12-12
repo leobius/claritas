@@ -55,7 +55,7 @@ const SAO_NICOLAU: Saint = {
   resumo:
     'Bispo de Mira, na Lícia, atual Turquia, no século IV, é um dos santos mais amados do Oriente e do Ocidente. A sua fama de generosidade com os pobres e com as crianças deu origem, séculos depois, à figura do Papai Noel.',
   historia: [
-    'Sabemos pouco de Nicolau com segurança. Foi bispo de Mira, cidade da Lícia, na costa sul da atual Turquia, e morreu num 6 de dezembro, por volta de meados do século IV. O seu culto já era grande em Constantinopla no século VI, quando o imperador Justiniano lhe dedicou uma igreja.',
+    'Sabemos pouco de Nicolau com segurança. Foi bispo de Mira, cidade da Lícia, na costa sul da atual Turquia, e morreu num 6 de dezembro, por volta de meados do século IV. O seu culto já era grande em Constantinopla no século VI, quando o imperador Justiniano lhe dedicou uma Igreja.',
     'As primeiras biografias foram escritas séculos depois da sua morte, sobretudo a de Miguel, o Arquimandrita, no século IX. Elas contam que nasceu em Pátara, também na Lícia, filho de pais cristãos e ricos, e que, herdeiro de uma fortuna, a usou em segredo em favor dos necessitados. Contam também que foi preso na perseguição de Diocleciano e que esteve no Concílio de Niceia, em 325, embora o seu nome não apareça nas listas mais antigas dos bispos presentes.',
     'Em 1087, quando Mira estava sob domínio turco, marinheiros da cidade de Bari, no sul da Itália, levaram as relíquias do santo para lá. Desde então, Bari guarda o seu túmulo, na basílica construída para recebê-lo, que é visitada por católicos e por ortodoxos. Algumas relíquias foram levadas para Veneza, que também as venera.',
     'A devoção a Nicolau se espalhou por toda a Europa na Idade Média. Nos Países Baixos, ele virou Sinterklaas, que traz presentes às crianças na noite de 5 para 6 de dezembro. Levado pelos holandeses para a América do Norte, esse costume deu origem ao Santa Claus e, no Brasil, ao Papai Noel. Por trás do velhinho de roupa vermelha está um bispo cristão conhecido por dar em segredo.',
@@ -103,8 +103,8 @@ const SANTO_AMBROSIO: Saint = {
     'Governador romano que virou bispo de Milão por aclamação do povo, antes mesmo de ser batizado. Pregador, autor de hinos e defensor da fé contra os arianos, foi ele quem batizou Santo Agostinho.',
   historia: [
     'Ambrósio nasceu por volta de 339, em Tréveros, na Gália, onde o pai era prefeito do pretório, um dos cargos mais altos do império. Educado em Roma, tornou-se advogado e, por volta de 370, governador da província da Emília e Ligúria, com sede em Milão. Era catecúmeno, isto é, ainda se preparava para o batismo, como era comum então.',
-    'Em 374 morreu o bispo de Milão, Auxêncio, que era ariano. Católicos e arianos disputavam o sucessor, e Ambrósio foi à igreja como governador para manter a ordem. Segundo o seu biógrafo Paulino, uma criança gritou "Ambrósio bispo!", e todo o povo repetiu. Ele resistiu e chegou a fugir, mas acabou aceitando. Foi batizado e, uma semana depois, ordenado bispo, em 7 de dezembro de 374. A festa celebra esse dia.',
-    'Deu os seus bens aos pobres, estudou as Escrituras e os Padres gregos e pregou todos os domingos. Defendeu a fé de Niceia diante da imperatriz Justina, que queria uma basílica para os arianos: em 386, ocupou a igreja com o povo durante dias, e para animar os fiéis os fez cantar hinos e salmos em dois coros. Hinos seus, como Aeterne rerum Conditor e Deus Creator omnium, são cantados até hoje na Liturgia das Horas.',
+    'Em 374 morreu o bispo de Milão, Auxêncio, que era ariano. Católicos e arianos disputavam o sucessor, e Ambrósio foi à Igreja como governador para manter a ordem. Segundo o seu biógrafo Paulino, uma criança gritou "Ambrósio bispo!", e todo o povo repetiu. Ele resistiu e chegou a fugir, mas acabou aceitando. Foi batizado e, uma semana depois, ordenado bispo, em 7 de dezembro de 374. A festa celebra esse dia.',
+    'Deu os seus bens aos pobres, estudou as Escrituras e os Padres gregos e pregou todos os domingos. Defendeu a fé de Niceia diante da imperatriz Justina, que queria uma basílica para os arianos: em 386, ocupou a Igreja com o povo durante dias, e para animar os fiéis os fez cantar hinos e salmos em dois coros. Hinos seus, como Aeterne rerum Conditor e Deus Creator omnium, são cantados até hoje na Liturgia das Horas.',
     'Em 390, depois que o imperador Teodósio mandou massacrar milhares de pessoas em Tessalônica, Ambrósio lhe escreveu que não celebraria a Missa na presença dele enquanto não fizesse penitência. O imperador se submeteu à penitência pública. Na vigília da Páscoa de 387, Ambrósio batizou Agostinho, que nas Confissões conta como foi tocado pela sua pregação.',
     'Morreu na madrugada do Sábado Santo, 4 de abril de 397. Está sepultado em Milão, na basílica que leva o seu nome, junto aos mártires Gervásio e Protásio. É um dos quatro grandes doutores da Igreja latina.',
   ],
@@ -194,7 +194,7 @@ const SANTA_LUZIA: Saint = {
     'Que Luzia existiu e foi venerada muito cedo é certo: em Siracusa, nas catacumbas de São João, foi encontrada uma inscrição do fim do século IV ou começo do V em que uma mulher chamada Euskia é lembrada como tendo morrido na festa da "minha senhora Luzia". Pouco depois, o seu nome entrou na lista de santas do Cânon Romano, rezada até hoje na Missa.',
     'A sua história foi contada pelas Atas do seu martírio, escritas talvez no século V, e mais tarde recolhida pela Legenda Áurea. Segundo esse relato, Luzia era de família rica de Siracusa e tinha se consagrado a Cristo. A mãe, Eutíquia, sofria de uma hemorragia, e as duas foram rezar no túmulo de Santa Águeda, em Catânia. A mãe ficou curada, e Luzia obteve dela licença para dar aos pobres o dinheiro do seu dote.',
     'O jovem a quem estava prometida, ao ver os bens distribuídos, a denunciou como cristã ao governador Pascásio. Segundo as Atas, Luzia respondeu ao juiz com firmeza e disse que os que vivem com pureza são templo do Espírito Santo. Foi condenada a ser levada a uma casa de prostituição, mas nem muitos homens nem juntas de bois conseguiram movê-la do lugar. Tentaram queimá-la, e o fogo não a feriu. Por fim, foi morta com um golpe de espada na garganta.',
-    'Em 1039 o corpo foi levado de Siracusa para Constantinopla e, depois de 1204, para Veneza, onde está hoje, na igreja de São Jeremias. A sua festa, perto do dia mais curto do ano no hemisfério norte, ficou ligada à luz e é celebrada com procissões e velas na Itália e na Escandinávia.',
+    'Em 1039 o corpo foi levado de Siracusa para Constantinopla e, depois de 1204, para Veneza, onde está hoje, na Igreja de São Jeremias. A sua festa, perto do dia mais curto do ano no hemisfério norte, ficou ligada à luz e é celebrada com procissões e velas na Itália e na Escandinávia.',
   ],
   milagres: [
     {
@@ -293,12 +293,12 @@ const SANTO_ESTEVAO: Saint = {
     {
       titulo: 'A descoberta das relíquias',
       texto:
-        'Em 415, um sacerdote chamado Luciano, de Cafargamala, perto de Jerusalém, contou ter sido guiado em sonho até o túmulo de Estêvão. O corpo foi encontrado e levado para Jerusalém, e o próprio Luciano deixou uma carta com o relato. Partes das relíquias foram levadas para muitas igrejas do Mediterrâneo.',
+        'Em 415, um sacerdote chamado Luciano, de Cafargamala, perto de Jerusalém, contou ter sido guiado em sonho até o túmulo de Estêvão. O corpo foi encontrado e levado para Jerusalém, e o próprio Luciano deixou uma carta com o relato. Partes das relíquias foram levadas para muitas Igrejas do Mediterrâneo.',
     },
     {
       titulo: 'Os milagres que Santo Agostinho registrou',
       texto:
-        'Quando as relíquias chegaram ao norte da África, Santo Agostinho mandou registrar por escrito as curas ocorridas junto a elas. No livro XXII da Cidade de Deus, conta várias delas, como a de dois irmãos, Paulo e Paládia, que tremiam sem parar e foram curados em Hipona, diante de toda a igreja, nos dias da Páscoa.',
+        'Quando as relíquias chegaram ao norte da África, Santo Agostinho mandou registrar por escrito as curas ocorridas junto a elas. No livro XXII da Cidade de Deus, conta várias delas, como a de dois irmãos, Paulo e Paládia, que tremiam sem parar e foram curados em Hipona, diante de toda a Igreja, nos dias da Páscoa.',
     },
   ],
   comoReconhecer:

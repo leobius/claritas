@@ -4,7 +4,7 @@ export type Page =
   | { readonly kind: 'santo'; readonly id: string }
   | { readonly kind: 'santos' }
   | { readonly kind: 'salvos' }
-  | { readonly kind: 'personalizar' }
+  | { readonly kind: 'ajustes' }
   | { readonly kind: 'oracao'; readonly id: string }
   | { readonly kind: 'terco' }
 

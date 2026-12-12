@@ -159,7 +159,7 @@ function christmasEve(ctx: DayContext): Entry {
     titulo: 'Véspera de Natal: hoje sabereis que o Senhor vem',
     texto: [
       `A manhã de 24 de dezembro ainda é Advento; o Natal começa com as Vésperas e com a Missa da vigília, ao entardecer. A antiga antífona de entrada da vigília diz: Hodie scietis, quia veniet Dominus, et salvabit nos: et mane videbitis gloriam eius, "Hoje sabereis que o Senhor vem para nos salvar, e amanhã vereis a sua glória" (cf. Ex 16,6-7).${domingo}`,
-      'No Brasil, a Missa da noite é a Missa do Galo. Antes dela, em muitas igrejas se canta a Kalenda, o anúncio solene do Martirológio Romano, que situa o nascimento de Cristo na história do mundo, desde a criação, passando por Abraão, Moisés e Davi, até o recenseamento de César Augusto. Antigamente a vigília de Natal era também dia de jejum e abstinência, para que a festa encontrasse a casa preparada.',
+      'No Brasil, a Missa da noite é a Missa do Galo. Antes dela, em muitas Igrejas se canta a Kalenda, o anúncio solene do Martirológio Romano, que situa o nascimento de Cristo na história do mundo, desde a criação, passando por Abraão, Moisés e Davi, até o recenseamento de César Augusto. Antigamente a vigília de Natal era também dia de jejum e abstinência, para que a festa encontrasse a casa preparada.',
     ],
     comoViver:
       'Antes da ceia, reúna a casa diante do presépio, leia Lc 2,1-14 e coloque o Menino Jesus na manjedoura; depois, se puder, vá à Missa do Galo.',

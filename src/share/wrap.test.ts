@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { APP_INVITE, PLAY_STORE_URL } from './appLinks'
 import { shareText, wrapText } from './wrap'
 
 const byChars = (line: string) => line.length
@@ -19,7 +20,12 @@ describe('quebra de linhas', () => {
 })
 
 describe('texto para compartilhar', () => {
-  it('junta título, partes não vazias e a assinatura', () => {
-    expect(shareText('Título', ['a', '', 'b'])).toBe('Título\n\na\n\nb\n\nMissário')
+  it('junta título e partes não vazias', () => {
+    expect(shareText('Título', ['a', '', 'b'])).toBe('Título\n\na\n\nb')
+  })
+
+  it('o convite termina com o link da Google Play', () => {
+    expect(APP_INVITE).toContain(PLAY_STORE_URL)
+    expect(APP_INVITE).toContain('App Store em breve')
   })
 })

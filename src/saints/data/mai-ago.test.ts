@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FIXED_CELEBRATIONS } from '../../liturgy/fixed'
+import { SAINTS } from '..'
 import type { Saint } from '../types'
 import { SAINTS_MAIO } from './maio'
 import { SAINTS_JUNHO } from './junho'
@@ -14,7 +15,7 @@ const MESES: ReadonlyArray<readonly [string, readonly Saint[]]> = [
 ]
 
 const TODOS = MESES.flatMap(([, santos]) => santos)
-const CELEBRACOES = new Set(TODOS.flatMap((s) => s.celebrationIds))
+const CELEBRACOES = new Set(SAINTS.flatMap((s) => s.celebrationIds))
 const TIPOS_COM_PAGINA = new Set(['santo', 'martir', 'maria', 'anjos'])
 const MOVEIS = ['maria-mae-da-igreja', 'imaculado-coracao', 'pedro-e-paulo', 'assuncao']
 

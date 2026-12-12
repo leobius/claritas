@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { AppContext, type AppApi } from './app/context'
 import { Calendar } from './components/Calendar'
-import { CustomizeScreen } from './components/customize/CustomizeScreen'
+import { SettingsScreen } from './components/customize/SettingsScreen'
 import { DayCardDialog } from './components/DayCardDialog'
 import { HomeScreen } from './components/home/HomeScreen'
 import { LearnScreen } from './components/LearnScreen'
@@ -33,7 +33,7 @@ function monthOf(key: string): MonthRef {
 function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'santos') return <SaintsList />
   if (page.kind === 'salvos') return <SavedScreen />
-  if (page.kind === 'personalizar') return <CustomizeScreen />
+  if (page.kind === 'ajustes') return <SettingsScreen />
   if (page.kind === 'terco') return <RosaryScreen />
   if (page.kind === 'oracao') return <PrayerDetail key={page.id} id={page.id} />
   const saint = saintById(page.id)

@@ -113,7 +113,7 @@ export const SAINTS_JULHO: readonly Saint[] = [
     comoReconhecer:
       'Maria veste o hábito marrom e o manto branco dos carmelitas, com o Menino Jesus ao colo, e ambos estendem escapulários. Muitas vezes há almas no purgatório aos seus pés, ou São Simão Stock ajoelhado recebendo o escapulário.',
     padroeiro:
-      'Padroeira da Ordem do Carmo e de muitas cidades brasileiras, como o Recife, onde a festa de 16 de julho é feriado municipal e reúne multidões na Basílica do Carmo. Em todo o Brasil, há igrejas do Carmo e confrarias da Ordem Terceira.',
+      'Padroeira da Ordem do Carmo e de muitas cidades brasileiras, como o Recife, onde a festa de 16 de julho é feriado municipal e reúne multidões na Basílica do Carmo. Em todo o Brasil, há Igrejas do Carmo e confrarias da Ordem Terceira.',
     oracao:
       'Flor do Carmelo, videira florida, esplendor do céu, Virgem Mãe singular. Mãe dulcíssima, que não conhecestes varão, dai aos carmelitas privilégios, ó Estrela do Mar. Amém.',
     nota:
@@ -218,7 +218,7 @@ export const SAINTS_JULHO: readonly Saint[] = [
     historia: [
       'Os nomes de Joaquim e Ana vêm do Protoevangelho de Tiago, um escrito do século II que não faz parte da Bíblia. Ele conta que Joaquim era um homem justo e rico, que tinha a sua oferta recusada no Templo por não ter filhos. Envergonhado, retirou-se ao deserto para jejuar e rezar quarenta dias. Ana, em casa, também chorava e rezava. Um anjo apareceu a cada um e anunciou que teriam uma filha, de quem se falaria no mundo inteiro.',
       'Segundo o mesmo relato, os dois se encontraram à porta de Jerusalém, chamada Porta Dourada, e se abraçaram com alegria. Nasceu Maria, que os pais consagraram a Deus e levaram ao Templo ainda menina. Uma tradição situa a casa deles junto à piscina de Betesda, em Jerusalém, onde hoje está a Igreja de Santa Ana, construída pelos cruzados.',
-      'O que a Igreja ensina com certeza é o que esse casal foi: aqueles que receberam e educaram Maria, concebida sem pecado, e a prepararam para a sua missão. O culto a Sant’Ana começou no Oriente, onde o imperador Justiniano lhe dedicou uma igreja em Constantinopla no século VI, e se espalhou no Ocidente na Idade Média. Desde 1969, os dois são celebrados juntos em 26 de julho.',
+      'O que a Igreja ensina com certeza é o que esse casal foi: aqueles que receberam e educaram Maria, concebida sem pecado, e a prepararam para a sua missão. O culto a Sant’Ana começou no Oriente, onde o imperador Justiniano lhe dedicou uma Igreja em Constantinopla no século VI, e se espalhou no Ocidente na Idade Média. Desde 1969, os dois são celebrados juntos em 26 de julho.',
       'Em 2021, o papa Francisco instituiu o Dia Mundial dos Avós e dos Idosos, no quarto domingo de julho, perto desta memória, lembrando que Joaquim e Ana transmitiram a fé à geração seguinte.',
     ],
     milagres: [
@@ -307,7 +307,7 @@ export const SAINTS_JULHO: readonly Saint[] = [
       {
         titulo: 'O crucifixo que falou',
         texto:
-          'Segundo a tradição camiliana, num momento de desânimo, Camilo viu o crucifixo diante do qual rezava estender os braços para ele e ouviu: "Não te aflijas, ó pusilânime, continua, que eu te ajudarei, porque esta obra é minha". O crucifixo é venerado na igreja de Santa Maria Madalena, em Roma. É relato da tradição da Ordem.',
+          'Segundo a tradição camiliana, num momento de desânimo, Camilo viu o crucifixo diante do qual rezava estender os braços para ele e ouviu: "Não te aflijas, ó pusilânime, continua, que eu te ajudarei, porque esta obra é minha". O crucifixo é venerado na Igreja de Santa Maria Madalena, em Roma. É relato da tradição da Ordem.',
       },
       {
         titulo: 'A caridade na peste',
@@ -362,7 +362,7 @@ export const SAINTS_JULHO: readonly Saint[] = [
     comoReconhecer:
       'Charbel aparece com o hábito preto dos monges maronitas e o capuz caído sobre a cabeça, barba branca, olhos baixos, segurando um crucifixo ou um terço. As imagens se baseiam numa fotografia de 1950 em que, segundo os monges, o seu rosto apareceu inexplicavelmente.',
     padroeiro:
-      'Padroeiro do Líbano, com São Maron, e muito venerado pelos descendentes de libaneses no Brasil, que formam uma das maiores comunidades libanesas do mundo. Há igrejas e capelas dedicadas a ele em São Paulo e em outras cidades.',
+      'Padroeiro do Líbano, com São Maron, e muito venerado pelos descendentes de libaneses no Brasil, que formam uma das maiores comunidades libanesas do mundo. Há Igrejas e capelas dedicadas a ele em São Paulo e em outras cidades.',
     oracao:
       'São Charbel, que no silêncio da oração e do trabalho vos unistes a Deus, intercedei por nós, pelos doentes e pela paz no Líbano e no mundo. Amém.',
     fontes: [
@@ -380,7 +380,7 @@ export const SAINTS_JULHO: readonly Saint[] = [
     resumo:
       'Mártir antigo, provavelmente da Lícia, na Ásia Menor, de quem quase nada se sabe com certeza. A lenda do gigante que carregou o Menino Jesus através de um rio fez dele o protetor dos viajantes e, no Brasil, dos motoristas.',
     historia: [
-      'O Martirológio Romano registra simplesmente: "Na Lícia, São Cristóvão, mártir". O culto é antigo: já no século V havia uma igreja dedicada a ele na Bitínia. Os documentos que contam a sua vida, porém, são tardios e cheios de elementos lendários.',
+      'O Martirológio Romano registra simplesmente: "Na Lícia, São Cristóvão, mártir". O culto é antigo: já no século V havia uma Igreja dedicada a ele na Bitínia. Os documentos que contam a sua vida, porém, são tardios e cheios de elementos lendários.',
       'A versão mais conhecida está na Legenda Áurea, do século XIII. Conta que um gigante chamado Réprobo, do país de Canaã, queria servir o rei mais poderoso do mundo. Serviu um rei, mas viu que ele temia o diabo; serviu o diabo, mas viu que este fugia da cruz. Foi então buscar Cristo. Um eremita o ensinou a servi-lo carregando viajantes através de um rio perigoso.',
       'Certa noite, um menino lhe pediu que o levasse ao outro lado. No meio do rio, o menino ficou tão pesado que o gigante mal conseguiu chegar à margem. Disse que parecia ter carregado o mundo inteiro. O menino respondeu que ele tinha carregado não só o mundo, mas aquele que o criou: era Cristo. Daí o nome Cristóvão, "o que carrega Cristo".',
       'A lenda continua dizendo que Cristóvão pregou na Lícia e foi martirizado sob o imperador Décio, por volta de 250. Na reforma do calendário de 1969, a sua memória foi retirada do calendário universal, por falta de dados históricos seguros, mas permanece no Martirológio e a devoção continua legítima.',
@@ -394,7 +394,7 @@ export const SAINTS_JULHO: readonly Saint[] = [
       {
         titulo: 'Proteção contra a morte repentina',
         texto:
-          'Na Idade Média, acreditava-se que quem olhasse para a imagem de São Cristóvão não morreria de morte repentina naquele dia. Por isso, ele era pintado em tamanho gigante nas paredes das igrejas, para ser visto de longe. É uma crença popular, não um ensinamento da Igreja.',
+          'Na Idade Média, acreditava-se que quem olhasse para a imagem de São Cristóvão não morreria de morte repentina naquele dia. Por isso, ele era pintado em tamanho gigante nas paredes das Igrejas, para ser visto de longe. É uma crença popular, não um ensinamento da Igreja.',
       },
     ],
     comoReconhecer:

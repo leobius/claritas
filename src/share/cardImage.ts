@@ -1,4 +1,5 @@
 import type { DayCard } from '../content/types'
+import { CARD_FOOTER } from './appLinks'
 import { wrapText } from './wrap'
 
 const WIDTH = 1080
@@ -36,6 +37,7 @@ function block(ctx: CanvasRenderingContext2D, text: string, font: string, color:
 }
 
 function blocksFor(ctx: CanvasRenderingContext2D, { card, dateLabel, liturgicalLine }: CardImageInput): readonly Block[] {
+  const live = card.paraViverHoje ?? card.pratica
   const caps = (size: number) => `600 ${size}px Cinzel, serif`
   const serif = (size: number, weight = 500, style = '') => `${style} ${weight} ${size}px "Cormorant Garamond", serif`.trim()
   return [
@@ -43,8 +45,13 @@ function blocksFor(ctx: CanvasRenderingContext2D, { card, dateLabel, liturgicalL
     block(ctx, card.titulo, serif(70, 600), INK, 78, 14),
     block(ctx, liturgicalLine.toUpperCase(), caps(22), '#5e4a2f', 34, 10),
     block(ctx, card.texto, serif(38), INK, 52, 34),
-    block(ctx, 'TRADIÇÃO DO DIA', caps(24), GOLD, 36, 40),
-    block(ctx, card.tradicao, serif(38), INK, 52, 10),
+    ...(card.costumes.length > 0 ? [block(ctx, card.costumes.length > 1 ? 'COSTUMES TRADICIONAIS' : 'COSTUME TRADICIONAL', caps(24), GOLD, 36, 40)] : []),
+    ...card.costumes.flatMap((costume) => [
+      ...(costume.lenda ? [block(ctx, 'LENDA PIEDOSA', caps(20), '#7a5a22', 30, 12)] : []),
+      block(ctx, costume.texto, serif(38), INK, 52, 10),
+      block(ctx, `Fonte: ${costume.fonte}`, serif(28, 500, 'italic'), '#5e4a2f', 38, 6),
+    ]),
+    ...(live ? [block(ctx, 'PARA VIVER HOJE', caps(24), GOLD, 36, 36), block(ctx, live, serif(36), INK, 50, 10)] : []),
     ...(card.oracao ? [block(ctx, `“${card.oracao}”`, serif(38, 500, 'italic'), INK, 52, 34)] : []),
   ]
 }
@@ -107,8 +114,8 @@ export async function renderCardImage(input: CardImageInput): Promise<Blob | und
     b.lines.forEach((line, i) => ctx.fillText(line, WIDTH / 2, y + b.gapBefore + i * b.lineHeight))
     return y + b.gapBefore + b.lines.length * b.lineHeight
   }, PAD + 30 + artHeight)
-  ctx.font = '600 26px Cinzel, serif'
+  ctx.font = '600 24px Cinzel, serif'
   ctx.fillStyle = GOLD
-  ctx.fillText('M I S S Á R I O', WIDTH / 2, end + 60)
+  ctx.fillText(CARD_FOOTER.toUpperCase(), WIDTH / 2, end + 60)
   return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob ?? undefined), 'image/png'))
 }

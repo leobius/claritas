@@ -60,7 +60,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       'Domingos nasceu por volta de 1170 em Caleruega, na Espanha. Estudou em Palência, onde, durante uma fome, vendeu os seus livros, que eram preciosos, para alimentar os pobres, dizendo que não queria estudar em peles mortas enquanto homens morriam de fome. Tornou-se cônego regrante da catedral de Osma.',
       'Em 1203, acompanhando o seu bispo, Diogo de Osma, numa viagem ao norte da Europa, atravessou o sul da França e encontrou a heresia dos cátaros, ou albigenses, que negavam a bondade do mundo material e tinham pregadores austeros. Os enviados oficiais da Igreja viajavam com pompa e não convenciam ninguém. Diogo e Domingos começaram a pregar a pé, pobres, debatendo com paciência. Em 1206, Domingos fundou em Prouille um mosteiro para mulheres convertidas.',
       'Em 1215 reuniu em Toulouse os primeiros companheiros, e em 22 de dezembro de 1216 o papa Honório III aprovou a Ordem dos Pregadores. Domingos mandou logo os frades para as cidades universitárias, Paris e Bolonha, porque queria pregadores bem formados. O lema da Ordem diz: contemplar e dar aos outros o que se contemplou.',
-      'Domingos viajava sempre a pé, rezava as noites na igreja e falava, dizem as testemunhas, "com Deus ou de Deus". Morreu em Bolonha em 6 de agosto de 1221, pedindo aos frades que tivessem caridade, guardassem a humildade e abraçassem a pobreza. Foi canonizado por Gregório IX em 1234.',
+      'Domingos viajava sempre a pé, rezava as noites na Igreja e falava, dizem as testemunhas, "com Deus ou de Deus". Morreu em Bolonha em 6 de agosto de 1221, pedindo aos frades que tivessem caridade, guardassem a humildade e abraçassem a pobreza. Foi canonizado por Gregório IX em 1234.',
     ],
     milagres: [
       {
@@ -106,7 +106,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       'Em agosto de 258, o imperador Valeriano mandou executar bispos, presbíteros e diáconos. Em 6 de agosto, o papa Sisto II foi preso nas catacumbas de São Calisto enquanto celebrava e foi decapitado com quatro diáconos. Lourenço, o primeiro dos sete diáconos de Roma, cuidava dos bens da comunidade e da assistência aos pobres. Segundo Santo Ambrósio, ao ver o papa sendo levado, disse-lhe: "Aonde vais, pai, sem o teu filho?", e Sisto lhe anunciou que o seguiria em três dias.',
       'As autoridades exigiram de Lourenço os tesouros da Igreja. Ele pediu um prazo, distribuiu o que tinha aos pobres e voltou com eles: "Eis os tesouros da Igreja". Assim contam Santo Ambrósio e o poeta Prudêncio. Foi morto em 10 de agosto de 258.',
       'A tradição, registrada por Ambrósio, Prudêncio e Santo Agostinho, diz que foi assado vivo numa grelha e que, no meio do tormento, disse com serenidade: "Este lado já está assado; vira e come". Muitos historiadores pensam que ele foi decapitado, como Sisto, e que a grelha entrou depois na tradição. A Igreja guarda os dois: o fato do martírio e a lembrança da sua coragem.',
-      'Foi sepultado na Via Tiburtina, onde Constantino construiu uma basílica, hoje São Lourenço Fora dos Muros, uma das sete igrejas de peregrinação de Roma. É um dos santos mais venerados da Igreja antiga e está nomeado no Cânon Romano da Missa.',
+      'Foi sepultado na Via Tiburtina, onde Constantino construiu uma basílica, hoje São Lourenço Fora dos Muros, uma das sete Igrejas de peregrinação de Roma. É um dos santos mais venerados da Igreja antiga e está nomeado no Cânon Romano da Missa.',
     ],
     milagres: [
       {
@@ -157,7 +157,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       {
         titulo: 'A Missa de Natal na parede',
         texto:
-          'No Natal de 1252, doente demais para ir à igreja, Clara viu e ouviu, da sua cama, a celebração da noite de Natal na Basílica de São Francisco, como contaram as irmãs no processo. Por isso Pio XII a declarou padroeira da televisão em 1958.',
+          'No Natal de 1252, doente demais para ir à Igreja, Clara viu e ouviu, da sua cama, a celebração da noite de Natal na Basílica de São Francisco, como contaram as irmãs no processo. Por isso Pio XII a declarou padroeira da televisão em 1958.',
       },
       {
         titulo: 'O pão abençoado',
@@ -224,7 +224,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       'Nos Evangelhos de Mateus, Marcos e Lucas, Bartolomeu aparece só nas listas dos apóstolos, sempre ao lado de Filipe. No Evangelho de João, Filipe leva a Jesus um amigo chamado Natanael, de Caná. Por isso a tradição identifica os dois: Bartolomeu, "filho de Tolomeu", seria o sobrenome de Natanael.',
       'Quando Filipe lhe disse que tinham encontrado o Messias, Jesus de Nazaré, Natanael respondeu: "De Nazaré pode sair algo de bom?". Filipe disse: "Vem e vê". Jesus, ao vê-lo, disse: "Eis um verdadeiro israelita, em quem não há falsidade", e contou que o tinha visto debaixo da figueira. Natanael exclamou: "Rabi, tu és o Filho de Deus, tu és o Rei de Israel!" (Jo 1,45-51). Ele estava também entre os discípulos a quem Jesus apareceu no mar de Tiberíades (Jo 21,2).',
       'Eusébio conta que, por volta do ano 180, o mestre Panteno encontrou na Índia cristãos que tinham um Evangelho de Mateus em hebraico, deixado lá por Bartolomeu. Outras tradições falam da sua pregação na Arábia, na Mesopotâmia e na Armênia, onde teria sido esfolado vivo e decapitado, na cidade de Albanópolis, por ordem do rei Astíages.',
-      'As relíquias, segundo a tradição, passaram por Lípari e Benevento e, no fim do século X, parte delas foi levada pelo imperador Otão III para Roma, para a igreja de São Bartolomeu na Ilha Tiberina.',
+      'As relíquias, segundo a tradição, passaram por Lípari e Benevento e, no fim do século X, parte delas foi levada pelo imperador Otão III para Roma, para a Igreja de São Bartolomeu na Ilha Tiberina.',
     ],
     milagres: [
       {
@@ -260,7 +260,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       'Quase tudo o que sabemos de Mônica foi escrito pelo próprio filho, Santo Agostinho, nas Confissões, sobretudo no livro IX. Ela nasceu por volta de 331, numa família cristã de Tagaste, na Numídia, atual Argélia. Casou-se com Patrício, um pagão de temperamento violento, e teve pelo menos três filhos. Com paciência e bondade, conseguiu que o marido se convertesse e fosse batizado pouco antes de morrer, em 371.',
       'Agostinho, o filho mais velho, inteligente e ambicioso, abandonou a fé, viveu com uma companheira, com quem teve um filho, e aderiu à seita dos maniqueus. Mônica chorava e rezava por ele. Um bispo, cansado dos seus pedidos, lhe disse: "Vai em paz; não é possível que se perca o filho de tantas lágrimas" (Confissões III,12).',
       'Quando Agostinho fugiu para a Itália, ela o seguiu até Roma e Milão. Lá, conheceu Santo Ambrósio, que a admirava. Em 386, Agostinho se converteu, e na Vigília Pascal de 387 foi batizado por Ambrósio. Mônica tinha visto o que pedira por mais de quinze anos.',
-      'Preparando-se para voltar à África, mãe e filho estavam em Óstia, o porto de Roma. Junto a uma janela que dava para um jardim, conversaram sobre a vida eterna e, diz Agostinho, tocaram-na por um instante. Poucos dias depois ela adoeceu e disse: "Enterrai este corpo em qualquer lugar; só vos peço que vos lembreis de mim no altar do Senhor, onde quer que estejais". Morreu aos 56 anos, em 387. As suas relíquias estão em Roma, na igreja de Santo Agostinho, desde 1430.',
+      'Preparando-se para voltar à África, mãe e filho estavam em Óstia, o porto de Roma. Junto a uma janela que dava para um jardim, conversaram sobre a vida eterna e, diz Agostinho, tocaram-na por um instante. Poucos dias depois ela adoeceu e disse: "Enterrai este corpo em qualquer lugar; só vos peço que vos lembreis de mim no altar do Senhor, onde quer que estejais". Morreu aos 56 anos, em 387. As suas relíquias estão em Roma, na Igreja de Santo Agostinho, desde 1430.',
     ],
     milagres: [
       {
@@ -293,7 +293,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       'Agostinho nasceu em 13 de novembro de 354 em Tagaste, na África romana, filho de Patrício, pagão, e de Mônica, cristã fervorosa. Estudou em Cartago e lá, aos 19 anos, leu o Hortênsio, de Cícero, que lhe acendeu o amor à sabedoria. Mas desprezou a Bíblia, que achou simples demais, e passou nove anos entre os maniqueus. Viveu com uma companheira, de quem teve o filho Adeodato.',
       'Ensinou retórica em Cartago, Roma e, a partir de 384, em Milão, onde ouviu as pregações do bispo Ambrósio. Aos poucos entendeu a Escritura e a fé da Igreja, mas não conseguia mudar de vida. Em 386, num jardim em Milão, angustiado, ouviu uma voz de criança que cantava "Toma e lê, toma e lê". Abriu as cartas de São Paulo e leu: "Revesti-vos do Senhor Jesus Cristo" (Rm 13,14). "Toda a sombra de dúvida se dissipou", escreveu.',
       'Foi batizado por Ambrósio na Vigília Pascal de 387. Voltou à África e vivia em comunidade com amigos quando, em 391, numa visita a Hipona, o povo o aclamou e ele foi ordenado sacerdote quase à força. Em 395 ou 396 tornou-se bispo da cidade. Pregava, julgava causas, cuidava dos pobres e combateu os erros dos maniqueus, dos donatistas e dos pelagianos. Escreveu as Confissões, A Trindade, A Cidade de Deus e centenas de sermões e cartas.',
-      'Morreu em 28 de agosto de 430, aos 75 anos, enquanto os vândalos cercavam Hipona. Nos últimos dias, mandou pôr na parede os salmos penitenciais e os rezava chorando. As suas relíquias estão em Pavia, na Itália, na igreja de São Pedro no Céu de Ouro. A sua Regra inspira até hoje muitas ordens religiosas.',
+      'Morreu em 28 de agosto de 430, aos 75 anos, enquanto os vândalos cercavam Hipona. Nos últimos dias, mandou pôr na parede os salmos penitenciais e os rezava chorando. As suas relíquias estão em Pavia, na Itália, na Igreja de São Pedro no Céu de Ouro. A sua Regra inspira até hoje muitas ordens religiosas.',
     ],
     milagres: [
       {
@@ -370,7 +370,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       'Edith Stein nasceu em Breslau, então Alemanha, hoje Wrocław, na Polônia, em 12 de outubro de 1891, no dia do Yom Kippur, a última de onze filhos de uma família judia. O pai morreu quando ela tinha dois anos, e a mãe, mulher de fé profunda, dirigiu os negócios da família. Na adolescência, Edith deixou de rezar e se declarou ateia.',
       'Estudou filosofia e foi aluna e assistente de Edmund Husserl, o fundador da fenomenologia, defendendo o doutorado em 1916. Durante a Primeira Guerra serviu como enfermeira voluntária. A fé de amigos cristãos a impressionou, sobretudo a da viúva de um colega morto na guerra. No verão de 1921, na casa de uma amiga, leu numa noite a autobiografia de Santa Teresa de Ávila e, ao terminar, disse: "Isto é a verdade". Foi batizada em 1º de janeiro de 1922.',
       'Ensinou numa escola de dominicanas em Espira e deu conferências sobre a mulher e a educação. Em 1933, com os nazistas no poder, perdeu o cargo de professora em Münster por ser judia e escreveu ao papa Pio XI pedindo que a Igreja falasse contra a perseguição aos judeus. Em outubro de 1933 entrou no Carmelo de Colônia, tomando o nome de Teresa Benedita da Cruz. Em 1938, para não pôr as irmãs em perigo, foi transferida para o Carmelo de Echt, na Holanda.',
-      'Em julho de 1942, os bispos holandeses leram em todas as igrejas uma carta contra a deportação dos judeus. Em represália, os nazistas prenderam os católicos de origem judaica. Edith foi presa em Echt em 2 de agosto de 1942, com a irmã Rosa, também convertida. Segundo testemunhas, disse a Rosa: "Vem, vamos pelo nosso povo". Morreu em Auschwitz-Birkenau em 9 de agosto de 1942. Foi beatificada como mártir em 1987, canonizada por São João Paulo II em 11 de outubro de 1998 e proclamada copadroeira da Europa em 1999.',
+      'Em julho de 1942, os bispos holandeses leram em todas as Igrejas uma carta contra a deportação dos judeus. Em represália, os nazistas prenderam os católicos de origem judaica. Edith foi presa em Echt em 2 de agosto de 1942, com a irmã Rosa, também convertida. Segundo testemunhas, disse a Rosa: "Vem, vamos pelo nosso povo". Morreu em Auschwitz-Birkenau em 9 de agosto de 1942. Foi beatificada como mártir em 1987, canonizada por São João Paulo II em 11 de outubro de 1998 e proclamada copadroeira da Europa em 1999.',
     ],
     milagres: [
       {
@@ -483,7 +483,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       'Pouco se sabe com certeza sobre Roque. As biografias mais antigas são do século XV, algumas décadas depois da sua morte, e as datas variam: alguns o situam no início do século XIV, outros na segunda metade, entre cerca de 1345 e 1379. Segundo elas, nasceu em Montpellier, numa família rica, e ficou órfão jovem. Distribuiu os bens aos pobres e partiu em peregrinação para Roma.',
       'Na Itália, encontrou cidades devastadas pela peste. Parou em Acquapendente e em outras cidades, cuidando dos doentes, e a tradição diz que muitos foram curados quando ele fazia sobre eles o sinal da cruz. Em Piacenza, contraiu a doença. Para não contaminar ninguém, retirou-se para um bosque.',
       'Ali, conta a tradição, um cão lhe levava todos os dias um pão roubado da mesa do seu dono, um homem chamado Gotardo, que, seguindo o animal, encontrou Roque, cuidou dele e se tornou seu discípulo. Curado, Roque voltou para o norte. Preso como espião, sem revelar quem era, morreu na prisão depois de alguns anos, em Angera ou em Voghera, conforme as versões.',
-      'A devoção se espalhou rapidamente pela Europa nas epidemias de peste. Em 1485, as relíquias foram levadas para Veneza, para a igreja de São Roque. Não está no calendário universal, mas o Martirológio Romano o lembra em 16 de agosto.',
+      'A devoção se espalhou rapidamente pela Europa nas epidemias de peste. Em 1485, as relíquias foram levadas para Veneza, para a Igreja de São Roque. Não está no calendário universal, mas o Martirológio Romano o lembra em 16 de agosto.',
     ],
     milagres: [
       {
@@ -529,7 +529,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       {
         titulo: 'Lima e os piratas',
         texto:
-          'Em 1615, quando navios holandeses ameaçavam atacar Lima, Rosa reuniu mulheres na igreja de São Domingos para rezar e defender o Santíssimo Sacramento. Os navios foram embora sem atacar a cidade. Os limenhos atribuíram a salvação às suas orações.',
+          'Em 1615, quando navios holandeses ameaçavam atacar Lima, Rosa reuniu mulheres na Igreja de São Domingos para rezar e defender o Santíssimo Sacramento. Os navios foram embora sem atacar a cidade. Os limenhos atribuíram a salvação às suas orações.',
       },
       {
         titulo: 'As graças do processo',

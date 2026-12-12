@@ -14,7 +14,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'Foi enviado para São Vicente e subiu a serra com outros jesuítas. Em 25 de janeiro de 1554, festa da Conversão de São Paulo, foi celebrada a Missa que marca a fundação do colégio de São Paulo de Piratininga, origem da cidade de São Paulo; Anchieta estava entre os fundadores e foi ali mestre de latim. Aprendeu depressa a língua tupi e escreveu a Arte de gramática da língua mais usada na costa do Brasil, publicada em Coimbra em 1595. Compôs também catecismos, poemas e autos de teatro em tupi, português e espanhol para ensinar a fé.',
       'Em 1563, quando os tamoios, aliados dos franceses, ameaçavam as vilas portuguesas, acompanhou o padre Manuel da Nóbrega a Iperoig, atual Ubatuba, para negociar a paz, e ficou ali como refém por cerca de cinco meses. Segundo os seus biógrafos, nesse tempo compôs de cabeça um longo poema latino à Virgem Maria, o De Beata Virgine Dei Matre Maria, que a tradição diz ter escrito na areia da praia e depois passado ao papel. A paz de Iperoig foi alcançada.',
       'Foi ordenado sacerdote em 1566, esteve na fundação do Rio de Janeiro e foi provincial dos jesuítas no Brasil de 1577 a 1587. Andava a pé por longas distâncias, cuidava de doentes e defendia os indígenas. Morreu em Reritiba, hoje a cidade de Anchieta, no Espírito Santo, em 9 de junho de 1597. Os indígenas carregaram o seu corpo por cerca de 90 quilômetros até Vitória.',
-      'São João Paulo II o beatificou em 22 de junho de 1980. O papa Francisco o canonizou em 3 de abril de 2014, por canonização equipolente, que estende à Igreja inteira o culto já existente sem exigir novo milagre. A Missa de ação de graças foi celebrada por Francisco em Roma, na igreja de Santo Inácio, em 24 de abril de 2014.',
+      'São João Paulo II o beatificou em 22 de junho de 1980. O papa Francisco o canonizou em 3 de abril de 2014, por canonização equipolente, que estende à Igreja inteira o culto já existente sem exigir novo milagre. A Missa de ação de graças foi celebrada por Francisco em Roma, na Igreja de Santo Inácio, em 24 de abril de 2014.',
     ],
     milagres: [
       {
@@ -109,7 +109,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'Luís nasceu em 9 de março de 1568, no castelo de Castiglione delle Stiviere, na Lombardia, primogênito do marquês Ferrante Gonzaga, que o destinava à carreira militar e à corte. Ainda menino, viveu nas cortes de Florença e de Mântua, e na Espanha foi pajem do infante. Desde cedo levava uma vida de oração e penitência rigorosa. Em Florença, aos 9 anos, fez voto de castidade diante de uma imagem de Nossa Senhora.',
       'Em 1580 recebeu a primeira comunhão das mãos de São Carlos Borromeu, que visitava a região. Decidiu entrar na Companhia de Jesus, mas o pai se opôs por anos. Só cedeu em 1585: Luís renunciou ao marquesado em favor do irmão Rodolfo e, em 25 de novembro, entrou no noviciado de Santo André, em Roma.',
       'Estudou no Colégio Romano e teve como diretor espiritual São Roberto Belarmino. Em 1591, uma epidemia atingiu Roma, e os jesuítas foram servir os doentes. Luís pedia esmolas para eles e cuidava dos doentes no hospital. Segundo as testemunhas, carregou nas costas um doente encontrado na rua, e contraiu a doença.',
-      'Morreu na noite de 20 para 21 de junho de 1591, com 23 anos, olhando para o crucifixo e dizendo o nome de Jesus. Foi beatificado em 1605 e canonizado por Bento XIII em 31 de dezembro de 1726. O seu corpo repousa na igreja de Santo Inácio, em Roma.',
+      'Morreu na noite de 20 para 21 de junho de 1591, com 23 anos, olhando para o crucifixo e dizendo o nome de Jesus. Foi beatificado em 1605 e canonizado por Bento XIII em 31 de dezembro de 1726. O seu corpo repousa na Igreja de Santo Inácio, em Roma.',
     ],
     milagres: [
       {
@@ -143,7 +143,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'São Lucas conta (Lc 1) que o sacerdote Zacarias e a sua mulher Isabel eram justos e idosos, sem filhos. No Templo, o anjo Gabriel anunciou a Zacarias que teria um filho, chamado João, que viria "com o espírito e o poder de Elias" para preparar o povo para o Senhor. Zacarias duvidou e ficou mudo. Quando o menino nasceu, os parentes queriam chamá-lo Zacarias; Isabel disse "João", e o pai escreveu numa tabuinha: "O seu nome é João". Logo recuperou a fala e cantou o Benedictus.',
       'João cresceu e viveu no deserto até começar a pregar. Vestia pelos de camelo, comia gafanhotos e mel silvestre e pregava a conversão junto ao rio Jordão, batizando os que confessavam os pecados. Quando Jesus veio, João quis impedi-lo: "Eu é que preciso ser batizado por ti". Depois, apontou-o aos seus discípulos: "Eis o Cordeiro de Deus, que tira o pecado do mundo" (Jo 1,29). E disse: "É preciso que ele cresça e eu diminua" (Jo 3,30).',
       'João repreendeu Herodes Antipas, que vivia com Herodíades, mulher do seu irmão. Herodes o prendeu, mas o temia como homem justo. Na festa do seu aniversário, a filha de Herodíades dançou, e Herodes prometeu dar-lhe o que pedisse. Instruída pela mãe, ela pediu a cabeça de João num prato. João foi decapitado na prisão, e os discípulos sepultaram o corpo (Mc 6,17-29). O historiador Flávio Josefo confirma a prisão e a morte de João por Herodes, na fortaleza de Maqueronte.',
-      'O nascimento de João é celebrado em 24 de junho, seis meses antes do Natal, como indica o Evangelho (Lc 1,36). O martírio é lembrado em 29 de agosto, data ligada à dedicação de uma igreja em Sebaste, na Samaria, onde a tradição antiga situava o seu túmulo. Jesus disse dele: "Entre os nascidos de mulher, não surgiu ninguém maior do que João Batista" (Mt 11,11).',
+      'O nascimento de João é celebrado em 24 de junho, seis meses antes do Natal, como indica o Evangelho (Lc 1,36). O martírio é lembrado em 29 de agosto, data ligada à dedicação de uma Igreja em Sebaste, na Samaria, onde a tradição antiga situava o seu túmulo. Jesus disse dele: "Entre os nascidos de mulher, não surgiu ninguém maior do que João Batista" (Mt 11,11).',
     ],
     milagres: [
       {
@@ -236,7 +236,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       {
         titulo: 'Pedro libertado da prisão',
         texto:
-          'Preso por Herodes Agripa e vigiado por soldados, Pedro foi acordado por um anjo, as correntes caíram das suas mãos e ele saiu pelas portas abertas da prisão (At 12,6-11). As correntes de Pedro são veneradas em Roma, na igreja de São Pedro Acorrentado.',
+          'Preso por Herodes Agripa e vigiado por soldados, Pedro foi acordado por um anjo, as correntes caíram das suas mãos e ele saiu pelas portas abertas da prisão (At 12,6-11). As correntes de Pedro são veneradas em Roma, na Igreja de São Pedro Acorrentado.',
       },
       {
         titulo: 'A víbora de Malta',

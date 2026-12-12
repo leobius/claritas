@@ -6,7 +6,7 @@ export const BASICAS: readonly Prayer[] = [
     titulo: 'Sinal da Cruz',
     categoria: 'basicas',
     resumo: 'O gesto com que o cristão começa e termina toda oração, professando a Santíssima Trindade e a cruz de Cristo.',
-    quando: 'Ao acordar e ao deitar, no começo e no fim de toda oração, ao entrar na igreja, ao passar diante dela, antes das refeições e nos momentos de perigo ou tentação.',
+    quando: 'Ao acordar e ao deitar, no começo e no fim de toda oração, ao entrar na Igreja, ao passar diante dela, antes das refeições e nos momentos de perigo ou tentação.',
     porque: 'Em poucas palavras e num só gesto está o essencial da fé: um só Deus em três Pessoas, e a salvação pela cruz. Tertuliano, por volta do ano 200, já contava que os cristãos marcavam a fronte com o sinal da cruz em todos os momentos do dia. No Brasil se conserva também o costume antigo de persignar-se, fazendo três pequenas cruzes com o polegar, na testa, na boca e no peito, para pedir que Deus guarde os pensamentos, as palavras e os desejos.',
     comoRezar: [
       'Com a mão direita aberta e os dedos unidos, toque a testa dizendo "Em nome do Pai".',

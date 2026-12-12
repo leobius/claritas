@@ -217,7 +217,7 @@ export const MASS_PARTS: readonly MassPart[] = [
     nome: 'Cordeiro de Deus (Agnus Dei)',
     postura: 'de pé',
     oQueAcontece:
-      'Enquanto o sacerdote parte a hóstia, como Jesus partiu o pão, canta-se o Cordeiro de Deus, retomando as palavras de João Batista (Jo 1,29). Ele coloca no cálice um pequeno fragmento da hóstia, sinal da unidade do Corpo e do Sangue do Senhor. A Instrução Geral do Missal prevê que os fiéis se ajoelhem depois deste canto, e em muitas igrejas é o que se faz.',
+      'Enquanto o sacerdote parte a hóstia, como Jesus partiu o pão, canta-se o Cordeiro de Deus, retomando as palavras de João Batista (Jo 1,29). Ele coloca no cálice um pequeno fragmento da hóstia, sinal da unidade do Corpo e do Sangue do Senhor. A Instrução Geral do Missal prevê que os fiéis se ajoelhem depois deste canto, e em muitas Igrejas é o que se faz.',
     resposta: 'Agnus Dei, qui tollis peccata mundi: miserere nobis (duas vezes); Agnus Dei, qui tollis peccata mundi: dona nobis pacem.',
   },
   {
@@ -226,7 +226,7 @@ export const MASS_PARTS: readonly MassPart[] = [
     nome: 'Eis o Cordeiro de Deus',
     postura: 'de joelhos',
     oQueAcontece:
-      'O sacerdote mostra a hóstia ao povo e diz: "Felizes os convidados para a Ceia do Senhor". Todos respondem com as palavras do centurião romano que pediu a Jesus a cura do seu servo (Mt 8,8). É um ato de humildade e de fé antes de receber o Senhor. Na maioria das igrejas, como prevê a Instrução Geral, fica-se de joelhos desde o fim do Cordeiro de Deus; onde o costume é ficar de pé, acompanhe a comunidade.',
+      'O sacerdote mostra a hóstia ao povo e diz: "Felizes os convidados para a Ceia do Senhor". Todos respondem com as palavras do centurião romano que pediu a Jesus a cura do seu servo (Mt 8,8). É um ato de humildade e de fé antes de receber o Senhor. Na maioria das Igrejas, como prevê a Instrução Geral, fica-se de joelhos desde o fim do Cordeiro de Deus; onde o costume é ficar de pé, acompanhe a comunidade.',
     resposta: 'Domine, non sum dignus, ut intres sub tectum meum: sed tantum dic verbo, et sanabitur anima mea. (Senhor, não sou digno de que entreis sob o meu teto, mas dizei uma só palavra e a minha alma será curada.)',
   },
   {
@@ -270,7 +270,7 @@ export const MASS_PARTS: readonly MassPart[] = [
     nome: 'Despedida',
     postura: 'de pé',
     oQueAcontece:
-      'O diácono ou o sacerdote despede o povo, e é dessa despedida, Ite, missa est, que vem o nome "Missa": somos enviados a viver o que celebramos. Na Oitava da Páscoa e em Pentecostes acrescenta-se o duplo aleluia. Espere o sacerdote sair, faça a genuflexão ao sacrário e, se puder, fique um pouco em oração antes de ir embora.',
+      'O diácono ou o sacerdote despede o povo, e é dessa despedida, Ite, Missa est, que vem o nome "Missa": somos enviados a viver o que celebramos. Na Oitava da Páscoa e em Pentecostes acrescenta-se o duplo aleluia. Espere o sacerdote sair, faça a genuflexão ao sacrário e, se puder, fique um pouco em oração antes de ir embora.',
     resposta: 'Graças a Deus (Deo gratias).',
   },
 ]

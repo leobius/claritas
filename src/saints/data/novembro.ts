@@ -170,7 +170,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'Isabel nasceu em 1207, filha do rei André II da Hungria. Aos quatro anos foi prometida em casamento ao filho do landgrave da Turíngia e levada para a corte alemã, no castelo de Wartburg, onde foi educada. Em 1221 casou-se com Luís IV, que tinha então 21 anos. Foi um casamento de amor: os contemporâneos contam a ternura entre os dois, e Luís apoiava a caridade da esposa. Tiveram três filhos.',
       'Isabel conheceu os primeiros frades franciscanos que chegaram à Alemanha e se encantou com a pobreza de São Francisco. No castelo, vestia-se com simplicidade, recusava alimentos que vinham da exploração dos camponeses e distribuía comida aos pobres. Durante a fome de 1226, abriu os celeiros do marido e mandou construir um hospital ao pé de Wartburg.',
       'Em 1227, Luís partiu para a cruzada com o imperador Frederico II e morreu de febre em Otranto, no sul da Itália. Isabel, com vinte anos, ficou viúva. Saiu de Wartburg, em circunstâncias que as fontes contam de modos diferentes, e passou um tempo na pobreza. Sob a direção do seu confessor, o severo mestre Conrado de Marburgo, fez voto de renúncia ao mundo, vestiu o hábito cinzento da penitência e, em 1228, fundou em Marburgo um hospital dedicado a São Francisco, canonizado naquele ano.',
-      'Ali cuidou dos doentes com as próprias mãos, inclusive dos que tinham doenças repugnantes, até que as forças lhe faltaram. Morreu em Marburgo em 17 de novembro de 1231, aos 24 anos. O papa Gregório IX a canonizou em 1235, apenas quatro anos depois. A igreja de Santa Isabel, em Marburgo, foi construída sobre o seu túmulo.',
+      'Ali cuidou dos doentes com as próprias mãos, inclusive dos que tinham doenças repugnantes, até que as forças lhe faltaram. Morreu em Marburgo em 17 de novembro de 1231, aos 24 anos. O papa Gregório IX a canonizou em 1235, apenas quatro anos depois. A Igreja de Santa Isabel, em Marburgo, foi construída sobre o seu túmulo.',
     ],
     milagres: [
       {
@@ -208,7 +208,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'Esta memória lembra a tradição de que Maria, ainda menina, foi levada por seus pais, Joaquim e Ana, ao Templo de Jerusalém e consagrada a Deus. A Bíblia não conta o episódio; a Igreja celebra nele a entrega total de Maria a Deus desde o começo da sua vida.',
     historia: [
       'Os Evangelhos não dizem nada sobre a infância de Maria. O relato da sua apresentação no Templo vem de um escrito do século II, o Protoevangelho de Tiago, que a Igreja não recebeu como Escritura, mas que alimentou a devoção e a arte por muitos séculos. Segundo esse texto, Joaquim e Ana, que tinham recebido a filha depois de muitos anos sem filhos, prometeram consagrá-la ao Senhor e a levaram ao Templo quando ela tinha três anos.',
-      'A festa nasceu no Oriente. Em 21 de novembro de 543 foi dedicada em Jerusalém, junto ao lugar do Templo, a igreja de Santa Maria Nova, construída pelo imperador Justiniano, e a data passou a lembrar a apresentação de Maria. As Igrejas orientais a celebram até hoje como uma das grandes festas do ano, chamada Entrada da Mãe de Deus no Templo.',
+      'A festa nasceu no Oriente. Em 21 de novembro de 543 foi dedicada em Jerusalém, junto ao lugar do Templo, a Igreja de Santa Maria Nova, construída pelo imperador Justiniano, e a data passou a lembrar a apresentação de Maria. As Igrejas orientais a celebram até hoje como uma das grandes festas do ano, chamada Entrada da Mãe de Deus no Templo.',
       'No Ocidente, a festa entrou mais tarde. Em 1372, o papa Gregório XI, em Avinhão, a celebrou a pedido de um enviado do rei de Chipre que a conhecia do Oriente. São Pio V a retirou do calendário na reforma de 1568, por causa da origem apócrifa do relato, e Sisto V a restabeleceu em 1585.',
       'Na reforma do calendário de 1969, a Igreja manteve a memória explicando o seu sentido: não se trata de afirmar os detalhes da narrativa, mas de celebrar a dedicação que Maria fez de si mesma a Deus, já desde a infância, movida pelo Espírito Santo, de quem estava cheia desde a conceição imaculada. A data é também um dia de oração pelas monjas de clausura.',
     ],
@@ -243,16 +243,16 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     resumo:
       'Cecília é uma das mártires mais veneradas de Roma, lembrada no Cânon Romano da Missa. A sua história, escrita no século V, conta que converteu o noivo, Valeriano, e morreu por Cristo. É a padroeira dos músicos.',
     historia: [
-      'O que se sabe com segurança é pouco: havia em Roma, desde muito cedo, uma igreja com o nome de Cecília no bairro do Trastevere, e o seu nome entrou no Cânon Romano, a mais antiga oração eucarística, entre as mártires. A sua vida chegou até nós por uma Paixão escrita por volta do século V, que mistura memória e lenda e por isso deve ser lida com cuidado.',
+      'O que se sabe com segurança é pouco: havia em Roma, desde muito cedo, uma Igreja com o nome de Cecília no bairro do Trastevere, e o seu nome entrou no Cânon Romano, a mais antiga oração eucarística, entre as mártires. A sua vida chegou até nós por uma Paixão escrita por volta do século V, que mistura memória e lenda e por isso deve ser lida com cuidado.',
       'Segundo essa narrativa, Cecília era uma jovem nobre cristã que tinha consagrado a Deus a sua virgindade, mas foi dada em casamento a um pagão chamado Valeriano. Na noite das núpcias contou-lhe que um anjo a guardava e pediu que respeitasse o seu voto. Valeriano foi ter com o papa Urbano, que vivia escondido na Via Ápia, e foi batizado; ao voltar, viu o anjo junto de Cecília. Pouco depois converteu-se também o seu irmão Tibúrcio. Os dois foram presos e martirizados por sepultarem os corpos dos cristãos.',
-      'Cecília foi então condenada. Segundo a Paixão, tentaram matá-la sufocada no vapor da sala de banho da sua casa, mas ela sobreviveu um dia e uma noite. O carrasco a golpeou três vezes no pescoço sem conseguir decapitá-la, e a lei proibia um quarto golpe. Viveu ainda três dias, durante os quais deu os seus bens aos pobres e pediu que a sua casa fosse transformada em igreja.',
-      'O papa Pascoal I, no século IX, transladou o corpo das catacumbas de São Calisto para a igreja de Santa Cecília no Trastevere. Em 1599, durante uma reforma, o cardeal Paulo Emílio Sfondrato abriu o sarcófago, e o escultor Stefano Maderno fez a famosa estátua da santa deitada de lado, com o pescoço ferido, dizendo que a representou como a viu.',
+      'Cecília foi então condenada. Segundo a Paixão, tentaram matá-la sufocada no vapor da sala de banho da sua casa, mas ela sobreviveu um dia e uma noite. O carrasco a golpeou três vezes no pescoço sem conseguir decapitá-la, e a lei proibia um quarto golpe. Viveu ainda três dias, durante os quais deu os seus bens aos pobres e pediu que a sua casa fosse transformada em Igreja.',
+      'O papa Pascoal I, no século IX, transladou o corpo das catacumbas de São Calisto para a Igreja de Santa Cecília no Trastevere. Em 1599, durante uma reforma, o cardeal Paulo Emílio Sfondrato abriu o sarcófago, e o escultor Stefano Maderno fez a famosa estátua da santa deitada de lado, com o pescoço ferido, dizendo que a representou como a viu.',
     ],
     milagres: [
       {
         titulo: 'O corpo encontrado em 1599',
         texto:
-          'Testemunhas contaram que, ao abrir o sarcófago, o corpo estava intacto e deitado de lado, coberto por um vestido com fios de ouro. O sarcófago foi fechado de novo pouco depois. A estátua de Maderno, que está sob o altar da igreja, guarda a memória daquele momento.',
+          'Testemunhas contaram que, ao abrir o sarcófago, o corpo estava intacto e deitado de lado, coberto por um vestido com fios de ouro. O sarcófago foi fechado de novo pouco depois. A estátua de Maderno, que está sob o altar da Igreja, guarda a memória daquele momento.',
       },
       {
         titulo: 'A padroeira da música',
@@ -288,7 +288,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'André era de Betsaida, na Galileia, e trabalhava como pescador no lago com o irmão Simão. Antes de conhecer Jesus, era discípulo de João Batista. O Evangelho de João conta que, ao ouvir João dizer "Eis o Cordeiro de Deus", André seguiu Jesus e passou com Ele o resto daquele dia. Depois foi buscar o irmão e lhe disse: "Encontramos o Messias". Por isso o Oriente o chama de Protóclito, o primeiro chamado.',
       'Nos Evangelhos aparece poucas vezes, sempre levando pessoas a Jesus: é ele quem apresenta o menino dos cinco pães e dois peixes antes da multiplicação, e é a ele que Filipe recorre quando alguns gregos pedem para ver Jesus. Com Pedro, Tiago e João, pergunta a Jesus sobre o fim dos tempos no Monte das Oliveiras.',
       'Depois de Pentecostes, a tradição antiga, recolhida por Eusébio de Cesareia a partir de Orígenes, diz que André pregou na Cítia, a região ao norte do Mar Negro. Outras tradições o levam à Grécia, onde teria morrido crucificado em Patras, na Acaia. Os Atos de André, um escrito apócrifo, contam que ele saudou a cruz e pregou do alto dela por dois dias antes de morrer. A cruz em forma de X, chamada hoje cruz de Santo André, aparece na arte só na Idade Média.',
-      'No século IV, as relíquias foram levadas para a igreja dos Santos Apóstolos, em Constantinopla. Depois da Quarta Cruzada, em 1208, chegaram a Amalfi, na Itália, onde estão até hoje. A cabeça, levada a Roma em 1462, foi devolvida por São Paulo VI a Patras em 1964, como gesto de aproximação com os ortodoxos. Todo ano, no dia 30 de novembro, o papa envia uma delegação ao Patriarca de Constantinopla para a festa do padroeiro daquela Igreja.',
+      'No século IV, as relíquias foram levadas para a Igreja dos Santos Apóstolos, em Constantinopla. Depois da Quarta Cruzada, em 1208, chegaram a Amalfi, na Itália, onde estão até hoje. A cabeça, levada a Roma em 1462, foi devolvida por São Paulo VI a Patras em 1964, como gesto de aproximação com os ortodoxos. Todo ano, no dia 30 de novembro, o papa envia uma delegação ao Patriarca de Constantinopla para a festa do padroeiro daquela Igreja.',
     ],
     milagres: [
       {
@@ -421,7 +421,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       {
         titulo: 'A conversão de Afonso Ratisbonne',
         texto:
-          'Em 20 de janeiro de 1842, Afonso Ratisbonne, um jovem judeu de Estrasburgo, hostil à Igreja, aceitou usar a medalha por insistência de um amigo. Entrou na igreja de Sant’Andrea delle Fratte, em Roma, e lá viu Nossa Senhora como está na medalha. Converteu-se no mesmo instante, foi batizado e tornou-se padre. A Igreja reconheceu o fato num processo canônico em Roma no mesmo ano.',
+          'Em 20 de janeiro de 1842, Afonso Ratisbonne, um jovem judeu de Estrasburgo, hostil à Igreja, aceitou usar a medalha por insistência de um amigo. Entrou na Igreja de Sant’Andrea delle Fratte, em Roma, e lá viu Nossa Senhora como está na medalha. Converteu-se no mesmo instante, foi batizado e tornou-se padre. A Igreja reconheceu o fato num processo canônico em Roma no mesmo ano.',
       },
       {
         titulo: 'O corpo de Santa Catarina',

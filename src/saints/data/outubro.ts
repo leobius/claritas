@@ -80,7 +80,7 @@ const ANJOS_DA_GUARDA: Saint = {
   comoReconhecer:
     'O anjo da guarda costuma ser pintado como um jovem de asas, com veste clara, que segura pela mão uma criança ou a protege à beira de um precipício ou de uma ponte. A criança representa cada um de nós; a mão estendida, o cuidado constante.',
   padroeiro:
-    'Cada pessoa tem o seu anjo. A tradição também fala de anjos que guardam as nações, as cidades e as igrejas. As crianças aprendem desde cedo a rezar ao anjo da guarda.',
+    'Cada pessoa tem o seu anjo. A tradição também fala de anjos que guardam as nações, as cidades e as Igrejas. As crianças aprendem desde cedo a rezar ao anjo da guarda.',
   oracao:
     'Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, me guarda, me governa e me ilumina. Amém.',
   fontes: [
@@ -171,7 +171,7 @@ const SAO_FRANCISCO_DE_ASSIS: Saint = {
   padroeiro:
     'Padroeiro da Itália, junto com Santa Catarina de Sena, e da ecologia, declarado por São João Paulo II em 1979. Padroeiro de muitas cidades e paróquias do Brasil e de toda a família franciscana.',
   oracao:
-    'Nós vos adoramos, Santíssimo Senhor Jesus Cristo, aqui e em todas as vossas igrejas que há no mundo inteiro, e vos bendizemos, porque pela vossa santa cruz remistes o mundo. Amém.',
+    'Nós vos adoramos, Santíssimo Senhor Jesus Cristo, aqui e em todas as vossas Igrejas que há no mundo inteiro, e vos bendizemos, porque pela vossa santa cruz remistes o mundo. Amém.',
   nota:
     'A oração que começa com "Senhor, fazei de mim um instrumento da vossa paz" é muito bela, mas não é de São Francisco: apareceu na França em 1912. A oração acima é dele, tirada do seu Testamento.',
   fontes: [
@@ -195,7 +195,7 @@ const NOSSA_SENHORA_DO_ROSARIO: Saint = {
     'O Rosário nasceu aos poucos na Idade Média: os fiéis que não sabiam ler os 150 salmos rezavam 150 Ave-Marias, divididas em dezenas, meditando os mistérios de Jesus e de Maria. Os dominicanos, sobretudo a partir do século XV, foram os grandes pregadores dessa oração e fundaram as confrarias do Rosário.',
     'Em 1571, a frota turca ameaçava a cristandade no Mediterrâneo. O papa São Pio V, dominicano, pediu aos fiéis que rezassem o Rosário pela vitória da Liga Santa. Em 7 de outubro, a frota cristã venceu no golfo de Lepanto, na Grécia. O papa instituiu a festa de Nossa Senhora da Vitória, que Gregório XIII, em 1573, chamou de festa do Santo Rosário.',
     'Em 1716, depois de outra vitória contra os turcos, em Petrovaradin, Clemente XI estendeu a festa a toda a Igreja. No fim do século XIX, o papa Leão XIII escreveu muitas encíclicas sobre o Rosário e dedicou a ele o mês de outubro.',
-    'No Brasil, o Rosário chegou com os primeiros missionários. As irmandades de Nossa Senhora do Rosário dos Homens Pretos, formadas por escravizados e libertos, construíram igrejas em todo o país, e delas vêm as congadas e as festas do Rosário que existem até hoje.',
+    'No Brasil, o Rosário chegou com os primeiros missionários. As irmandades de Nossa Senhora do Rosário dos Homens Pretos, formadas por escravizados e libertos, construíram Igrejas em todo o país, e delas vêm as congadas e as festas do Rosário que existem até hoje.',
     'Em 2002, São João Paulo II acrescentou os mistérios luminosos, sobre a vida pública de Jesus. O Rosário completo tem hoje vinte mistérios; o terço é uma das suas quatro partes.',
   ],
   milagres: [
@@ -373,8 +373,8 @@ const FREI_GALVAO: Saint = {
   historia: [
     'Antônio Galvão de França nasceu em Guaratinguetá, no vale do Paraíba, em 1739, numa família rica e muito religiosa. Estudou com os jesuítas na Bahia e, em 1760, entrou no noviciado franciscano no Rio de Janeiro, recebendo o nome de Antônio de Sant’Ana. Foi ordenado sacerdote em 1762 e mandado para o convento de São Francisco, em São Paulo.',
     'Em 1766 fez uma consagração a Nossa Senhora, assinada com o próprio sangue, como "filho e escravo perpétuo" de Maria. Era pregador, confessor muito procurado e andava a pé por longas distâncias para atender o povo.',
-    'Com a irmã Helena Maria do Espírito Santo, fundou em 2 de fevereiro de 1774 o Recolhimento de Nossa Senhora da Conceição da Divina Providência, hoje Mosteiro da Luz, em São Paulo. Ele mesmo traçou a planta e acompanhou a construção da igreja e do convento por muitos anos. O edifício é hoje patrimônio histórico e abriga também o Museu de Arte Sacra.',
-    'Morreu no Mosteiro da Luz em 23 de dezembro de 1822 e foi sepultado na igreja, onde o túmulo é visitado até hoje. São João Paulo II o beatificou em 25 de outubro de 1998, e Bento XVI o canonizou em São Paulo, em 11 de maio de 2007.',
+    'Com a irmã Helena Maria do Espírito Santo, fundou em 2 de fevereiro de 1774 o Recolhimento de Nossa Senhora da Conceição da Divina Providência, hoje Mosteiro da Luz, em São Paulo. Ele mesmo traçou a planta e acompanhou a construção da Igreja e do convento por muitos anos. O edifício é hoje patrimônio histórico e abriga também o Museu de Arte Sacra.',
+    'Morreu no Mosteiro da Luz em 23 de dezembro de 1822 e foi sepultado na Igreja, onde o túmulo é visitado até hoje. São João Paulo II o beatificou em 25 de outubro de 1998, e Bento XVI o canonizou em São Paulo, em 11 de maio de 2007.',
   ],
   milagres: [
     {
@@ -471,7 +471,7 @@ const SAO_BENEDITO: Saint = {
     {
       titulo: 'O corpo conservado',
       texto:
-        'O corpo de São Benedito é venerado na igreja de Santa Maria de Jesus, em Palermo, e segundo os frades se conservou de modo notável desde a exumação.',
+        'O corpo de São Benedito é venerado na Igreja de Santa Maria de Jesus, em Palermo, e segundo os frades se conservou de modo notável desde a exumação.',
     },
     {
       titulo: 'Graças em vida',
@@ -560,7 +560,7 @@ const SANTA_EDWIGES: Saint = {
     },
   ],
   comoReconhecer:
-    'Vestida de duquesa ou de viúva, com o manto e o véu, segurando a maquete de uma igreja, uma pequena imagem de Nossa Senhora e um par de sapatos nas mãos.',
+    'Vestida de duquesa ou de viúva, com o manto e o véu, segurando a maquete de uma Igreja, uma pequena imagem de Nossa Senhora e um par de sapatos nas mãos.',
   padroeiro:
     'Padroeira da Silésia e da Polônia. No Brasil, é invocada pelos pobres e endividados, e o seu santuário em São Paulo recebe multidões no dia 16 de cada mês.',
   oracao:

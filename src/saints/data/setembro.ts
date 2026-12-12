@@ -10,8 +10,8 @@ const NATIVIDADE: Saint = {
     'A Igreja celebra o nascimento de apenas três pessoas: o de Jesus, o de São João Batista e o de Maria. Nesta festa ela agradece a Deus pelo dia em que nasceu aquela que seria a Mãe do Salvador, a aurora que anuncia o Sol.',
   historia: [
     'Os Evangelhos não contam o nascimento de Maria. Os nomes dos seus pais, Joaquim e Ana, e a história da sua infância chegaram até nós pelo chamado Protoevangelho de Tiago, um escrito do século II que a Igreja não recebeu entre os livros da Bíblia, mas cuja memória ficou na liturgia e na arte.',
-    'Segundo esse relato, Joaquim e Ana eram justos, mas não tinham filhos, o que naquele tempo era motivo de vergonha. Joaquim retirou-se para o deserto para jejuar e rezar, e Ana rezava em casa. Um anjo anunciou a cada um que teriam uma filha, e assim nasceu Maria. A tradição situa a casa da família em Jerusalém, perto da piscina de Betesda, onde hoje está a igreja de Santa Ana, construída pelos cruzados.',
-    'A festa nasceu no Oriente, provavelmente ligada à dedicação de uma igreja em honra de Maria em Jerusalém, no século V ou VI. Em Roma, foi celebrada no tempo do papa Sérgio I (687-701), que mandou fazer uma procissão nas quatro festas marianas então conhecidas: Anunciação, Assunção, Natividade e Purificação.',
+    'Segundo esse relato, Joaquim e Ana eram justos, mas não tinham filhos, o que naquele tempo era motivo de vergonha. Joaquim retirou-se para o deserto para jejuar e rezar, e Ana rezava em casa. Um anjo anunciou a cada um que teriam uma filha, e assim nasceu Maria. A tradição situa a casa da família em Jerusalém, perto da piscina de Betesda, onde hoje está a Igreja de Santa Ana, construída pelos cruzados.',
+    'A festa nasceu no Oriente, provavelmente ligada à dedicação de uma Igreja em honra de Maria em Jerusalém, no século V ou VI. Em Roma, foi celebrada no tempo do papa Sérgio I (687-701), que mandou fazer uma procissão nas quatro festas marianas então conhecidas: Anunciação, Assunção, Natividade e Purificação.',
     'A data de 8 de setembro ficou como referência para outra: a festa da Imaculada Conceição, em 8 de dezembro, nove meses antes. A Igreja celebra o nascimento de Maria porque ela foi preservada do pecado original desde a sua conceição, e, por isso, já nasceu santa.',
     'Os Padres da Igreja viram neste dia um começo. Santo André de Creta, no século VIII, pregava que a Natividade de Maria era o início das festas da salvação, o limite entre o Antigo e o Novo Testamento.',
   ],
@@ -25,7 +25,7 @@ const NATIVIDADE: Saint = {
   comoReconhecer:
     'A cena costuma mostrar um quarto: Santa Ana deitada no leito, recém-saída do parto, e mulheres que banham ou enfaixam a menina recém-nascida. Às vezes São Joaquim aparece ao fundo, e anjos descem do alto. A menina costuma ter uma auréola, sinal de que nasceu sem pecado.',
   padroeiro:
-    'No Brasil e em Portugal, muitas igrejas e festas populares do dia 8 de setembro levam títulos ligados a esta data, como Nossa Senhora da Natividade, Nossa Senhora dos Remédios e Nossa Senhora da Penha, em diversas cidades. A festa é também lembrada pelas famílias que esperam filhos.',
+    'No Brasil e em Portugal, muitas Igrejas e festas populares do dia 8 de setembro levam títulos ligados a esta data, como Nossa Senhora da Natividade, Nossa Senhora dos Remédios e Nossa Senhora da Penha, em diversas cidades. A festa é também lembrada pelas famílias que esperam filhos.',
   oracao:
     'Ó Deus, que pelo nascimento da Virgem Maria fizestes nascer a aurora da salvação, concedei-nos, pela sua intercessão, crescer na paz e na alegria. Por Cristo, nosso Senhor. Amém.',
   nota:
@@ -202,7 +202,7 @@ const ARCANJOS: Saint = {
     {
       titulo: 'Mont-Saint-Michel',
       texto:
-        'Segundo a tradição normanda, em 708 São Miguel apareceu em sonho a Santo Auberto, bispo de Avranches, e pediu uma igreja no rochedo à beira-mar, que se tornou o célebre Mont-Saint-Michel, na França.',
+        'Segundo a tradição normanda, em 708 São Miguel apareceu em sonho a Santo Auberto, bispo de Avranches, e pediu uma Igreja no rochedo à beira-mar, que se tornou o célebre Mont-Saint-Michel, na França.',
     },
   ],
   comoReconhecer:
@@ -318,19 +318,19 @@ const COSME_DAMIAO: Saint = {
     'Pouco se sabe com segurança da sua vida. O que é certo é que o seu culto é antiquíssimo e se concentrava em Ciro, na Síria, onde estava o seu túmulo. No século VI, o imperador Justiniano mandou embelezar a basílica deles nessa cidade, como conta o historiador Procópio, e em Roma o papa Félix IV (526-530) transformou dois edifícios do Fórum na basílica dos Santos Cosme e Damião, cujos mosaicos ainda existem.',
     'Segundo as atas e a tradição, eram irmãos, talvez gêmeos, nascidos na Arábia, que estudaram medicina na Síria. Os gregos os chamam de "anárgiros", isto é, "sem dinheiro", porque tratavam de graça homens e animais. Aproveitavam a confiança dos pacientes para falar de Cristo, e muitos se convertiam.',
     'Na perseguição do imperador Diocleciano, por volta de 303, foram presos e levados ao governador. A tradição conta que sobreviveram à água, ao fogo e às flechas, e foram por fim decapitados, junto com três irmãos, Antimo, Leôncio e Euprépio. Esses detalhes vêm de relatos de várias versões, que não podem ser confirmados.',
-    'Ao Brasil a devoção chegou cedo. A Igreja Matriz dos Santos Cosme e Damião, em Igarassu, Pernambuco, começou a ser construída em 1535 e é considerada pelo IPHAN a igreja mais antiga em funcionamento no país.',
+    'Ao Brasil a devoção chegou cedo. A Igreja Matriz dos Santos Cosme e Damião, em Igarassu, Pernambuco, começou a ser construída em 1535 e é considerada pelo IPHAN a Igreja mais antiga em funcionamento no país.',
     'Em muitos lugares do Brasil, sobretudo no Rio de Janeiro, na Bahia e em Pernambuco, o dia é marcado pela distribuição de doces às crianças, geralmente em pagamento de promessas por graças recebidas, quase sempre ligadas a filhos. O costume tem raízes na lembrança dos dois santos como protetores das crianças. Em alguns lugares a festa popular se encontrou com tradições de religiões afro-brasileiras. A Igreja celebra os dois médicos mártires da fé cristã, e os católicos podem viver o costume dos doces como gesto de caridade e de gratidão a Deus pela intercessão deles.',
   ],
   milagres: [
     {
       titulo: 'A perna trocada',
       texto:
-        'O milagre mais famoso, contado na Legenda Áurea, aconteceu depois da morte deles: o diácono Justiniano, que servia na igreja deles em Roma, tinha uma perna gangrenada, e os dois santos lhe apareceram em sonho e a substituíram pela perna de um etíope que tinha morrido. Ao acordar, ele estava curado, com uma perna escura. A cena foi pintada muitas vezes e fez deles padroeiros dos cirurgiões. É tradição medieval, não fato documentado.',
+        'O milagre mais famoso, contado na Legenda Áurea, aconteceu depois da morte deles: o diácono Justiniano, que servia na Igreja deles em Roma, tinha uma perna gangrenada, e os dois santos lhe apareceram em sonho e a substituíram pela perna de um etíope que tinha morrido. Ao acordar, ele estava curado, com uma perna escura. A cena foi pintada muitas vezes e fez deles padroeiros dos cirurgiões. É tradição medieval, não fato documentado.',
     },
     {
       titulo: 'Curas no túmulo',
       texto:
-        'Desde a Antiguidade, doentes passavam a noite nas igrejas dos dois santos, em Constantinopla e em outras cidades, pedindo a cura. Coleções gregas de milagres, compostas entre os séculos V e VII, registram muitos desses relatos.',
+        'Desde a Antiguidade, doentes passavam a noite nas Igrejas dos dois santos, em Constantinopla e em outras cidades, pedindo a cura. Coleções gregas de milagres, compostas entre os séculos V e VII, registram muitos desses relatos.',
     },
   ],
   comoReconhecer:

@@ -9,15 +9,16 @@ import {
   SEASON_SHORT_TITLE,
   SEASON_TEXTS,
   seasonCard,
+  seasonSuggestion,
 } from './fallback'
 import { IMAGES } from './images'
-import type { CardContent, DayCard } from './types'
+import { suggestPrayers } from './prayerSuggestions'
+import { CELEBRATION_COSTUMES, seasonDayCostumes } from './traditions'
+import type { CardContent, Costume, DayCard } from './types'
 
 function saintCard(celebration: Celebration, day: LiturgicalDay): CardContent {
-  const season = seasonCard(day.season, day.date.getUTCDate())
   return {
     texto: `Hoje a Igreja faz memória de ${celebration.name}. ${SEASON_TEXTS[day.season].texto}`,
-    pratica: season.pratica,
   }
 }
 
@@ -32,15 +33,32 @@ function contentFor(day: LiturgicalDay, featured: Celebration | undefined): Card
   return CARDS_BY_CELEBRATION[featured.id] ?? saintCard(featured, day)
 }
 
-function traditionFor(day: LiturgicalDay, featured: Celebration | undefined, content: CardContent): string {
-  const ofCelebration = featured ? CARDS_BY_CELEBRATION[featured.id]?.pratica : undefined
-  return ofCelebration ?? content.pratica ?? seasonCard(day.season, day.date.getUTCDate()).pratica ?? SEASON_TEXTS[day.season].texto
+function nonEmpty(costumes: readonly Costume[] | undefined): readonly Costume[] | undefined {
+  return costumes && costumes.length > 0 ? costumes : undefined
+}
+
+function celebrationCostumes(celebration: Celebration): readonly Costume[] | undefined {
+  return nonEmpty(CELEBRATION_COSTUMES[celebration.id]) ?? nonEmpty(CARDS_BY_CELEBRATION[celebration.id]?.costumes)
+}
+
+export function costumesFor(day: LiturgicalDay, featured: Celebration | undefined): readonly Costume[] {
+  const ofDate = nonEmpty(CARDS_BY_DATE[day.key]?.costumes)
+  const candidates = featured ? [featured, ...day.commemorations.filter((c) => c !== featured)] : []
+  const ofCelebration = candidates.map(celebrationCostumes).find((costumes) => costumes !== undefined)
+  return ofDate ?? ofCelebration ?? nonEmpty(seasonDayCostumes(day)) ?? []
+}
+
+function paraViverHojeFor(day: LiturgicalDay, featured: Celebration | undefined, content: CardContent): string {
+  const ofCelebration = featured ? CARDS_BY_CELEBRATION[featured.id]?.paraViverHoje : undefined
+  return content.paraViverHoje ?? ofCelebration ?? seasonSuggestion(day.season, day.date.getUTCDate())
 }
 
 export function dayCard(day: LiturgicalDay): DayCard {
   const featured = featuredOf(day)
   const content = contentFor(day, featured)
-  const tradicao = traditionFor(day, featured, content)
+  const costumes = costumesFor(day, featured)
+  const paraViverHoje = paraViverHojeFor(day, featured, content)
+  const tradicao = costumes[0]?.texto ?? paraViverHoje
   return {
     titulo: content.titulo ?? (featured ? shortCelebrationName(featured.name) : SEASON_SHORT_TITLE[day.season]),
     faixa: MONTH_DEVOTIONS[day.date.getUTCMonth()],
@@ -51,8 +69,8 @@ export function dayCard(day: LiturgicalDay): DayCard {
     ilustracao:
       content.ilustracao ?? (featured ? KIND_ILLUSTRATION[featured.kind] : SEASON_ILLUSTRATION[day.season]),
     arte: featured ? IMAGES[featured.id] : IMAGES[day.season],
-    costumes: content.costumes ?? [],
-    paraViverHoje: content.paraViverHoje,
-    oracoes: content.oracoes ?? [],
+    costumes,
+    paraViverHoje,
+    oracoes: content.oracoes ?? suggestPrayers(day),
   }
 }

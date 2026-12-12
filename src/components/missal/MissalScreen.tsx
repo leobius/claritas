@@ -10,6 +10,9 @@ import { DaySummary } from './DaySummary'
 import { MassSteps } from './MassSteps'
 import { NotebookView } from './NotebookView'
 import { WeekContextCard } from './WeekContextCard'
+import { dayCard } from '../../content/dayCard'
+import { PrayToday } from '../day/PrayToday'
+import { TraditionBlock } from '../home/TraditionBlock'
 
 type View = 'dia' | 'missa' | 'caderno'
 
@@ -35,6 +38,12 @@ export function MissalScreen() {
             <DaySummary day={day} />
             <WeekContextCard context={weekContext(day)} />
           </div>
+          <TraditionBlock day={day} compact />
+          {dayCard(day).oracoes.length > 0 && (
+            <section className="panel">
+              <PrayToday suggestions={dayCard(day).oracoes} />
+            </section>
+          )}
           <button type="button" className="button secondary wide-center" onClick={() => setView('caderno')}>
             Anotar sobre a Missa deste dia
           </button>

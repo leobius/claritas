@@ -1,6 +1,8 @@
 import type { DayCard } from '../../content/types'
 import { MONTH_SHORT } from '../../liturgy/format'
 import type { LiturgicalDay } from '../../liturgy/types'
+import { Costumes, LiveToday } from '../day/Costumes'
+import { PrayToday } from '../day/PrayToday'
 import { Illustration } from '../Illustration'
 import { Ribbon, TitleFrame, WaxSeal } from '../Ornaments'
 
@@ -26,16 +28,9 @@ export function CardContentView({ day, card }: { readonly day: LiturgicalDay; re
       </p>
       <div className="card-body">
         <p className="card-lead">{card.texto}</p>
-        <section className="card-tradition" aria-label="Tradição do dia">
-          <p className="card-section-label">Tradição do dia</p>
-          <p>{card.tradicao}</p>
-        </section>
-        {card.pratica && (
-          <section className="card-purpose">
-            <p className="card-section-label">Propósito</p>
-            <p>{card.pratica}</p>
-          </section>
-        )}
+        <Costumes costumes={card.costumes} />
+        <LiveToday text={card.paraViverHoje ?? card.pratica} />
+        <PrayToday suggestions={card.oracoes} />
         {card.oracao && <p className="card-prayer">“{card.oracao}”</p>}
       </div>
       <WaxSeal />

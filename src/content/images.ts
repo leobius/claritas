@@ -1,3 +1,15 @@
+import { ART_EXTRA_JANEIRO } from './art/extra-janeiro'
+import { ART_EXTRA_FEVEREIRO } from './art/extra-fevereiro'
+import { ART_EXTRA_MARCO } from './art/extra-marco'
+import { ART_EXTRA_ABRIL } from './art/extra-abril'
+import { ART_EXTRA_MAIO } from './art/extra-maio'
+import { ART_EXTRA_JUNHO } from './art/extra-junho'
+import { ART_EXTRA_JULHO } from './art/extra-julho'
+import { ART_EXTRA_AGOSTO } from './art/extra-agosto'
+import { ART_EXTRA_SETEMBRO } from './art/extra-setembro'
+import { ART_EXTRA_OUTUBRO } from './art/extra-outubro'
+import { ART_EXTRA_NOVEMBRO } from './art/extra-novembro'
+import { ART_EXTRA_DEZEMBRO } from './art/extra-dezembro'
 import { ART_JANEIRO } from './art/janeiro'
 import { ART_FEVEREIRO } from './art/fevereiro'
 import { ART_MARCO } from './art/marco'
@@ -283,5 +295,17 @@ export const IMAGES: Readonly<Record<string, ArtImage>> = {
   ...ART_OUTUBRO,
   ...ART_NOVEMBRO,
   ...ART_DEZEMBRO,
+  ...ART_EXTRA_JANEIRO,
+  ...ART_EXTRA_FEVEREIRO,
+  ...ART_EXTRA_MARCO,
+  ...ART_EXTRA_ABRIL,
+  ...ART_EXTRA_MAIO,
+  ...ART_EXTRA_JUNHO,
+  ...ART_EXTRA_JULHO,
+  ...ART_EXTRA_AGOSTO,
+  ...ART_EXTRA_SETEMBRO,
+  ...ART_EXTRA_OUTUBRO,
+  ...ART_EXTRA_NOVEMBRO,
+  ...ART_EXTRA_DEZEMBRO,
   ...CURATED,
 }

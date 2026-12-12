@@ -9,5 +9,5 @@ export function wrapText(text: string, maxWidth: number, measure: (line: string)
 }
 
 export function shareText(title: string, lines: readonly string[]): string {
-  return [title, ...lines.filter((line) => line.length > 0), 'Missário'].join('\n\n')
+  return [title, ...lines.filter((line) => line.length > 0)].join('\n\n')
 }

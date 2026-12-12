@@ -157,35 +157,6 @@
   text-align: center;
 }
 
-.tradition h2 {
-  font-size: 2rem;
-}
-
-.tradition-text {
-  max-width: 56ch;
-  font-family: var(--font-body);
-  font-size: 1.28rem;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.tradition-purpose {
-  max-width: 56ch;
-  font-family: var(--font-body);
-  font-size: 1.12rem;
-  color: var(--ink-soft);
-}
-
-.tradition-purpose span {
-  display: block;
-  font-family: var(--font-caps);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-text);
-}
-
 .tradition-prayer {
   font-family: var(--font-body);
   font-size: 1.15rem;
