@@ -39,7 +39,11 @@ export function DayCardDialog({ day, onClose, onOpenSaint }: Props) {
         <article className="parchment">
           <div className="parchment-inner">
             <div className="medallion">
-              {card.imagem ? <img src={card.imagem} alt="" /> : <Illustration id={card.ilustracao} />}
+              {card.arte ? (
+                <img src={card.arte.arquivo} alt={card.arte.titulo} style={{ objectPosition: card.arte.posicao }} />
+              ) : (
+                <Illustration id={card.ilustracao} />
+              )}
             </div>
             <Ribbon text={card.faixa} />
             <TitleFrame>
@@ -66,6 +70,11 @@ export function DayCardDialog({ day, onClose, onOpenSaint }: Props) {
               )}
             </div>
             <WaxSeal />
+            {card.arte && (
+              <p className="art-credit">
+                {card.arte.titulo}, {card.arte.autor} ({card.arte.data}). {card.arte.licenca}.
+              </p>
+            )}
           </div>
           {saint && (
             <button type="button" className="saint-button" onClick={() => onOpenSaint(saint.id)}>

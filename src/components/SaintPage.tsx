@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { IMAGES } from '../content/images'
 import type { Saint } from '../saints/types'
 
 interface Props {
@@ -16,11 +17,20 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function SaintPage({ saint, onBack }: Props) {
+  const arte = IMAGES[saint.id]
   return (
     <article className="saint-page">
       <button type="button" className="back-button" onClick={onBack}>
         ‹ Voltar
       </button>
+      {arte && (
+        <figure className="saint-art">
+          <img src={arte.arquivo} alt={arte.titulo} />
+          <figcaption>
+            {arte.titulo}, {arte.autor} ({arte.data}). {arte.licenca}.
+          </figcaption>
+        </figure>
+      )}
       <header className="saint-header">
         <p className="saint-feast">Festa em {saint.dataFesta}</p>
         <h1>{saint.nome}</h1>

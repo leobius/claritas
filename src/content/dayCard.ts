@@ -10,6 +10,7 @@ import {
   SEASON_TEXTS,
   seasonCard,
 } from './fallback'
+import { IMAGES } from './images'
 import type { CardContent, DayCard } from './types'
 
 function saintCard(celebration: Celebration, day: LiturgicalDay): CardContent {
@@ -42,6 +43,6 @@ export function dayCard(day: LiturgicalDay): DayCard {
     oracao: content.oracao,
     ilustracao:
       content.ilustracao ?? (featured ? KIND_ILLUSTRATION[featured.kind] : SEASON_ILLUSTRATION[day.season]),
-    imagem: content.imagem,
+    arte: featured ? IMAGES[featured.id] : IMAGES[day.season],
   }
 }

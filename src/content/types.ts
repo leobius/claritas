@@ -1,3 +1,5 @@
+import type { ArtImage } from './images'
+
 export type Illustration =
   | 'coroa-do-advento'
   | 'estrela'
@@ -16,7 +18,6 @@ export interface CardContent {
   readonly pratica?: string
   readonly oracao?: string
   readonly ilustracao?: Illustration
-  readonly imagem?: string
 }
 
 export interface DayCard {
@@ -26,5 +27,5 @@ export interface DayCard {
   readonly pratica?: string
   readonly oracao?: string
   readonly ilustracao: Illustration
-  readonly imagem?: string
+  readonly arte?: ArtImage
 }

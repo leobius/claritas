@@ -10,6 +10,7 @@ import { fromIsoKey, todayKey as computeTodayKey } from './liturgy/dates'
 import type { MonthRef } from './liturgy/month'
 import type { LiturgicalDay } from './liturgy/types'
 import { saintById } from './saints'
+import { useBackButton } from './useBackButton'
 
 function monthOf(key: string): MonthRef {
   const date = fromIsoKey(key)
@@ -52,6 +53,22 @@ export default function App() {
     setSelected(null)
     setSaintId(id)
   }
+
+  useBackButton(() => {
+    if (selected) {
+      setSelected(null)
+      return true
+    }
+    if (saintId) {
+      setSaintId(null)
+      return true
+    }
+    if (tab !== 'calendario') {
+      setTab('calendario')
+      return true
+    }
+    return false
+  })
 
   const changeTab = (next: Tab) => {
     setSaintId(null)
