@@ -2,8 +2,18 @@ import type { LiturgicalDay } from '../../liturgy/types'
 import type { Costume } from '../types'
 import { DEZEMBRO } from './dezembro'
 import { JANEIRO } from './janeiro'
+import { FEVEREIRO } from './fevereiro'
+import { MARCO } from './marco'
+import { ABRIL } from './abril'
+import { MAIO } from './maio'
+import { JUNHO } from './junho'
+import { JULHO } from './julho'
+import { AGOSTO } from './agosto'
+import { SETEMBRO } from './setembro'
+import { OUTUBRO } from './outubro'
+import { NOVEMBRO } from './novembro'
 
-const MONTHS = [DEZEMBRO, JANEIRO] as const
+const MONTHS = [JANEIRO, FEVEREIRO, MARCO, ABRIL, MAIO, JUNHO, JULHO, AGOSTO, SETEMBRO, OUTUBRO, NOVEMBRO, DEZEMBRO] as const
 
 export const CELEBRATION_COSTUMES: Readonly<Record<string, readonly Costume[]>> = Object.assign(
   {},
@@ -27,6 +37,8 @@ export function monthDayKey(date: Date): string {
 }
 
 export function seasonDayCostumes(day: LiturgicalDay): readonly Costume[] | undefined {
-  if (day.season !== 'advento' && day.season !== 'natal') return undefined
+  const month = day.date.getUTCMonth()
+  const isChristmasCycleMonth = month === 0 || month === 11
+  if (isChristmasCycleMonth && day.season !== 'advento' && day.season !== 'natal') return undefined
   return SEASON_DAY_COSTUMES[monthDayKey(day.date)]
 }
