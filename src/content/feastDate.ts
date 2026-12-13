@@ -1,12 +1,12 @@
 import { MONTH_NAMES } from '../liturgy/titles'
+import { fold } from '../text/fold'
 
 export const MOVABLE_GROUP = 12
 
-const FOLD = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-const MONTHS = MONTH_NAMES.map(FOLD)
+const MONTHS = MONTH_NAMES.map(fold)
 
 export function monthOfFeast(text: string): number {
-  const folded = FOLD(text)
+  const folded = fold(text)
   const index = MONTHS.findIndex((month) => new RegExp(`\\b${month}\\b`).test(folded))
   return index < 0 ? MOVABLE_GROUP : index
 }

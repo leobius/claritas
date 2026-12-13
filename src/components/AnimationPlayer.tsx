@@ -9,6 +9,8 @@ const MAX_FRAME_STEP = 0.1
 interface Props {
   readonly entry: AnimationEntry
   readonly seekTo?: number
+  /** Muda a cada pedido de salto, para repetir o salto ao mesmo ponto. */
+  readonly seekToken?: number
   readonly onProgress?: (seconds: number) => void
   readonly onLoad?: (choreography: Choreography) => void
 }
@@ -18,7 +20,7 @@ function stillTime(choreography: Choreography, elapsed: number | null): number {
   return choreography.stillAt ? choreography.stillAt(elapsed) : elapsed
 }
 
-export function AnimationPlayer({ entry, seekTo, onProgress, onLoad }: Props) {
+export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [playing, setPlaying] = useState(() => !prefersReducedMotion())
   const [failed, setFailed] = useState(false)
@@ -29,10 +31,14 @@ export function AnimationPlayer({ entry, seekTo, onProgress, onLoad }: Props) {
   const seekRef = useRef(seekTo)
   const progressRef = useRef(onProgress)
   const loadRef = useRef(onLoad)
+  const playingRef = useRef(playing)
+  const choreographyRef = useRef(choreography)
   useEffect(() => {
     progressRef.current = onProgress
     loadRef.current = onLoad
     seekRef.current = seekTo
+    playingRef.current = playing
+    choreographyRef.current = choreography
   })
 
   useEffect(() => {
@@ -77,11 +83,12 @@ export function AnimationPlayer({ entry, seekTo, onProgress, onLoad }: Props) {
   useEffect(() => {
     if (seekTo === undefined) return
     elapsedRef.current = seekTo
-    if (!choreography || !sceneRef.current || playing) return
-    const t = stillTime(choreography, seekTo)
+    const current = choreographyRef.current
+    if (!current || !sceneRef.current || playingRef.current) return
+    const t = stillTime(current, seekTo)
     sceneRef.current.render(t)
-    setCaption(choreography.caption(t))
-  }, [seekTo, choreography, playing])
+    setCaption(current.caption(t))
+  }, [seekTo, seekToken])
 
   useEffect(() => {
     const canvas = canvasRef.current

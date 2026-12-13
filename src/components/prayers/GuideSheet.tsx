@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useBackHandler } from '../../app/backHandlers'
 import { PRAYER_GUIDE } from '../../prayers'
 import { Icon } from '../ui/Icon'
 import { Segmented } from '../ui/Segmented'
@@ -12,6 +13,7 @@ export function GuideSheet({ open, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const [activeId, setActiveId] = useState(PRAYER_GUIDE[0]?.id ?? '')
   const active = PRAYER_GUIDE.find((s) => s.id === activeId) ?? PRAYER_GUIDE[0]
+  useBackHandler(open, onClose)
 
   useEffect(() => {
     const dialog = ref.current

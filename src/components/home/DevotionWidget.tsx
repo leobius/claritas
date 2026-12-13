@@ -6,12 +6,17 @@ import type { LiturgicalDay } from '../../liturgy/types'
 import { nextOccurrence, nominalFeast } from '../../liturgy/upcoming'
 import { Icon } from '../ui/Icon'
 
-const SUNDAY_NOTE = ' Neste ano a liturgia do domingo tem precedência, mas a devoção continua.'
+const SUNDAY = 0
+
+function displacedNote(nominal: Date): string {
+  const cause = nominal.getUTCDay() === SUNDAY ? 'a liturgia do domingo' : 'outra celebração'
+  return ` Neste ano ${cause} tem precedência, mas a devoção continua.`
+}
 
 function warmLine(days: number | undefined, date: Date | undefined, displaced: boolean): string {
-  const note = displaced ? SUNDAY_NOTE : ''
-  if (days === undefined || !date) return 'Peça a intercessão dele hoje, com simplicidade.'
-  if (days === 0) return `Hoje é a festa. Peça a intercessão dele com alegria.${note}`
+  const note = displaced && date ? displacedNote(date) : ''
+  if (days === undefined || !date) return 'Peça hoje essa intercessão, com simplicidade.'
+  if (days === 0) return `Hoje é a festa. Peça essa intercessão com alegria.${note}`
   if (days === 1) return `A festa é amanhã. Prepare o coração.${note}`
   return `Faltam ${days} dias para a festa, em ${longDate(date).toLowerCase()}.${note}`
 }

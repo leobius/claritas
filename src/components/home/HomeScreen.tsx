@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useApp } from '../../app/context'
+import { useClockValue } from '../../app/useClockValue'
 import { greeting } from '../../home/greeting'
 import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
@@ -9,6 +10,8 @@ import { Icon } from '../ui/Icon'
 import { TodayHero } from './TodayHero'
 import { TraditionBlock } from './TraditionBlock'
 import { WidgetSlot } from './WidgetSlot'
+
+const readHour = () => new Date().getHours()
 
 function Masthead({ date, season }: { readonly date: Date; readonly season: string }) {
   const { open } = useApp()
@@ -39,7 +42,7 @@ function Masthead({ date, season }: { readonly date: Date; readonly season: stri
 export function HomeScreen() {
   const { todayKey, prefs, open } = useApp()
   const day = useMemo(() => liturgicalDay(fromIsoKey(todayKey)), [todayKey])
-  const [hour] = useState(() => new Date().getHours())
+  const hour = useClockValue(readHour)
   return (
     <div className="home">
       <Masthead date={day.date} season={SEASON_LABEL[day.season]} />

@@ -12,7 +12,7 @@ export function MassGuide() {
   const { todayKey } = useApp()
   const color = liturgicalDay(fromIsoKey(todayKey)).color
   const [index, setIndex] = useState(0)
-  const [seekTo, setSeekTo] = useState(0)
+  const [seek, setSeek] = useState({ time: 0, token: 0 })
   const [timeline, setTimeline] = useState<Pick<Choreography, 'chapters' | 'duration'> | null>(null)
 
   const entry = useMemo<AnimationEntry>(
@@ -30,7 +30,7 @@ export function MassGuide() {
   const go = (next: number) => {
     const clamped = Math.max(0, Math.min(MASS_PARTS.length - 1, next))
     setIndex(clamped)
-    setSeekTo(timeline?.chapters?.[clamped] ?? 0)
+    setSeek((s) => ({ time: timeline?.chapters?.[clamped] ?? 0, token: s.token + 1 }))
   }
 
   const onProgress = useCallback(
@@ -53,7 +53,7 @@ export function MassGuide() {
         </span>
       </p>
       <Suspense fallback={<p className="animation-fallback">Carregando a animação…</p>}>
-        <LazyAnimationPlayer entry={entry} seekTo={seekTo} onProgress={onProgress} onLoad={setTimeline} />
+        <LazyAnimationPlayer entry={entry} seekTo={seek.time} seekToken={seek.token} onProgress={onProgress} onLoad={setTimeline} />
       </Suspense>
       <div className="mass-guide-nav">
         <button type="button" className="button secondary" onClick={() => go(index - 1)} disabled={index === 0}>

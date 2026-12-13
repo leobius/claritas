@@ -1,6 +1,5 @@
 import { prayerById } from '../../prayers'
 import { SourceText } from '../ui/SourceText'
-import { AudioSoon } from '../ui/AudioSoon'
 import { EmptyState } from '../ui/EmptyState'
 import { PageHeader } from '../ui/PageHeader'
 import { SaveButton } from '../ui/SaveButton'
@@ -21,7 +20,6 @@ export function PrayerDetail({ id }: { readonly id: string }) {
   return (
     <article className="page">
       <PageHeader showBack eyebrow={CATEGORY_INFO[prayer.categoria].label} title={prayer.titulo} intro={prayer.resumo} action={<SaveButton type={savedTypeOf(prayer)} id={prayer.id} />} />
-      <AudioSoon />
       {prayer.categoria === 'novenas' && <NovenaControl prayerId={prayer.id} />}
       <div className="info-pair">
         <div className="info-card">

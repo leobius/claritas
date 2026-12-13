@@ -18,7 +18,7 @@ import type { CardContent, Costume, DayCard } from './types'
 
 function saintCard(celebration: Celebration, day: LiturgicalDay): CardContent {
   return {
-    texto: `Hoje a Igreja faz memória de ${celebration.name}. ${SEASON_TEXTS[day.season].texto}`,
+    texto: `Hoje a Igreja ${celebration.rank === 'solenidade' || celebration.rank === 'festa' ? 'celebra' : 'faz memória de'} ${celebration.name}. ${SEASON_TEXTS[day.season].texto}`,
   }
 }
 
@@ -53,7 +53,17 @@ function paraViverHojeFor(day: LiturgicalDay, featured: Celebration | undefined,
   return content.paraViverHoje ?? ofCelebration ?? seasonSuggestion(day.season, day.date.getUTCDate())
 }
 
+const cache = new WeakMap<LiturgicalDay, DayCard>()
+
 export function dayCard(day: LiturgicalDay): DayCard {
+  const cached = cache.get(day)
+  if (cached) return cached
+  const built = buildCard(day)
+  cache.set(day, built)
+  return built
+}
+
+function buildCard(day: LiturgicalDay): DayCard {
   const featured = featuredOf(day)
   const content = contentFor(day, featured)
   const costumes = costumesFor(day, featured)

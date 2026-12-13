@@ -12,11 +12,12 @@ const TABS: readonly { readonly id: Tab; readonly label: string }[] = [
 interface Props {
   readonly active: Tab
   readonly onChange: (tab: Tab) => void
+  readonly inert?: boolean
 }
 
-export function TabBar({ active, onChange }: Props) {
+export function TabBar({ active, onChange, inert = false }: Props) {
   return (
-    <nav className="tab-bar" aria-label="Seções">
+    <nav className="tab-bar" aria-label="Seções" inert={inert}>
       <div className="tab-bar-inner">
         {TABS.map((tab) => (
           <button

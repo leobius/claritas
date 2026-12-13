@@ -51,6 +51,34 @@ describe('datas móveis de 2027 (Brasil)', () => {
   })
 })
 
+describe('transferências do Brasil em anos de borda', () => {
+  it('celebra São Pedro e São Paulo no domingo entre 28/6 e 4/7', () => {
+    expect(findDate(2026, 'pedro-e-paulo')).toBe('2026-06-28')
+    expect(findDate(2025, 'pedro-e-paulo')).toBe('2025-06-29')
+    expect(findDate(2027, 'pedro-e-paulo')).toBe('2027-07-04')
+  })
+
+  it('mantém Todos os Santos no sábado e Finados no domingo quando 2/11 é domingo', () => {
+    expect(day('2025-11-01').celebration?.id).toBe('todos-os-santos')
+    expect(day('2025-11-02').celebration?.id).toBe('finados')
+    expect(day('2031-11-01').celebration?.id).toBe('todos-os-santos')
+    expect(day('2031-11-02').celebration?.id).toBe('finados')
+  })
+
+  it('celebra Finados em 2/11 nos outros anos, com Todos os Santos no domingo', () => {
+    expect(day('2026-11-01').celebration?.id).toBe('todos-os-santos')
+    expect(day('2026-11-02').celebration?.id).toBe('finados')
+    expect(day('2027-11-02').celebration?.id).toBe('finados')
+    expect(findDate(2027, 'todos-os-santos')).toBe('2027-11-07')
+  })
+
+  it('antecipa a Natividade de São João Batista quando o Sagrado Coração cai em 24/6', () => {
+    expect(day('2022-06-24').celebration?.id).toBe('sagrado-coracao')
+    expect(day('2022-06-23').celebration?.id).toBe('natividade-de-sao-joao-batista')
+    expect(findDate(2027, 'natividade-de-sao-joao-batista')).toBe('2027-06-24')
+  })
+})
+
 describe('tempos e cores', () => {
   it('reconhece o 3º Domingo do Advento como Gaudete, em rosa', () => {
     const gaudete = day('2026-12-13')

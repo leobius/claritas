@@ -64,7 +64,7 @@ export function basePrecedence(date: Date, season: Season): number {
   if (isSunday && (season === 'advento' || season === 'quaresma' || season === 'pascoa')) return 2
   if (isSunday) return 6
   if (season === 'quaresma') return 9
-  if (season === 'advento' && date.getUTCDate() >= 17) return 9
+  if (season === 'advento' && date.getUTCMonth() === 11 && date.getUTCDate() >= 17) return 9
   if (season === 'natal' && date.getUTCMonth() === 11) return 9
   return 13
 }

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-export function usePersisted<T>(load: () => T, save: (value: T) => unknown): readonly [T, (update: (previous: T) => T) => void] {
+/** Estado guardado no aparelho. O terceiro valor diz se a última gravação falhou (armazenamento cheio ou bloqueado). */
+export function usePersisted<T>(load: () => T, save: (value: T) => boolean): readonly [T, (update: (previous: T) => T) => void, boolean] {
   const [value, setValue] = useState(load)
+  const [saveFailed, setSaveFailed] = useState(false)
   const first = useRef(true)
 
   useEffect(() => {
@@ -9,9 +11,9 @@ export function usePersisted<T>(load: () => T, save: (value: T) => unknown): rea
       first.current = false
       return
     }
-    save(value)
+    setSaveFailed(!save(value))
   }, [value, save])
 
   const update = useCallback((fn: (previous: T) => T) => setValue(fn), [])
-  return [value, update] as const
+  return [value, update, saveFailed] as const
 }

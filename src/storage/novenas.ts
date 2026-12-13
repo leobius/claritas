@@ -35,8 +35,12 @@ export function isActive(progress: NovenaProgress, todayKey: string): boolean {
   return day >= 1 && day <= NOVENA_DAYS
 }
 
-export function activeNovenas(items: readonly NovenaProgress[], todayKey: string): readonly NovenaProgress[] {
-  return items.filter((item) => isActive(item, todayKey))
+/** As novenas em curso e, por um dia, as que acabaram de terminar, para a conclusão não passar em branco. */
+export function visibleNovenas(items: readonly NovenaProgress[], todayKey: string): readonly NovenaProgress[] {
+  return items.filter((item) => {
+    const day = novenaDay(item, todayKey)
+    return day >= 1 && day <= NOVENA_DAYS + 1
+  })
 }
 
 export function novenaFor(items: readonly NovenaProgress[], prayerId: string): NovenaProgress | undefined {

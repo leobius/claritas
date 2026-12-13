@@ -31,6 +31,12 @@ export function ChantPlayerProvider({ children }: { readonly children: ReactNode
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
 
+  // Pausar antes de o áudio começar rejeita o play() com AbortError: não é falha.
+  const onPlayError = useCallback((error: unknown) => {
+    if (error instanceof DOMException && error.name === 'AbortError') return
+    setFailed(true)
+  }, [])
+
   const audio = useCallback((): HTMLAudioElement => {
     if (!audioRef.current) {
       const element = new Audio()
@@ -64,19 +70,19 @@ export function ChantPlayerProvider({ children }: { readonly children: ReactNode
       setFailed(false)
       if (!element.src.endsWith(chant.arquivo)) element.src = chant.arquivo
       setCurrent(chant)
-      element.play().catch(() => setFailed(true))
+      element.play().catch(onPlayError)
       void askNotificationPermission().catch(() => undefined)
       report((s) => s.setMetadata({ title: chant.titulo, artist: chant.interprete, album: 'Claritas · Canto gregoriano' }))
     },
-    [audio],
+    [audio, onPlayError],
   )
 
   const toggle = useCallback(() => {
     const element = audioRef.current
     if (!element || !current) return
-    if (element.paused) element.play().catch(() => setFailed(true))
+    if (element.paused) element.play().catch(onPlayError)
     else element.pause()
-  }, [current])
+  }, [current, onPlayError])
 
   useEffect(() => {
     if (!current) return

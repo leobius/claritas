@@ -78,7 +78,7 @@ function Seasons() {
 
 function Colors() {
   const [index, setIndex] = useState(0)
-  const [seekTo, setSeekTo] = useState<number | undefined>(undefined)
+  const [seek, setSeek] = useState<{ readonly time: number | undefined; readonly token: number }>({ time: undefined, token: 0 })
   const [timeline, setTimeline] = useState<Pick<Choreography, 'chapters' | 'duration'> | null>(null)
   const onProgress = useCallback(
     (seconds: number) => {
@@ -88,7 +88,7 @@ function Colors() {
   )
   const pick = (i: number) => {
     setIndex(i)
-    setSeekTo(timeline?.chapters?.[i] ?? 0)
+    setSeek((s) => ({ time: timeline?.chapters?.[i] ?? 0, token: s.token + 1 }))
   }
   const info = COLORS[index]
   return (
@@ -97,7 +97,7 @@ function Colors() {
       <h2 className="panel-heading">Por que o padre muda de cor?</h2>
       <p className="reading">A cor dos paramentos mostra, com um olhar, o tempo ou a festa que a Igreja está celebrando.</p>
       <Suspense fallback={<p className="animation-fallback">Carregando a animação…</p>}>
-        <LazyAnimationPlayer entry={COLORS_ENTRY} seekTo={seekTo} onProgress={onProgress} onLoad={setTimeline} />
+        <LazyAnimationPlayer entry={COLORS_ENTRY} seekTo={seek.time} seekToken={seek.token} onProgress={onProgress} onLoad={setTimeline} />
       </Suspense>
       <div className="gesture-picker" role="tablist" aria-label="Cores litúrgicas">
         {COLORS.map((c, i) => (

@@ -1,3 +1,4 @@
+import { fold } from '../text/fold'
 import { browserStore, isRecord, readJson, writeJson, type KeyValueStore } from './store'
 
 export type NoteField = 'antes' | 'durante' | 'depois'
@@ -55,10 +56,6 @@ export function pastNotes(book: NoteBook): readonly MassNote[] {
 
 export function deleteNote(book: NoteBook, date: string): NoteBook {
   return Object.fromEntries(Object.entries(book).filter(([key]) => key !== date))
-}
-
-function fold(text: string): string {
-  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 }
 
 export function searchNotes(notes: readonly MassNote[], query: string, dateLabel: (date: string) => string = (d) => d): readonly MassNote[] {

@@ -39,6 +39,8 @@ function placeSolemnity(id: string, date: Date, occupied: Map<string, Celebratio
   if (isInHolyWeekOrEasterOctave(date)) {
     return id === 'sao-jose' ? saturdayBeforePalmSunday(year) : mondayAfterDivineMercy(year)
   }
+  const sharesDay = (occupied.get(isoKey(date)) ?? []).some((c) => c.id === 'sagrado-coracao')
+  if (id === 'natividade-de-sao-joao-batista' && sharesDay) return addDays(date, -1)
   let candidate = date
   while (blocksSolemnity(candidate, occupied)) candidate = addDays(candidate, 1)
   return candidate

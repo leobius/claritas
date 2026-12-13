@@ -1,3 +1,5 @@
+import { fold } from '../text/fold'
+
 export interface SearchEntry {
   readonly kind: 'oracao' | 'santo' | 'missa'
   readonly id: string
@@ -6,9 +8,7 @@ export interface SearchEntry {
   readonly text: string
 }
 
-export function normalize(text: string): string {
-  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-}
+export const normalize = fold
 
 export function searchEntries(entries: readonly SearchEntry[], query: string, limit = 8): readonly SearchEntry[] {
   const terms = normalize(query).split(/\s+/).filter((term) => term.length > 1)

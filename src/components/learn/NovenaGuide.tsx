@@ -48,7 +48,7 @@ export function NovenaGuide() {
       <h2 className="panel-heading">O que é uma novena</h2>
       <Candles lit={lit} />
       <p className="novena-count" aria-hidden="true">
-        {lit === DAYS ? 'Nove dias: a novena se completa na festa' : `Dia ${Math.max(1, lit)} de 9`}
+        {lit === DAYS ? 'Nove dias: a novena se completa na festa' : lit === 0 ? 'Uma vela para cada dia' : `Dia ${lit} de 9`}
       </p>
       {section?.paragrafos.map((p) => (
         <p key={p} className="reading">

@@ -59,7 +59,11 @@ export function SettingsScreen() {
         {ABOUT_TEXT.map((paragraph) => (
           <p key={paragraph.slice(0, 30)} className="card-text">{paragraph}</p>
         ))}
-        <p className="about-link">Google Play: {PLAY_STORE_URL}</p>
+        <p className="about-link">
+          <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+            Claritas na Google Play
+          </a>
+        </p>
       </section>
     </div>
   )

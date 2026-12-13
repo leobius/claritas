@@ -1,6 +1,7 @@
 import { useApp } from '../../app/context'
 import { dayCard } from '../../content/dayCard'
 import { teaser } from '../../home/daily'
+import { shortCelebrationName } from '../../liturgy/format'
 import { RANK_LABEL, weekLine } from '../../liturgy/labels'
 import type { LiturgicalDay } from '../../liturgy/types'
 import { saintForCelebration } from '../../saints'
@@ -10,7 +11,7 @@ export function TodayHero({ day }: { readonly day: LiturgicalDay }) {
   const card = dayCard(day)
   const featured = day.celebration ?? day.commemorations[0]
   const saint = saintForCelebration(featured?.id)
-  const title = featured ? featured.name.split(',')[0] : card.titulo
+  const title = featured ? shortCelebrationName(featured.name) : card.titulo
   const art = card.arte
   return (
     <section className="holy-card" aria-labelledby="hero-title">

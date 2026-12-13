@@ -11,6 +11,7 @@ interface Props {
   readonly note: MassNote
   readonly onChange: (field: NoteField, value: string) => void
   readonly onDelete?: () => void
+  readonly saveFailed?: boolean
 }
 
 function savedLabel(updatedAt: string): string {
@@ -19,15 +20,21 @@ function savedLabel(updatedAt: string): string {
   return `Salvo às ${String(time.getHours()).padStart(2, '0')}:${String(time.getMinutes()).padStart(2, '0')}`
 }
 
-export function Notebook({ note, onChange, onDelete }: Props) {
+export function Notebook({ note, onChange, onDelete, saveFailed = false }: Props) {
   return (
     <section className="panel notebook" aria-labelledby="notebook-title">
       <div className="notebook-head">
         <h2 id="notebook-title" className="panel-title">Caderno da Missa</h2>
-        <p className={note.updatedAt ? 'save-state is-saved' : 'save-state'} role="status">
-          {note.updatedAt && <Icon name="check" />}
-          {savedLabel(note.updatedAt)}
-        </p>
+        {saveFailed ? (
+          <p className="save-state is-failed" role="alert">
+            Não foi possível salvar neste aparelho
+          </p>
+        ) : (
+          <p className={note.updatedAt ? 'save-state is-saved' : 'save-state'} role="status">
+            {note.updatedAt && <Icon name="check" />}
+            {savedLabel(note.updatedAt)}
+          </p>
+        )}
       </div>
       {NOTE_FIELDS.map((field) => (
         <label key={field} className="note-field">

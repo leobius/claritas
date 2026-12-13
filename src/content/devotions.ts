@@ -1,4 +1,5 @@
 import { FIXED_CELEBRATIONS } from '../liturgy/fixed'
+import { shortCelebrationName } from '../liturgy/format'
 import { movableCelebrations } from '../liturgy/movable'
 import { MONTH_NAMES } from '../liturgy/titles'
 import type { Celebration } from '../liturgy/types'
@@ -33,7 +34,7 @@ function fromSaint(saint: Saint): DevotionOption {
 
 function fromCelebration(celebration: Celebration & { readonly month?: number; readonly day?: number }): DevotionOption {
   const dataFesta = celebration.month && celebration.day ? `${celebration.day} de ${MONTH_NAMES[celebration.month - 1]}` : 'data móvel'
-  return { id: celebration.id, nome: celebration.name.split(',')[0], dataFesta, arte: IMAGES[celebration.id] }
+  return { id: celebration.id, nome: shortCelebrationName(celebration.name), dataFesta, arte: IMAGES[celebration.id] }
 }
 
 function buildOptions(): readonly DevotionOption[] {

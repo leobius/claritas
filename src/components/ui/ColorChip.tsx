@@ -9,7 +9,3 @@ export function ColorChip({ color }: { readonly color: LiturgicalColor }) {
     </span>
   )
 }
-
-export function Chip({ children }: { readonly children: string }) {
-  return <span className="chip">{children}</span>
-}

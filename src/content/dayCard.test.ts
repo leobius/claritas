@@ -6,14 +6,12 @@ import { dayCard } from './dayCard'
 const cardOf = (key: string) => dayCard(liturgicalDay(fromIsoKey(key)))
 
 describe('dayCard', () => {
-  it('usa o texto escrito para a data quando existe', () => {
+  it('mostra a festa do dia em 12/12/2026, sem texto fixo por cima', () => {
     const card = cardOf('2026-12-12')
-    expect(card.titulo).toBe('Alegria do Advento')
-    expect(card.texto).toContain('vela rosa')
-    expect(card.pratica).toContain('sozinho')
+    expect(card.titulo).not.toBe('Alegria do Advento')
+    expect(card.texto).not.toContain('vela rosa')
     expect(card.tradicao).toBe(card.costumes[0]?.texto)
     expect(card.tradicao).toContain('Guadalupe')
-    expect(card.ilustracao).toBe('coroa-do-advento')
   })
 
   it('usa o texto da celebração quando não há texto da data', () => {

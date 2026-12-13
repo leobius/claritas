@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activeNovenas, isActive, loadNovenas, novenaDay, novenaFor, parseNovenas, persistNovenas, startNovena, stopNovena } from './novenas'
+import { isActive, loadNovenas, novenaDay, novenaFor, parseNovenas, persistNovenas, startNovena, stopNovena, visibleNovenas } from './novenas'
 import { memoryStore } from './store'
 
 describe('novenas', () => {
@@ -15,7 +15,14 @@ describe('novenas', () => {
     expect(isActive(progress, '2026-12-09')).toBe(true)
     expect(isActive(progress, '2026-12-10')).toBe(false)
     expect(isActive(progress, '2026-11-30')).toBe(false)
-    expect(activeNovenas([progress], '2026-12-10')).toEqual([])
+  })
+
+  it('mostra a novena em curso e, só no dia seguinte ao fim, a concluída', () => {
+    const progress = { prayerId: 'n', startDate: '2026-12-01' }
+    expect(visibleNovenas([progress], '2026-12-09')).toEqual([progress])
+    expect(visibleNovenas([progress], '2026-12-10')).toEqual([progress])
+    expect(visibleNovenas([progress], '2026-12-11')).toEqual([])
+    expect(visibleNovenas([progress], '2026-11-30')).toEqual([])
   })
 
   it('começar de novo reinicia a data sem duplicar', () => {

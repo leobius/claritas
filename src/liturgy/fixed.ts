@@ -133,7 +133,7 @@ const BASE_ROWS: readonly Row[] = [
 
 const ROWS: readonly Row[] = [...BASE_ROWS, ...ROWS_JAN_ABR, ...ROWS_MAI_AGO, ...ROWS_SET_DEZ]
 
-const SPECIAL_PRECEDENCE: Readonly<Record<string, number>> = { natal: 2 }
+const SPECIAL_PRECEDENCE: Readonly<Record<string, number>> = { natal: 2, finados: 3 }
 
 export const FIXED_CELEBRATIONS: readonly FixedCelebration[] = ROWS.map(
   ([id, month, day, name, rank, color, kind]) => ({

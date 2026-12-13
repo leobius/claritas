@@ -1,13 +1,13 @@
 import { useApp } from '../../app/context'
 import { prayerById } from '../../prayers'
-import { activeNovenas, NOVENA_DAYS, novenaDay } from '../../storage/novenas'
+import { NOVENA_DAYS, novenaDay, visibleNovenas } from '../../storage/novenas'
 import { Icon } from '../ui/Icon'
 import { NovenaSquares } from './NovenaProgress'
 import { WidgetFrame } from './WidgetFrame'
 
 export function NovenasWidget() {
   const { novenas, todayKey, open, selectTab } = useApp()
-  const active = activeNovenas(novenas, todayKey).filter((n) => prayerById(n.prayerId))
+  const active = visibleNovenas(novenas, todayKey).filter((n) => prayerById(n.prayerId))
   const all = (
     <button type="button" className="button secondary small" onClick={() => selectTab('oracoes')}>
       Todas
@@ -26,7 +26,7 @@ export function NovenasWidget() {
                 <Icon name="oracoes" />
                 <span>
                   <strong>{prayerById(novena.prayerId)?.titulo}</strong>
-                  <small>Hoje: Dia {day}{day < NOVENA_DAYS ? ` · depois, Dia ${day + 1}` : ' · o último'}</small>
+                  <small>{day > NOVENA_DAYS ? 'Concluída ontem. Deus seja louvado.' : `Hoje: Dia ${day}${day < NOVENA_DAYS ? ` · depois, Dia ${day + 1}` : ' · o último'}`}</small>
                   <NovenaSquares day={day} />
                 </span>
               </button>

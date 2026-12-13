@@ -12,6 +12,12 @@ function holyFamily(year: number): Date {
   return sunday.getUTCDate() <= 31 && sunday.getUTCMonth() === 11 ? sunday : utc(year, 12, 30)
 }
 
+// No Brasil vai para o domingo seguinte; se 1º/11 é sábado, fica no dia, porque o domingo é de Finados.
+function allSaints(year: number): Date {
+  const first = utc(year, 11, 1)
+  return weekday(first) === 6 ? first : sundayOnOrAfter(first)
+}
+
 export function movableCelebrations(year: number): readonly DatedCelebration[] {
   const a = anchorsFor(year)
   const e = a.easter
@@ -34,9 +40,9 @@ export function movableCelebrations(year: number): readonly DatedCelebration[] {
     at(addDays(e, 60), { id: 'corpus-christi', name: 'Santíssimo Corpo e Sangue de Cristo', rank: 'solenidade', color: 'branco', kind: 'senhor' }),
     at(addDays(e, 68), { id: 'sagrado-coracao', name: 'Sagrado Coração de Jesus', rank: 'solenidade', color: 'branco', kind: 'senhor' }),
     at(addDays(e, 69), { id: 'imaculado-coracao', name: 'Imaculado Coração de Maria', rank: 'memoria', color: 'branco', kind: 'maria' }),
-    at(sundayOnOrAfter(utc(year, 6, 29)), { id: 'pedro-e-paulo', name: 'São Pedro e São Paulo, apóstolos', rank: 'solenidade', color: 'vermelho', kind: 'santo' }),
+    at(sundayOnOrAfter(utc(year, 6, 28)), { id: 'pedro-e-paulo', name: 'São Pedro e São Paulo, apóstolos', rank: 'solenidade', color: 'vermelho', kind: 'santo' }),
     at(sundayOnOrAfter(utc(year, 8, 15)), { id: 'assuncao', name: 'Assunção de Nossa Senhora', rank: 'solenidade', color: 'branco', kind: 'maria' }),
-    at(sundayOnOrAfter(utc(year, 11, 1)), { id: 'todos-os-santos', name: 'Todos os Santos', rank: 'solenidade', color: 'branco', kind: 'santo' }),
+    at(allSaints(year), { id: 'todos-os-santos', name: 'Todos os Santos', rank: 'solenidade', color: 'branco', kind: 'santo' }),
     at(a.christTheKing, { id: 'cristo-rei', name: 'Nosso Senhor Jesus Cristo, Rei do Universo', rank: 'solenidade', color: 'branco', kind: 'senhor' }),
     at(familyDate, { id: 'sagrada-familia', name: 'Sagrada Família de Jesus, Maria e José', rank: 'festa', color: 'branco', kind: 'senhor', precedence: weekday(familyDate) === 0 ? 5 : 7 }),
   ]

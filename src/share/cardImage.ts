@@ -91,8 +91,18 @@ function drawArt(ctx: CanvasRenderingContext2D, img: HTMLImageElement, top: numb
   ctx.stroke()
 }
 
+const CARD_FONTS = ['600 26px Cinzel', '500 38px "Cormorant Garamond"', '600 70px "Cormorant Garamond"', 'italic 500 38px "Cormorant Garamond"']
+const FONT_SAMPLE = 'Aáçãõ “”'
+
+// fonts.ready não espera fontes que a tela ainda não usou; o canvas cairia na fonte padrão.
+async function loadCardFonts(): Promise<void> {
+  if (!document.fonts) return
+  await Promise.all(CARD_FONTS.map((font) => document.fonts.load(font, FONT_SAMPLE).catch(() => undefined)))
+  await document.fonts.ready
+}
+
 export async function renderCardImage(input: CardImageInput): Promise<Blob | undefined> {
-  await document.fonts?.ready
+  await loadCardFonts()
   const img = input.card.arte ? await loadImage(input.card.arte.arquivo) : undefined
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')

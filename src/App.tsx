@@ -1,5 +1,7 @@
-import { useCallback, useMemo, useState } from 'react'
+import { Activity, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { runTopBackHandler } from './app/backHandlers'
 import { AppContext, type AppApi } from './app/context'
+import { useClockValue } from './app/useClockValue'
 import { Calendar } from './components/Calendar'
 import { SettingsScreen } from './components/customize/SettingsScreen'
 import { DayCardDialog } from './components/DayCardDialog'
@@ -34,6 +36,12 @@ function monthOf(key: string): MonthRef {
   return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1 }
 }
 
+const readTodayKey = () => computeTodayKey()
+
+function pageKey(page: Page, depth: number): string {
+  return `${depth}:${page.kind}:${'id' in page ? page.id : ''}`
+}
+
 function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'santos') return <SaintsList />
   if (page.kind === 'salvos') return <SavedScreen />
@@ -45,7 +53,7 @@ function PageView({ page }: { readonly page: Page }) {
 }
 
 export default function App() {
-  const [todayKey] = useState(() => computeTodayKey())
+  const todayKey = useClockValue(readTodayKey)
   const [nav, setNav] = useState<NavState>(INITIAL_NAV)
   const [month, setMonth] = useState<MonthRef>(() => monthOf(todayKey))
   const [selected, setSelected] = useState<LiturgicalDay | null>(null)
@@ -58,17 +66,40 @@ export default function App() {
     if (tourTab) updatePrefs((p) => markTourSeen(p, tourTab))
   }, [tourTab, updatePrefs])
 
-  const open = useCallback((next: Page) => {
-    setSelected(null)
-    setNav((state) => openPage(state, next))
-    window.scrollTo({ top: 0 })
-  }, [])
+  // A rolagem de cada nível (aba, página, página dentro de página) é guardada ao sair e devolvida ao voltar.
+  const scrolls = useRef<number[]>([])
+  const pendingScroll = useRef<number | null>(null)
+  const depth = nav.stack.length
+
+  const open = useCallback(
+    (next: Page) => {
+      scrolls.current[depth] = window.scrollY
+      setSelected(null)
+      setNav((state) => openPage(state, next))
+      window.scrollTo({ top: 0 })
+    },
+    [depth],
+  )
+
+  const back = useCallback((): boolean => {
+    const previous = goBack(nav)
+    if (!previous) return false
+    if (previous.stack.length < nav.stack.length) pendingScroll.current = scrolls.current[previous.stack.length] ?? 0
+    setNav(previous)
+    return true
+  }, [nav])
+
+  useLayoutEffect(() => {
+    if (pendingScroll.current === null) return
+    window.scrollTo({ top: pendingScroll.current, behavior: 'instant' })
+    pendingScroll.current = null
+  }, [nav])
 
   const api = useMemo<AppApi>(
     () => ({
       todayKey,
       open,
-      back: () => setNav((state) => goBack(state) ?? state),
+      back,
       selectTab: (tab) => {
         setNav((state) => selectTab(state, tab))
         window.scrollTo({ top: 0 })
@@ -88,7 +119,7 @@ export default function App() {
       startNovena: (id) => updateNovenas((items) => startNovena(items, id, todayKey)),
       stopNovena: (id) => updateNovenas((items) => stopNovena(items, id)),
     }),
-    [todayKey, open, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas],
+    [todayKey, open, back, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas],
   )
 
   useBackButton(() => {
@@ -100,13 +131,12 @@ export default function App() {
       finishTour()
       return true
     }
+    if (runTopBackHandler()) return true
     if (selected) {
       setSelected(null)
       return true
     }
-    const previous = goBack(nav)
-    if (previous) setNav(previous)
-    return previous !== null
+    return back()
   })
 
   const renderTab = () => {
@@ -122,8 +152,15 @@ export default function App() {
   return (
     <AppContext value={api}>
       <ChantPlayerProvider>
-      <main className="app">{page ? <PageView page={page} /> : renderTab()}</main>
-      <TabBar active={nav.tab} onChange={api.selectTab} />
+      <main className="app" inert={!prefs.onboardingSeen}>
+        <Activity mode={page ? 'hidden' : 'visible'}>{renderTab()}</Activity>
+        {nav.stack.map((item, index) => (
+          <Activity key={pageKey(item, index)} mode={index === depth - 1 ? 'visible' : 'hidden'}>
+            <PageView page={item} />
+          </Activity>
+        ))}
+      </main>
+      <TabBar active={nav.tab} onChange={api.selectTab} inert={!prefs.onboardingSeen} />
       <DayCardDialog day={selected} onClose={() => setSelected(null)} onOpenSaint={(id) => open({ kind: 'santo', id })} />
       {!prefs.onboardingSeen && <Onboarding onFinish={() => updatePrefs((p) => setOnboardingSeen(p, true))} />}
       <MiniPlayer />

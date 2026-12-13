@@ -277,21 +277,3 @@ img {
   background: var(--gold);
   transform: rotate(45deg);
 }
-
-.audio-soon {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px dashed var(--line);
-  font-size: 0.85rem;
-  color: var(--ink-faint);
-}
-
-.audio-soon .icon {
-  width: 18px;
-  height: 18px;
-}
