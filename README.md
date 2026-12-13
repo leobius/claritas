@@ -136,6 +136,28 @@ Implementado em 12 de dezembro de 2026: o calendário litúrgico e o cartão do 
 
 O material do "Ordo Doméstica" em `exemplos/` é produto comprado e licenciado para uso pessoal: serve só de referência de estética. As imagens e os textos dele não entram no app, e a pasta fica fora do git.
 
+## Build para Android e iOS
+
+O código vai direto para o `main` de github.com/m0ndr4g0n/claritas. A cada push, o GitHub Actions roda três workflows:
+
+- **CI** (`.github/workflows/ci.yml`): lint, testes e build, depois um APK de teste, que fica nos artefatos da execução com o nome `Claritas-debug-apk`.
+- **iOS** (`.github/workflows/ios.yml`): compila num Mac do GitHub e gera um `.ipa` sem assinatura (`Claritas-ios-unsigned-ipa`). Em paralelo, abre o app num iPhone simulado, confere que ele não fecha sozinho e guarda uma captura da tela (`Claritas-ios-simulador-captura`). O `.ipa` sem assinatura não instala num iPhone comum: para a App Store falta uma conta de desenvolvedor da Apple e a assinatura.
+- **Release** (`.github/workflows/release.yml`): roda com uma tag `v*`. Testa, gera o AAB (para a Play Store) e o APK assinados e publica os dois num release do GitHub. A versão vem da tag e o código da versão é o número de commits do `main`; tags com sufixo (`v1.0.0-rc.1`) viram pré-release.
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+Antes do primeiro release, crie a chave de upload e grave os segredos no GitHub:
+
+```bash
+bash scripts/setup-signing.sh --github
+```
+
+A chave fica em `~/.local/share/claritas-tools/signing/`. Guarde uma cópia dela e da senha fora do computador. Para gerar o mesmo pacote localmente: `bash scripts/build-release.sh 1.0.0`. Para ensaiar o pipeline sem publicar nada: `gh workflow run release.yml -f version=0.0.0-ensaio`.
+
+Com o segredo `PLAY_SERVICE_ACCOUNT_JSON`, o release também envia o AAB à Play Console como rascunho na faixa interna (as variáveis `PLAY_TRACK` e `PLAY_STATUS` mudam isso). O ícone e a abertura do iOS saem de `resources/icon.svg`.
+
 ## Pastas
 
 - `exemplos/`: referências enviadas pelo autor (cartões de dia, imagens, textos). Fora do git.
