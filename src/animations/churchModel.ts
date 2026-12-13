@@ -32,9 +32,9 @@ function floor(): BufferGeometry[] {
   )
   return [
     checker,
-    block('#a8453b', -0.55, 0.55, 0, 0.012, BACK_Z, 1.5),
-    block(GOLD, -0.6, -0.55, 0, 0.012, BACK_Z, 1.5),
-    block(GOLD, 0.55, 0.6, 0, 0.012, BACK_Z, 1.5),
+    block('#a8453b', -0.55, 0.55, 0, 0.02, BACK_Z, 1.5),
+    block(GOLD, -0.6, -0.55, 0, 0.02, BACK_Z, 1.5),
+    block(GOLD, 0.55, 0.6, 0, 0.02, BACK_Z, 1.5),
   ]
 }
 

@@ -22,7 +22,7 @@ export const ANIMATIONS: readonly AnimationEntry[] = [
   {
     id: 'sinal-da-cruz',
     title: 'O sinal da cruz',
-    description: 'Com a mão direita: testa, peito, ombro esquerdo e ombro direito, dizendo as palavras.',
+    description: 'Com a mão direita: testa, ventre, ombro esquerdo e ombro direito, dizendo as palavras.',
     label: 'Animação de uma pessoa fazendo o sinal da cruz, com as palavras em legenda',
     notes: ['No rito latino, a mão vai do ombro esquerdo para o direito.'],
     load: () => import('./signOfCrossPose').then((m) => m.signOfCross),

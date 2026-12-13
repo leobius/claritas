@@ -32,7 +32,7 @@ export const TOURS: Readonly<Record<Tab, readonly TourStep[]>> = {
     { focus: '.missal-grid', text: 'Aqui estão o tempo litúrgico, a semana e o ano das leituras, e o sentido da semana para ler antes de ir à Igreja.' },
   ],
   oracoes: [
-    { focus: '.feature-card', text: 'O terço, com os mistérios de cada dia da semana.' },
+    { focus: '.feature-card', text: 'O terço, com os mistérios de cada dia da semana, e logo abaixo a oração guiada da manhã e da noite, passo a passo.' },
     { focus: '.filter-chips', text: 'Filtre as orações por tipo: as básicas, as de Nossa Senhora, as do dia a dia, os salmos e as novenas.' },
     { focus: '.prayer-group', text: 'Toque numa oração para abri-la. Ela vem em português com o latim ao lado, e com o porquê, o como e o quando rezar.' },
   ],

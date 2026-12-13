@@ -28,7 +28,7 @@ function steps(): BufferGeometry[] {
     const front = CHANCEL_Z - 0.55 + i * 0.35
     out.push(block(i % 2 === 0 ? MARBLE : MARBLE_DARK, -HALF, HALF, i * 0.12, (i + 1) * 0.12, front, BACK))
   }
-  out.push(block('#a8453b', -0.7, 0.7, PLATFORM, PLATFORM + 0.01, CHANCEL_Z + 0.2, 2.9))
+  out.push(block('#a8453b', -0.7, 0.7, PLATFORM, PLATFORM + 0.02, CHANCEL_Z + 0.2, 2.9))
   return out
 }
 

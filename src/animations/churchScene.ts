@@ -31,6 +31,9 @@ import { LAMP_POSITION } from './sanctuaryModel'
 
 const MAX_PIXEL_RATIO = 1.5
 const HAZE = '#f4ecdf'
+// Plano próximo mais afastado dá mais precisão de profundidade no celular (buffer de
+// 16 bits em muitos aparelhos) e evita que superfícies vizinhas pisquem.
+const NEAR = 0.12
 
 export interface SceneHandle {
   readonly render: (seconds: number) => void
@@ -65,7 +68,7 @@ function shadowBlobs(count: number): InstancedMesh {
 }
 
 export function createChurchScene(canvas: HTMLCanvasElement, choreography: Choreography): SceneHandle {
-  const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'low-power' })
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO))
   const scene = new Scene()
   scene.background = new Color(HAZE)
@@ -93,7 +96,7 @@ export function createChurchScene(canvas: HTMLCanvasElement, choreography: Chore
   const blobs = shadowBlobs(figures.length)
   scene.add(blobs)
 
-  const camera = new PerspectiveCamera(50, 4 / 3, 0.05, 40)
+  const camera = new PerspectiveCamera(50, 4 / 3, NEAR, 40)
   const fade = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ color: HAZE, transparent: true, depthTest: false, depthWrite: false, fog: false }))
   fade.position.z = -0.2
   fade.renderOrder = 10
@@ -135,7 +138,7 @@ export function createChurchScene(canvas: HTMLCanvasElement, choreography: Chore
         const pose = frame.actors[i] ?? null
         applyPose(figure, pose)
         if (figure.host) figure.host.visible = frame.hostVisible ?? false
-        dummy.position.set(pose?.x ?? 0, pose ? 0.016 : -10, pose?.z ?? 0)
+        dummy.position.set(pose?.x ?? 0, pose ? 0.035 : -10, pose?.z ?? 0)
         dummy.rotation.set(0, pose?.yaw ?? 0, 0)
         dummy.scale.set(0.8, 1, 1.25)
         dummy.updateMatrix()

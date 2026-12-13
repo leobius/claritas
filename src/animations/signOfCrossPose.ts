@@ -1,4 +1,4 @@
-import { mixVec, prayingHand, standing, vec, type BodyPose, type Vec3 } from './body'
+import { CROSS_BELLY, mixVec, prayingHand, standing, vec, type BodyPose, type Vec3 } from './body'
 import { cycleFade, drift, type Choreography, type Frame } from './choreography'
 import { captionAt, easeInOut, sampleKeys, wrap } from './motion'
 
@@ -7,7 +7,7 @@ const SPOT = -1.6
 
 export const TOUCH = {
   forehead: vec(0, 0.655, 0.115),
-  chest: vec(0, 0.24, 0.13),
+  belly: CROSS_BELLY,
   leftShoulder: vec(0.16, 0.37, 0.09),
   rightShoulder: vec(-0.16, 0.37, 0.09),
 } as const
@@ -23,13 +23,13 @@ interface Move {
 
 const PATH: readonly Move[] = [
   { start: 0.9, end: 1.6, to: TOUCH.forehead },
-  { start: 2.4, end: 3.1, to: TOUCH.chest },
+  { start: 2.4, end: 3.1, to: TOUCH.belly },
   { start: 3.9, end: 4.5, to: TOUCH.leftShoulder },
   { start: 5.2, end: 5.8, to: TOUCH.rightShoulder },
   { start: 6.5, end: 7.3, to: JOINED },
 ]
 
-export const HOLDS = { forehead: 2.0, chest: 3.5, leftShoulder: 4.85, rightShoulder: 6.1, amen: 8.2 } as const
+export const HOLDS = { forehead: 2.0, belly: 3.5, leftShoulder: 4.85, rightShoulder: 6.1, amen: 8.2 } as const
 
 const ARC = 0.07
 

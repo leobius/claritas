@@ -233,9 +233,9 @@ export const MASS_PARTS: readonly MassPart[] = [
     id: 'comunhao',
     rito: COMUNHAO,
     nome: 'Comunhão',
-    postura: 'de pé',
+    postura: 'de joelhos',
     oQueAcontece:
-      'Pode comungar o católico em estado de graça, isto é, sem pecado grave não confessado, que guardou o jejum eucarístico de uma hora antes da comunhão (água e remédios não quebram o jejum). Na fila, faça uma inclinação ou genuflexão antes de receber; o ministro diz "O Corpo de Cristo", você responde "Amém" e recebe na língua, a forma tradicional, ou na mão, pondo a mão esquerda sobre a direita e levando a hóstia à boca ali mesmo, diante do ministro. Pode-se também comungar de joelhos. Quem não pode comungar permanece no banco e faz a comunhão espiritual, pedindo a Jesus que venha ao coração.',
+      'Pode comungar o católico em estado de graça, isto é, sem pecado grave não confessado, que guardou o jejum eucarístico de uma hora antes da comunhão (água e remédios não quebram o jejum). O ideal é comungar de joelhos e na língua, a forma tradicional, que exprime com o corpo a adoração a Cristo presente na hóstia; ninguém pode ser impedido de comungar de joelhos (Redemptionis Sacramentum, n. 91). Também é permitido comungar de pé: nesse caso, faça uma inclinação ou genuflexão antes de receber. O ministro diz "O Corpo de Cristo", você responde "Amém" e recebe na língua ou, se for o caso, na mão, pondo a mão esquerda sobre a direita e levando a hóstia à boca ali mesmo, diante do ministro. Quem não pode comungar permanece no banco e faz a comunhão espiritual, pedindo a Jesus que venha ao coração.',
     resposta: 'Amém.',
   },
   {

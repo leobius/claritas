@@ -61,7 +61,7 @@ export const STAGES: readonly MassStage[] = [
   S('paz', 'Rito da paz', 'de pé', '“A paz do Senhor esteja sempre convosco.”', 'altar', 'saudacao', 'altar', { fiel: 'paz' }),
   S('cordeiro-de-deus', 'Cordeiro de Deus', 'de pé', 'O sacerdote parte a Hóstia enquanto se canta o Agnus Dei', 'altar', 'fracao', 'altar'),
   S('eis-o-cordeiro', 'Eis o Cordeiro de Deus', 'de joelhos', '“Senhor, eu não sou digno…”', 'altar', 'ostensao', 'altar'),
-  S('comunhao', 'Comunhão', 'de pé', '“O Corpo de Cristo.” — “Amém.”', 'altar', 'juntas', 'altar', { comunhao: true }),
+  S('comunhao', 'Comunhão', 'de joelhos', '“O Corpo de Cristo.” — “Amém.”', 'altar', 'juntas', 'altar', { comunhao: true }),
   S('acao-de-gracas', 'Ação de graças', 'de joelhos', 'Em silêncio, agradeça a Jesus que veio até você', 'cadeira', 'juntas', 'banco'),
   S('oracao-depois-da-comunhao', 'Oração depois da comunhão', 'de pé', '“Oremos.” A última oração', 'cadeira', 'orans', 'cadeira'),
   S('bencao', 'Bênção', 'de pé', 'O sacerdote abençoa: em nome do Pai, e do Filho e do Espírito Santo', 'altar', 'bencao', 'altar', { fiel: 'cruz' }),

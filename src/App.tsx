@@ -11,6 +11,7 @@ import { MissalScreen } from './components/missal/MissalScreen'
 import { Onboarding } from './components/onboarding/Onboarding'
 import { PrayerDetail } from './components/prayers/PrayerDetail'
 import { PrayersScreen } from './components/prayers/PrayersScreen'
+import { GuidedPrayerScreen } from './components/prayers/GuidedPrayerScreen'
 import { RosaryScreen } from './components/prayers/RosaryScreen'
 import { SaintPage } from './components/SaintPage'
 import { SaintsList } from './components/SaintsList'
@@ -47,6 +48,7 @@ function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'salvos') return <SavedScreen />
   if (page.kind === 'ajustes') return <SettingsScreen />
   if (page.kind === 'terco') return <RosaryScreen />
+  if (page.kind === 'guiada') return <GuidedPrayerScreen key={page.id} id={page.id} />
   if (page.kind === 'oracao') return <PrayerDetail key={page.id} id={page.id} />
   const saint = saintById(page.id)
   return saint ? <SaintPage key={saint.id} saint={saint} /> : <SaintsList />

@@ -10,7 +10,7 @@ export const BASICAS: readonly Prayer[] = [
     porque: 'Em poucas palavras e num só gesto está o essencial da fé: um só Deus em três Pessoas, e a salvação pela cruz. Tertuliano, por volta do ano 200, já contava que os cristãos marcavam a fronte com o sinal da cruz em todos os momentos do dia. No Brasil se conserva também o costume antigo de persignar-se, fazendo três pequenas cruzes com o polegar, na testa, na boca e no peito, para pedir que Deus guarde os pensamentos, as palavras e os desejos.',
     comoRezar: [
       'Com a mão direita aberta e os dedos unidos, toque a testa dizendo "Em nome do Pai".',
-      'Desça a mão até o peito, dizendo "e do Filho".',
+      'Desça a mão até o ventre, um pouco abaixo do peito, dizendo "e do Filho". Assim a linha de cima a baixo fica mais longa que a de ombro a ombro, como na cruz.',
       'Toque o ombro esquerdo e depois o direito, dizendo "e do Espírito Santo".',
       'Junte as mãos dizendo "Amém".',
       'Para persignar-se, antes do sinal da cruz: faça uma pequena cruz com o polegar na testa, outra na boca e outra no peito, enquanto diz "Pelo sinal da Santa Cruz, livrai-nos, Deus, Nosso Senhor, dos nossos inimigos".',

@@ -9,6 +9,7 @@ import { PageHeader } from '../ui/PageHeader'
 import { SearchField } from '../ui/SearchField'
 import { CATEGORY_INFO, CATEGORY_ORDER, groupPrayers } from './categories'
 import { GuideSheet } from './GuideSheet'
+import { GuidedPrayerTeaser } from './GuidedPrayerScreen'
 import { RosaryTeaser } from './RosaryTeaser'
 
 type Filter = PrayerCategory | 'todas'
@@ -43,6 +44,7 @@ export function PrayersScreen() {
     <div className="page">
       <PageHeader eyebrow="Conversar com Deus" title="Orações" action={help} />
       <RosaryTeaser />
+      <GuidedPrayerTeaser />
       <SearchField value={query} onChange={setQuery} placeholder="Buscar uma oração ou salmo" />
       <CategoryChips value={filter} onChange={setFilter} />
       {PRAYERS.length === 0 && <EmptyState icon="oracoes" title="Em preparação">As orações estão sendo preparadas.</EmptyState>}

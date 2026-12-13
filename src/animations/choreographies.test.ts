@@ -15,10 +15,10 @@ function samples(duration: number, step = 0.05): number[] {
 }
 
 describe('sinal da cruz', () => {
-  it('toca testa, peito, ombro esquerdo e ombro direito, nessa ordem', () => {
+  it('toca testa, ventre, ombro esquerdo e ombro direito, nessa ordem', () => {
     const order = [
       [HOLDS.forehead, TOUCH.forehead],
-      [HOLDS.chest, TOUCH.chest],
+      [HOLDS.belly, TOUCH.belly],
       [HOLDS.leftShoulder, TOUCH.leftShoulder],
       [HOLDS.rightShoulder, TOUCH.rightShoulder],
     ] as const
@@ -27,13 +27,13 @@ describe('sinal da cruz', () => {
     expect(TOUCH.leftShoulder.x).toBeGreaterThan(0)
   })
 
-  it('a mão não atravessa o rosto entre a testa e o peito', () => {
-    expect(rightHandAt((HOLDS.forehead + HOLDS.chest) / 2 + 0.3).z).toBeGreaterThan(0.13)
+  it('a mão não atravessa o rosto entre a testa e o ventre', () => {
+    expect(rightHandAt((HOLDS.forehead + HOLDS.belly) / 2 + 0.3).z).toBeGreaterThan(0.13)
   })
 
   it('sincroniza as palavras com os gestos', () => {
     expect(signOfCross.caption(HOLDS.forehead)).toBe('Em nome do Pai')
-    expect(signOfCross.caption(HOLDS.chest)).toBe('e do Filho')
+    expect(signOfCross.caption(HOLDS.belly)).toBe('e do Filho')
     expect(signOfCross.caption(HOLDS.leftShoulder)).toBe('e do Espírito')
     expect(signOfCross.caption(HOLDS.rightShoulder)).toBe('Santo.')
     expect(signOfCross.caption(HOLDS.amen)).toBe('Amém.')
