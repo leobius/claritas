@@ -138,7 +138,11 @@ export const BASICAS: readonly Prayer[] = [
       'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno;',
       'levai as almas todas para o céu e socorrei principalmente as que mais precisarem.',
     ],
-    fonte: 'Irmã Lúcia, Memórias (Quarta Memória), sobre a aparição de 13 de julho de 1917. O texto original português termina "levai as alminhas todas para o Céu, principalmente aquelas que mais precisarem"; no Brasil se reza na forma acima, de uso comum.',
+    latim: [
+      'O mi Iesu, dimitte nobis debita nostra, libera nos ab igne inferni;',
+      'conduc in caelum omnes animas, praesertim illas quae maxime indigent misericordia tua.',
+    ],
+    fonte: 'Irmã Lúcia, Memórias (Quarta Memória), sobre a aparição de 13 de julho de 1917. O texto original português termina "levai as alminhas todas para o Céu, principalmente aquelas que mais precisarem"; no Brasil se reza na forma acima, de uso comum. A oração nasceu em português; o latim é a tradução de uso corrente nos terços rezados em latim.',
   },
   {
     id: 'ato-de-contricao',
@@ -159,6 +163,11 @@ export const BASICAS: readonly Prayer[] = [
       'e proponho firmemente, ajudado com os auxílios da vossa divina graça, emendar-me e nunca mais vos tornar a ofender, e espero alcançar o perdão de minhas culpas pela vossa infinita misericórdia. Amém.',
       'Forma breve: Meu Deus, eu me arrependo de todo o coração de vos ter ofendido, porque sois tão bom e amável. Prometo, com a vossa graça, esforçar-me para ser bom. Meu Jesus, misericórdia!',
     ],
-    fonte: 'Fórmula tradicional dos catecismos em língua portuguesa; forma breve de uso comum no Brasil. Doutrina: Concílio de Trento, sessão XIV, cap. 4; Catecismo da Igreja Católica, n. 1451 a 1454.',
+    latim: [
+      'Deus meus, ex toto corde paenitet me omnium meorum peccatorum, eaque detestor,',
+      'quia peccando non solum poenas a te iuste statutas promeritus sum, sed praesertim quia offendi te, summum bonum ac dignum qui super omnia diligaris.',
+      'Ideo firmiter propono, adiuvante gratia tua, de cetero me non peccaturum peccandique occasiones proximas fugiturum. Amen.',
+    ],
+    fonte: 'Fórmula tradicional dos catecismos em língua portuguesa; forma breve de uso comum no Brasil. O latim é o Actus contritionis tradicional, rezado na confissão em latim: diz o mesmo (dor dos pecados, amor a Deus sobre todas as coisas, propósito de não pecar e de fugir das ocasiões), mas não é tradução palavra por palavra da fórmula portuguesa. Doutrina: Concílio de Trento, sessão XIV, cap. 4; Catecismo da Igreja Católica, n. 1451 a 1454.',
   },
 ]

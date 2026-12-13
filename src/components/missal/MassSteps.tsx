@@ -21,12 +21,18 @@ function Part({ part, index }: { readonly part: MassPart; readonly index: number
   )
 }
 
-export function MassSteps({ parts }: { readonly parts: readonly MassPart[] }) {
+interface Props {
+  readonly parts: readonly MassPart[]
+  readonly title?: string
+  readonly intro?: string
+}
+
+export function MassSteps({ parts, title = 'A Missa, parte por parte', intro = 'Toque num rito para ver o que acontece, a postura e a resposta.' }: Props) {
   const groups = groupByRite(parts)
   return (
     <section className="panel" aria-labelledby="mass-title">
-      <h2 id="mass-title" className="panel-title">A Missa, parte por parte</h2>
-      <p className="panel-intro">Toque num rito para ver o que acontece, a postura e a resposta.</p>
+      <h2 id="mass-title" className="panel-title">{title}</h2>
+      <p className="panel-intro">{intro}</p>
       {groups.length === 0 ? (
         <p className="reading soft">O passo a passo da Missa, com a postura e a resposta de cada momento, está sendo preparado.</p>
       ) : (

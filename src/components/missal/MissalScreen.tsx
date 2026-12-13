@@ -9,16 +9,18 @@ import { DayPicker } from './DayPicker'
 import { DaySummary } from './DaySummary'
 import { MassSteps } from './MassSteps'
 import { NotebookView } from './NotebookView'
+import { TridentineView } from './TridentineView'
 import { WeekContextCard } from './WeekContextCard'
 import { dayCard } from '../../content/dayCard'
 import { PrayToday } from '../day/PrayToday'
 import { TraditionBlock } from '../home/TraditionBlock'
 
-type View = 'dia' | 'missa' | 'caderno'
+type View = 'dia' | 'missa' | 'tridentina' | 'caderno'
 
 const VIEWS: readonly { readonly id: View; readonly label: string }[] = [
   { id: 'dia', label: 'O dia' },
   { id: 'missa', label: 'A Missa' },
+  { id: 'tridentina', label: 'Tridentina' },
   { id: 'caderno', label: 'Caderno' },
 ]
 
@@ -50,6 +52,12 @@ export function MissalScreen() {
         </>
       )}
       {view === 'missa' && <MassSteps parts={MASS_PARTS} />}
+      {view === 'tridentina' && (
+        <>
+          <DayPicker dateKey={dateKey} todayKey={todayKey} onChange={setDateKey} />
+          <TridentineView dateKey={dateKey} />
+        </>
+      )}
       {view === 'caderno' && <NotebookView dateKey={dateKey} onChangeDate={setDateKey} />}
     </div>
   )

@@ -27,7 +27,7 @@ export const TOURS: Readonly<Record<Tab, readonly TourStep[]>> = {
     { focus: '.days-grid', text: 'Cada dia mostra a celebração, e a barrinha embaixo mostra a cor litúrgica. Toque num dia para abrir a mensagem dele.' },
   ],
   missario: [
-    { focus: '.page .segmented', text: '"O dia" ajuda a preparar a Missa, "A Missa" mostra cada parte da celebração, e no "Caderno" você anota o que tocou o seu coração.' },
+    { focus: '.page .segmented', text: '"O dia" ajuda a preparar a Missa, "A Missa" mostra cada parte da celebração, "Tridentina" apresenta a Missa do Missal de 1962, e no "Caderno" você anota o que tocou o seu coração.' },
     { focus: '.day-picker', text: 'Escolha o dia da Missa que quer preparar, por exemplo o próximo domingo.' },
     { focus: '.missal-grid', text: 'Aqui estão o tempo litúrgico, a semana e o ano das leituras, e o sentido da semana para ler antes de ir à Igreja.' },
   ],

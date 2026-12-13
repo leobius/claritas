@@ -13,6 +13,7 @@ import {
 } from './fallback'
 import { IMAGES } from './images'
 import { suggestPrayers } from './prayerSuggestions'
+import { seasonDayContent, type SeasonDayContent } from './seasonDays'
 import { CELEBRATION_COSTUMES, seasonDayCostumes } from './traditions'
 import type { CardContent, Costume, DayCard } from './types'
 
@@ -26,10 +27,16 @@ function featuredOf(day: LiturgicalDay): Celebration | undefined {
   return day.celebration ?? day.commemorations[0]
 }
 
-function contentFor(day: LiturgicalDay, featured: Celebration | undefined): CardContent {
+function withCommemoration(content: CardContent, commemorated: Celebration | undefined): CardContent {
+  if (!commemorated) return content
+  return { ...content, texto: `${content.texto} Hoje também se pode fazer memória de ${shortCelebrationName(commemorated.name)}.` }
+}
+
+function contentFor(day: LiturgicalDay, featured: Celebration | undefined, seasonal: SeasonDayContent | undefined): CardContent {
   const byDate = CARDS_BY_DATE[day.key]
   if (byDate) return byDate
-  if (!featured) return seasonCard(day.season, day.date.getUTCDate())
+  if (seasonal?.privileged) return withCommemoration(seasonal.content, day.commemorations[0])
+  if (!featured) return seasonal?.content ?? seasonCard(day.season, day.date.getUTCDate())
   return CARDS_BY_CELEBRATION[featured.id] ?? saintCard(featured, day)
 }
 
@@ -64,8 +71,9 @@ export function dayCard(day: LiturgicalDay): DayCard {
 }
 
 function buildCard(day: LiturgicalDay): DayCard {
-  const featured = featuredOf(day)
-  const content = contentFor(day, featured)
+  const seasonal = seasonDayContent(day)
+  const featured = seasonal?.privileged ? undefined : featuredOf(day)
+  const content = contentFor(day, featured, seasonal)
   const costumes = costumesFor(day, featured)
   const paraViverHoje = paraViverHojeFor(day, featured, content)
   const tradicao = costumes[0]?.texto ?? paraViverHoje
