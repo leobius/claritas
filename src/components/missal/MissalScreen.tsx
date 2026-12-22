@@ -9,6 +9,7 @@ import { DayPicker } from './DayPicker'
 import { DaySummary } from './DaySummary'
 import { MassSteps } from './MassSteps'
 import { NotebookView } from './NotebookView'
+import { ReadingsCard } from './ReadingsCard'
 import { TridentineView } from './TridentineView'
 import { WeekContextCard } from './WeekContextCard'
 import { dayCard } from '../../content/dayCard'
@@ -38,6 +39,7 @@ export function MissalScreen() {
           <DayPicker dateKey={dateKey} todayKey={todayKey} onChange={setDateKey} />
           <div className="missal-grid">
             <DaySummary day={day} />
+            <ReadingsCard day={day} />
             <WeekContextCard context={weekContext(day)} />
           </div>
           <TraditionBlock day={day} compact />

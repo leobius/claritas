@@ -291,3 +291,14 @@
   background: var(--primary);
   box-shadow: none;
 }
+
+.gospel-line {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.gospel-line span {
+  margin-right: 4px;
+  font-weight: 500;
+  color: var(--gold-text);
+}

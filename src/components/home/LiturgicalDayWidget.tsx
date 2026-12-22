@@ -5,6 +5,8 @@ import { leadCelebration } from '../../liturgy/featured'
 import { shortCelebrationName } from '../../liturgy/format'
 import { COLOR_LABEL, RANK_LABEL, seasonalTitle, shortDate, weekLine } from '../../liturgy/labels'
 import type { LiturgicalDay } from '../../liturgy/types'
+import { readingsFor } from '../../missal/lectionary'
+import { readingOptions } from '../../missal/lectionary/citation'
 import { saintForCelebration } from '../../saints'
 import { RowLink, WidgetFrame } from './WidgetFrame'
 
@@ -17,6 +19,7 @@ export function LiturgicalDayWidget({ day }: { readonly day: LiturgicalDay }) {
   const detail = saint?.subtitulo ?? dayCard(day).titulo
   // Em dia de festa o nome já está no título grande: a linha da pintura só traz o que acrescenta.
   const rowLines = [day.celebration ? undefined : name, detail === name ? undefined : detail].filter((line) => line !== undefined)
+  const gospel = readingOptions(readingsFor(day)?.evangelho ?? '')[0]?.main
   const rank = day.celebration ? RANK_LABEL[day.celebration.rank] : 'Dia de semana'
   return (
     <WidgetFrame
@@ -32,6 +35,11 @@ export function LiturgicalDayWidget({ day }: { readonly day: LiturgicalDay }) {
       <p className="card-overline">Hoje, {shortDate(day.date)} · {rank}</p>
       <p className="card-big-title">{day.celebration ? name : seasonalTitle(day)}</p>
       <p className="card-subline">{weekLine(day.season, day.week)}</p>
+      {gospel && (
+        <p className="gospel-line">
+          <span>Evangelho</span> {gospel.book} {gospel.place}
+        </p>
+      )}
       {rowLines.length > 0 && (
         <div className="feast-row">
           {art && <img src={art.arquivo} alt="" style={{ objectPosition: art.posicao }} />}

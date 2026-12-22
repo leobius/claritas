@@ -285,3 +285,155 @@
     align-items: start;
   }
 }
+
+.readings-card {
+  background: linear-gradient(170deg, rgba(247, 240, 223, 0.95), var(--card) 45%);
+}
+
+.reading-list {
+  display: grid;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reading-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.reading-row:first-child {
+  border-top: 0;
+}
+
+.reading-row.gospel {
+  margin-top: 6px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--marian), var(--primary-deep));
+  box-shadow: var(--shadow-lift);
+}
+
+.reading-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--gold-text);
+}
+
+.gospel .reading-label {
+  color: var(--gold-light);
+}
+
+.reading-options {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reading-options li {
+  overflow-wrap: anywhere;
+}
+
+.reading-book {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1.15;
+}
+
+.gospel .reading-book {
+  font-size: 1.8rem;
+}
+
+.reading-place {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.reading-options small {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--ink-faint);
+}
+
+.gospel .reading-options small {
+  color: var(--gold-light);
+}
+
+.other-masses {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+}
+
+.other-masses strong {
+  display: block;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.reading-help {
+  margin-top: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+.reading-help summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  font-weight: 650;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.reading-help p {
+  padding: 0 16px 12px;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+}
+
+.reading-key {
+  display: grid;
+  gap: 8px;
+  margin: 2px 0 14px;
+  padding: 0 16px;
+}
+
+.reading-key div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reading-key dt {
+  flex: none;
+  min-width: 4.4rem;
+  padding: 6px 10px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--primary-deep);
+  background: var(--marian-soft);
+}
+
+.reading-key dd {
+  margin: 0;
+}
+
+.reading-source {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+}
