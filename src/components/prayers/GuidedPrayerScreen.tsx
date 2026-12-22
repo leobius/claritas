@@ -105,19 +105,15 @@ export function GuidedPrayerScreen({ id }: { readonly id: string }) {
 
 export function GuidedPrayerTeaser() {
   const { open } = useApp()
-  const id = guidedPrayerForNow()
-  const guided = guidedPrayerById(id) ?? GUIDED_PRAYERS[0]
   return (
-    <button type="button" className="feature-card" onClick={() => open({ kind: 'guiada', id })}>
+    <button type="button" className="feature-card" onClick={() => open({ kind: 'guiada', id: guidedPrayerForNow() })}>
       <span className="feature-ornament" aria-hidden="true">
         <Icon name="oracoes" />
       </span>
       <span className="feature-text">
-        <span className="eyebrow">Passo a passo</span>
-        <strong>{guided.titulo}</strong>
-        <small>Aprenda a agradecer e a entregar o dia a Deus, ao acordar e antes de dormir.</small>
+        <strong>Manhã e noite</strong>
+        <small>Oração guiada, passo a passo</small>
       </span>
-      <Icon name="avancar" className="feature-arrow" />
     </button>
   )
 }

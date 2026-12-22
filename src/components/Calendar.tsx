@@ -20,9 +20,13 @@ function cellLabel(day: LiturgicalDay): string {
   return `${WEEKDAY_NAMES[d.getUTCDay()]}, ${d.getUTCDate()} de ${MONTH_NAMES[d.getUTCMonth()]}. ${day.title}. Cor ${day.color}.`
 }
 
+function isFeast(day: LiturgicalDay): boolean {
+  return day.celebration?.rank === 'solenidade' || day.celebration?.rank === 'festa'
+}
+
 function DayCell({ day, isToday, onSelect }: { day: LiturgicalDay; isToday: boolean; onSelect: () => void }) {
   const featured = leadCelebration(day)
-  const classes = ['day-cell', `color-${day.color}`, isToday ? 'is-today' : '', day.isSunday ? 'is-sunday' : '']
+  const classes = ['day-cell', `color-${day.color}`, isToday ? 'is-today' : '', day.isSunday ? 'is-sunday' : '', isFeast(day) ? 'is-feast' : '']
   return (
     <button type="button" className={classes.join(' ')} onClick={onSelect} aria-label={cellLabel(day)}>
       <span className="day-number">{day.date.getUTCDate()}</span>
@@ -39,6 +43,7 @@ function DayCell({ day, isToday, onSelect }: { day: LiturgicalDay; isToday: bool
 export function Calendar({ month, todayKey, onChangeMonth, onToday, onSelectDay }: Props) {
   const days = useMemo(() => monthDays(month.year, month.month), [month])
   const leading = days[0].date.getUTCDay()
+  const isCurrentMonth = days.some((day) => day.key === todayKey)
 
   return (
     <section className="calendar" aria-label="Calendário litúrgico">
@@ -51,9 +56,11 @@ export function Calendar({ month, todayKey, onChangeMonth, onToday, onSelectDay 
           <h1>
             {MONTH_NAMES[month.month - 1]} <span>{month.year}</span>
           </h1>
-          <button type="button" className="button ghost small" onClick={onToday}>
-            Voltar para hoje
-          </button>
+          {!isCurrentMonth && (
+            <button type="button" className="button ghost small" onClick={onToday}>
+              Voltar para hoje
+            </button>
+          )}
         </div>
         <button type="button" className="icon-button" onClick={() => onChangeMonth(shiftMonth(month, 1))} aria-label="Próximo mês">
           <Icon name="avancar" />

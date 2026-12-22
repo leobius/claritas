@@ -48,12 +48,10 @@
 
 .weekdays {
   margin-bottom: 8px;
-  font-size: 0.64rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
   text-align: center;
-  text-transform: uppercase;
   color: var(--ink-faint);
+  font-size: min(0.78rem, 16px);
 }
 
 .days-grid > * {
@@ -71,10 +69,19 @@
   min-height: 84px;
   padding: 7px 3px 12px;
   border-radius: 14px;
-  background: #faf9f6;
-  border: 1px solid var(--line);
+  background: #fbfaf7;
+  border: 1px solid var(--line-soft);
   color: var(--ink);
   transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.day-cell.is-feast {
+  background: linear-gradient(180deg, #fffaf0, #fdf1d2);
+  border-color: rgba(193, 154, 72, 0.4);
+}
+
+.day-cell:active {
+  transform: scale(0.94);
 }
 
 .day-cell:hover {
@@ -125,9 +132,9 @@
 }
 
 .day-cell.is-today {
-  background: linear-gradient(180deg, #fffaf0, var(--gold-pale));
-  border-color: var(--gold);
-  box-shadow: 0 0 0 2px var(--gold-light), 0 8px 20px -10px rgba(130, 97, 42, 0.6);
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1.5px var(--primary), 0 10px 22px -12px rgba(27, 51, 84, 0.7);
 }
 
 .day-blank {

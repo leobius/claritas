@@ -23,6 +23,7 @@ import { MiniPlayer } from './components/chants/MiniPlayer'
 import { Tour } from './components/ui/Tour'
 import { TOURS, TOUR_LABEL } from './home/tours'
 import { ChantPlayerProvider } from './chants/player'
+import { liturgicalDay } from './liturgy/calendar'
 import { fromIsoKey, todayKey as computeTodayKey } from './liturgy/dates'
 import type { MonthRef } from './liturgy/month'
 import type { LiturgicalDay } from './liturgy/types'
@@ -81,6 +82,11 @@ export default function App() {
   useLayoutEffect(() => {
     document.documentElement.dataset.letra = prefs.textSize
   }, [prefs.textSize])
+
+  const todayColor = useMemo(() => liturgicalDay(fromIsoKey(todayKey)).color, [todayKey])
+  useLayoutEffect(() => {
+    document.documentElement.dataset.cor = todayColor
+  }, [todayColor])
 
   // A rolagem de cada nível (aba, página, página dentro de página) é guardada ao sair e devolvida ao voltar.
   const scrolls = useRef<number[]>([])

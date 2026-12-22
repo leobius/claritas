@@ -47,11 +47,8 @@
 }
 
 .salutation-praise {
-  font-family: var(--font-caps);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 500;
   color: var(--gold-text);
 }
 
@@ -67,12 +64,12 @@
   justify-items: center;
   gap: 18px;
   padding: 26px 20px 24px;
-  border-radius: 200px 200px var(--radius) var(--radius);
+  border-radius: 200px 200px 30px 30px;
   background:
-    radial-gradient(120% 60% at 50% 0%, #fffdf7, transparent 70%),
+    radial-gradient(90% 46% at 50% 0%, var(--season-pale), transparent 100%),
     var(--card);
   border: 1px solid var(--line);
-  box-shadow: inset 0 0 0 6px var(--card), inset 0 0 0 7px var(--line), var(--shadow-lift);
+  box-shadow: var(--shadow-lift);
   text-align: center;
 }
 
@@ -84,8 +81,8 @@
 .niche-arch {
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 999px 999px 4px 4px;
-  box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--gold), 0 0 0 9px var(--card), 0 0 0 10px var(--line), 0 18px 40px -16px rgba(70, 50, 20, 0.5);
+  border-radius: 999px 999px 18px 18px;
+  box-shadow: 0 0 0 6px #fff, 0 22px 44px -18px rgba(70, 50, 20, 0.55);
 }
 
 .niche-arch img {
@@ -97,10 +94,7 @@
 
 .niche figcaption {
   margin-top: 16px;
-  font-family: var(--font-caps);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
   color: var(--ink-faint);
 }
 
@@ -149,11 +143,9 @@
   gap: 10px;
   padding: 26px 22px;
   border-radius: var(--radius);
-  background:
-    linear-gradient(180deg, rgba(255, 250, 236, 0.9), rgba(250, 240, 214, 0.9)),
-    var(--card);
-  border: 1px solid var(--gold);
-  box-shadow: inset 0 0 0 4px #fbf3df, inset 0 0 0 5px var(--line), var(--shadow-soft);
+  background: linear-gradient(165deg, #fff9e9, #fbeecb);
+  border: 1px solid rgba(193, 154, 72, 0.34);
+  box-shadow: var(--shadow-soft);
   text-align: center;
 }
 
@@ -164,12 +156,10 @@
 }
 
 .section-rule span {
-  font-family: var(--font-caps);
-  font-size: 0.7rem;
+  font-family: var(--font-title);
+  font-size: 1.5rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold-text);
+  color: var(--ink);
 }
 
 .widget-grid {
@@ -192,7 +182,7 @@
     align-items: center;
     gap: 40px;
     padding: 40px 44px;
-    border-radius: 8px;
+    border-radius: 30px;
     text-align: left;
   }
 

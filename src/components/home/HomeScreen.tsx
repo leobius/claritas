@@ -10,6 +10,7 @@ import { SpecialBanner } from '../specials/SpecialBanner'
 import { Icon } from '../ui/Icon'
 import { TodayHero } from './TodayHero'
 import { TraditionBlock } from './TraditionBlock'
+import { WeekStrip } from './WeekStrip'
 import { WidgetSlot } from './WidgetSlot'
 
 const readHour = () => new Date().getHours()
@@ -51,6 +52,7 @@ export function HomeScreen() {
         <p className="salutation-praise">Louvado seja Nosso Senhor Jesus Cristo</p>
         <h1>{greeting(hour, prefs.name)}.</h1>
       </div>
+      <WeekStrip />
       <SpecialBanner />
       <TodayHero day={day} />
       <TraditionBlock day={day} />

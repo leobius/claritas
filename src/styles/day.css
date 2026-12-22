@@ -1,10 +1,8 @@
 .day-section-label {
   margin: 0 0 8px;
-  font-family: var(--font-caps);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 650;
   color: #6f5220;
 }
 
@@ -14,9 +12,8 @@
   gap: 14px;
   width: 100%;
   padding: 18px 16px;
-  border-radius: 4px;
-  background: #fffaf0;
-  box-shadow: inset 0 0 0 1px rgba(168, 138, 79, 0.55), inset 0 0 0 4px #fffaf0, inset 0 0 0 5px rgba(168, 138, 79, 0.3);
+  border-radius: 18px;
+  background: rgba(255, 253, 247, 0.92);
 }
 
 .costume + .costume {
@@ -71,9 +68,8 @@
 .live-today {
   width: 100%;
   padding: 14px 16px;
-  border-radius: 4px;
-  border: 1px dashed rgba(47, 86, 135, 0.45);
-  background: #f2f6fb;
+  border-radius: 18px;
+  background: #eef4fb;
   font-family: var(--font-body);
   font-size: 1.15rem;
 }
@@ -116,7 +112,7 @@
   padding: 10px 14px;
   text-align: left;
   font-family: var(--font-ui);
-  border-radius: 6px;
+  border-radius: 16px;
   border: 1px solid var(--line);
   background: var(--surface-strong);
 }

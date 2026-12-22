@@ -9,14 +9,12 @@ export function RosaryTeaser() {
   return (
     <button type="button" className="feature-card" onClick={() => open({ kind: 'terco' })}>
       <span className="feature-ornament" aria-hidden="true">
-        <Icon name="cruz" />
+        <Icon name="terco" />
       </span>
       <span className="feature-text">
-        <span className="eyebrow">Passo a passo</span>
-        <strong>Como rezar o terço</strong>
-        <small>{mysteries ? `Hoje se meditam os ${mysteries.nome}.` : 'As contas, as orações e os mistérios de cada dia.'}</small>
+        <strong>Rezar o terço</strong>
+        <small>{mysteries ? `Hoje: ${mysteries.nome}` : 'As contas, as orações e os mistérios'}</small>
       </span>
-      <Icon name="avancar" className="feature-arrow" />
     </button>
   )
 }

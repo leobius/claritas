@@ -56,6 +56,13 @@ Consequências práticas:
 - Recomendação registrada: **pedir a autorização antes de publicar na loja**, não depois. Desenvolver com os textos é uma coisa; distribuir sem licença é o que gera o problema. O risco concreto é a editora pedir a retirada do app na Play, e isso conta contra a conta de desenvolvedor da Leobius, que é a mesma do Clarice e do EnQ.
 - O fato de o projeto não ter fins lucrativos ajuda no pedido de autorização, mas não dispensa a autorização.
 
+### Visual
+
+- **Cara jovem, clara e leve, sem gamificar.** O app quer atrair jovens: menos moldura e pergaminho, mais luz, cor e coisas que se tocam. O pergaminho fica só no cartão do dia, que é a imagem compartilhada.
+- **A cor tem sentido.** `data-cor` no `<html>` recebe a cor litúrgica de hoje e define `--season`, `--season-ink`, `--season-pale` e `--season-aura` em `tokens.css`. Texto usa sempre `--season-ink`, que tem contraste para letra pequena.
+- **Rosácea do dia.** Quando a celebração não tem pintura, `src/design/roseWindow.ts` desenha um vitral a partir da data e da cor: o mesmo dia dá sempre o mesmo desenho.
+- **Oração do momento.** `src/prayers/moment.ts` escolhe a oração pela hora e pelo tempo litúrgico (manhã, Angelus ou Regina Caeli, noite).
+
 ### Adiado
 
 - **Paróquia e Missa mais próximas** saiu da primeira versão. Volta quando houver uma fonte confiável de horários.
@@ -66,6 +73,7 @@ Consequências práticas:
 - **De onde vêm os textos da Ave Maria e da CNBB?** Achar uma fonte digital confiável e conferir contra a edição impressa.
 - **Latim lado a lado?** Mostrar as orações também em latim, junto do português.
 - **Plataformas.** Só Android, como o Clarice, ou também iOS e web.
+- **Respostas da Missa.** O Missário ensina as respostas usadas no Brasil ("Ele está no meio de nós", "O amor de Cristo nos uniu"), com o latim ao lado. Conferidas em folhetos das dioceses de São José dos Campos (2023) e Santo André (2026).
 - **Leituras da Missa.** `src/missal/lectionary` traz só as referências, nunca o texto bíblico: a tradução litúrgica tem direitos reservados. `readingsFor(day)` devolve as leituras e `citation.ts` troca a sigla pelo nome do livro. Festas de padroeiro local não entram.
 - **Nome.** O app se chama Claritas (latim: claridade; na Vulgata, a glória de Deus, Lc 2,9). "Missário" continua como o nome da aba de preparação para a Missa. Identificador Android: `com.leobius.claritas`. Na loja, usar nome composto, por exemplo "Claritas: Calendário Católico": já existe um app "Claritas" na App Store brasileira e há marcas com o nome na classe 41 do INPI. Consultar um agente de propriedade industrial antes de registrar a marca.
 - **Revisão do conteúdo.** Quem confere a doutrina e a liturgia antes de publicar. Um padre ou alguém com formação revisando evita erro num assunto em que erro pesa.

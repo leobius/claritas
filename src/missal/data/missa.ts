@@ -21,8 +21,8 @@ export const MASS_PARTS: readonly MassPart[] = [
     nome: 'Sinal da cruz e saudação',
     postura: 'de pé',
     oQueAcontece:
-      'Toda a Missa começa em nome da Santíssima Trindade, com o sinal da cruz. Em seguida o sacerdote saúda o povo com palavras tiradas de São Paulo ou com "O Senhor esteja convosco", e a resposta reconhece o Espírito que ele recebeu na ordenação. É um diálogo antigo, presente na liturgia desde os primeiros séculos.',
-    resposta: 'Amém. — E com o teu espírito (Et cum spiritu tuo).',
+      'Toda a Missa começa em nome da Santíssima Trindade, com o sinal da cruz. Em seguida o sacerdote saúda o povo com palavras tiradas de São Paulo ou com "O Senhor esteja convosco". No Brasil respondemos "Ele está no meio de nós"; em latim se diz "Et cum spiritu tuo", "e com o teu espírito", que reconhece o Espírito que ele recebeu na ordenação. É um diálogo antigo, presente na liturgia desde os primeiros séculos.',
+    resposta: 'Amém. — Ele está no meio de nós (Et cum spiritu tuo).',
   },
   {
     id: 'ato-penitencial',
@@ -103,7 +103,7 @@ export const MASS_PARTS: readonly MassPart[] = [
     oQueAcontece:
       'É o ponto alto da Liturgia da Palavra: o próprio Cristo fala. Só o diácono ou o sacerdote o proclama, muitas vezes com velas e incenso. Ao anúncio do Evangelho, todos fazem com o polegar três pequenas cruzes, na testa, nos lábios e no peito, pedindo que a Palavra esteja na mente, na boca e no coração.',
     resposta:
-      'E com o teu espírito. — Glória a vós, Senhor. No fim, depois de "Palavra da Salvação": Glória a vós, Senhor (em latim, Laus tibi, Christe).',
+      'Ele está no meio de nós. — Glória a vós, Senhor. No fim, depois de "Palavra da Salvação": Glória a vós, Senhor (em latim, Laus tibi, Christe).',
   },
   {
     id: 'homilia',
@@ -156,7 +156,7 @@ export const MASS_PARTS: readonly MassPart[] = [
     postura: 'de pé',
     oQueAcontece:
       'Começa com um diálogo antiquíssimo, já registrado no século III: "Corações ao alto". O sacerdote então dá graças ao Pai por um motivo próprio do dia ou do tempo, e o Missal tem dezenas de prefácios diferentes. É o começo da Oração Eucarística.',
-    resposta: 'Et cum spiritu tuo. — Habemus ad Dominum. — Dignum et iustum est. (Na forma em português do Missal, respostas equivalentes.)',
+    resposta: 'Ele está no meio de nós. — O nosso coração está em Deus. — É nosso dever e nossa salvação. (Et cum spiritu tuo. — Habemus ad Dominum. — Dignum et iustum est.)',
   },
   {
     id: 'santo',
@@ -209,7 +209,7 @@ export const MASS_PARTS: readonly MassPart[] = [
     postura: 'de pé',
     oQueAcontece:
       'O sacerdote pede a paz que Cristo deixou aos apóstolos e a deseja a todos. Pode-se trocar um sinal de paz sóbrio com quem está ao lado, sem sair do lugar; não é um momento de cumprimentos, mas de reconciliação antes da comunhão.',
-    resposta: 'Amém. — E com o teu espírito (Et cum spiritu tuo).',
+    resposta: 'Amém. — O amor de Cristo nos uniu (Et cum spiritu tuo).',
   },
   {
     id: 'cordeiro-de-deus',
@@ -262,7 +262,7 @@ export const MASS_PARTS: readonly MassPart[] = [
     postura: 'de pé',
     oQueAcontece:
       'O sacerdote saúda mais uma vez o povo e o abençoa em nome da Trindade, e todos fazem o sinal da cruz. Em dias solenes, a bênção pode ser mais longa, com três invocações, ou ser precedida de uma oração sobre o povo, com a cabeça inclinada.',
-    resposta: 'E com o teu espírito. — Amém.',
+    resposta: 'Ele está no meio de nós. — Amém.',
   },
   {
     id: 'despedida',

@@ -134,12 +134,9 @@
 }
 
 .saint-facts dt {
-  font-family: var(--font-caps);
-  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--gold-text);
+  font-size: 0.86rem;
 }
 
 .saint-facts dd {

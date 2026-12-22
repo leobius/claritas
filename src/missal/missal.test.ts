@@ -196,9 +196,15 @@ describe('MASS_PARTS', () => {
     expect(comunhao?.oQueAcontece).toContain('estado de graça')
   })
 
+  it('teaches the responses used in Brazil, not the literal Latin', () => {
+    const answers = MASS_PARTS.map((p) => p.resposta ?? '').join(' ')
+    expect(answers).not.toContain('E com o teu espírito')
+    expect(MASS_PARTS.find((p) => p.id === 'paz')?.resposta).toContain('O amor de Cristo nos uniu')
+  })
+
   it('uses short traditional responses', () => {
     const saudacao = MASS_PARTS.find((p) => p.id === 'sinal-da-cruz-e-saudacao')
-    expect(saudacao?.resposta).toContain('E com o teu espírito')
+    expect(saudacao?.resposta).toContain('Ele está no meio de nós')
     expect(MASS_PARTS.find((p) => p.id === 'despedida')?.resposta).toContain('Deo gratias')
   })
 })

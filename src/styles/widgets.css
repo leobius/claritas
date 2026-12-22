@@ -9,32 +9,32 @@
 .card-head {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 60px;
-  padding: 12px 18px;
-  margin: 0 5px;
-  border-bottom: 1px solid var(--line-soft);
+  gap: 2px 12px;
+  min-height: 52px;
+  padding: 16px 20px 0;
 }
 
 .card-head h3 {
   display: flex;
   align-items: center;
   gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0;
   white-space: nowrap;
-  font-family: var(--font-caps);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-text);
+  color: var(--season-ink);
 }
 
 .card-head h3::before {
   content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--gold);
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: var(--season);
   transform: rotate(45deg);
 }
 
@@ -56,11 +56,11 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 18px;
+  padding: 10px 20px 20px;
 }
 
 .card-foot {
-  padding: 0 18px 18px;
+  padding: 0 20px 20px;
 }
 
 .card-foot:has(.row-link) {
@@ -135,7 +135,7 @@
 }
 
 .row-links {
-  margin: 8px -18px -18px;
+  margin: 8px -20px -20px;
   border-top: 1px solid var(--line-soft);
 }
 
@@ -145,7 +145,7 @@
   gap: 12px;
   width: 100%;
   min-height: 64px;
-  padding: 12px 18px;
+  padding: 12px 20px;
   text-align: left;
   border: 0;
   background: transparent;
@@ -220,11 +220,10 @@
   place-items: center;
   width: 96px;
   height: 124px;
-  border-radius: 48px 48px 4px 4px;
-  box-shadow: 0 0 0 3px var(--card), 0 0 0 4px var(--gold);
+  border-radius: 48px 48px 12px 12px;
   overflow: hidden;
   color: var(--gold-text);
-  background: var(--stone);
+  background: var(--season-pale);
 }
 
 .devotion-media img {

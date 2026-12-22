@@ -9,18 +9,19 @@ import { NovenaGuide } from './learn/NovenaGuide'
 import { RosaryGuide } from './learn/RosaryGuide'
 import { SacramentsGuide } from './learn/SacramentsGuide'
 import { PageHeader } from './ui/PageHeader'
+import { TileGrid, type Tile } from './ui/TileGrid'
 
 type Topic = 'missa' | 'ano' | 'terco' | 'confissao' | 'sacramentos' | 'novena' | 'canto' | 'gestos'
 
-const TOPICS: readonly { readonly id: Topic; readonly label: string }[] = [
-  { id: 'missa', label: 'A Missa' },
-  { id: 'ano', label: 'Ano e cores' },
-  { id: 'terco', label: 'Terço' },
-  { id: 'confissao', label: 'Confissão' },
-  { id: 'sacramentos', label: 'Sacramentos' },
-  { id: 'novena', label: 'Novena' },
-  { id: 'canto', label: 'Canto gregoriano' },
-  { id: 'gestos', label: 'Gestos' },
+const TOPICS: readonly Tile<Topic>[] = [
+  { id: 'missa', label: 'A Missa', icon: 'missario' },
+  { id: 'ano', label: 'Ano e cores', icon: 'calendario' },
+  { id: 'terco', label: 'Terço', icon: 'terco' },
+  { id: 'confissao', label: 'Confissão', icon: 'chave' },
+  { id: 'sacramentos', label: 'Sacramentos', icon: 'gota' },
+  { id: 'novena', label: 'Novena', icon: 'oracoes' },
+  { id: 'canto', label: 'Canto', icon: 'nota' },
+  { id: 'gestos', label: 'Gestos', icon: 'santos' },
 ]
 
 const STEPS = [
@@ -78,13 +79,7 @@ export function LearnScreen() {
   return (
     <section className="page learn">
       <PageHeader eyebrow="Catequese do zero" title="Aprender" intro="Para quem está chegando e quer aprender a tradição: o que se faz, como e por quê." />
-      <div className="gesture-picker topic-picker" role="tablist" aria-label="Temas">
-        {TOPICS.map((t) => (
-          <button key={t.id} type="button" role="tab" aria-selected={t.id === topic} className="gesture-chip" onClick={() => setTopic(t.id)}>
-            {t.label}
-          </button>
-        ))}
-      </div>
+      <TileGrid label="Temas" tiles={TOPICS} value={topic} onChange={setTopic} className="topic-picker" />
       {topic === 'missa' && <MassGuide />}
       {topic === 'ano' && <LiturgicalYear />}
       {topic === 'terco' && <RosaryGuide />}
