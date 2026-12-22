@@ -8,6 +8,7 @@ export type Page =
   | { readonly kind: 'oracao'; readonly id: string }
   | { readonly kind: 'terco' }
   | { readonly kind: 'guiada'; readonly id: string }
+  | { readonly kind: 'especial'; readonly id: string; readonly parte?: string }
 
 export interface NavState {
   readonly tab: Tab

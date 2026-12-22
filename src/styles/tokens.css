@@ -69,3 +69,11 @@
     scroll-behavior: auto !important;
   }
 }
+
+:root[data-letra='grande'] {
+  font-size: 18px;
+}
+
+:root[data-letra='maior'] {
+  font-size: 20.5px;
+}

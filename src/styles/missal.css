@@ -106,6 +106,10 @@
   color: var(--ink-soft);
 }
 
+.summary-note:empty {
+  display: none;
+}
+
 .week-context {
   background: linear-gradient(160deg, rgba(228, 236, 247, 0.92), rgba(255, 255, 255, 0.75) 55%);
 }

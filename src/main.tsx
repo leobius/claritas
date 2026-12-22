@@ -11,12 +11,15 @@ import '@fontsource/cormorant-garamond/500-italic.css'
 import '@fontsource/cormorant-garamond/600-italic.css'
 import './styles/index.css'
 import App from './App.tsx'
+import { ErrorBoundary } from './components/ui/ErrorBoundary'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Elemento #root não encontrado')
 
 createRoot(root).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 )

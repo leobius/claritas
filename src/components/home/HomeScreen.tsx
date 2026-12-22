@@ -6,6 +6,7 @@ import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
 import { longDate, SEASON_LABEL } from '../../liturgy/labels'
 import { enabledWidgets } from '../../storage/preferences'
+import { SpecialBanner } from '../specials/SpecialBanner'
 import { Icon } from '../ui/Icon'
 import { TodayHero } from './TodayHero'
 import { TraditionBlock } from './TraditionBlock'
@@ -50,6 +51,7 @@ export function HomeScreen() {
         <p className="salutation-praise">Louvado seja Nosso Senhor Jesus Cristo</p>
         <h1>{greeting(hour, prefs.name)}.</h1>
       </div>
+      <SpecialBanner />
       <TodayHero day={day} />
       <TraditionBlock day={day} />
       <div className="ornament section-rule">

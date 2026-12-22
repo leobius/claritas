@@ -1,0 +1,75 @@
+import { useState } from 'react'
+import { useApp } from '../../app/context'
+import { useClockValue } from '../../app/useClockValue'
+import type { ActiveSpecial } from '../../specials'
+import type { SpecialBlock } from '../../specials/types'
+import { loadGestures, persistGestures, toggleGesture } from '../../storage/specialGestures'
+import { usePersisted } from '../../storage/usePersisted'
+import { Icon } from '../ui/Icon'
+import { CribScene } from './CribScene'
+
+const NIGHT_HOUR = 18
+const CHILD = 'menino'
+const readHour = () => new Date().getHours()
+
+interface GestureProps {
+  readonly titulo: string
+  readonly texto: string
+  readonly done: boolean
+  readonly locked?: boolean
+  readonly onToggle: () => void
+}
+
+function Gesture({ titulo, texto, done, locked = false, onToggle }: GestureProps) {
+  return (
+    <button type="button" className={done ? 'gesture-card is-done' : 'gesture-card'} aria-pressed={done} disabled={locked} onClick={onToggle}>
+      <span className="gesture-mark" aria-hidden="true">
+        {done && <Icon name="check" />}
+      </span>
+      <span>
+        <strong>{titulo}</strong>
+        <small>{texto}</small>
+      </span>
+    </button>
+  )
+}
+
+interface Props {
+  readonly block: Extract<SpecialBlock, { tipo: 'presepio' }>
+  readonly active: ActiveSpecial
+}
+
+export function CribBlock({ block, active }: Props) {
+  const { todayKey } = useApp()
+  const hour = useClockValue(readHour)
+  const [gestures, updateGestures] = usePersisted(loadGestures, persistGestures)
+  const [news, setNews] = useState('')
+  const key = `${active.special.id}:${active.ano}`
+  const done = new Set(gestures[key] ?? [])
+  const night = block.meninoEm(active.ano)
+  const holyNight = todayKey > night || (todayKey === night && hour >= NIGHT_HOUR)
+  const toggle = (id: string, arrived: string) => {
+    setNews(done.has(id) ? '' : arrived)
+    updateGestures((current) => toggleGesture(current, key, id))
+  }
+  return (
+    <section className="panel crib" aria-labelledby="crib-title">
+      <CribScene here={done} childArrived={holyNight && done.has(CHILD)} magi={todayKey >= block.reisEm(active.ano)} />
+      <p className="crib-news" role="status">{news}</p>
+      <h2 id="crib-title" className="panel-heading">{block.titulo}</h2>
+      <p className="special-text">{block.texto}</p>
+      <div className="gesture-grid">
+        {block.gestos.map((gesture) => (
+          <Gesture key={gesture.id} titulo={gesture.titulo} texto={gesture.texto} done={done.has(gesture.id)} onToggle={() => toggle(gesture.id, gesture.chegou)} />
+        ))}
+        <Gesture
+          titulo="Colocar o Menino na manjedoura"
+          texto={holyNight ? 'Reze um instante diante dele. É por isso que tudo foi preparado.' : 'Ele chega na noite do dia 24. A manjedoura espera vazia, e nós também.'}
+          done={holyNight && done.has(CHILD)}
+          locked={!holyNight}
+          onToggle={() => toggle(CHILD, 'O Menino nasceu. Vinde, adoremos!')}
+        />
+      </div>
+    </section>
+  )
+}

@@ -39,7 +39,7 @@ async function shareWeb(blob: Blob | undefined, title: string, text: string): Pr
   return 'copiado'
 }
 
-function isAbort(error: unknown): boolean {
+export function isAbort(error: unknown): boolean {
   const message = error instanceof Error ? `${error.name} ${error.message}` : String(error)
   return /abort|cancel/i.test(message)
 }

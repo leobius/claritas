@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deleteNote, loadNotes, noteFor, parseNotes, pastNotes, persistNotes, searchNotes, updateNote } from './notes'
+import { appendToNote, deleteNote, loadNotes, noteFor, parseNotes, pastNotes, persistNotes, searchNotes, updateNote } from './notes'
 import { memoryStore } from './store'
 
 const NOW = new Date('2026-12-13T12:00:00Z')
@@ -15,6 +15,13 @@ describe('caderno da Missa', () => {
     const next = updateNote(book, '2026-12-13', 'depois', 'Visitar a avó', NOW)
     expect(noteFor(next, '2026-12-13').durante).toBe('Gaudete')
     expect(noteFor(book, '2026-12-13').depois).toBe('')
+  })
+
+  it('acrescenta ao que já estava escrito, sem apagar nada', () => {
+    const book = updateNote({}, '2026-12-31', 'depois', 'Homilia curta', NOW)
+    const added = appendToNote(book, '2026-12-31', 'depois', 'Graças de 2026', NOW)
+    expect(noteFor(added, '2026-12-31').depois).toBe('Homilia curta\n\nGraças de 2026')
+    expect(noteFor(appendToNote({}, '2026-12-31', 'depois', 'Primeira', NOW), '2026-12-31').depois).toBe('Primeira')
   })
 
   it('remove a data quando todos os campos ficam vazios', () => {

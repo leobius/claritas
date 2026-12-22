@@ -3,21 +3,22 @@ export type GuidedPrayerId = 'manha' | 'noite'
 export interface GuidedStep {
   readonly titulo: string
   readonly instrucao: string
+  readonly leitura?: readonly string[]
   /** Texto para rezar neste passo, escrito para o app. */
   readonly oracao?: string
   /** Oração do app rezada neste passo, mostrada com o latim quando houver. */
   readonly prayerId?: string
 }
 
-export interface GuidedPrayer {
-  readonly id: GuidedPrayerId
+export interface GuidedPrayer<Id extends string = string> {
+  readonly id: Id
   readonly titulo: string
   readonly resumo: string
   readonly passos: readonly GuidedStep[]
   readonly fonte: string
 }
 
-export const GUIDED_PRAYERS: readonly GuidedPrayer[] = [
+export const GUIDED_PRAYERS: readonly GuidedPrayer<GuidedPrayerId>[] = [
   {
     id: 'manha',
     titulo: 'Oração da manhã',
@@ -126,7 +127,7 @@ export const GUIDED_PRAYERS: readonly GuidedPrayer[] = [
   },
 ]
 
-export function guidedPrayerById(id: string): GuidedPrayer | undefined {
+export function guidedPrayerById(id: string): GuidedPrayer<GuidedPrayerId> | undefined {
   return GUIDED_PRAYERS.find((prayer) => prayer.id === id)
 }
 

@@ -276,3 +276,18 @@
     border-radius: var(--radius);
   }
 }
+
+.text-size-sample {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.screen-error {
+  margin: calc(24px + var(--safe-top)) 16px 24px;
+  text-align: center;
+}
+
+.screen-error .button-row {
+  margin-top: 18px;
+  justify-content: center;
+}

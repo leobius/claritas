@@ -3,8 +3,10 @@ import { devotionById } from '../../content/devotions'
 import { ABOUT_TEXT, PLAY_STORE_URL } from '../../share/appLinks'
 import { Icon } from '../ui/Icon'
 import { PageHeader } from '../ui/PageHeader'
+import { BackupPanel } from './BackupPanel'
 import { DevotionPicker } from './DevotionPicker'
 import { NameField } from './NameField'
+import { TextSizeField } from './TextSizeField'
 import { WidgetSettings } from './WidgetSettings'
 
 function CurrentDevotion() {
@@ -33,6 +35,10 @@ export function SettingsScreen() {
         <NameField />
       </section>
       <section className="panel">
+        <h2 className="panel-title">Tamanho da letra</h2>
+        <TextSizeField />
+      </section>
+      <section className="panel">
         <h2 className="panel-title">Santo de devoção</h2>
         <CurrentDevotion />
         <details className="devotion-change" open={!prefs.devotionId}>
@@ -45,6 +51,7 @@ export function SettingsScreen() {
         <p className="panel-intro">Escolha o que aparece abaixo do destaque do dia e em que ordem.</p>
         <WidgetSettings />
       </section>
+      <BackupPanel />
       <section className="panel center">
         <h2 className="panel-title">Apresentação</h2>
         <button type="button" className="button secondary" onClick={showOnboarding}>

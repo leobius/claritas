@@ -16,6 +16,8 @@ import { RosaryScreen } from './components/prayers/RosaryScreen'
 import { SaintPage } from './components/SaintPage'
 import { SaintsList } from './components/SaintsList'
 import { SavedScreen } from './components/saved/SavedScreen'
+import { SpecialPopup } from './components/specials/SpecialPopup'
+import { SpecialScreen } from './components/specials/SpecialScreen'
 import { TabBar } from './components/ui/TabBar'
 import { MiniPlayer } from './components/chants/MiniPlayer'
 import { Tour } from './components/ui/Tour'
@@ -26,10 +28,12 @@ import type { MonthRef } from './liturgy/month'
 import type { LiturgicalDay } from './liturgy/types'
 import { currentPage, goBack, INITIAL_NAV, openPage, selectTab, type NavState, type Page } from './navigation/routes'
 import { saintById } from './saints'
-import { loadPreferences, markTourSeen, resetTours, savePreferences, setOnboardingSeen } from './storage/preferences'
+import { activeSpecial, currentNotice } from './specials'
+import { loadPreferences, markNoticeSeen, markTourSeen, resetTours, savePreferences, setOnboardingSeen } from './storage/preferences'
 import { loadNovenas, persistNovenas, startNovena, stopNovena } from './storage/novenas'
 import { loadSaved, persistSaved, toggleSaved } from './storage/saved'
 import { usePersisted } from './storage/usePersisted'
+import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { useBackButton } from './useBackButton'
 
 function monthOf(key: string): MonthRef {
@@ -49,6 +53,7 @@ function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'ajustes') return <SettingsScreen />
   if (page.kind === 'terco') return <RosaryScreen />
   if (page.kind === 'guiada') return <GuidedPrayerScreen key={page.id} id={page.id} />
+  if (page.kind === 'especial') return <SpecialScreen key={page.id} id={page.id} parte={page.parte} />
   if (page.kind === 'oracao') return <PrayerDetail key={page.id} id={page.id} />
   const saint = saintById(page.id)
   return saint ? <SaintPage key={saint.id} saint={saint} /> : <SaintsList />
@@ -67,6 +72,15 @@ export default function App() {
   const finishTour = useCallback(() => {
     if (tourTab) updatePrefs((p) => markTourSeen(p, tourTab))
   }, [tourTab, updatePrefs])
+
+  const special = useMemo(() => activeSpecial(todayKey), [todayKey])
+  const notice = special && currentNotice(special, todayKey)
+  const onHome = !page && nav.tab === 'hoje' && prefs.onboardingSeen && !tourTab && !selected
+  const showNotice = onHome && notice !== undefined && !prefs.noticesSeen.includes(notice.key)
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.letra = prefs.textSize
+  }, [prefs.textSize])
 
   // A rolagem de cada nível (aba, página, página dentro de página) é guardada ao sair e devolvida ao voltar.
   const scrolls = useRef<number[]>([])
@@ -141,6 +155,11 @@ export default function App() {
     return back()
   })
 
+  const leaveBrokenScreen = useCallback(() => {
+    setNav(INITIAL_NAV)
+    window.scrollTo({ top: 0 })
+  }, [])
+
   const renderTab = () => {
     if (nav.tab === 'calendario') {
       return <Calendar month={month} todayKey={todayKey} onChangeMonth={setMonth} onToday={() => setMonth(monthOf(todayKey))} onSelectDay={setSelected} />
@@ -155,16 +174,31 @@ export default function App() {
     <AppContext value={api}>
       <ChantPlayerProvider>
       <main className="app" inert={!prefs.onboardingSeen}>
-        <Activity mode={page ? 'hidden' : 'visible'}>{renderTab()}</Activity>
+        <Activity mode={page ? 'hidden' : 'visible'}>
+          <ErrorBoundary key={nav.tab} onLeave={nav.tab === INITIAL_NAV.tab ? undefined : leaveBrokenScreen}>{renderTab()}</ErrorBoundary>
+        </Activity>
         {nav.stack.map((item, index) => (
           <Activity key={pageKey(item, index)} mode={index === depth - 1 ? 'visible' : 'hidden'}>
-            <PageView page={item} />
+            <ErrorBoundary onLeave={leaveBrokenScreen}>
+              <PageView page={item} />
+            </ErrorBoundary>
           </Activity>
         ))}
       </main>
       <TabBar active={nav.tab} onChange={api.selectTab} inert={!prefs.onboardingSeen} />
       <DayCardDialog day={selected} onClose={() => setSelected(null)} onOpenSaint={(id) => open({ kind: 'santo', id })} />
       {!prefs.onboardingSeen && <Onboarding onFinish={() => updatePrefs((p) => setOnboardingSeen(p, true))} />}
+      {special && notice && showNotice && (
+        <SpecialPopup
+          special={special.special}
+          current={notice}
+          onClose={() => updatePrefs((p) => markNoticeSeen(p, notice.key))}
+          onOpen={() => {
+            updatePrefs((p) => markNoticeSeen(p, notice.key))
+            open({ kind: 'especial', id: special.special.id, parte: notice.notice.parte })
+          }}
+        />
+      )}
       <MiniPlayer />
       {tourTab && <Tour key={tourTab} label={TOUR_LABEL[tourTab]} steps={TOURS[tourTab]} onDone={finishTour} />}
       </ChantPlayerProvider>

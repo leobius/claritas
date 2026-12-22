@@ -132,6 +132,7 @@ Implementado em 12 de dezembro de 2026: o calendário litúrgico e o cartão do 
 - **Calendário gerado por regra** (`src/liturgy/`): Páscoa por cálculo, tempos, semanas, cores (inclusive o rosa do Gaudete e do Laetare), precedência entre domingo, solenidade, festa e memória, e transferências. Segue o calendário do Brasil, como sugerido: Epifania, Ascensão, São Pedro e São Paulo, Assunção e Todos os Santos no domingo; Aparecida como solenidade. Isso ainda precisa ser conferido com o Diretório Litúrgico da CNBB.
 - **Cartão do dia** (`src/content/`): cada dia busca o texto nesta ordem: texto escrito para a data (`byDate.ts`), texto da celebração, que vale para todos os anos (`byCelebration.ts`), e por fim um texto do tempo litúrgico com uma prática do dia (`fallback.ts`). Assim nenhum dia fica vazio.
 - **Imagens**: pinturas tradicionais em domínio público do Wikimedia Commons, em `public/imagens/`, com título, autor, data e origem em `src/content/images.ts`; o crédito aparece no cartão e na página do santo. Onde não há pintura, o medalhão usa os desenhos próprios em SVG (`src/components/Illustration.tsx`).
+- **Especial da época** (`src/specials/`): espaço temporário para as grandes festas, com popup ao abrir o app, faixa na aba Hoje e tela própria. O primeiro é o de Natal e Ano Novo (de 16 de dezembro à Epifania). Ele aparece e some pela data, sem atualização, e volta no ano seguinte. Cada fase tem um aviso, mostrado uma vez só, para não insistir. Para a próxima festa: criar uma pasta ao lado de `natal/` com período, avisos e partes, montadas com os blocos de `types.ts` (perguntas, roteiro, orações guiadas, dias de Missa, leitura, canto, atalhos), e incluí-la na lista de `index.ts`.
 - Os textos escritos até agora são rascunho e precisam da revisão prevista em "Revisão do conteúdo".
 
 O material do "Ordo Doméstica" em `exemplos/` é produto comprado e licenciado para uso pessoal: serve só de referência de estética. As imagens e os textos dele não entram no app, e a pasta fica fora do git.
@@ -163,4 +164,5 @@ Com o segredo `PLAY_SERVICE_ACCOUNT_JSON`, o release também envia o AAB à Play
 - `exemplos/`: referências enviadas pelo autor (cartões de dia, imagens, textos). Fora do git.
 - `src/liturgy/`: cálculo do calendário litúrgico, com testes.
 - `src/content/`: textos dos cartões.
+- `src/specials/`: especiais temporários das festas.
 - `src/components/`: calendário, cartão e ornamentos.

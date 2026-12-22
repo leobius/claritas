@@ -3,12 +3,14 @@ import {
   DEFAULT_PREFERENCES,
   enabledWidgets,
   loadPreferences,
+  markNoticeSeen,
   moveWidget,
   parsePreferences,
   savePreferences,
   setDevotion,
   setName,
   setOnboardingSeen,
+  setTextSize,
   toggleWidget,
   WIDGET_IDS,
 } from './preferences'
@@ -37,6 +39,13 @@ describe('preferências', () => {
     })
   })
 
+  it('guarda o tamanho da letra e volta ao normal se o valor for desconhecido', () => {
+    const store = memoryStore()
+    savePreferences(setTextSize(DEFAULT_PREFERENCES, 'maior'), store)
+    expect(loadPreferences(store).textSize).toBe('maior')
+    expect(parsePreferences({ textSize: 'gigante' }).textSize).toBe('normal')
+  })
+
   it('liga e desliga um widget sem alterar o original', () => {
     const next = toggleWidget(DEFAULT_PREFERENCES, 'reflexao')
     expect(enabledWidgets(next)).not.toContain('reflexao')
@@ -63,6 +72,14 @@ describe('preferências', () => {
     expect(setName(DEFAULT_PREFERENCES, 'x'.repeat(80)).name).toHaveLength(40)
     expect(parsePreferences({ name: 7 }).name).toBe('')
     expect(DEFAULT_PREFERENCES.name).toBe('')
+  })
+
+  it('lembra os avisos já vistos, sem repetir', () => {
+    const seen = markNoticeSeen(DEFAULT_PREFERENCES, 'natal:2026:ceia')
+    expect(seen.noticesSeen).toEqual(['natal:2026:ceia'])
+    expect(markNoticeSeen(seen, 'natal:2026:ceia')).toBe(seen)
+    expect(parsePreferences({ noticesSeen: ['a', 'a', 4] }).noticesSeen).toEqual(['a'])
+    expect(parsePreferences({ noticesSeen: 'lixo' }).noticesSeen).toEqual([])
   })
 
   it('salva e carrega do armazenamento', () => {

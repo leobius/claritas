@@ -50,6 +50,11 @@ export function updateNote(book: NoteBook, date: string, field: NoteField, value
   return { ...book, [date]: next }
 }
 
+export function appendToNote(book: NoteBook, date: string, field: NoteField, value: string, now: Date = new Date()): NoteBook {
+  const current = noteFor(book, date)[field].trim()
+  return updateNote(book, date, field, current ? `${current}\n\n${value}` : value, now)
+}
+
 export function pastNotes(book: NoteBook): readonly MassNote[] {
   return Object.values(book).toSorted((a, b) => b.date.localeCompare(a.date))
 }

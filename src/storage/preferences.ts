@@ -30,12 +30,18 @@ export interface WidgetSetting {
   readonly enabled: boolean
 }
 
+export type TextSize = 'normal' | 'grande' | 'maior'
+
+export const TEXT_SIZES: readonly TextSize[] = ['normal', 'grande', 'maior']
+
 export interface Preferences {
   readonly widgets: readonly WidgetSetting[]
   readonly devotionId: string | null
   readonly onboardingSeen: boolean
   readonly name: string
   readonly toursSeen: readonly string[]
+  readonly textSize: TextSize
+  readonly noticesSeen: readonly string[]
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -44,6 +50,8 @@ export const DEFAULT_PREFERENCES: Preferences = {
   onboardingSeen: false,
   name: '',
   toursSeen: [],
+  textSize: 'normal',
+  noticesSeen: [],
 }
 
 const KEY = 'preferencias'
@@ -67,6 +75,10 @@ function parseWidgets(raw: unknown): readonly WidgetSetting[] {
   return [...unique, ...missing]
 }
 
+function uniqueStrings(raw: unknown): readonly string[] {
+  return Array.isArray(raw) ? [...new Set(raw.filter((item): item is string => typeof item === 'string'))] : []
+}
+
 export function parsePreferences(raw: unknown): Preferences {
   if (!isRecord(raw)) return DEFAULT_PREFERENCES
   return {
@@ -74,12 +86,18 @@ export function parsePreferences(raw: unknown): Preferences {
     devotionId: typeof raw.devotionId === 'string' && raw.devotionId.length > 0 ? raw.devotionId : null,
     onboardingSeen: raw.onboardingSeen === true,
     name: cleanName(raw.name),
-    toursSeen: Array.isArray(raw.toursSeen) ? [...new Set(raw.toursSeen.filter((id): id is string => typeof id === 'string'))] : [],
+    toursSeen: uniqueStrings(raw.toursSeen),
+    noticesSeen: uniqueStrings(raw.noticesSeen),
+    textSize: TEXT_SIZES.find((size) => size === raw.textSize) ?? 'normal',
   }
 }
 
 export function markTourSeen(prefs: Preferences, id: string): Preferences {
   return prefs.toursSeen.includes(id) ? prefs : { ...prefs, toursSeen: [...prefs.toursSeen, id] }
+}
+
+export function markNoticeSeen(prefs: Preferences, key: string): Preferences {
+  return prefs.noticesSeen.includes(key) ? prefs : { ...prefs, noticesSeen: [...prefs.noticesSeen, key] }
 }
 
 export function resetTours(prefs: Preferences): Preferences {
@@ -111,6 +129,10 @@ export function setOnboardingSeen(prefs: Preferences, onboardingSeen: boolean): 
 
 export function setName(prefs: Preferences, name: string): Preferences {
   return { ...prefs, name: cleanName(name) }
+}
+
+export function setTextSize(prefs: Preferences, textSize: TextSize): Preferences {
+  return { ...prefs, textSize }
 }
 
 export function enabledWidgets(prefs: Preferences): readonly WidgetId[] {

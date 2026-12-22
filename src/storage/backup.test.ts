@@ -1,0 +1,80 @@
+import { describe, expect, it } from 'vitest'
+import { backupFileName, createBackup, mergeNotes, mergePreferences, restoreBackup } from './backup'
+import { loadNotes, persistNotes, updateNote } from './notes'
+import { loadPreferences, savePreferences, setName, DEFAULT_PREFERENCES } from './preferences'
+import { loadSaved, persistSaved, toggleSaved } from './saved'
+import { memoryStore, type KeyValueStore } from './store'
+
+const EARLY = new Date('2027-01-01T10:00:00Z')
+const LATE = new Date('2027-01-02T10:00:00Z')
+
+function filledStore(): KeyValueStore {
+  const store = memoryStore()
+  persistNotes(updateNote({}, '2027-01-03', 'antes', 'Pela minha família', EARLY), store)
+  persistSaved(toggleSaved([], 'oracao', 'angelus', EARLY), store)
+  savePreferences(setName(DEFAULT_PREFERENCES, 'Teresa'), store)
+  return store
+}
+
+describe('cópia das anotações', () => {
+  it('leva caderno, salvos e preferências para um aparelho vazio', () => {
+    const target = memoryStore()
+    const result = restoreBackup(createBackup(filledStore()), target)
+    expect(result).toEqual({ ok: true, notes: 1 })
+    expect(loadNotes(target)['2027-01-03'].antes).toBe('Pela minha família')
+    expect(loadSaved(target).map((item) => item.id)).toEqual(['angelus'])
+    expect(loadPreferences(target)).toMatchObject({ name: 'Teresa', onboardingSeen: true })
+  })
+
+  it('junta os dois textos quando o mesmo dia foi escrito em dois aparelhos', () => {
+    const older = updateNote({}, '2027-01-03', 'antes', 'antiga', EARLY)
+    const newer = updateNote(updateNote({}, '2027-01-03', 'antes', 'nova', LATE), '2027-01-03', 'depois', 'Homilia', LATE)
+    for (const merged of [mergeNotes(newer, older), mergeNotes(older, newer)]) {
+      expect(merged['2027-01-03']).toMatchObject({ antes: 'antiga\n\nnova', depois: 'Homilia', updatedAt: LATE.toISOString() })
+      expect(mergeNotes(merged, older)).toEqual(merged)
+      expect(mergeNotes(merged, newer)).toEqual(merged)
+    }
+  })
+
+  it('não troca o que a pessoa já escolheu neste aparelho nem repete avisos vistos', () => {
+    const current = { ...DEFAULT_PREFERENCES, name: 'Inês', noticesSeen: ['natal:2026:ceia'], toursSeen: ['hoje'] }
+    const incoming = { ...DEFAULT_PREFERENCES, name: 'Teresa', devotionId: 'santa-luzia', noticesSeen: ['natal:2026:natal'], textSize: 'grande' as const }
+    expect(mergePreferences(current, incoming)).toMatchObject({
+      name: 'Inês',
+      devotionId: 'santa-luzia',
+      textSize: 'grande',
+      toursSeen: ['hoje'],
+      noticesSeen: ['natal:2026:ceia', 'natal:2026:natal'],
+    })
+  })
+
+  it('não perde o que já está no aparelho', () => {
+    const target = memoryStore()
+    persistNotes(updateNote({}, '2027-02-07', 'depois', 'Rezar mais', LATE), target)
+    restoreBackup(createBackup(filledStore()), target)
+    expect(Object.keys(loadNotes(target)).toSorted()).toEqual(['2027-01-03', '2027-02-07'])
+  })
+
+  it('recusa arquivo que não é cópia da Claritas, sem mexer em nada', () => {
+    const target = filledStore()
+    const before = createBackup(target, EARLY)
+    for (const text of ['', 'texto', '{}', '[]', '{"app":"outro","caderno":{}}', '{"app":"claritas"}']) {
+      expect(restoreBackup(text, target)).toEqual({ ok: false, reason: 'invalido' })
+    }
+    expect(createBackup(target, EARLY)).toBe(before)
+  })
+
+  it('avisa quando o aparelho não aceita a gravação', () => {
+    const full: KeyValueStore = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('cheio')
+      },
+    }
+    expect(restoreBackup(createBackup(filledStore()), full)).toEqual({ ok: false, reason: 'sem-espaco' })
+  })
+
+  it('dá ao arquivo o nome com a data', () => {
+    expect(backupFileName(EARLY)).toBe('claritas-copia-2027-01-01.json')
+  })
+})
