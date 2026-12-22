@@ -60,12 +60,12 @@ export const ART_DEVOCAO_JAN_ABR: Readonly<Record<string, ArtImage>> = {
   },
   'francisco-e-jacinta-marto': {
     arquivo: '/imagens/francisco-e-jacinta-marto.jpg',
-    titulo: 'Jacinta, Lúcia e Francisco, os pastorinhos de Fátima',
+    titulo: 'Jacinta e Francisco, recorte da fotografia dos pastorinhos de Fátima',
     autor: 'Fotógrafo não identificado',
     data: 'c. 13 de setembro de 1917',
     fonte: `${COMMONS}Fatima_children_with_rosaries.jpg`,
     licenca: DOMINIO_PUBLICO,
-    posicao: '50% 40%',
+    posicao: '50% 0%',
   },
   'sao-gabriel-da-virgem-dolorosa': {
     arquivo: '/imagens/sao-gabriel-da-virgem-dolorosa.jpg',

@@ -6,12 +6,12 @@ const DOMINIO_PUBLICO = 'Domínio público'
 export const ART_DEVOCAO_MAI_AGO: Readonly<Record<string, ArtImage>> = {
   'luis-e-zelia-martin': {
     arquivo: '/imagens/luis-e-zelia-martin.jpg',
-    titulo: 'Louis e Zélie Martin, fotografias do século XIX',
+    titulo: 'Zélie e Louis Martin, fotografias do século XIX',
     autor: 'Fotógrafo não identificado',
     data: 'século XIX',
     fonte: `${COMMONS}Collagelouiszeliemartin.jpg`,
     licenca: DOMINIO_PUBLICO,
-    posicao: '50% 20%',
+    posicao: '50% 0%',
   },
   'sao-peregrino-laziosi': {
     arquivo: '/imagens/sao-peregrino-laziosi.jpg',
