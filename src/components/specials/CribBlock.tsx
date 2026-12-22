@@ -54,8 +54,10 @@ export function CribBlock({ block, active }: Props) {
   }
   return (
     <section className="panel crib" aria-labelledby="crib-title">
-      <CribScene here={done} childArrived={holyNight && done.has(CHILD)} magi={todayKey >= block.reisEm(active.ano)} />
-      <p className="crib-news" role="status">{news}</p>
+      <div className="crib-stage">
+        <CribScene here={done} childArrived={holyNight && done.has(CHILD)} magi={todayKey >= block.reisEm(active.ano)} />
+        <p className="crib-news" role="status">{news && <span key={news}>{news}</span>}</p>
+      </div>
       <h2 id="crib-title" className="panel-heading">{block.titulo}</h2>
       <p className="special-text">{block.texto}</p>
       <div className="gesture-grid">

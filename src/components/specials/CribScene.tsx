@@ -7,7 +7,7 @@ interface Props {
 }
 
 const STARS = [
-  [28, 34, 1.6], [58, 62, 1.1], [84, 24, 1.3], [112, 54, 1], [146, 28, 1.5], [206, 22, 1.1], [300, 30, 1.6], [326, 66, 1.2], [342, 22, 1], [276, 74, 1], [36, 96, 1.1], [324, 104, 1.3], [98, 88, 0.9],
+  [28, 34, 1.6], [58, 62, 1.1], [84, 24, 1.3], [112, 54, 1], [146, 28, 1.5], [206, 22, 1.1], [300, 30, 1.6], [326, 66, 1.2], [342, 22, 1], [276, 74, 1], [36, 96, 1.1], [324, 104, 1.3], [98, 88, 0.9], [-38, 48, 1.3], [-86, 26, 1.1], [-124, 84, 1], [402, 44, 1.2], [446, 82, 1], [478, 30, 1.4],
 ] as const
 
 function Arrival({ on, children }: { readonly on: boolean; readonly children: ReactNode }) {
@@ -205,14 +205,14 @@ function describe({ here, childArrived, magi }: Props): string {
 export function CribScene(props: Props) {
   const { here, childArrived, magi } = props
   return (
-    <svg className="crib-scene" viewBox="0 0 360 280" role="img" aria-label={describe(props)}>
+    <svg className="crib-scene" viewBox="0 0 360 280" preserveAspectRatio="xMidYMax meet" role="img" aria-label={describe(props)}>
       <Defs />
-      <rect width="360" height="280" fill="url(#crib-sky)" />
+      <rect x="-500" width="1360" height="280" fill="url(#crib-sky)" />
       {STARS.map(([x, y, r], index) => (
         <circle key={`${x}-${y}`} className="crib-twinkle" style={{ animationDelay: `${(index % 5) * 0.7}s` }} cx={x} cy={y} r={r} fill="#fffaf0" />
       ))}
-      <path d="M0 212 C50 182 96 196 140 206 C200 180 280 178 360 208 V280 H0 Z" fill="#a98f6d" />
-      <path d="M0 236 C70 216 130 230 190 236 C250 224 310 222 360 238 V280 H0 Z" fill="#8f7450" />
+      <path d="M-500 212 H0 C50 182 96 196 140 206 C200 180 280 178 360 208 H860 V280 H-500 Z" fill="#a98f6d" />
+      <path d="M-500 236 H0 C70 216 130 230 190 236 C250 224 310 222 360 238 H860 V280 H-500 Z" fill="#8f7450" />
       <Stable />
       <Arrival on={here.has('estrela')}><Star /></Arrival>
       <Arrival on={here.has('lanterna')}><Lantern /></Arrival>
