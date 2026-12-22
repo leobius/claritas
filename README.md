@@ -60,7 +60,12 @@ Consequências práticas:
 
 - **Cara jovem, clara e leve, sem gamificar.** O app quer atrair jovens: menos moldura e pergaminho, mais luz, cor e coisas que se tocam. O pergaminho fica só no cartão do dia, que é a imagem compartilhada.
 - **A cor tem sentido.** `data-cor` no `<html>` recebe a cor litúrgica de hoje e define `--season`, `--season-ink`, `--season-pale` e `--season-aura` em `tokens.css`. Texto usa sempre `--season-ink`, que tem contraste para letra pequena.
+- **Uma tela, uma ideia.** O Hoje mostra só o dia: uma pintura grande, o nome do que se celebra, a semana, o Evangelho e uma oração para agora. O resto mora no menu lateral (`src/components/menu/SideMenu.tsx`) ou nas abas. Os cartões extras existem, mas vêm desligados. Antes de pôr algo novo no Hoje, veja se o lugar dele não é o menu.
+- **Navegação.** A barra de baixo tem os cinco lugares principais; o menu lateral tem o que é da pessoa (novenas, caderno, salvos) e o que é para descobrir.
+- **A semana escolhe o dia.** A mesma faixa (`WeekStrip`) serve no Hoje e no Missário: o dia escolhido fica pintado com a cor litúrgica dele, e o ponto dourado marca festa.
+- **A pintura do dia.** Santo ou festa usa a pintura própria. Nos outros dias, `src/content/gospelArt.ts` liga o tema do Evangelho a uma pintura (a tempestade acalmada, o filho pródigo) e, sem par exato, usa uma do tempo litúrgico.
 - **Rosácea do dia.** Quando a celebração não tem pintura, `src/design/roseWindow.ts` desenha um vitral a partir da data e da cor: o mesmo dia dá sempre o mesmo desenho.
+- **Letras.** Fraunces nos títulos, Newsreader na leitura, Inter na interface. Cormorant e Cinzel ficam só no cartão do dia.
 - **Oração do momento.** `src/prayers/moment.ts` escolhe a oração pela hora e pelo tempo litúrgico (manhã, Angelus ou Regina Caeli, noite).
 
 ### Adiado
@@ -140,7 +145,7 @@ Implementado em 12 de dezembro de 2026: o calendário litúrgico e o cartão do 
 - `npm install`, depois `npm run dev` para abrir; `npm test` roda os testes; `npm run build` gera a versão final.
 - **Calendário gerado por regra** (`src/liturgy/`): Páscoa por cálculo, tempos, semanas, cores (inclusive o rosa do Gaudete e do Laetare), precedência entre domingo, solenidade, festa e memória, e transferências. Segue o calendário do Brasil, como sugerido: Epifania, Ascensão, São Pedro e São Paulo, Assunção e Todos os Santos no domingo; Aparecida como solenidade. Isso ainda precisa ser conferido com o Diretório Litúrgico da CNBB.
 - **Cartão do dia** (`src/content/`): cada dia busca o texto nesta ordem: texto escrito para a data (`byDate.ts`), texto da celebração, que vale para todos os anos (`byCelebration.ts`), e por fim um texto do tempo litúrgico com uma prática do dia (`fallback.ts`). Assim nenhum dia fica vazio.
-- **Imagens**: pinturas tradicionais em domínio público do Wikimedia Commons, em `public/imagens/`, com título, autor, data e origem em `src/content/images.ts`; o crédito aparece no cartão e na página do santo. Onde não há pintura, o medalhão usa os desenhos próprios em SVG (`src/components/Illustration.tsx`).
+- **Imagens**: pinturas tradicionais em domínio público do Wikimedia Commons, em `public/imagens/`, com título, autor, data e origem em `src/content/images.ts` e `src/content/art/`; o crédito aparece no cartão e na página do santo. Onde não há pintura, o medalhão usa os desenhos próprios em SVG (`src/components/Illustration.tsx`).
 - **Especial da época** (`src/specials/`): espaço temporário para as grandes festas, com popup ao abrir o app, faixa na aba Hoje e tela própria. O primeiro é o de Natal e Ano Novo (de 16 de dezembro à Epifania). Ele aparece e some pela data, sem atualização, e volta no ano seguinte. Cada fase tem um aviso, mostrado uma vez só, para não insistir. Para a próxima festa: criar uma pasta ao lado de `natal/` com período, avisos e partes, montadas com os blocos de `types.ts` (perguntas, roteiro, orações guiadas, dias de Missa, leitura, canto, atalhos), e incluí-la na lista de `index.ts`.
 - Os textos escritos até agora são rascunho e precisam da revisão prevista em "Revisão do conteúdo".
 

@@ -1,8 +1,8 @@
 .card {
   border-radius: var(--radius);
   background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: var(--frame), var(--shadow-soft);
+  border: 0;
+  box-shadow: var(--shadow-soft);
   overflow: hidden;
 }
 
@@ -70,9 +70,9 @@
 
 .card-big-title {
   font-family: var(--font-title);
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1.05;
+  font-size: 1.65rem;
+  font-weight: 540;
+  line-height: 1.1;
 }
 
 .card-subline {
@@ -81,9 +81,9 @@
 
 .card-strong {
   font-family: var(--font-title);
-  font-size: 1.45rem;
-  font-weight: 600;
-  line-height: 1.3;
+  font-size: 1.28rem;
+  font-weight: 540;
+  line-height: 1.25;
 }
 
 .card-text {

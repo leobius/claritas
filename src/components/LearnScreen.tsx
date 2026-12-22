@@ -74,11 +74,15 @@ function Gestures() {
   )
 }
 
-export function LearnScreen() {
-  const [topic, setTopic] = useState<Topic>('missa')
+function topicFor(parte: string | undefined): Topic {
+  return TOPICS.find((tile) => tile.id === parte)?.id ?? 'missa'
+}
+
+export function LearnScreen({ parte }: { readonly parte?: string }) {
+  const [topic, setTopic] = useState<Topic>(() => topicFor(parte))
   return (
     <section className="page learn">
-      <PageHeader eyebrow="Catequese do zero" title="Aprender" intro="Para quem está chegando e quer aprender a tradição: o que se faz, como e por quê." />
+      <PageHeader title="Aprender" />
       <TileGrid label="Temas" tiles={TOPICS} value={topic} onChange={setTopic} className="topic-picker" />
       {topic === 'missa' && <MassGuide />}
       {topic === 'ano' && <LiturgicalYear />}

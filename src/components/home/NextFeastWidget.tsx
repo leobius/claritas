@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useApp } from '../../app/context'
 import { IMAGES } from '../../content/images'
-import { daysAwayLabel, longDate, RANK_LABEL } from '../../liturgy/labels'
+import { daysAwayLabel, longDate, rankLabel } from '../../liturgy/labels'
 import type { LiturgicalDay } from '../../liturgy/types'
 import { nextMajorFeast } from '../../liturgy/upcoming'
 import { WidgetFrame } from './WidgetFrame'
@@ -22,7 +22,7 @@ export function NextFeastWidget({ day }: { readonly day: LiturgicalDay }) {
         {art && <img src={art.arquivo} alt="" style={{ objectPosition: art.posicao }} />}
         <span>
           <strong>{celebration.name}</strong>
-          <small>{longDate(next.day.date)} · {RANK_LABEL[celebration.rank]}</small>
+          <small>{longDate(next.day.date)} · {rankLabel(celebration)}</small>
         </span>
       </div>
     </WidgetFrame>

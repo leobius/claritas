@@ -1,6 +1,6 @@
 import { isGaudete, isLaetare } from './season'
 import { dayTitle, MONTH_NAMES, SEASON_PHRASE, WEEKDAY_NAMES } from './titles'
-import type { LiturgicalColor, LiturgicalDay, Rank, Season } from './types'
+import type { Celebration, LiturgicalColor, LiturgicalDay, Rank, Season } from './types'
 
 export const COLOR_LABEL: Readonly<Record<LiturgicalColor, string>> = {
   verde: 'Verde',
@@ -33,12 +33,28 @@ export const SEASON_LABEL: Readonly<Record<Season, string>> = {
   pascoa: 'Tempo Pascal',
 }
 
-export const RANK_LABEL: Readonly<Record<Rank, string>> = {
+const RANK_LABEL: Readonly<Record<Rank, string>> = {
   solenidade: 'Solenidade',
   festa: 'Festa',
   memoria: 'Memória',
   'memoria-facultativa': 'Memória facultativa',
   devocao: 'Martirológio e devoção',
+}
+
+const OWN_DAY_LABEL: Readonly<Record<string, string>> = {
+  'quarta-feira-de-cinzas': 'Início da Quaresma',
+  'domingo-de-ramos': 'Início da Semana Santa',
+  'quinta-feira-santa': 'Semana Santa',
+  'sexta-feira-santa': 'Tríduo Pascal',
+  'sabado-santo': 'Tríduo Pascal',
+}
+
+export function ownDayLabel(celebration: Celebration): string | undefined {
+  return OWN_DAY_LABEL[celebration.id]
+}
+
+export function rankLabel(celebration: Celebration): string {
+  return ownDayLabel(celebration) ?? RANK_LABEL[celebration.rank]
 }
 
 export function longDate(date: Date): string {

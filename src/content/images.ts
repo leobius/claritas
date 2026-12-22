@@ -25,6 +25,7 @@ import { ART_SETEMBRO } from './art/setembro'
 import { ART_OUTUBRO } from './art/outubro'
 import { ART_NOVEMBRO } from './art/novembro'
 import { ART_DEZEMBRO } from './art/dezembro'
+import { ART_GRANDES_FESTAS } from './art/grandes-festas'
 
 export interface ArtImage {
   readonly arquivo: string
@@ -313,5 +314,6 @@ export const IMAGES: Readonly<Record<string, ArtImage>> = {
   ...ART_DEVOCAO_JAN_ABR,
   ...ART_DEVOCAO_MAI_AGO,
   ...ART_DEVOCAO_SET_DEZ,
+  ...ART_GRANDES_FESTAS,
   ...CURATED,
 }

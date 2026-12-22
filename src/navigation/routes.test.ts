@@ -21,6 +21,15 @@ describe('navegação', () => {
     expect(selectTab(a, 'oracoes')).toEqual({ tab: 'oracoes', stack: [] })
   })
 
+  it('abre uma aba direto numa parte, e abrir de novo conta como visita nova', () => {
+    const first = selectTab(INITIAL_NAV, 'missario', { parte: 'caderno' })
+    expect(first).toMatchObject({ tab: 'missario', view: { parte: 'caderno' }, stack: [] })
+    const second = selectTab(first, 'missario', { parte: 'caderno' })
+    expect(second.visit).not.toBe(first.visit)
+    expect(selectTab(second, 'missario')).toBe(second)
+    expect(selectTab(second, 'aprender').view).toBeUndefined()
+  })
+
   it('o voltar leva para Hoje e depois sai do app', () => {
     const tab = selectTab(INITIAL_NAV, 'missario')
     expect(goBack(tab)).toEqual(INITIAL_NAV)

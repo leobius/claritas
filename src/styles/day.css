@@ -149,10 +149,6 @@
   text-align: center;
 }
 
-.tradition.is-compact {
-  padding: 20px 16px;
-}
-
 .current-devotion {
   display: flex;
   align-items: center;

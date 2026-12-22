@@ -3,7 +3,7 @@ import { dayCard } from '../../content/dayCard'
 import { IMAGES } from '../../content/images'
 import { leadCelebration } from '../../liturgy/featured'
 import { shortCelebrationName } from '../../liturgy/format'
-import { COLOR_LABEL, RANK_LABEL, seasonalTitle, shortDate, weekLine } from '../../liturgy/labels'
+import { COLOR_LABEL, rankLabel, seasonalTitle, shortDate, weekLine } from '../../liturgy/labels'
 import type { LiturgicalDay } from '../../liturgy/types'
 import { readingsFor } from '../../missal/lectionary'
 import { readingOptions } from '../../missal/lectionary/citation'
@@ -20,7 +20,7 @@ export function LiturgicalDayWidget({ day }: { readonly day: LiturgicalDay }) {
   // Em dia de festa o nome já está no título grande: a linha da pintura só traz o que acrescenta.
   const rowLines = [day.celebration ? undefined : name, detail === name ? undefined : detail].filter((line) => line !== undefined)
   const gospel = readingOptions(readingsFor(day)?.evangelho ?? '')[0]?.main
-  const rank = day.celebration ? RANK_LABEL[day.celebration.rank] : 'Dia de semana'
+  const rank = day.celebration ? rankLabel(day.celebration) : 'Dia de semana'
   return (
     <WidgetFrame
       title="Liturgia do dia"

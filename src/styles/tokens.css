@@ -1,37 +1,39 @@
 :root {
-  --bg: #faf6ee;
-  --bg-deep: #f1ebde;
-  --stone: #e7dfcd;
-  --card: #fffefb;
-  --surface: #fffefb;
-  --surface-strong: #fffdf8;
-  --line: rgba(150, 120, 66, 0.18);
-  --line-soft: rgba(150, 120, 66, 0.11);
+  --bg: #fbfaf8;
+  --bg-deep: #f1eeea;
+  --stone: #e6e1da;
+  --card: #ffffff;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --line: rgba(40, 32, 24, 0.08);
+  --line-soft: rgba(40, 32, 24, 0.06);
   --hairline: rgba(60, 50, 35, 0.1);
   --hairline-strong: rgba(60, 50, 35, 0.18);
-  --ink: #2a2118;
-  --ink-soft: #4d4134;
-  --ink-faint: #6a5c4b;
+  --ink: #1f1b18;
+  --ink-soft: #4a443e;
+  --ink-faint: #716960;
   --gold: #c19a48;
   --gold-light: #ecdcb4;
   --gold-pale: #f7f0df;
-  --gold-text: #7c5c22;
-  --primary: #26446f;
-  --primary-deep: #1b3354;
+  --gold-text: #76581c;
+  --primary: #1f2f4d;
+  --primary-deep: #1b2943;
   --marian: #2f5687;
   --marian-soft: #e8eef6;
   --sky: rgba(206, 221, 238, 0.6);
   --dots: radial-gradient(circle, rgba(140, 105, 45, 0.2) 1.1px, transparent 1.5px);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --shadow-soft: 0 1px 2px rgba(60, 46, 22, 0.04), 0 10px 28px -16px rgba(60, 46, 22, 0.22);
-  --shadow-lift: 0 2px 6px rgba(40, 32, 20, 0.05), 0 22px 44px -22px rgba(40, 32, 20, 0.28);
-  --radius: 22px;
-  --radius-sm: 14px;
+  --shadow-soft: 0 1px 2px rgba(40, 32, 24, 0.04), 0 12px 32px -20px rgba(40, 32, 24, 0.18);
+  --shadow-lift: 0 2px 6px rgba(40, 32, 24, 0.05), 0 24px 48px -26px rgba(40, 32, 24, 0.3);
+  --radius: 26px;
+  --radius-sm: 16px;
   --frame: 0 0 0 0 transparent;
   --season: #5f8f49;
   --season-ink: #3f6b2d;
   --season-aura: rgba(134, 182, 108, 0.26);
-  --season-pale: #eff5ea;
+  --season-pale: #ecf4e8;
+  --season-fill: #3f7d3a;
+  --season-on: #ffffff;
   --lit-verde: #4f7a3a;
   --lit-roxo: #6b4290;
   --lit-rosa: #d389a5;
@@ -41,11 +43,11 @@
   --font-ui: 'Inter Variable', system-ui, sans-serif;
   --font-script: 'Great Vibes', cursive;
   --font-caps: 'Cinzel', serif;
-  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Newsreader Variable', Georgia, serif;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --tabbar-space: calc(96px + var(--safe-bottom) + var(--player-space, 0px));
-  --font-title: 'Cormorant Garamond', Georgia, serif;
+  --tabbar-space: calc(88px + var(--safe-bottom) + var(--player-space, 0px));
+  --font-title: 'Fraunces Variable', Georgia, serif;
   color-scheme: light;
   font-family: var(--font-ui);
   font-weight: 400;
@@ -64,12 +66,12 @@
 .color-vermelho { --lit: var(--lit-vermelho); }
 .color-preto { --lit: var(--lit-preto); }
 
-[data-cor='verde'] { --season: #5f8f49; --season-ink: #3f6b2d; --season-aura: rgba(134, 182, 108, 0.26); --season-pale: #eef5e8; }
-[data-cor='roxo'] { --season: #7a50a3; --season-ink: #64398f; --season-aura: rgba(158, 122, 200, 0.24); --season-pale: #f3edf9; }
-[data-cor='rosa'] { --season: #c06f8e; --season-ink: #9c4567; --season-aura: rgba(236, 160, 186, 0.28); --season-pale: #fdf0f4; }
-[data-cor='branco'] { --season: #b98f35; --season-ink: #7c5c22; --season-aura: rgba(246, 212, 120, 0.32); --season-pale: #fdf5e0; }
-[data-cor='vermelho'] { --season: #b0403a; --season-ink: #98302a; --season-aura: rgba(232, 128, 108, 0.24); --season-pale: #fdeeea; }
-[data-cor='preto'] { --season: #5d5966; --season-ink: #4b4754; --season-aura: rgba(130, 126, 144, 0.22); --season-pale: #f1f0f4; }
+[data-cor='verde'] { --season: #4c8a46; --season-ink: #35692f; --season-pale: #ecf4e8; --season-fill: #3f7d3a; --season-on: #ffffff; --season-aura: rgba(134, 182, 108, 0.26); }
+[data-cor='roxo'] { --season: #7a50a3; --season-ink: #62378d; --season-pale: #f2ecf9; --season-fill: #6a3f96; --season-on: #ffffff; --season-aura: rgba(158, 122, 200, 0.24); }
+[data-cor='rosa'] { --season: #c96f90; --season-ink: #9b4366; --season-pale: #fceef3; --season-fill: #c05c80; --season-on: #ffffff; --season-aura: rgba(236, 160, 186, 0.28); }
+[data-cor='branco'] { --season: #c99a34; --season-ink: #76581c; --season-pale: #fcf3dc; --season-fill: #f3cf78; --season-on: #43310a; --season-aura: rgba(246, 212, 120, 0.32); }
+[data-cor='vermelho'] { --season: #c04a3f; --season-ink: #98302a; --season-pale: #fdece8; --season-fill: #b83a32; --season-on: #ffffff; --season-aura: rgba(232, 128, 108, 0.24); }
+[data-cor='preto'] { --season: #5d5966; --season-ink: #4b4754; --season-pale: #f1f0f4; --season-fill: #45414f; --season-on: #ffffff; --season-aura: rgba(130, 126, 144, 0.22); }
 
 @media (prefers-reduced-motion: reduce) {
   *,

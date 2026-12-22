@@ -1,6 +1,6 @@
 import { liturgicalDay } from './calendar'
 import { addDays, daysBetween, utc } from './dates'
-import { celebrationsOf } from './featured'
+import { celebrationsOf, isMajorFeast } from './featured'
 import { FIXED_CELEBRATIONS } from './fixed'
 import type { LiturgicalDay } from './types'
 
@@ -28,7 +28,7 @@ export function nextOccurrence(celebrationId: string, from: Date): Upcoming | un
 }
 
 export function nextMajorFeast(from: Date): Upcoming | undefined {
-  return findFrom(from, 1, (day) => day.celebration?.rank === 'solenidade' || day.celebration?.rank === 'festa')
+  return findFrom(from, 1, isMajorFeast)
 }
 
 export interface NominalFeast {

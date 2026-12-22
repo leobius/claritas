@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import type { LiturgicalDay } from '../liturgy/types'
-import type { Page, Tab } from '../navigation/routes'
+import type { Page, Tab, TabView } from '../navigation/routes'
 import type { Preferences } from '../storage/preferences'
 import type { NovenaProgress } from '../storage/novenas'
 import type { SavedItem, SavedType } from '../storage/saved'
@@ -9,7 +9,8 @@ export interface AppApi {
   readonly todayKey: string
   readonly open: (page: Page) => void
   readonly back: () => void
-  readonly selectTab: (tab: Tab) => void
+  readonly selectTab: (tab: Tab, view?: TabView) => void
+  readonly openMenu: () => void
   readonly openDay: (day: LiturgicalDay) => void
   readonly saved: readonly SavedItem[]
   readonly toggleSaved: (type: SavedType, id: string) => void

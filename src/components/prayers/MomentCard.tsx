@@ -38,17 +38,17 @@ function Horizon({ sky }: { readonly sky: Sky }) {
   )
 }
 
-export function MomentCard() {
+export function MomentCard({ compact = false }: { readonly compact?: boolean }) {
   const { open, todayKey } = useApp()
   const minutes = useClockValue(readMinutes)
   const moment = prayerMoment(minutes, liturgicalDay(fromIsoKey(todayKey)).season)
   return (
-    <button type="button" className={`moment-card sky-${moment.sky}`} onClick={() => open(moment.target)}>
+    <button type="button" className={['moment-card', `sky-${moment.sky}`, compact && 'is-compact'].filter(Boolean).join(' ')} onClick={() => open(moment.target)}>
       <Horizon sky={moment.sky} />
       <span className="moment-text">
         <small>Para agora</small>
         <strong>{moment.title}</strong>
-        <span>{moment.text}</span>
+        {!compact && <span>{moment.text}</span>}
       </span>
     </button>
   )

@@ -25,10 +25,19 @@ describe('preferências', () => {
 
   it('descarta widgets desconhecidos e repetidos e completa os que faltam', () => {
     const prefs = parsePreferences({
+      homeLayout: DEFAULT_PREFERENCES.homeLayout,
       widgets: [{ id: 'proxima-festa', enabled: false }, { id: 'inventado' }, { id: 'proxima-festa' }, 'x'],
     })
     expect(prefs.widgets[0]).toEqual({ id: 'proxima-festa', enabled: false })
     expect(prefs.widgets.map((w) => w.id).toSorted()).toEqual([...WIDGET_IDS].toSorted())
+  })
+
+  it('a página Hoje nova começa limpa, mesmo para quem tinha todos os cartões ligados', () => {
+    const old = parsePreferences({ name: 'Ana', widgets: WIDGET_IDS.map((id) => ({ id, enabled: true })) })
+    expect(enabledWidgets(old)).toEqual([])
+    expect(old.name).toBe('Ana')
+    const chosen = toggleWidget(old, 'reflexao')
+    expect(enabledWidgets(parsePreferences(JSON.parse(JSON.stringify(chosen))))).toEqual(['reflexao'])
   })
 
   it('valida devoção e apresentação vista', () => {
@@ -48,8 +57,9 @@ describe('preferências', () => {
 
   it('liga e desliga um widget sem alterar o original', () => {
     const next = toggleWidget(DEFAULT_PREFERENCES, 'reflexao')
-    expect(enabledWidgets(next)).not.toContain('reflexao')
-    expect(enabledWidgets(DEFAULT_PREFERENCES)).toContain('reflexao')
+    expect(enabledWidgets(next)).toEqual(['reflexao'])
+    expect(enabledWidgets(DEFAULT_PREFERENCES)).toEqual([])
+    expect(enabledWidgets(toggleWidget(next, 'reflexao'))).toEqual([])
   })
 
   it('move widgets para cima e para baixo respeitando os limites', () => {

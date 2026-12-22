@@ -10,8 +10,15 @@ export type Page =
   | { readonly kind: 'guiada'; readonly id: string }
   | { readonly kind: 'especial'; readonly id: string; readonly parte?: string }
 
+export interface TabView {
+  readonly parte?: string
+  readonly data?: string
+}
+
 export interface NavState {
   readonly tab: Tab
+  readonly view?: TabView
+  readonly visit?: number
   readonly stack: readonly Page[]
 }
 
@@ -27,7 +34,8 @@ export function openPage(state: NavState, page: Page): NavState {
   return { ...state, stack: [...state.stack, page] }
 }
 
-export function selectTab(state: NavState, tab: Tab): NavState {
+export function selectTab(state: NavState, tab: Tab, view?: TabView): NavState {
+  if (view) return { tab, view, visit: (state.visit ?? 0) + 1, stack: [] }
   if (state.tab === tab && state.stack.length === 0) return state
   return { tab, stack: [] }
 }

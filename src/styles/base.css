@@ -32,12 +32,7 @@ body {
   margin: 0;
   overflow-x: clip;
   min-height: 100dvh;
-  background:
-    radial-gradient(60% 34% at 12% -4%, var(--season-aura), transparent 72%),
-    radial-gradient(58% 32% at 100% 0%, var(--sky), transparent 72%),
-    radial-gradient(70% 30% at 50% 104%, rgba(247, 222, 158, 0.28), transparent 72%),
-    var(--bg);
-  background-attachment: fixed;
+  background: linear-gradient(180deg, var(--season-pale), var(--bg) 260px) no-repeat, var(--bg);
 }
 
 h1,
@@ -53,9 +48,9 @@ h2,
 h3,
 h4 {
   font-family: var(--font-title);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.005em;
+  font-weight: 520;
+  line-height: 1.12;
+  letter-spacing: -0.018em;
   text-wrap: balance;
 }
 
@@ -102,8 +97,8 @@ img {
 
 .serif {
   font-family: var(--font-body);
-  font-size: 1.18em;
-  font-weight: 500;
+  font-size: 1.06em;
+  font-weight: 420;
 }
 
 .eyebrow,
@@ -113,7 +108,7 @@ img {
 .card-overline {
   font-size: 0.86rem;
   font-weight: 600;
-  color: var(--gold-text);
+  color: var(--season-ink);
 }
 
 .wordmark {
@@ -155,24 +150,23 @@ img {
 
 .button.primary {
   color: #fff;
-  background: linear-gradient(180deg, #2f5283, var(--primary-deep));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px -10px rgba(27, 51, 84, 0.8);
+  background: var(--primary);
 }
 
 .button.primary:hover {
-  background: var(--primary);
+  background: var(--primary-deep);
 }
 
 .button.secondary,
 .button.ghost {
   color: var(--primary-deep);
   background: var(--surface-strong);
-  border-color: rgba(38, 68, 111, 0.26);
+  border-color: rgba(31, 47, 77, 0.16);
 }
 
 .button.secondary:hover,
 .button.ghost:hover {
-  background: var(--gold-pale);
+  background: var(--season-pale);
 }
 
 .button.small {
@@ -200,7 +194,7 @@ img {
   border-radius: 50%;
   color: var(--primary);
   background: var(--surface-strong);
-  border: 1px solid var(--line);
+  border: 0;
   box-shadow: var(--shadow-soft);
   transition: transform 140ms ease;
 }

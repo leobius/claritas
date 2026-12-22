@@ -1,6 +1,6 @@
 import { useApp } from '../../app/context'
 import { celebrationsOf } from '../../liturgy/featured'
-import { RANK_LABEL } from '../../liturgy/labels'
+import { rankLabel } from '../../liturgy/labels'
 import type { Celebration, LiturgicalDay } from '../../liturgy/types'
 import { saintForCelebration } from '../../saints'
 import { WidgetFrame } from './WidgetFrame'
@@ -12,7 +12,7 @@ function Row({ celebration }: { readonly celebration: Celebration }) {
     <li className="saint-row">
       <span>
         <strong>{celebration.name}</strong>
-        <small>{RANK_LABEL[celebration.rank]}</small>
+        <small>{rankLabel(celebration)}</small>
       </span>
       {saint && (
         <button type="button" className="button secondary small" onClick={() => open({ kind: 'santo', id: saint.id })}>

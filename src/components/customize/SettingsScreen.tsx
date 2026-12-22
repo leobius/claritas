@@ -48,7 +48,7 @@ export function SettingsScreen() {
       </section>
       <section className="panel">
         <h2 className="panel-title">Página Hoje</h2>
-        <p className="panel-intro">Escolha o que aparece abaixo do destaque do dia e em que ordem.</p>
+        <p className="panel-intro">Ela já vem com o essencial. Se quiser mais, ligue um cartão: ele aparece no fim da página, na ordem que você escolher.</p>
         <WidgetSettings />
       </section>
       <BackupPanel />

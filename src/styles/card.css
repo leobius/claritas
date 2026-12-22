@@ -24,6 +24,8 @@
 }
 
 .parchment {
+  --font-title: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
   font-family: var(--font-body);
   display: flex;
   flex-direction: column;

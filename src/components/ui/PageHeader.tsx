@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useApp } from '../../app/context'
 import { Icon } from './Icon'
+import { MenuButton } from './MenuButton'
 
 interface Props {
   readonly eyebrow?: string
@@ -12,20 +13,23 @@ interface Props {
 
 export function PageHeader({ eyebrow, title, intro, action, showBack = false }: Props) {
   const { back } = useApp()
+  if (!showBack) {
+    return (
+      <header className="tab-header">
+        <MenuButton />
+        <h1>{title}</h1>
+        {action}
+      </header>
+    )
+  }
   return (
     <header className="page-header">
-      {(showBack || action) && (
-        <div className="page-header-bar">
-          {showBack ? (
-            <button type="button" className="icon-button" onClick={back} aria-label="Voltar">
-              <Icon name="voltar" />
-            </button>
-          ) : (
-            <span />
-          )}
-          {action}
-        </div>
-      )}
+      <div className="page-header-bar">
+        <button type="button" className="glass-button" onClick={back} aria-label="Voltar">
+          <Icon name="voltar" />
+        </button>
+        {action}
+      </div>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h1 className="page-title">{title}</h1>
       {intro && <p className="page-intro">{intro}</p>}

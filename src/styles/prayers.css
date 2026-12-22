@@ -56,6 +56,7 @@
 }
 
 .prayer-group {
+  scroll-margin-top: calc(24px + var(--safe-top));
   display: flex;
   flex-direction: column;
   gap: 8px;

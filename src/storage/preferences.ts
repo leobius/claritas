@@ -23,8 +23,6 @@ export const WIDGET_IDS: readonly WidgetId[] = [
   'santo-do-dia',
 ]
 
-const OFF_BY_DEFAULT: ReadonlySet<WidgetId> = new Set(['santo-do-dia'])
-
 export interface WidgetSetting {
   readonly id: WidgetId
   readonly enabled: boolean
@@ -34,7 +32,10 @@ export type TextSize = 'normal' | 'grande' | 'maior'
 
 export const TEXT_SIZES: readonly TextSize[] = ['normal', 'grande', 'maior']
 
+const HOME_LAYOUT = 2
+
 export interface Preferences {
+  readonly homeLayout: number
   readonly widgets: readonly WidgetSetting[]
   readonly devotionId: string | null
   readonly onboardingSeen: boolean
@@ -45,7 +46,8 @@ export interface Preferences {
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
-  widgets: WIDGET_IDS.map((id) => ({ id, enabled: !OFF_BY_DEFAULT.has(id) })),
+  homeLayout: HOME_LAYOUT,
+  widgets: WIDGET_IDS.map((id) => ({ id, enabled: false })),
   devotionId: null,
   onboardingSeen: false,
   name: '',
@@ -82,7 +84,8 @@ function uniqueStrings(raw: unknown): readonly string[] {
 export function parsePreferences(raw: unknown): Preferences {
   if (!isRecord(raw)) return DEFAULT_PREFERENCES
   return {
-    widgets: parseWidgets(raw.widgets),
+    homeLayout: HOME_LAYOUT,
+    widgets: raw.homeLayout === HOME_LAYOUT ? parseWidgets(raw.widgets) : DEFAULT_PREFERENCES.widgets,
     devotionId: typeof raw.devotionId === 'string' && raw.devotionId.length > 0 ? raw.devotionId : null,
     onboardingSeen: raw.onboardingSeen === true,
     name: cleanName(raw.name),

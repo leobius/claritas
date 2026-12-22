@@ -15,22 +15,20 @@ export const TOUR_LABEL: Readonly<Record<Tab, string>> = {
 
 export const TOURS: Readonly<Record<Tab, readonly TourStep[]>> = {
   hoje: [
-    { focus: '.week-strip', text: 'Esta é a semana na Igreja. A luz embaixo de cada dia tem a cor litúrgica dele. Toque num dia para ver o que se celebra.' },
-    { focus: '.holy-card', text: 'Este é o dia na liturgia: a celebração, a cor e a semana. Em "Mensagem do dia" você abre a tradição de hoje e pode compartilhá-la.' },
-    { focus: '.tradition', text: 'Aqui vem a tradição do dia: os costumes antigos da Igreja. O que estiver em "Para viver hoje" é uma sugestão nossa para pôr em prática.' },
-    { focus: '.widget-grid', text: 'Estes cartões acompanham o seu dia: o canto gregoriano, o seu santo de devoção, orações, novenas e a próxima festa. O canto continua tocando enquanto você usa o app.' },
-    { focus: '.home > .button.secondary', text: 'Aqui você escolhe quais cartões aparecem e em que ordem.' },
-    { focus: '.masthead', text: 'No alto ficam os Santos, à esquerda, e os Salvos e os Ajustes, à direita. É nos Ajustes que você troca o santo de devoção.' },
+    { focus: '.day-hero-text', text: 'O que a Igreja celebra hoje. Em "Mensagem do dia" você lê a história e a tradição, e pode compartilhar.' },
+    { focus: '.week-strip', text: 'Toque num dia da semana e a tela muda para ele. O ponto dourado marca uma festa.' },
+    { focus: '.home-tiles', text: 'O Evangelho da Missa e uma oração para este momento do dia.' },
+    { focus: '.menu-button', text: 'O resto mora neste menu: santos, novenas, caderno da Missa, salvos e ajustes.' },
     { focus: '.tab-bar', text: 'E aqui embaixo: o Calendário, o Missário, as Orações e o Aprender, com a Missa explicada parte por parte. Vamos lá?' },
   ],
   calendario: [
-    { focus: '.calendar-header', text: 'Nas setas você troca o mês. Em outro mês, aparece o botão "Voltar para hoje".' },
-    { focus: '.days-grid', text: 'Cada dia mostra a celebração, e a barrinha embaixo mostra a cor litúrgica. Toque num dia para abrir a mensagem dele.' },
+    { focus: '.calendar-header', text: 'Nas setas, ou deslizando o dedo, você troca o mês. Em outro mês, aparece o botão "Hoje".' },
+    { focus: '.days-grid', text: 'O pontinho mostra a cor litúrgica, e os dias pintados são festas. Toque num dia para ver o que a Igreja celebra.' },
   ],
   missario: [
     { focus: '.page .segmented', text: '"O dia" ajuda a preparar a Missa, "A Missa" mostra cada parte da celebração, "Tridentina" apresenta a Missa do Missal de 1962, e no "Caderno" você anota o que tocou o seu coração.' },
-    { focus: '.day-picker', text: 'Escolha o dia da Missa que quer preparar, por exemplo o próximo domingo.' },
-    { focus: '.missal-grid', text: 'Aqui estão o tempo litúrgico, a semana e o ano das leituras, e o sentido da semana para ler antes de ir à Igreja.' },
+    { focus: '.week-strip', text: 'Toque no dia da Missa que quer preparar, por exemplo o próximo domingo. Deslize para mudar de semana.' },
+    { focus: '.readings-card', text: 'Aqui estão as leituras que você vai ouvir. Logo abaixo, o sentido da semana, para ler antes de ir à Igreja.' },
   ],
   oracoes: [
     { focus: '.moment-card', text: 'Uma oração para este momento do dia. Ela muda com a hora: manhã, Angelus, noite.' },

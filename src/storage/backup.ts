@@ -49,6 +49,7 @@ function union(a: readonly string[], b: readonly string[]): readonly string[] {
 export function mergePreferences(current: Preferences, incoming: Preferences): Preferences {
   const keepsDefaultWidgets = JSON.stringify(current.widgets) === JSON.stringify(DEFAULT_PREFERENCES.widgets)
   return {
+    homeLayout: DEFAULT_PREFERENCES.homeLayout,
     widgets: keepsDefaultWidgets ? incoming.widgets : current.widgets,
     devotionId: current.devotionId ?? incoming.devotionId,
     onboardingSeen: true,
