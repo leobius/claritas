@@ -1,0 +1,27 @@
+import type { Row } from '../fixed'
+
+export const ROWS_DEVOCAO_JAN_ABR: readonly Row[] = [
+  ['santa-genoveva', 1, 3, 'Santa Genoveva, virgem', 'devocao', 'branco', 'santo'],
+  ['santa-isabel-ana-seton', 1, 4, 'Santa Isabel Ana Seton, religiosa', 'devocao', 'branco', 'santo'],
+  ['sao-joao-neumann', 1, 5, 'São João Neumann, bispo', 'devocao', 'branco', 'santo'],
+  ['santo-andre-bessette', 1, 6, 'Santo André Bessette, religioso', 'devocao', 'branco', 'santo'],
+  ['sao-goncalo-do-amarante', 1, 10, 'Beato Gonçalo de Amarante, presbítero', 'devocao', 'branco', 'santo'],
+  ['sao-vicente-pallotti', 1, 22, 'São Vicente Pallotti, presbítero', 'devocao', 'branco', 'santo'],
+  ['sao-joao-de-brito', 2, 4, 'São João de Brito, presbítero e mártir', 'devocao', 'vermelho', 'martir'],
+  ['santa-apolonia', 2, 9, 'Santa Apolônia, virgem e mártir', 'devocao', 'vermelho', 'martir'],
+  ['sao-jose-sanchez-del-rio', 2, 10, 'São José Sánchez del Río, mártir', 'devocao', 'vermelho', 'martir'],
+  ['sao-valentim', 2, 14, 'São Valentim, mártir', 'devocao', 'vermelho', 'martir'],
+  ['sao-teotonio', 2, 18, 'São Teotônio, presbítero', 'devocao', 'branco', 'santo'],
+  ['francisco-e-jacinta-marto', 2, 20, 'São Francisco e Santa Jacinta Marto, pastorinhos de Fátima', 'devocao', 'branco', 'santo'],
+  ['sao-gabriel-da-virgem-dolorosa', 2, 27, 'São Gabriel da Virgem Dolorosa, religioso', 'devocao', 'branco', 'santo'],
+  ['sao-domingos-savio', 3, 9, 'São Domingos Sávio, adolescente', 'devocao', 'branco', 'santo'],
+  ['sao-luis-orione', 3, 12, 'São Luís Orione, presbítero', 'devocao', 'branco', 'santo'],
+  ['sao-longuinho', 3, 15, 'São Longuinho, o soldado da lança', 'devocao', 'branco', 'santo'],
+  ['sao-oscar-romero', 3, 24, 'São Óscar Romero, bispo e mártir', 'devocao', 'vermelho', 'martir'],
+  ['sao-dimas', 3, 25, 'São Dimas, o Bom Ladrão', 'devocao', 'branco', 'santo'],
+  ['santa-gema-galgani', 4, 11, 'Santa Gema Galgani, virgem', 'devocao', 'branco', 'santo'],
+  ['santa-teresa-dos-andes', 4, 12, 'Santa Teresa dos Andes, virgem', 'devocao', 'branco', 'santo'],
+  ['santa-kateri-tekakwitha', 4, 17, 'Santa Kateri Tekakwitha, virgem', 'devocao', 'branco', 'santo'],
+  ['nossa-senhora-do-bom-conselho', 4, 26, 'Nossa Senhora do Bom Conselho', 'devocao', 'branco', 'maria'],
+  ['santa-zita', 4, 27, 'Santa Zita, virgem', 'devocao', 'branco', 'santo'],
+]

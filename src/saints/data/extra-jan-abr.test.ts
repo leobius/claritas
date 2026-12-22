@@ -19,9 +19,11 @@ function isSaint(value: unknown): value is Saint {
   return typeof value === 'object' && value !== null && 'id' in value && 'celebrationIds' in value
 }
 
-const ALL_SAINTS: readonly Saint[] = Object.values(modules).flatMap((mod) =>
-  Object.values(mod).flatMap((value) => (Array.isArray(value) ? value.filter(isSaint) : isSaint(value) ? [value] : [])),
-)
+const ALL_SAINTS: readonly Saint[] = [
+  ...new Set(
+    Object.values(modules).flatMap((mod) => Object.values(mod).flatMap((value) => (Array.isArray(value) ? value.filter(isSaint) : isSaint(value) ? [value] : []))),
+  ),
+]
 
 const SAINT_KINDS = new Set(['santo', 'martir', 'maria', 'anjos'])
 

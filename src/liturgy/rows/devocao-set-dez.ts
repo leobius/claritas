@@ -1,0 +1,25 @@
+import type { Row } from '../fixed'
+
+export const ROWS_DEVOCAO_SET_DEZ: readonly Row[] = [
+  ['santa-carmen-rendiles', 5, 9, 'Santa Carmen Rendiles, virgem', 'devocao', 'branco', 'santo'],
+  ['santa-rosalia', 9, 4, 'Santa Rosália, virgem', 'devocao', 'branco', 'santo'],
+  ['sao-nicolau-de-tolentino', 9, 10, 'São Nicolau de Tolentino, presbítero', 'devocao', 'branco', 'santo'],
+  ['sao-jose-de-cupertino', 9, 18, 'São José de Cupertino, presbítero', 'devocao', 'branco', 'santo'],
+  ['nossa-senhora-da-salette', 9, 19, 'Nossa Senhora da Salette', 'devocao', 'branco', 'maria'],
+  ['santa-efigenia', 9, 21, 'Santa Efigênia, virgem', 'devocao', 'branco', 'santo'],
+  ['zacarias-e-isabel', 9, 23, 'São Zacarias e Santa Isabel, pais de São João Batista', 'devocao', 'branco', 'santo'],
+  ['nossa-senhora-das-merces', 9, 24, 'Nossa Senhora das Mercês', 'devocao', 'branco', 'maria'],
+  ['sao-geraldo-majela', 10, 16, 'São Geraldo Majela, religioso', 'devocao', 'branco', 'santo'],
+  ['santa-laura-montoya', 10, 21, 'Santa Laura Montoya, virgem', 'devocao', 'branco', 'santo'],
+  ['crispim-e-crispiniano', 10, 25, 'São Crispim e São Crispiniano, mártires', 'devocao', 'vermelho', 'martir'],
+  ['santo-elesbao', 10, 27, 'Santo Elesbão, rei', 'devocao', 'branco', 'santo'],
+  ['sao-nuno-de-santa-maria', 11, 6, 'São Nuno de Santa Maria, religioso', 'devocao', 'branco', 'santo'],
+  ['santa-elisabete-da-trindade', 11, 8, 'Santa Elisabete da Trindade, virgem', 'devocao', 'branco', 'santo'],
+  ['sao-leonardo-de-porto-mauricio', 11, 26, 'São Leonardo de Porto Maurício, presbítero', 'devocao', 'branco', 'santo'],
+  ['santa-catarina-laboure', 11, 28, 'Santa Catarina Labouré, virgem', 'devocao', 'branco', 'santo'],
+  ['sao-charles-de-foucauld', 12, 1, 'São Charles de Foucauld, presbítero', 'devocao', 'branco', 'santo'],
+  ['santo-eloi', 12, 1, 'Santo Elói, bispo', 'devocao', 'branco', 'santo'],
+  ['santa-adelaide', 12, 16, 'Santa Adelaide, imperatriz', 'devocao', 'branco', 'santo'],
+  ['nossa-senhora-do-o', 12, 18, 'Nossa Senhora do Ó (Expectação do Parto)', 'devocao', 'branco', 'maria'],
+  ['santa-francisca-xavier-cabrini', 12, 22, 'Santa Francisca Xavier Cabrini, virgem', 'devocao', 'branco', 'santo'],
+]

@@ -1,3 +1,6 @@
+import { ROWS_DEVOCAO_JAN_ABR } from './rows/devocao-jan-abr'
+import { ROWS_DEVOCAO_MAI_AGO } from './rows/devocao-mai-ago'
+import { ROWS_DEVOCAO_SET_DEZ } from './rows/devocao-set-dez'
 import { ROWS_JAN_ABR } from './rows/janAbr'
 import { ROWS_MAI_AGO } from './rows/maiAgo'
 import { ROWS_SET_DEZ } from './rows/setDez'
@@ -97,13 +100,13 @@ const BASE_ROWS: readonly Row[] = [
   ['santo-estevao', 12, 26, 'Santo Estêvão, primeiro mártir', 'festa', 'vermelho', 'martir'],
   ['sao-joao-evangelista', 12, 27, 'São João, apóstolo e evangelista', 'festa', 'branco', 'santo'],
   ['santos-inocentes', 12, 28, 'Santos Inocentes, mártires', 'festa', 'vermelho', 'martir'],
-  ['nossa-senhora-dos-navegantes', 2, 2, 'Nossa Senhora dos Navegantes', 'memoria-facultativa', 'branco', 'maria'],
+  ['nossa-senhora-dos-navegantes', 2, 2, 'Nossa Senhora dos Navegantes', 'devocao', 'branco', 'maria'],
   ['santa-josefina-bakhita', 2, 8, 'Santa Josefina Bakhita, virgem', 'memoria-facultativa', 'branco', 'santo'],
   ['sao-patricio', 3, 17, 'São Patrício, bispo', 'memoria-facultativa', 'branco', 'santo'],
   ['sao-vicente-ferrer', 4, 5, 'São Vicente Ferrer, presbítero', 'memoria-facultativa', 'branco', 'santo'],
-  ['santa-bernadete', 4, 16, 'Santa Bernadete Soubirous, virgem', 'memoria-facultativa', 'branco', 'santo'],
-  ['sao-expedito', 4, 19, 'Santo Expedito, mártir', 'memoria-facultativa', 'vermelho', 'martir'],
-  ['santa-gianna-beretta-molla', 4, 28, 'Santa Gianna Beretta Molla', 'memoria-facultativa', 'branco', 'santo'],
+  ['santa-bernadete', 4, 16, 'Santa Bernadete Soubirous, virgem', 'devocao', 'branco', 'santo'],
+  ['sao-expedito', 4, 19, 'Santo Expedito, mártir', 'devocao', 'vermelho', 'martir'],
+  ['santa-gianna-beretta-molla', 4, 28, 'Santa Gianna Beretta Molla', 'devocao', 'branco', 'santo'],
   ['santa-teresa-de-calcuta', 9, 5, 'Santa Teresa de Calcutá', 'memoria-facultativa', 'branco', 'santo'],
   ['cosme-e-damiao', 9, 26, 'São Cosme e São Damião, mártires', 'memoria-facultativa', 'vermelho', 'martir'],
   ['sao-vicente-de-paulo', 9, 27, 'São Vicente de Paulo', 'memoria', 'branco', 'santo'],
@@ -113,25 +116,25 @@ const BASE_ROWS: readonly Row[] = [
   ['sao-joao-paulo-ii', 10, 22, 'São João Paulo II, papa', 'memoria-facultativa', 'branco', 'santo'],
   ['sao-martinho-de-porres', 11, 3, 'São Martinho de Porres', 'memoria-facultativa', 'branco', 'santo'],
   ['santa-catarina-de-alexandria', 11, 25, 'Santa Catarina de Alexandria, virgem e mártir', 'memoria-facultativa', 'vermelho', 'martir'],
-  ['nossa-senhora-das-gracas', 11, 27, 'Nossa Senhora das Graças (Medalha Milagrosa)', 'memoria-facultativa', 'branco', 'maria'],
-  ['santa-barbara', 12, 4, 'Santa Bárbara, virgem e mártir', 'memoria-facultativa', 'vermelho', 'martir'],
+  ['nossa-senhora-das-gracas', 11, 27, 'Nossa Senhora das Graças (Medalha Milagrosa)', 'devocao', 'branco', 'maria'],
+  ['santa-barbara', 12, 4, 'Santa Bárbara, virgem e mártir', 'devocao', 'vermelho', 'martir'],
   ['sao-juan-diego', 12, 9, 'São Juan Diego Cuauhtlatoatzin', 'memoria-facultativa', 'branco', 'santo'],
   ['santa-rita-de-cassia', 5, 22, 'Santa Rita de Cássia', 'memoria-facultativa', 'branco', 'santo'],
-  ['nossa-senhora-auxiliadora', 5, 24, 'Nossa Senhora Auxiliadora', 'memoria-facultativa', 'branco', 'maria'],
+  ['nossa-senhora-auxiliadora', 5, 24, 'Nossa Senhora Auxiliadora', 'devocao', 'branco', 'maria'],
   ['sao-filipe-neri', 5, 26, 'São Filipe Néri', 'memoria', 'branco', 'santo'],
-  ['santa-joana-darc', 5, 30, 'Santa Joana d’Arc', 'memoria-facultativa', 'branco', 'santo'],
+  ['santa-joana-darc', 5, 30, 'Santa Joana d’Arc', 'devocao', 'branco', 'santo'],
   ['tomas-more-e-joao-fisher', 6, 22, 'São João Fisher e São Tomás More, mártires', 'memoria-facultativa', 'vermelho', 'martir'],
   ['sao-camilo-de-lelis', 7, 14, 'São Camilo de Lélis', 'memoria-facultativa', 'branco', 'santo'],
   ['sao-charbel', 7, 24, 'São Charbel Makhlouf', 'memoria-facultativa', 'branco', 'santo'],
-  ['sao-cristovao', 7, 25, 'São Cristóvão, mártir', 'memoria-facultativa', 'vermelho', 'martir'],
+  ['sao-cristovao', 7, 25, 'São Cristóvão, mártir', 'devocao', 'vermelho', 'martir'],
   ['santa-teresa-benedita-da-cruz', 8, 9, 'Santa Teresa Benedita da Cruz (Edith Stein)', 'memoria-facultativa', 'vermelho', 'martir'],
   ['santa-dulce-dos-pobres', 8, 13, 'Santa Dulce dos Pobres', 'memoria', 'branco', 'santo'],
   ['sao-maximiliano-kolbe', 8, 14, 'São Maximiliano Maria Kolbe', 'memoria', 'vermelho', 'martir'],
-  ['sao-roque', 8, 16, 'São Roque', 'memoria-facultativa', 'branco', 'santo'],
-  ['santa-rosa-de-lima', 8, 23, 'Santa Rosa de Lima', 'memoria-facultativa', 'branco', 'santo'],
+  ['sao-roque', 8, 16, 'São Roque', 'devocao', 'branco', 'santo'],
+  ['santa-rosa-de-lima', 8, 23, 'Santa Rosa de Lima', 'festa', 'branco', 'santo'],
 ]
 
-const ROWS: readonly Row[] = [...BASE_ROWS, ...ROWS_JAN_ABR, ...ROWS_MAI_AGO, ...ROWS_SET_DEZ]
+const ROWS: readonly Row[] = [...BASE_ROWS, ...ROWS_JAN_ABR, ...ROWS_MAI_AGO, ...ROWS_SET_DEZ, ...ROWS_DEVOCAO_JAN_ABR, ...ROWS_DEVOCAO_MAI_AGO, ...ROWS_DEVOCAO_SET_DEZ]
 
 const SPECIAL_PRECEDENCE: Readonly<Record<string, number>> = { natal: 2, finados: 3 }
 

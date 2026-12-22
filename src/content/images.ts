@@ -1,3 +1,6 @@
+import { ART_DEVOCAO_JAN_ABR } from './art/devocao-jan-abr'
+import { ART_DEVOCAO_MAI_AGO } from './art/devocao-mai-ago'
+import { ART_DEVOCAO_SET_DEZ } from './art/devocao-set-dez'
 import { ART_EXTRA_JANEIRO } from './art/extra-janeiro'
 import { ART_EXTRA_FEVEREIRO } from './art/extra-fevereiro'
 import { ART_EXTRA_MARCO } from './art/extra-marco'
@@ -307,5 +310,8 @@ export const IMAGES: Readonly<Record<string, ArtImage>> = {
   ...ART_EXTRA_OUTUBRO,
   ...ART_EXTRA_NOVEMBRO,
   ...ART_EXTRA_DEZEMBRO,
+  ...ART_DEVOCAO_JAN_ABR,
+  ...ART_DEVOCAO_MAI_AGO,
+  ...ART_DEVOCAO_SET_DEZ,
   ...CURATED,
 }

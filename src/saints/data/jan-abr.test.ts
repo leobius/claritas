@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FIXED_CELEBRATIONS } from '../../liturgy/fixed'
+import { ROWS_DEVOCAO_JAN_ABR } from '../../liturgy/rows/devocao-jan-abr'
 import { ROWS_JAN_ABR } from '../../liturgy/rows/janAbr'
 import { ART_ABRIL } from '../../content/art/abril'
 import { ART_FEVEREIRO } from '../../content/art/fevereiro'
@@ -21,7 +22,7 @@ const EXTRAS = new Set([
   'santa-gianna-beretta-molla',
 ])
 const SAINT_KINDS = new Set(['santo', 'martir', 'maria', 'anjos'])
-const EXTRA_ROW_IDS = new Set(ROWS_JAN_ABR.map(([id]) => id))
+const EXTRA_ROW_IDS = new Set([...ROWS_JAN_ABR, ...ROWS_DEVOCAO_JAN_ABR].map(([id]) => id))
 
 describe('santos de janeiro a abril', () => {
   it('têm ids únicos', () => {

@@ -1,0 +1,369 @@
+import type { Saint } from '../types'
+
+export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
+  {
+    id: 'sao-domingos-savio',
+    nome: 'São Domingos Sávio',
+    subtitulo: 'Adolescente, aluno de Dom Bosco',
+    celebrationIds: ['sao-domingos-savio'],
+    dataFesta: '9 de março',
+    resumo:
+      'Domingos Sávio nasceu perto de Turim em 1842, foi aluno de São João Bosco no Oratório de Valdocco e morreu aos 14 anos, em 1857. Entendeu a santidade como alegria, fidelidade nas pequenas coisas e cuidado com os colegas. Foi canonizado em 1954.',
+    historia: [
+      'Domingos Sávio nasceu em 2 de abril de 1842, em Riva presso Chieri, no Piemonte, filho de um ferreiro. Ainda criança, já se destacava pela piedade: aprendeu a servir à Missa, comungava com fervor e pedia, aos sete anos, para fazer a Primeira Comunhão, o que lhe foi concedido por sua seriedade. Os pais o ajudavam a estudar.',
+      'Em outubro de 1854, aos 12 anos, foi levado a Dom Bosco, em Turim, e entrou no Oratório de Valdocco. Segundo o próprio Dom Bosco, que escreveu a sua biografia, foi ali que Domingos entendeu que a santidade não se faz de coisas extraordinárias, e sim de alegria e de fidelidade no dever de cada dia. A frase que lhe é atribuída é "aqui fazemos consistir a santidade em estar sempre alegres".',
+      'Dedicou-se aos estudos, ao serviço dos colegas, ao apostolado entre os mais difíceis e à devoção a Nossa Senhora. Em 1856 fundou, com amigos, a Companhia da Imaculada, grupo que se comprometia a viver o Evangelho e a ajudar os colegas. Algumas das suas atitudes mais famosas foram a defesa dos mais fracos e a coragem de repreender, com delicadeza, as brigas e os palavrões.',
+      'Adoeceu em 1857 e foi mandado para casa, em Mondonio, onde morreu em 9 de março de 1857, aos 14 anos. Dom Bosco escreveu a sua Vida em 1859, e esse livro ajudou a difundir a fama do menino. Foi beatificado por Pio XII em 1950 e canonizado por ele em 12 de junho de 1954, o mais jovem santo não mártir até então.',
+    ],
+    milagres: [
+      {
+        titulo: 'Curas reconhecidas e fama de santidade',
+        texto:
+          'Pelo testemunho dos colegas e de Dom Bosco, Domingos foi, em vida, tido como exemplo. Depois da morte, a Igreja reconheceu curas atribuídas à sua intercessão para a beatificação e a canonização.',
+      },
+    ],
+    comoReconhecer:
+      'Aparece como menino ou adolescente de roupa simples do século XIX, às vezes com um lírio, um livro ou o rosto voltado para o alto, junto de Dom Bosco ou de uma imagem da Imaculada.',
+    padroeiro:
+      'Padroeiro dos coroinhas, dos estudantes, dos adolescentes e das crianças. É muito querido nas obras salesianas.',
+    oracao:
+      'São Domingos Sávio, que fizestes da alegria e da fidelidade o caminho da santidade, ajudai os jovens a escolher o bem, a ser amigos de Jesus e a cuidar dos colegas. Amém.',
+    nota:
+      'O Martirológio Romano o recorda em 9 de março, dia da morte. No calendário salesiano a festa é celebrada em 6 de maio, mas a data mais comum é a do Martirológio.',
+    fontes: [
+      'Martirológio Romano, 9 de março.',
+      'São João Bosco, Vida do jovem Domingos Sávio, aluno do Oratório de São Francisco de Sales (1859).',
+      'Pio XII, decreto de canonização de Domingos Sávio, 12 de junho de 1954 (Acta Apostolicae Sedis).',
+    ],
+  },
+  {
+    id: 'sao-luis-orione',
+    nome: 'São Luís Orione',
+    subtitulo: 'Presbítero, fundador da Pequena Obra da Divina Providência',
+    celebrationIds: ['sao-luis-orione'],
+    dataFesta: '12 de março',
+    resumo:
+      'Padre italiano nascido em 1872, discípulo de Dom Bosco na juventude, Luís Orione fundou a Pequena Obra da Divina Providência, com escolas, orfanatos, hospitais e missões. Esteve entre as vítimas de terremotos que socorreu e viajou pela América do Sul, inclusive o Brasil. Morreu em 1940 e foi canonizado em 2004.',
+    historia: [
+      'Luís Orione nasceu em Pontecurone, no Piemonte, em 23 de junho de 1872, filho de um calceteiro. Aos 13 anos foi acolhido por Dom Bosco, em Turim. Em 1893, ainda seminarista, abriu em Tortona um oratório para meninos pobres, e logo mais um colégio, o ponto de partida da sua obra. Foi ordenado padre em 1895.',
+      'Em 1903 fundou a Pequena Obra da Divina Providência, com o lema "Instaurar tudo em Cristo". Dela nasceram os Filhos da Divina Providência, as Pequenas Irmãs Missionárias da Caridade e outras ramificações. A obra acolhia órfãos, idosos, doentes, deficientes e pobres, por convicção de que a caridade é a forma mais eficaz de anunciar o Evangelho.',
+      'Nos terremotos de Messina, em 1908, e de Avezzano, em 1915, Dom Orione foi socorrer os sobreviventes, abrigou órfãos e organizou ajuda, a pedido do papa. Foi um padre muito ligado ao Papa, de quem se dizia "servidor". Em 1921 e depois nos anos 1930 viajou à América do Sul por Argentina, Uruguai e Brasil e fundou novas casas.',
+      'Morreu em Sanremo, na Itália, em 12 de março de 1940. Foi beatificado por João Paulo II em 26 de outubro de 1980 e canonizado em 16 de maio de 2004. No Brasil, os orionitas mantêm escolas, casas de acolhida, hospitais, paróquias e obras sociais, sobretudo nos centros urbanos e nas periferias.',
+    ],
+    milagres: [
+      {
+        titulo: 'A caridade como testemunho',
+        texto:
+          'A Igreja reconheceu curas atribuídas à sua intercessão para a beatificação e a canonização. Entre os fatos documentados da vida dele estão o auxílio às vítimas dos terremotos de Messina e de Avezzano e o crescimento de uma obra que, ainda em vida, já atuava em vários países.',
+      },
+    ],
+    comoReconhecer:
+      'Aparece como padre de batina preta, de rosto bondoso, muitas vezes cercado de crianças, de pobres ou de doentes.',
+    padroeiro:
+      'Referência dos que trabalham com os pobres, os deficientes e os excluídos, e dos que atuam nas obras de caridade da Igreja.',
+    oracao:
+      'São Luís Orione, que fizestes da caridade o vosso modo de pregar, ensinai-nos a ver Cristo nos pobres, a servir sem escolher e a confiar sempre na Providência de Deus. Amém.',
+    nota:
+      'O Martirológio Romano o recorda em 12 de março, dia da morte. A obra de Dom Orione é muito presente no Brasil, e os fiéis o chamam, com carinho, de "Dom Orione".',
+    fontes: [
+      'Martirológio Romano, 12 de março.',
+      'João Paulo II, homilia da canonização de Luís Orione e outros, 16 de maio de 2004 (vatican.va).',
+      'Pequena Obra da Divina Providência (orionitas), biografia de São Luís Orione (donorione.org).',
+    ],
+  },
+  {
+    id: 'sao-longuinho',
+    nome: 'São Longuinho',
+    subtitulo: 'O soldado da lança, e o costume dos três pulinhos',
+    celebrationIds: ['sao-longuinho'],
+    dataFesta: '15 de março',
+    resumo:
+      'Longuinho é o nome que a tradição deu ao soldado romano que, no Calvário, abriu com a lança o lado de Jesus, segundo o Evangelho de João. No Brasil, tornou-se famoso como o santo a quem se pede ajuda para achar coisas perdidas, com a promessa de dar três pulinhos e um grito de agradecimento.',
+    historia: [
+      'O Evangelho de João conta que, depois da morte de Jesus, um dos soldados "abriu-lhe o lado com a lança, e logo saiu sangue e água" (Jo 19,34). O evangelista não diz o nome dele. Nos Evangelhos de Mateus, Marcos e Lucas, o centurião que, diante da morte de Jesus, reconhece "Verdadeiramente, este homem era Filho de Deus" também não é nomeado.',
+      'O nome "Longino" aparece mais tarde, em escritos apócrifos, como o Evangelho de Nicodemos, e vem provavelmente da palavra grega para "lança". Com o tempo, a tradição juntou o soldado da lança e o centurião numa só figura, e passou a contar que ele se converteu, deixou o exército e morreu como mártir, na Capadócia. Esses relatos são tradições, sem confirmação histórica.',
+      'O Martirológio Romano atual não o apresenta como mártir. Ele o recorda em 16 de outubro, em Jerusalém, como o soldado que abriu o lado do Senhor. No calendário antigo da Igreja de rito latino, a memória caía em 15 de março, e é essa a data que ficou na devoção popular brasileira.',
+      'O costume de dar três pulinhos, quando se encontra o que se perdeu, é uma devoção popular. Faz-se uma promessa de que, achando o objeto, se dará três pulinhos e um grito de agradecimento. A origem dessa prática é incerta: há várias explicações populares, mas nenhuma é documentada. A Igreja não ensina nem proíbe esse costume; ele é uma expressão de confiança simples e de bom humor.',
+    ],
+    milagres: [
+      {
+        titulo: 'A cura dos olhos (lenda)',
+        texto:
+          'Uma lenda medieval diz que o sangue de Cristo, ao tocar os olhos de Longino, que tinha a vista fraca, o curou e o converteu. Não consta dos Evangelhos nem das fontes antigas, e é contada como lenda de devoção.',
+      },
+      {
+        titulo: 'Os três pulinhos (costume popular)',
+        texto:
+          'Os fiéis brasileiros contam muitas graças alcançadas ao pedir a São Longuinho que os ajude a achar objetos, documentos ou chaves. É uma devoção popular e não um milagre reconhecido pela Igreja.',
+      },
+    ],
+    comoReconhecer:
+      'É representado como soldado romano, de armadura, com a lança na mão. Às vezes aparece aos pés da cruz, em cenas da Paixão.',
+    padroeiro:
+      'Invocado no Brasil por quem perdeu algo. Em outras tradições, é lembrado pelos que têm problemas de visão.',
+    oracao:
+      'São Longuinho, que estivestes ao pé da cruz e vistes o amor de Cristo até o fim, ajudai-nos a encontrar o que perdemos e, sobretudo, a não perder a fé e a confiança em Deus. Amém.',
+    nota:
+      'A devoção do dia 15 de março é popular. Para a Igreja, Longino não está no calendário geral. O Martirológio Romano o menciona em 16 de outubro, e a tradição latina antiga o recordava em 15 de março. Aqui, o dia é o que o fiel encontra no Brasil.',
+    fontes: [
+      'Martirológio Romano, 16 de outubro (Longino, soldado que abriu o lado do Senhor).',
+      'Evangelho segundo João 19,31-37; Evangelho segundo Marcos 15,39.',
+      'Evangelho de Nicodemos (Atos de Pilatos), texto apócrifo dos séculos IV e V.',
+    ],
+  },
+  {
+    id: 'sao-oscar-romero',
+    nome: 'São Óscar Romero',
+    subtitulo: 'Arcebispo de San Salvador e mártir',
+    celebrationIds: ['sao-oscar-romero'],
+    dataFesta: '24 de março',
+    resumo:
+      'Arcebispo de San Salvador de 1977 a 1980, Óscar Romero denunciou em suas homilias a violência contra os pobres durante a guerra civil de El Salvador e foi assassinado a tiros, em 24 de março de 1980, quando celebrava a Missa. Foi canonizado pelo Papa Francisco em 2018.',
+    historia: [
+      'Óscar Arnulfo Romero nasceu em Ciudad Barrios, El Salvador, em 15 de agosto de 1917. Estudou em Roma, foi ordenado padre em 1942 e trabalhou durante décadas como pároco e secretário da conferência episcopal. Era visto como um bispo discreto e conservador. Foi nomeado arcebispo de San Salvador em fevereiro de 1977.',
+      'Pouco depois, em março de 1977, foi assassinado o padre jesuíta Rutilio Grande, amigo dele, que defendia os camponeses. O fato transformou Romero. Passou a denunciar as torturas, os desaparecimentos e os assassinatos cometidos no país, e a defender os pobres e os perseguidos. As suas homilias, transmitidas por rádio, eram ouvidas em todo o país.',
+      'Em 23 de março de 1980, no último domingo, dirigiu-se aos soldados e lhes pediu, em nome de Deus, que deixassem de reprimir o povo. No dia seguinte, 24 de março, celebrava a Missa na capela do Hospital da Divina Providência, em San Salvador. No momento do ofertório, foi morto com um tiro. A guerra civil prosseguiria até 1992.',
+      'Foi beatificado em San Salvador, em 23 de maio de 2015, como mártir, e canonizado em Roma pelo Papa Francisco, em 14 de outubro de 2018, no mesmo dia que Paulo VI.',
+    ],
+    milagres: [
+      {
+        titulo: 'Martírio e cura reconhecida',
+        texto:
+          'Para a beatificação, a Igreja o reconheceu como mártir, morto por ódio à fé, e não foi preciso um milagre. Para a canonização, foi reconhecida a cura inexplicável de uma jovem mãe salvadorenha, em 2014, durante uma gravidez de risco, depois de orações pedindo a intercessão de Romero.',
+      },
+    ],
+    comoReconhecer:
+      'Aparece como bispo, de óculos, com o solidéu e a cruz peitoral, geralmente com as mãos postas ou erguidas ao falar, às vezes com o cálice da Missa ou com o sangue do martírio.',
+    padroeiro:
+      'Invocado pelos que defendem os pobres, pelas vítimas de violência e perseguição e pelos que buscam justiça com os meios do Evangelho.',
+    oracao:
+      'São Óscar Romero, pastor que deu a vida pelo seu povo, dai-nos a coragem de falar a verdade com caridade, de defender os pobres e de permanecer fiéis a Cristo, mesmo quando isso custa caro. Amém.',
+    nota:
+      'O Martirológio Romano o registra em 24 de março, dia da morte. A figura de Romero foi muito discutida, em vida, por motivos políticos; a Igreja o reconheceu como mártir da fé, que defendeu a dignidade das pessoas. Não deve ser confundido com Santo Oscar (Anscário), bispo missionário do século IX, lembrado em 3 de fevereiro.',
+    fontes: [
+      'Martirológio Romano, 24 de março.',
+      'Francisco, homilia da canonização de Paulo VI, Óscar Romero e outros, 14 de outubro de 2018 (vatican.va).',
+      'Arquidiocese de San Salvador, Fundação Monsenhor Romero, biografia e homilias (Monseñor Romero, Homilías).',
+    ],
+  },
+  {
+    id: 'sao-dimas',
+    nome: 'São Dimas',
+    subtitulo: 'O Bom Ladrão, crucificado ao lado de Jesus',
+    celebrationIds: ['sao-dimas'],
+    dataFesta: '25 de março',
+    resumo:
+      'Dimas é o nome que a tradição deu ao "bom ladrão", o criminoso crucificado ao lado de Jesus que, no Evangelho de Lucas, pede "Lembra-te de mim" e ouve a promessa "Hoje estarás comigo no Paraíso". É o único santo a quem o próprio Cristo, segundo o Evangelho, garantiu o céu.',
+    historia: [
+      'O Evangelho de Lucas (23,39-43) conta que, no Calvário, dois malfeitores foram crucificados com Jesus. Um deles o insultava. O outro o repreendeu, reconheceu a própria culpa e a inocência de Jesus e lhe disse: "Jesus, lembra-te de mim quando vieres com o teu Reino". Jesus respondeu: "Em verdade te digo: hoje estarás comigo no Paraíso".',
+      'Os Evangelhos não dão o nome desses homens. O nome "Dimas" (do grego, às vezes escrito "Dismas") aparece no Evangelho apócrifo de Nicodemos, escrito séculos depois, que chama o outro de Gestas. Outros textos antigos usam nomes diferentes. Por isso, o nome é uma tradição, sem base nos Evangelhos.',
+      'Uma lenda medieval, que se apoia em textos apócrifos sobre a infância de Jesus, conta que, durante a fuga da Sagrada Família para o Egito, um chefe de salteadores teria poupado o Menino e sua Mãe, e que esse homem seria o futuro bom ladrão. O relato não é histórico.',
+      'A Igreja venera o bom ladrão desde a Antiguidade. O Martirológio Romano o recorda em 25 de março. A cena do arrependimento no último momento ensina que ninguém está longe demais da misericórdia de Deus, e a liturgia a lê na solenidade de Cristo Rei, no ano C.',
+    ],
+    milagres: [
+      {
+        titulo: 'A promessa do Paraíso',
+        texto:
+          'O fato mais importante é o que o Evangelho conta: a promessa de Jesus a um criminoso arrependido. A Igreja ensina que, ao pedir lembrança a Cristo na hora da morte, ele foi acolhido por pura misericórdia. Não são conhecidos milagres atribuídos a ele.',
+      },
+    ],
+    comoReconhecer:
+      'É representado como homem nu ou seminu, pregado numa cruz à direita de Jesus (à esquerda de quem olha), com o rosto voltado para Cristo.',
+    padroeiro:
+      'Invocado pelos presos, pelos condenados e pelos que se arrependem no fim da vida. É tido como protetor dos que lutam contra o desespero.',
+    oracao:
+      'São Dimas, que na cruz pedistes a Jesus que se lembrasse de vós e ouvistes dele a promessa do Paraíso, intercedei por nós, para que, em todos os momentos, voltemos a Deus com confiança e arrependimento. Amém.',
+    nota:
+      'A data de 25 de março coincide com a Anunciação do Senhor, que no app aparece como solenidade, e é a data que o Martirológio Romano dá para o bom ladrão. Uma antiga tradição ligava a data da Anunciação à da morte de Cristo. O nome Dimas vem de texto apócrifo, e o Evangelho só fala em "um dos malfeitores".',
+    fontes: [
+      'Martirológio Romano, 25 de março.',
+      'Evangelho segundo Lucas 23,39-43.',
+      'Evangelho de Nicodemos (Atos de Pilatos), texto apócrifo dos séculos IV e V.',
+    ],
+  },
+  {
+    id: 'santa-gema-galgani',
+    nome: 'Santa Gema Galgani',
+    subtitulo: 'Virgem de Lucca, a "flor da Paixão"',
+    celebrationIds: ['santa-gema-galgani'],
+    dataFesta: '11 de abril',
+    resumo:
+      'Jovem de Lucca, na Itália, órfã e pobre, Gema Galgani viveu uma devoção intensa à Paixão de Cristo e foi acompanhada por fenômenos místicos, que a Igreja avaliou com prudência. Morreu aos 25 anos, em 1903, e foi canonizada em 1940.',
+    historia: [
+      'Gema Galgani nasceu em Camigliano, perto de Lucca, em 12 de março de 1878, a quinta de oito filhos de um farmacêutico. A mãe morreu quando ela tinha sete anos, e o pai, anos depois, arruinado, deixou a família na pobreza. Estudou com as irmãs de Santa Zita, em Lucca, e já cedo tinha uma vida de oração muito fervorosa.',
+      'Aos 19 anos, órfã de pai, foi acolhida pela família Giannini, em Lucca, onde viveu até a morte. Em 1899 adoeceu gravemente da coluna e foi curada, e as biografias atribuem a cura à intercessão do jovem passionista Gabriel da Virgem Dolorosa. Desejava ser religiosa, mas não foi admitida por causa da saúde.',
+      'Em junho de 1899, segundo o seu testemunho e o de pessoas próximas, começou a receber os sinais da Paixão de Cristo no corpo, os chamados estigmas, que reapareciam nas quintas e sextas-feiras. O seu diretor espiritual, o passionista padre Germano, acompanhou o caso com cautela. A Igreja não obriga ninguém a crer em fenômenos assim; o que ela reconhece é a santidade da vida.',
+      'Morreu em Lucca em 11 de abril de 1903, Sábado Santo, depois de uma doença longa, aos 25 anos. Foi beatificada por Pio XI em 1933 e canonizada por Pio XII em 2 de maio de 1940. O corpo dela repousa no mosteiro das passionistas, em Lucca.',
+    ],
+    milagres: [
+      {
+        titulo: 'Curas reconhecidas e fama de santidade',
+        texto:
+          'Para a beatificação e a canonização a Igreja examinou curas atribuídas à sua intercessão. Os fenômenos que a cercaram em vida, como os estigmas, foram investigados, mas não são o fundamento da canonização, que se baseia nas virtudes dela.',
+      },
+    ],
+    comoReconhecer:
+      'Aparece como moça de olhar sereno, de cabelo preso e hábito escuro, às vezes com uma cruz, uma coroa de espinhos ou os estigmas nas mãos.',
+    padroeiro:
+      'Invocada pelos farmacêuticos, pelos estudantes e pelos que sofrem de doenças da coluna e de longas enfermidades.',
+    oracao:
+      'Santa Gema, que amastes Jesus crucificado e oferecestes as vossas dores pelos pecadores, alcançai-nos o amor à cruz, a paciência na doença e a confiança na misericórdia de Deus. Amém.',
+    nota:
+      'O Martirológio Romano a recorda em 11 de abril. O culto popular lhe dá o título de "flor da Paixão", e a devoção é forte entre os passionistas.',
+    fontes: [
+      'Martirológio Romano, 11 de abril.',
+      'Pio XII, decreto de canonização de Gema Galgani, 2 de maio de 1940 (Acta Apostolicae Sedis).',
+      'Santuário de Santa Gema, Lucca, e Congregação da Paixão, biografia de Santa Gema Galgani (passionisti.org).',
+    ],
+  },
+  {
+    id: 'santa-teresa-dos-andes',
+    nome: 'Santa Teresa dos Andes',
+    subtitulo: 'Carmelita chilena, a primeira santa do Chile',
+    celebrationIds: ['santa-teresa-dos-andes'],
+    dataFesta: '12 de abril',
+    resumo:
+      'Juanita Fernández Solar, nascida em Santiago do Chile em 1900, entrou no Carmelo de Los Andes aos 18 anos e morreu de tifo menos de um ano depois, em 1920, aos 19. Deixou diário e cartas de grande frescor espiritual. Foi canonizada em 1993 e é a primeira santa chilena.',
+    historia: [
+      'Juana Fernández Solar nasceu em Santiago do Chile em 13 de julho de 1900, numa família de posses. Tinha um temperamento forte e uma vida social normal de moça da sua classe: gostava de esportes, de música e de amigos. Desde criança, porém, buscava a Deus, e na adolescência fez um voto de pureza e iniciou um diário espiritual.',
+      'Leu os escritos de Santa Teresa de Ávila e de Santa Isabel da Trindade, e decidiu entrar no Carmelo. Em 7 de maio de 1919, com 18 anos, ingressou no Carmelo de Los Andes, perto da cordilheira, e recebeu o nome de Teresa de Jesus.',
+      'Viveu ali apenas onze meses. Adoeceu de tifo e, gravemente doente, fez a profissão religiosa na hora da morte, em abril de 1920. Morreu em 12 de abril de 1920, aos 19 anos. Antes de entrar no mosteiro, tinha escrito cartas a familiares, amigos e religiosos, que depois foram publicadas e mostram uma jovem de oração profunda e bom humor.',
+      'Foi beatificada por João Paulo II em Santiago, em 3 de abril de 1987, e canonizada por ele em Roma, em 21 de março de 1993. É a primeira santa do Chile e a primeira carmelita descalça canonizada das Américas. O santuário de Auco e o Carmelo de Los Andes recebem muitos peregrinos.',
+    ],
+    milagres: [
+      {
+        titulo: 'Uma vida curta e uma influência grande',
+        texto:
+          'A Igreja reconheceu os milagres exigidos para a beatificação e a canonização, curas atribuídas à sua intercessão. O fato documentado mais notável é o alcance das suas cartas e do seu diário, que levaram muitos jovens a conhecer a vida de oração.',
+      },
+    ],
+    comoReconhecer:
+      'Aparece como jovem carmelita, de hábito marrom e manto branco, com a cruz, um livro ou lírios, e uma expressão serena e jovem.',
+    padroeiro:
+      'Invocada pelos jovens, sobretudo pelas moças que discernem a vocação, e muito querida no Chile e na Argentina.',
+    oracao:
+      'Santa Teresa dos Andes, jovem que encontrastes em Deus a alegria mais verdadeira, ajudai os jovens a descobrir a sua vocação e a escolher o amor que dura para sempre. Amém.',
+    nota:
+      'O Martirológio Romano a recorda em 12 de abril, dia da morte. No Chile e entre os carmelitas, a festa costuma ser celebrada em 13 de julho, dia do nascimento. A data do app é a do Martirológio.',
+    fontes: [
+      'Martirológio Romano, 12 de abril.',
+      'João Paulo II, homilia da canonização de Teresa de Jesus (dos Andes), 21 de março de 1993 (vatican.va).',
+      'Carmelo de Los Andes e Ordem dos Carmelitas Descalços, biografia de Santa Teresa dos Andes.',
+    ],
+  },
+  {
+    id: 'santa-kateri-tekakwitha',
+    nome: 'Santa Kateri Tekakwitha',
+    subtitulo: 'O lírio dos Mohawks, primeira santa indígena da América do Norte',
+    celebrationIds: ['santa-kateri-tekakwitha'],
+    dataFesta: '17 de abril',
+    resumo:
+      'Jovem mohawk do século XVII, nascida onde hoje é o estado de Nova York, Kateri Tekakwitha ficou órfã e marcada pela varíola, foi batizada aos vinte anos e viveu como cristã numa aldeia de missão, perto de Montreal. Morreu em 1680, aos 24 anos. É a primeira indígena norte-americana canonizada.',
+    historia: [
+      'Tekakwitha nasceu em 1656, na aldeia mohawk de Ossernenon, hoje no estado de Nova York. O pai era um chefe mohawk, e a mãe, uma algonquina cristã, tinha sido batizada. Em 1660, uma epidemia de varíola matou os pais e o irmão, e deixou a menina com o rosto marcado e a vista debilitada. Foi criada pelos tios, na aldeia.',
+      'Em 1675, missionários jesuítas visitaram a aldeia, e ela se aproximou deles. Foi batizada no domingo de Páscoa de 1676, com o nome de Kateri, o equivalente de Catarina. A família e os vizinhos a hostilizaram por causa da fé, e ela fugiu, em 1677, para a missão de São Francisco Xavier, em Kahnawake, perto de Montreal, onde viveu com outras mulheres cristãs mohawks.',
+      'Ali, rezava muito, cuidava dos doentes e dos idosos e fazia penitências severas, que hoje a Igreja não propõe como modelo. Em 1679, na festa da Anunciação, fez o voto de virgindade, uma escolha que, para uma mulher da sua cultura, era incomum. A saúde dela, sempre frágil, piorou.',
+      'Morreu em 17 de abril de 1680, na Quarta-feira Santa. Os missionários que a acompanhavam registraram que, pouco depois da morte, as marcas da varíola desapareceram do rosto dela. Foi beatificada por João Paulo II em 22 de junho de 1980 e canonizada por Bento XVI em 21 de outubro de 2012.',
+    ],
+    milagres: [
+      {
+        titulo: 'A cura de um menino em 2006',
+        texto:
+          'Para a canonização foi reconhecida a cura de Jake Finkbonner, menino de cinco anos, do povo lummi, no estado de Washington, atingido, em 2006, por uma infecção bacteriana devastadora, que os médicos consideravam quase sempre fatal. Depois de orações pedindo a intercessão de Kateri, ele se recuperou.',
+      },
+      {
+        titulo: 'O rosto depois da morte (testemunho)',
+        texto:
+          'Os jesuítas Cholenec e Chauchetière, que a conheceram, escreveram que, minutos depois da morte, as marcas da doença sumiram do rosto dela. É um relato de testemunhas próximas, registrado nas biografias antigas.',
+      },
+    ],
+    comoReconhecer:
+      'É representada como jovem indígena, de manta e cabelos trançados, com uma cruz e um lírio, às vezes ao lado de uma aldeia ou de um bosque.',
+    padroeiro:
+      'Padroeira dos povos indígenas, dos exilados, dos que defendem o meio ambiente e da ecologia.',
+    oracao:
+      'Santa Kateri, lírio dos Mohawks, que encontrastes Jesus na simplicidade e na dor, ajudai os povos originários a viver a sua fé com orgulho da sua cultura e ensinai-nos a cuidar da criação e dos mais pobres. Amém.',
+    nota:
+      'O Martirológio Romano a recorda em 17 de abril, dia da morte. Nos Estados Unidos, o calendário próprio a celebra em 14 de julho.',
+    fontes: [
+      'Martirológio Romano, 17 de abril.',
+      'Bento XVI, homilia da canonização de Kateri Tekakwitha e outros, 21 de outubro de 2012 (vatican.va).',
+      'Pierre Cholenec e Claude Chauchetière, relatos da vida de Kateri Tekakwitha (século XVII).',
+    ],
+  },
+  {
+    id: 'nossa-senhora-do-bom-conselho',
+    nome: 'Nossa Senhora do Bom Conselho',
+    subtitulo: 'Título mariano de Genazzano, na Itália',
+    celebrationIds: ['nossa-senhora-do-bom-conselho'],
+    dataFesta: '26 de abril',
+    resumo:
+      'Nossa Senhora do Bom Conselho é venerada numa pintura em afresco da Virgem com o Menino, no santuário de Genazzano, perto de Roma, onde a devoção é atestada desde o século XV. É um título muito querido dos agostinianos e, no Brasil, de muitas paróquias e cidades.',
+    historia: [
+      'O santuário fica em Genazzano, uma cidade a cerca de 50 quilômetros de Roma. Uma antiga Igreja de Santa Maria, entregue aos agostinianos, estava em reforma no século XV, e os trabalhos eram conduzidos por uma viúva devota, Petruccia de Geneo, que não tinha como concluí-los.',
+      'Segundo a tradição, em 25 de abril de 1467, durante a festa de São Marcos, a cidade ouviu uma música suave e viu uma nuvem pousar sobre a Igreja inacabada. Uma imagem de Nossa Senhora com o Menino apareceu sobre uma parede. Uma lenda acrescenta que essa pintura teria vindo da cidade albanesa de Shkodër, ameaçada pelos turcos, e que a imagem sumira de lá. Essas narrativas são tradição, e os historiadores as avaliam com cautela.',
+      'O que é documentado é que, a partir de 1467, o santuário passou a receber peregrinos, e que um registro de curas e graças foi iniciado no mesmo ano. O Papa Paulo II mandou investigar os fatos. A devoção cresceu ao longo dos séculos, sustentada pelos agostinianos.',
+      'Em 1893, o Papa Leão XIII aprovou a Pia União de Nossa Senhora do Bom Conselho e, em 1903, incluiu a invocação "Mãe do Bom Conselho" na Ladainha de Nossa Senhora. A devoção também chegou ao Brasil, onde há muitas igrejas e cidades com esse nome, como Bom Conselho, em Pernambuco.',
+    ],
+    milagres: [
+      {
+        titulo: 'A imagem de Genazzano (tradição)',
+        texto:
+          'A tradição afirma que a imagem apareceu de modo extraordinário em 1467. A Igreja não propôs isso como fato, mas aceita a devoção e o santuário. O que está documentado são as peregrinações e o registro de graças que começaram naquele ano.',
+      },
+    ],
+    comoReconhecer:
+      'A imagem mostra Maria com o Menino Jesus apoiado no ombro, em atitude de afeto, com a face de Jesus encostada à da Mãe. Costuma ser representada com uma moldura dourada.',
+    padroeiro:
+      'Invocada por quem precisa tomar uma decisão difícil, pelos estudantes e pelos que buscam orientação. É muito querida entre os agostinianos.',
+    oracao:
+      'Maria, Mãe do Bom Conselho, vós que guardáveis tudo no coração, obtende-nos a luz do Espírito Santo para escolher o que agrada a Deus nas decisões da vida. Amém.',
+    nota:
+      'A festa em Genazzano é celebrada em 25 de abril, dia da tradição da aparição, e em muitos calendários, inclusive o agostiniano, em 26 de abril. A data do app segue o uso mais comum no Brasil.',
+    fontes: [
+      'Santuário de Nossa Senhora do Bom Conselho, Genazzano, história do santuário e da imagem.',
+      'Leão XIII, inclusão da invocação "Mater boni consilii" na Ladainha Lauretana, 1903.',
+      'Missal e calendário da Ordem de Santo Agostinho, 26 de abril.',
+    ],
+  },
+  {
+    id: 'santa-zita',
+    nome: 'Santa Zita',
+    subtitulo: 'Empregada doméstica de Lucca, padroeira das domésticas',
+    celebrationIds: ['santa-zita'],
+    dataFesta: '27 de abril',
+    resumo:
+      'Zita viveu no século XIII, em Lucca, na Itália, e trabalhou quase cinquenta anos como empregada doméstica na casa de uma família, transformando o serviço humilde em oração e generosidade. É padroeira das empregadas domésticas e invocada para achar chaves perdidas.',
+    historia: [
+      'Zita nasceu por volta de 1212, em Monsagrati, perto de Lucca, numa família camponesa pobre e muito religiosa. Aos doze anos foi trabalhar como empregada na casa de Fatinelli, uma família de comerciantes de Lucca, onde permaneceria por quase cinquenta anos, até a morte.',
+      'No início, foi mal compreendida. Os colegas de trabalho e, às vezes, até os patrões estranhavam a sua devoção e a sua generosidade com os pobres. Mas ela insistia em fazer tudo com cuidado e paciência, e em rezar a toda hora, antes mesmo do trabalho. Aos poucos, ganhou o respeito de todos, e a família passou a confiar a ela a administração da casa.',
+      'Dividia o que tinha com os necessitados, incluindo o próprio pão, e visitava presos e doentes. Participava da Missa diária, mesmo quando isso custava levantar-se de madrugada. Morreu em 27 de abril de 1272, em Lucca, e o povo da cidade a venerou imediatamente como santa. O culto foi confirmado por Inocêncio XII, em 1696.',
+      'O corpo dela é guardado na basílica de São Frediano, em Lucca. No Brasil, o Dia da Empregada Doméstica é lembrado em 27 de abril, em associação à memória de Santa Zita.',
+    ],
+    milagres: [
+      {
+        titulo: 'O pão entregue pelos anjos (lenda)',
+        texto:
+          'Conta a tradição que, certa vez em que Zita se demorou a rezar e deixou o pão por assar, os anjos terminaram o trabalho por ela. É um relato de devoção, que expressa a ideia de que o trabalho feito com Deus não fica atrasado.',
+      },
+      {
+        titulo: 'O pão que virou flores (lenda)',
+        texto:
+          'Outra história diz que, ao levar pão escondido aos pobres e ser interpelada pelo patrão, ela abriu o avental e só havia flores. Uma lenda do mesmo tipo é contada de Santa Isabel da Hungria e de Santa Isabel de Portugal, e deve ser lida como imagem da sua caridade.',
+      },
+    ],
+    comoReconhecer:
+      'Aparece como mulher do povo, de avental e touca, com um molho de chaves, um terço e pães ou flores no avental, às vezes com um anjo ao lado.',
+    padroeiro:
+      'Padroeira das empregadas domésticas, dos serviçais e das donas de casa. Pela devoção popular, também é invocada para achar chaves e objetos perdidos.',
+    oracao:
+      'Santa Zita, que santificastes o trabalho humilde com a oração e a caridade, ajudai quem serve nas casas dos outros, para que sejam respeitados e, em cada tarefa, encontrem Deus. Amém.',
+    nota:
+      'O Martirológio Romano a recorda em 27 de abril. A ligação com as chaves perdidas é costume popular. A data é lembrada no Brasil como Dia da Empregada Doméstica.',
+    fontes: [
+      'Martirológio Romano, 27 de abril.',
+      'Butler, Vidas dos Santos, 27 de abril (Santa Zita).',
+      'Arquidiocese de Lucca, notícias sobre Santa Zita e a basílica de São Frediano.',
+    ],
+  },
+]
