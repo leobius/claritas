@@ -57,7 +57,7 @@ const ANJOS_DA_GUARDA: Saint = {
   historia: [
     'A Sagrada Escritura fala muitas vezes de anjos que guardam os homens. Deus diz ao povo no deserto: "Eis que envio um anjo diante de ti, para te guardar no caminho" (Ex 23,20). O salmo canta que Deus "mandou aos seus anjos que te guardem em todos os teus caminhos" (Sl 91,11). O arcanjo Rafael acompanha o jovem Tobias na viagem e o traz de volta são e salvo.',
     'O próprio Jesus diz: "Não desprezeis nenhum destes pequeninos, porque eu vos digo que os seus anjos nos céus veem sempre a face do meu Pai" (Mt 18,10). Quando Pedro é libertado da prisão, os cristãos reunidos pensam que quem bate à porta é o "anjo dele" (At 12,15). Daí os Padres da Igreja tiraram a convicção de que cada pessoa tem o seu anjo.',
-    'O Catecismo da Igreja Católica resume essa fé: "Desde o seu início até a morte, a vida humana é cercada pela sua proteção e intercessão. Cada fiel é ladeado por um anjo como protetor e pastor para conduzi-lo à vida" (n. 336, citando São Basílio).',
+    'O Catecismo da Igreja Católica resume essa fé: do começo até a morte, a vida humana é acompanhada pela proteção e pela intercessão dos anjos, e cada fiel tem ao seu lado um anjo como protetor e pastor, que o conduz à vida (n. 336, citando São Basílio).',
     'A devoção cresceu na Idade Média e ganhou festa própria em várias regiões a partir do século XVI. Em 1670, o papa Clemente X estendeu a festa dos Anjos da Guarda a toda a Igreja e fixou-a em 2 de outubro, logo depois da festa dos arcanjos.',
   ],
   milagres: [
@@ -103,8 +103,8 @@ const MARTIRES_DE_CUNHAU_E_URUACU: Saint = {
     'No século XVII, boa parte do Nordeste estava ocupada pela Companhia das Índias Ocidentais, dos Países Baixos. Entre os colonos católicos portugueses e os ocupantes havia guerra e também conflito religioso, e o culto católico era vigiado e restringido.',
     'No domingo, 16 de julho de 1645, os fiéis estavam reunidos para a Missa na capela de Nossa Senhora das Candeias, no engenho Cunhaú, hoje município de Canguaretama. Celebrava o padre André de Soveral, nascido em São Vicente e antigo jesuíta. Depois da consagração, soldados a serviço dos holandeses e indígenas aliados, comandados por Jacob Rabbi, fecharam as portas e mataram os presentes. O padre morreu rezando pelos que morriam com ele.',
     'Em 3 de outubro do mesmo ano, em Uruaçu, hoje São Gonçalo do Amarante, outro grupo de católicos, levado da fortificação de Natal, foi morto com crueldade. Estava com eles o padre Ambrósio Francisco Ferro, vigário de Natal, natural dos Açores. Morreram também famílias inteiras, homens, mulheres e crianças.',
-    'Os relatos contam que o camponês Mateus Moreira, enquanto lhe arrancavam o coração pelas costas, gritou: "Louvado seja o Santíssimo Sacramento". Por isso a Eucaristia ficou como marca desses mártires, mortos numa Missa e na defesa da fé no Sacramento.',
-    'O processo foi aberto em Natal em 1988. São João Paulo II beatificou trinta deles, cujos nomes se conhecem, em 5 de março de 2000, e o papa Francisco os canonizou em Roma em 15 de outubro de 2017. Muitos outros mortos naqueles dias ficaram sem nome. A Igreja no Brasil os celebra em 3 de outubro.',
+    'Os relatos contam que o leigo Mateus Moreira, enquanto lhe arrancavam o coração pelas costas, gritou: "Louvado seja o Santíssimo Sacramento". Por isso a Eucaristia ficou como marca desses mártires, mortos numa Missa e na defesa da fé no Sacramento.',
+    'O processo foi aberto em Natal em 1989, e o martírio foi reconhecido em dezembro de 1998. São João Paulo II beatificou trinta deles, cujos nomes se conhecem, em 5 de março de 2000, e o papa Francisco os canonizou em Roma em 15 de outubro de 2017. Muitos outros mortos naqueles dias ficaram sem nome. A Igreja no Brasil os celebra em 3 de outubro.',
   ],
   milagres: [
     {
@@ -127,7 +127,7 @@ const MARTIRES_DE_CUNHAU_E_URUACU: Saint = {
   nota:
     'A morte desses católicos aconteceu num tempo de guerra entre portugueses e holandeses, e os historiadores discutem o peso das razões políticas e religiosas. A Igreja examinou o caso e reconheceu que morreram por ódio à fé. Lembrá-los não é acusar os cristãos protestantes de hoje.',
   fontes: [
-    'Congregação para as Causas dos Santos, decreto sobre o martírio, 1998, e beatificação por São João Paulo II, 5 de março de 2000 (vatican.va).',
+    'São João Paulo II, carta apostólica Factus est, da beatificação, 5 de março de 2000 (vatican.va).',
     'Papa Francisco, homilia da canonização, 15 de outubro de 2017 (vatican.va).',
     'Arquidiocese de Natal, materiais do processo de canonização.',
     'Frei Manuel Calado, O Valeroso Lucideno, 1648, relato contemporâneo da guerra holandesa.',
@@ -295,7 +295,7 @@ const SANTA_TERESA_DE_JESUS: Saint = {
   historia: [
     'Teresa de Cepeda y Ahumada nasceu em Ávila, na Espanha, em 28 de março de 1515. Menina, fugiu de casa com o irmão para morrer mártir entre os mouros, e o tio os trouxe de volta. Em 1535 entrou no mosteiro carmelita da Encarnação, em Ávila.',
     'Durante quase vinte anos viveu uma vida religiosa sem fervor, dividida entre Deus e as conversas no locutório. Em 1554, diante de uma imagem de Cristo muito chagado, sentiu-se profundamente comovida e mudou de vida. A partir de então recebeu graças místicas que descreveu com grande precisão, como a transverberação: um anjo lhe atravessou o coração com uma flecha de fogo.',
-    'Em 24 de agosto de 1562 fundou em Ávila o mosteiro de São José, com poucas monjas, clausura estrita e pobreza, voltando à regra primitiva do Carmelo. Seguiram-se dezessete fundações pela Espanha, feitas em carroças, por estradas difíceis, com muita oposição. Com São João da Cruz, estendeu a reforma aos frades.',
+    'Em 24 de agosto de 1562 fundou em Ávila o mosteiro de São José, com poucas monjas, clausura estrita e pobreza, voltando à regra primitiva do Carmelo. Seguiram-se outras dezesseis fundações pela Espanha, feitas em carroças, por estradas difíceis, com muita oposição. Com São João da Cruz, estendeu a reforma aos frades.',
     'Por ordem dos confessores escreveu o Livro da Vida, o Caminho de Perfeição, as Fundações e o Castelo Interior, onde descreve a alma como um castelo com sete moradas, no centro do qual habita Deus. Escrevia com simplicidade, humor e realismo.',
     'Morreu em Alba de Tormes na noite de 4 de outubro de 1582, dizendo que morria filha da Igreja. Naquela noite entrou em vigor a reforma do calendário, e o dia seguinte passou a ser 15 de outubro, data da sua festa. Foi canonizada em 1622 e proclamada doutora da Igreja por São Paulo VI em 27 de setembro de 1970.',
   ],
@@ -314,7 +314,7 @@ const SANTA_TERESA_DE_JESUS: Saint = {
   comoReconhecer:
     'Hábito carmelita marrom com capa branca, uma pena e um livro, sinais de doutora e escritora. Muitas vezes aparece com o coração atravessado por uma flecha ou com uma pomba junto ao ouvido, sinal de inspiração do Espírito Santo.',
   padroeiro:
-    'Padroeira da Espanha, dos escritores católicos e das pessoas de oração. É mãe espiritual dos carmelitas descalços, muito presentes no Brasil.',
+    'Padroeira dos escritores católicos da Espanha, declarada por São Paulo VI em 1965. Muito venerada em toda a Espanha, é invocada também pelas pessoas de oração. É mãe espiritual dos carmelitas descalços, muito presentes no Brasil.',
   oracao:
     'Nada te perturbe, nada te espante. Tudo passa, Deus não muda. A paciência tudo alcança. Quem a Deus tem nada lhe falta: só Deus basta.',
   nota:
@@ -322,6 +322,7 @@ const SANTA_TERESA_DE_JESUS: Saint = {
   fontes: [
     'Santa Teresa de Jesus, Livro da Vida, Caminho de Perfeição, Fundações e Castelo Interior.',
     'São Paulo VI, homilia da proclamação de doutora da Igreja, 27 de setembro de 1970 (vatican.va).',
+    'São Paulo VI, carta apostólica Lumen Hispaniae, 18 de setembro de 1965 (vatican.va).',
     'Bento XVI, audiência geral de 2 de fevereiro de 2011 (vatican.va).',
     'Martirológio Romano, 15 de outubro.',
   ],
@@ -396,13 +397,14 @@ const FREI_GALVAO: Saint = {
   comoReconhecer:
     'Aparece com o hábito franciscano marrom e a corda, segurando um lírio ou um livro, às vezes com o Mosteiro da Luz ao fundo ou com as pílulas de papel.',
   padroeiro:
-    'Padroeiro da construção civil, invocado pelas gestantes e pelos doentes. Muito venerado em São Paulo e em Guaratinguetá.',
+    'Patrono da construção civil e dos engenheiros civis no Brasil, com dia nacional em 25 de outubro fixado por lei de 2016. É invocado pelas gestantes e pelos doentes. Muito venerado em São Paulo e em Guaratinguetá.',
   oracao:
     'Depois do parto permanecestes Virgem intacta; Mãe de Deus, intercedei por nós. Santo Antônio de Sant’Ana Galvão, rogai por nós.',
   fontes: [
     'Bento XVI, homilia da canonização de Frei Galvão, São Paulo, 11 de maio de 2007 (vatican.va).',
     'São João Paulo II, homilia da beatificação, 25 de outubro de 1998 (vatican.va).',
     'Mosteiro da Luz, São Paulo, história de Frei Galvão e das pílulas.',
+    'Lei nº 13.359, de 17 de novembro de 2016 (planalto.gov.br).',
   ],
 }
 
@@ -471,7 +473,7 @@ const SAO_BENEDITO: Saint = {
     {
       titulo: 'O corpo conservado',
       texto:
-        'O corpo de São Benedito é venerado na Igreja de Santa Maria de Jesus, em Palermo, e segundo os frades se conservou de modo notável desde a exumação.',
+        'Segundo os frades, o corpo de São Benedito se conservou de modo notável desde a exumação e foi venerado por séculos na Igreja de Santa Maria de Jesus, em Palermo. Em 25 de julho de 2023, um incêndio destruiu a Igreja e danificou gravemente o corpo; só uma parte dos restos foi salva.',
     },
     {
       titulo: 'Graças em vida',
@@ -482,15 +484,17 @@ const SAO_BENEDITO: Saint = {
   comoReconhecer:
     'Frade negro com o hábito franciscano marrom e a corda, segurando o Menino Jesus nos braços ou um ramo de flores. Às vezes aparece com utensílios de cozinha ou com alimentos no manto, lembrando o seu trabalho e a caridade com os pobres.',
   padroeiro:
-    'Padroeiro de Palermo, dos cozinheiros e do povo negro. No Brasil, é celebrado nas congadas, nas marujadas e nas festas de São Benedito, de norte a sul do país.',
+    'Copadroeiro de Palermo, com Santa Rosália, e padroeiro dos cozinheiros e do povo negro. No Brasil, é celebrado nas congadas, nas marujadas e nas festas de São Benedito, de norte a sul do país.',
   oracao:
     'São Benedito, que servistes a Deus com humildade e alegria na cozinha do convento, ensinai-nos a amar o trabalho simples e a socorrer os pobres. Rogai por nós. Amém.',
   nota:
-    'A memória de São Benedito no calendário franciscano é em 4 de abril, dia da sua morte. No Brasil, muitas festas populares acontecem em outras datas, e em vários lugares a festa é celebrada em 5 de outubro.',
+    'A memória de São Benedito no Martirológio Romano é em 4 de abril, dia da sua morte. No calendário próprio do Brasil, é em 5 de outubro, com o nome de São Benedito, o Negro. Muitas festas populares acontecem ainda em outras datas.',
   fontes: [
     'Martirológio Romano, 4 de abril.',
     'Processos de beatificação de Palermo (1594-1620), resumidos nas biografias franciscanas.',
     'Alban Butler, Vidas dos Santos, 4 de abril.',
+    'CNBB, Calendário Próprio do Brasil na terceira edição do Missal Romano, 2023 (cnbb.org.br).',
+    'Avvenire, reportagem sobre a Igreja de Santa Maria di Gesù, em Palermo, depois do incêndio, 4 de agosto de 2023 (avvenire.it).',
   ],
 }
 
@@ -499,7 +503,7 @@ const SANTA_FAUSTINA: Saint = {
   nome: 'Santa Faustina Kowalska',
   subtitulo: 'Apóstola da Divina Misericórdia',
   celebrationIds: ['santa-faustina'],
-  dataFesta: '5 de outubro',
+  dataFesta: '6 de outubro',
   resumo:
     'Irmã polonesa de origem simples, Faustina recebeu de Jesus a missão de lembrar ao mundo a misericórdia de Deus. Do seu Diário vieram a imagem de Jesus Misericordioso, o terço da Misericórdia, a Hora da Misericórdia e a festa da Divina Misericórdia.',
   historia: [
@@ -526,10 +530,13 @@ const SANTA_FAUSTINA: Saint = {
     'Invocada como apóstola da Divina Misericórdia, padroeira dos que confiam na misericórdia de Deus e dos pecadores arrependidos.',
   oracao:
     'Ó Sangue e Água que jorrastes do Coração de Jesus como fonte de misericórdia para nós, eu confio em vós. Jesus, eu confio em vós.',
+  nota:
+    'No Calendário Romano Geral, a memória de Santa Faustina é em 5 de outubro, dia da sua morte. No Brasil, ela é celebrada em 6 de outubro, porque o dia 5 é de São Benedito.',
   fontes: [
     'Santa Faustina Kowalska, Diário: A Misericórdia Divina na minha alma.',
     'São João Paulo II, homilia da canonização, 30 de abril de 2000 (vatican.va).',
     'Congregação das Irmãs de Nossa Senhora da Misericórdia, santuário de Cracóvia-Łagiewniki (faustyna.pl).',
+    'CNBB, Calendário Próprio do Brasil na terceira edição do Missal Romano, 2023 (cnbb.org.br).',
   ],
 }
 

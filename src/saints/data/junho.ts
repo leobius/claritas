@@ -13,7 +13,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'José de Anchieta nasceu em 19 de março de 1534 em San Cristóbal de La Laguna, na ilha de Tenerife. Estudou em Coimbra, onde entrou na Companhia de Jesus em 1551. Sofria de um problema na coluna, e os superiores pensaram que o clima do Brasil lhe faria bem. Chegou à Bahia em julho de 1553, com 19 anos, na armada do governador Duarte da Costa.',
       'Foi enviado para São Vicente e subiu a serra com outros jesuítas. Em 25 de janeiro de 1554, festa da Conversão de São Paulo, foi celebrada a Missa que marca a fundação do colégio de São Paulo de Piratininga, origem da cidade de São Paulo; Anchieta estava entre os fundadores e foi ali mestre de latim. Aprendeu depressa a língua tupi e escreveu a Arte de gramática da língua mais usada na costa do Brasil, publicada em Coimbra em 1595. Compôs também catecismos, poemas e autos de teatro em tupi, português e espanhol para ensinar a fé.',
       'Em 1563, quando os tamoios, aliados dos franceses, ameaçavam as vilas portuguesas, acompanhou o padre Manuel da Nóbrega a Iperoig, atual Ubatuba, para negociar a paz, e ficou ali como refém por cerca de cinco meses. Segundo os seus biógrafos, nesse tempo compôs de cabeça um longo poema latino à Virgem Maria, o De Beata Virgine Dei Matre Maria, que a tradição diz ter escrito na areia da praia e depois passado ao papel. A paz de Iperoig foi alcançada.',
-      'Foi ordenado sacerdote em 1566, esteve na fundação do Rio de Janeiro e foi provincial dos jesuítas no Brasil de 1577 a 1587. Andava a pé por longas distâncias, cuidava de doentes e defendia os indígenas. Morreu em Reritiba, hoje a cidade de Anchieta, no Espírito Santo, em 9 de junho de 1597. Os indígenas carregaram o seu corpo por cerca de 90 quilômetros até Vitória.',
+      'Foi ordenado sacerdote em 1566, esteve na fundação do Rio de Janeiro e foi provincial dos jesuítas no Brasil de 1577 a 1587. Andava a pé por longas distâncias, cuidava de doentes e defendia os indígenas. Morreu em Reritiba, hoje a cidade de Anchieta, no Espírito Santo, em 9 de junho de 1597. Os indígenas carregaram o seu corpo por cerca de 80 quilômetros até Vitória.',
       'São João Paulo II o beatificou em 22 de junho de 1980. O papa Francisco o canonizou em 3 de abril de 2014, por canonização equipolente, que estende à Igreja inteira o culto já existente sem exigir novo milagre. A Missa de ação de graças foi celebrada por Francisco em Roma, na Igreja de Santo Inácio, em 24 de abril de 2014.',
     ],
     milagres: [
@@ -25,13 +25,13 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       {
         titulo: 'O poema na areia',
         texto:
-          'O poema à Virgem tem cerca de cinco mil versos latinos. A tradição diz que Anchieta o escreveu na areia de Iperoig e o guardou de memória. O que se sabe com segurança é que foi composto durante o cativeiro e passado ao papel depois.',
+          'O poema à Virgem tem mais de cinco mil e setecentos versos latinos. A tradição diz que Anchieta o escreveu na areia de Iperoig e o guardou de memória. O que se sabe com segurança é que foi composto durante o cativeiro e passado ao papel depois.',
       },
     ],
     comoReconhecer:
       'Anchieta é representado de batina preta de jesuíta, magro, um pouco curvado, com um cajado de caminhante, às vezes escrevendo na areia da praia com um bastão, ou com um livro e um crucifixo, entre indígenas.',
     padroeiro:
-      'Chamado Apóstolo do Brasil. É invocado pelos catequistas no Brasil, é padroeiro da cidade de Anchieta (ES) e muito venerado em São Paulo, onde o Pátio do Colégio guarda a memória da fundação, e nas Ilhas Canárias.',
+      'Chamado Apóstolo do Brasil. Em 24 de abril de 2015, a CNBB o declarou padroeiro do Brasil, ao lado de Nossa Senhora Aparecida, que é a padroeira principal. É também padroeiro dos catequistas no Brasil e da cidade de Anchieta (ES), e muito venerado em São Paulo, onde o Pátio do Colégio guarda a memória da fundação, e nas Ilhas Canárias.',
     oracao:
       'São José de Anchieta, que anunciastes o Evangelho nesta terra com paciência, pobreza e amor aos pequenos, intercedei pelo Brasil e pelos catequistas, para que levem a todos o nome de Jesus. Amém.',
     nota:
@@ -42,6 +42,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'Pero Rodrigues, Vida do padre José de Anchieta, c. 1607.',
       'São João Paulo II, homilia da beatificação, 22 de junho de 1980 (vatican.va).',
       'Francisco, homilia da Missa de ação de graças, 24 de abril de 2014 (vatican.va).',
+      'Santuário Nacional de São José de Anchieta, história do santuário (santuariodeanchieta.com).',
     ],
   },
   {
@@ -128,7 +129,8 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'Virgilio Cepari, Vita del beato Luigi Gonzaga, 1606.',
       'Cartas de São Luís Gonzaga.',
       'Martirológio Romano, 21 de junho.',
-      'São João Paulo II, carta pelo IV centenário da morte, 1991 (vatican.va).',
+      'Pio XI, carta apostólica Singulare illud, 13 de junho de 1926 (vatican.va).',
+      'São João Paulo II, homilia em Castiglione delle Stiviere, no IV centenário da morte, 22 de junho de 1991 (vatican.va).',
     ],
   },
   {
@@ -169,7 +171,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
     oracao:
       'São João Batista, precursor do Senhor, que preparastes os caminhos de Jesus e destes a vida pela verdade, alcançai-nos a graça da conversão e a coragem de apontar Cristo aos outros. Amém.',
     nota:
-      'A fogueira de São João tem uma explicação popular: Isabel teria acendido um fogo para avisar Maria do nascimento. O Evangelho não conta isso; é uma história da devoção. O hino latino Ut queant laxis, composto em honra de João por Paulo Diácono no século VIII, deu nome às notas musicais: ut (depois dó), ré, mi, fá, sol, lá.',
+      'A fogueira de São João tem uma explicação popular: Isabel teria acendido um fogo para avisar Maria do nascimento. O Evangelho não conta isso; é uma história da devoção. O hino latino Ut queant laxis, em honra de João, atribuído a Paulo Diácono, do século VIII, deu nome às notas musicais: ut (depois dó), ré, mi, fá, sol, lá.',
     fontes: [
       'Evangelho de Lucas 1; Mateus 3 e 11; Marcos 1 e 6,17-29; João 1 e 3.',
       'Flávio Josefo, Antiguidades Judaicas, XVIII,5,2.',
@@ -189,7 +191,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
     historia: [
       'O Evangelho de Lucas diz duas vezes que Maria "guardava todas estas coisas, meditando-as no seu coração" (Lc 2,19 e 2,51), e Simeão lhe anuncia que uma espada lhe transpassaria a alma (Lc 2,35). Para a Bíblia, o coração é o centro da pessoa: onde se pensa, se ama e se decide. Honrar o coração de Maria é honrar a sua fé, o seu amor e a sua dor.',
       'Santos medievais como São Bernardo e Santa Gertrudes falaram do coração de Maria. No século XVII, São João Eudes escreveu sobre ele e celebrou a primeira festa litúrgica em sua honra, em 1648. Em 1805, Pio VII autorizou a festa para quem a pedisse.',
-      'Em Fátima, em 13 de junho de 1917, Nossa Senhora disse a Lúcia que Jesus queria "estabelecer no mundo a devoção ao meu Imaculado Coração", e em julho pediu a consagração da Rússia e a comunhão reparadora dos primeiros sábados. Em 1942, no 25º aniversário das aparições, Pio XII consagrou o mundo ao Imaculado Coração de Maria e, em 1944, estendeu a festa a toda a Igreja.',
+      'Em Fátima, em 13 de junho de 1917, Nossa Senhora disse a Lúcia que Jesus queria "estabelecer no mundo a devoção ao meu Imaculado Coração", e em julho anunciou que viria pedir a consagração da Rússia e a comunhão reparadora nos primeiros sábados. Em 1942, no 25º aniversário das aparições, Pio XII consagrou o mundo ao Imaculado Coração de Maria e, em 1944, estendeu a festa a toda a Igreja.',
       'Na reforma de 1969, a celebração foi colocada no sábado seguinte à solenidade do Sagrado Coração de Jesus, para mostrar a união entre os dois corações. São João Paulo II a tornou memória obrigatória em 1996. Ele próprio renovou a consagração do mundo em 25 de março de 1984, e o papa Francisco consagrou a Rússia e a Ucrânia ao Imaculado Coração em 25 de março de 2022.',
     ],
     milagres: [
@@ -224,7 +226,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
     historia: [
       'Simão era pescador em Cafarnaum, no mar da Galileia, quando Jesus o chamou com o irmão André. Jesus lhe deu o nome de Cefas, Pedro, "pedra": "Tu és Pedro, e sobre esta pedra edificarei a minha Igreja. Eu te darei as chaves do Reino dos Céus" (Mt 16,18-19). Pedro negou o Mestre três vezes na noite da Paixão, chorou amargamente e, depois da Ressurreição, ouviu três vezes a pergunta "Tu me amas?" e a ordem "Apascenta as minhas ovelhas" (Jo 21,15-17). Foi ele quem pregou em Pentecostes e conduziu a primeira comunidade.',
       'Saulo, judeu de Tarso e cidadão romano, fariseu formado em Jerusalém, perseguia os cristãos. No caminho de Damasco, uma luz o derrubou e ele ouviu: "Saulo, Saulo, por que me persegues?" (At 9,4). Batizado, tornou-se Paulo, o grande missionário dos pagãos: atravessou a Ásia Menor e a Grécia fundando comunidades, às quais escreveu cartas que estão no Novo Testamento. Preso em Jerusalém, apelou para César e foi levado a Roma.',
-      'Os dois morreram em Roma. São Clemente de Roma, por volta do ano 96, já fala do martírio de ambos. A tradição, registrada por Orígenes e citada por Eusébio, diz que Pedro foi crucificado de cabeça para baixo, por não se julgar digno de morrer como o Senhor, no circo de Nero, junto à colina do Vaticano. Paulo, como cidadão romano, foi decapitado na Via Ostiense. Por volta do ano 200, o presbítero Gaio já indicava os "troféus" dos apóstolos no Vaticano e na Via Ostiense.',
+      'Os dois morreram em Roma. São Clemente de Roma, por volta do ano 96, já fala do martírio de ambos. A tradição, registrada por Orígenes e citada por Eusébio, diz que Pedro foi crucificado de cabeça para baixo, a seu próprio pedido; São Jerônimo explica que ele não se julgava digno de morrer como o Senhor. O lugar foi o circo de Nero, junto à colina do Vaticano. Paulo, como cidadão romano, foi decapitado na Via Ostiense. Por volta do ano 200, o presbítero Gaio já indicava os "troféus" dos apóstolos no Vaticano e na Via Ostiense.',
       'Sobre o túmulo de Pedro ergue-se a Basílica de São Pedro, e sobre o de Paulo, a Basílica de São Paulo Fora dos Muros. Escavações feitas sob a Basílica de São Pedro entre 1939 e 1949 encontraram o túmulo venerado desde o século II; em 1968, São Paulo VI anunciou que ossos encontrados ali tinham sido identificados de modo convincente como os de Pedro.',
     ],
     milagres: [
@@ -261,6 +263,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'Evangelhos; Atos dos Apóstolos; Cartas de São Paulo; Primeira Carta de Pedro.',
       'São Clemente de Roma, Carta aos Coríntios, 5.',
       'Eusébio de Cesareia, História Eclesiástica, II,25 e III,1.',
+      'São Jerônimo, Homens ilustres (De viris illustribus), 1.',
       'São Paulo VI, audiência geral de 26 de junho de 1968 (vatican.va).',
       'Bento XVI, catequeses sobre São Pedro e São Paulo, 2006-2009 (vatican.va).',
     ],

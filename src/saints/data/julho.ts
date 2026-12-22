@@ -117,13 +117,14 @@ export const SAINTS_JULHO: readonly Saint[] = [
     oracao:
       'Flor do Carmelo, videira florida, esplendor do céu, Virgem Mãe singular. Mãe dulcíssima, que não conhecestes varão, dai aos carmelitas privilégios, ó Estrela do Mar. Amém.',
     nota:
-      'A oração acima traduz o início do Flos Carmeli, antigo hino carmelita atribuído pela tradição a São Simão Stock. A visão do escapulário é tradição da Ordem, não um fato histórico documentado em fontes contemporâneas.',
+      'A oração acima traduz o início do Flos Carmeli, antigo hino carmelita atribuído pela tradição a São Simão Stock. A visão do escapulário é tradição da Ordem, não um fato histórico documentado em fontes contemporâneas. No Calendário Romano Geral, 16 de julho é memória facultativa; no calendário próprio do Brasil, é festa.',
     fontes: [
       'Primeiro Livro dos Reis 18.',
       'Regra de Santo Alberto de Jerusalém (c. 1209).',
-      'Pio XII, carta Neminem profecto latet, 11 de fevereiro de 1950 (vatican.va).',
+      'Pio XII, carta Neminem profecto latet, 11 de fevereiro de 1950 (Acta Apostolicae Sedis 42, 1950).',
       'Congregação para o Culto Divino, Diretório sobre a piedade popular e a liturgia, 2001, n. 205 (vatican.va).',
       'Ordem do Carmo, site oficial (ocarm.org).',
+      'CNBB, Calendário Próprio dos Santos no Brasil (cnbb.org.br).',
     ],
   },
   {
@@ -351,7 +352,7 @@ export const SAINTS_JULHO: readonly Saint[] = [
       {
         titulo: 'A cura da irmã Maria Abel Kamari',
         texto:
-          'Uma das curas aprovadas para a beatificação foi a de uma religiosa libanesa, Maria Abel Kamari, doente havia anos de uma úlcera grave, curada de repente em 1950 depois de rezar no túmulo do santo.',
+          'Uma das duas curas aprovadas para a beatificação foi a de uma religiosa libanesa, Maria Abel Kamari, doente havia catorze anos de uma úlcera no estômago, curada em julho de 1950, junto ao túmulo do santo. A outra foi a do ferreiro Iskandar Obeid, que recuperou a visão de um olho.',
       },
       {
         titulo: 'Nohad El Shami',
@@ -367,8 +368,8 @@ export const SAINTS_JULHO: readonly Saint[] = [
       'São Charbel, que no silêncio da oração e do trabalho vos unistes a Deus, intercedei por nós, pelos doentes e pela paz no Líbano e no mundo. Amém.',
     fontes: [
       'Martirológio Romano, 24 de julho.',
-      'São Paulo VI, homilia da beatificação, 5 de dezembro de 1965, e da canonização, 9 de outubro de 1977 (vatican.va).',
-      'Mosteiro de São Maron, Annaya, site oficial do santuário (saintcharbel-annaya.com).',
+      'São Paulo VI, discurso na beatificação, 5 de dezembro de 1965, e homilia da canonização, 9 de outubro de 1977 (vatican.va).',
+      'Mosteiro de São Maron, Annaya, site do santuário (saintcharbel.com).',
     ],
   },
   {

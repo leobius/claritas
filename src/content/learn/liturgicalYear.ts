@@ -85,7 +85,7 @@ export const YEAR_PARTS: readonly YearPart[] = [
       'Paramentos roxos e, no Laetare, rosa.',
       'Não se canta o Aleluia nem, fora das solenidades e festas, o Glória.',
       'O altar fica sem flores, exceto no Laetare e nas solenidades.',
-      'Jejum e abstinência de carne na Quarta-feira de Cinzas e na Sexta-feira Santa; abstinência de carne nas sextas-feiras.',
+      'Jejum e abstinência de carne na Quarta-feira de Cinzas e na Sexta-feira Santa; nas outras sextas-feiras, abstinência de carne, que no Brasil pode ser trocada por outra penitência ou obra de caridade.',
     ],
     paraViver: 'Escolha um jejum concreto, uma oração diária e uma esmola; reze a Via-Sacra nas sextas-feiras.',
     fonte: `${NUALC}, nn. 27 a 31; ${IGMR}, nn. 53, 62, 305 e 346; Código de Direito Canônico, cân. 1250 a 1253.`,

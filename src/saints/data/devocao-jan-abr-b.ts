@@ -11,7 +11,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
       'Domingos Sávio nasceu perto de Turim em 1842, foi aluno de São João Bosco no Oratório de Valdocco e morreu aos 14 anos, em 1857. Entendeu a santidade como alegria, fidelidade nas pequenas coisas e cuidado com os colegas. Foi canonizado em 1954.',
     historia: [
       'Domingos Sávio nasceu em 2 de abril de 1842, em Riva presso Chieri, no Piemonte, filho de um ferreiro. Ainda criança, já se destacava pela piedade: aprendeu a servir à Missa, comungava com fervor e pedia, aos sete anos, para fazer a Primeira Comunhão, o que lhe foi concedido por sua seriedade. Os pais o ajudavam a estudar.',
-      'Em outubro de 1854, aos 12 anos, foi levado a Dom Bosco, em Turim, e entrou no Oratório de Valdocco. Segundo o próprio Dom Bosco, que escreveu a sua biografia, foi ali que Domingos entendeu que a santidade não se faz de coisas extraordinárias, e sim de alegria e de fidelidade no dever de cada dia. A frase que lhe é atribuída é "aqui fazemos consistir a santidade em estar sempre alegres".',
+      'Em outubro de 1854, aos 12 anos, foi levado a Dom Bosco, em Turim, e entrou no Oratório de Valdocco. Segundo o próprio Dom Bosco, que escreveu a sua biografia, foi ali que Domingos entendeu que a santidade não se faz de coisas extraordinárias, e sim de alegria e de fidelidade no dever de cada dia. A frase que lhe é atribuída é "aqui fazemos consistir a santidade em estar muito alegres".',
       'Dedicou-se aos estudos, ao serviço dos colegas, ao apostolado entre os mais difíceis e à devoção a Nossa Senhora. Em 1856 fundou, com amigos, a Companhia da Imaculada, grupo que se comprometia a viver o Evangelho e a ajudar os colegas. Algumas das suas atitudes mais famosas foram a defesa dos mais fracos e a coragem de repreender, com delicadeza, as brigas e os palavrões.',
       'Adoeceu em 1857 e foi mandado para casa, em Mondonio, onde morreu em 9 de março de 1857, aos 14 anos. Dom Bosco escreveu a sua Vida em 1859, e esse livro ajudou a difundir a fama do menino. Foi beatificado por Pio XII em 1950 e canonizado por ele em 12 de junho de 1954, o mais jovem santo não mártir até então.',
     ],
@@ -25,7 +25,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     comoReconhecer:
       'Aparece como menino ou adolescente de roupa simples do século XIX, às vezes com um lírio, um livro ou o rosto voltado para o alto, junto de Dom Bosco ou de uma imagem da Imaculada.',
     padroeiro:
-      'Padroeiro dos coroinhas, dos estudantes, dos adolescentes e das crianças. É muito querido nas obras salesianas.',
+      'Padroeiro dos meninos cantores, os Pueri Cantores, por decisão de Pio XII em 1956. É invocado também pelos coroinhas, estudantes, adolescentes e crianças, e muito querido nas obras salesianas.',
     oracao:
       'São Domingos Sávio, que fizestes da alegria e da fidelidade o caminho da santidade, ajudai os jovens a escolher o bem, a ser amigos de Jesus e a cuidar dos colegas. Amém.',
     nota:
@@ -33,7 +33,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     fontes: [
       'Martirológio Romano, 9 de março.',
       'São João Bosco, Vida do jovem Domingos Sávio, aluno do Oratório de São Francisco de Sales (1859).',
-      'Pio XII, decreto de canonização de Domingos Sávio, 12 de junho de 1954 (Acta Apostolicae Sedis).',
+      'Pio XII, discurso na canonização de Domingos Sávio e outros santos, 12 de junho de 1954 (vatican.va).',
     ],
   },
   {
@@ -43,11 +43,11 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     celebrationIds: ['sao-luis-orione'],
     dataFesta: '12 de março',
     resumo:
-      'Padre italiano nascido em 1872, discípulo de Dom Bosco na juventude, Luís Orione fundou a Pequena Obra da Divina Providência, com escolas, orfanatos, hospitais e missões. Esteve entre as vítimas de terremotos que socorreu e viajou pela América do Sul, inclusive o Brasil. Morreu em 1940 e foi canonizado em 2004.',
+      'Padre italiano nascido em 1872, discípulo de Dom Bosco na juventude, Luís Orione fundou a Pequena Obra da Divina Providência, com escolas, orfanatos, hospitais e missões. Socorreu as vítimas de terremotos e viajou pela América do Sul, inclusive o Brasil. Morreu em 1940 e foi canonizado em 2004.',
     historia: [
-      'Luís Orione nasceu em Pontecurone, no Piemonte, em 23 de junho de 1872, filho de um calceteiro. Aos 13 anos foi acolhido por Dom Bosco, em Turim. Em 1893, ainda seminarista, abriu em Tortona um oratório para meninos pobres, e logo mais um colégio, o ponto de partida da sua obra. Foi ordenado padre em 1895.',
-      'Em 1903 fundou a Pequena Obra da Divina Providência, com o lema "Instaurar tudo em Cristo". Dela nasceram os Filhos da Divina Providência, as Pequenas Irmãs Missionárias da Caridade e outras ramificações. A obra acolhia órfãos, idosos, doentes, deficientes e pobres, por convicção de que a caridade é a forma mais eficaz de anunciar o Evangelho.',
-      'Nos terremotos de Messina, em 1908, e de Avezzano, em 1915, Dom Orione foi socorrer os sobreviventes, abrigou órfãos e organizou ajuda, a pedido do papa. Foi um padre muito ligado ao Papa, de quem se dizia "servidor". Em 1921 e depois nos anos 1930 viajou à América do Sul por Argentina, Uruguai e Brasil e fundou novas casas.',
+      'Luís Orione nasceu em Pontecurone, no Piemonte, em 23 de junho de 1872, filho de um calceteiro. Aos 13 anos entrou no convento franciscano de Voghera, mas adoeceu e teve de voltar para casa. De 1886 a 1889 foi aluno de Dom Bosco, em Turim. Já seminarista, abriu em Tortona um oratório para meninos, em 1892, e um colégio, em 1893, o ponto de partida da sua obra. Foi ordenado padre em 1895.',
+      'Em 1903 o bispo de Tortona aprovou a Pequena Obra da Divina Providência, que tinha como lema "Instaurar tudo em Cristo". Dela nasceram os Filhos da Divina Providência, as Pequenas Irmãs Missionárias da Caridade e outras ramificações. A obra acolhia órfãos, idosos, doentes, deficientes e pobres, por convicção de que a caridade é a forma mais eficaz de anunciar o Evangelho.',
+      'Nos terremotos de Messina, em 1908, e de Avezzano, em 1915, Dom Orione foi socorrer os sobreviventes, abrigou órfãos e organizou ajuda, a pedido do papa. Foi um padre muito ligado ao Papa. Em 1921 e depois nos anos 1930 viajou à América do Sul por Argentina, Uruguai e Brasil e fundou novas casas.',
       'Morreu em Sanremo, na Itália, em 12 de março de 1940. Foi beatificado por João Paulo II em 26 de outubro de 1980 e canonizado em 16 de maio de 2004. No Brasil, os orionitas mantêm escolas, casas de acolhida, hospitais, paróquias e obras sociais, sobretudo nos centros urbanos e nas periferias.',
     ],
     milagres: [
@@ -68,6 +68,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     fontes: [
       'Martirológio Romano, 12 de março.',
       'João Paulo II, homilia da canonização de Luís Orione e outros, 16 de maio de 2004 (vatican.va).',
+      'Santa Sé, biografia de Luís Orione para a canonização, 16 de maio de 2004 (vatican.va).',
       'Pequena Obra da Divina Providência (orionitas), biografia de São Luís Orione (donorione.org).',
     ],
   },
@@ -80,7 +81,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     resumo:
       'Longuinho é o nome que a tradição deu ao soldado romano que, no Calvário, abriu com a lança o lado de Jesus, segundo o Evangelho de João. No Brasil, tornou-se famoso como o santo a quem se pede ajuda para achar coisas perdidas, com a promessa de dar três pulinhos e um grito de agradecimento.',
     historia: [
-      'O Evangelho de João conta que, depois da morte de Jesus, um dos soldados "abriu-lhe o lado com a lança, e logo saiu sangue e água" (Jo 19,34). O evangelista não diz o nome dele. Nos Evangelhos de Mateus, Marcos e Lucas, o centurião que, diante da morte de Jesus, reconhece "Verdadeiramente, este homem era Filho de Deus" também não é nomeado.',
+      'O Evangelho de João conta que, depois da morte de Jesus, um dos soldados "abriu-lhe o lado com a lança, e logo saiu sangue e água" (Jo 19,34). O evangelista não diz o nome dele. Também não é nomeado o centurião que, nos Evangelhos de Mateus e de Marcos, reconhece diante da morte de Jesus: "Verdadeiramente, este homem era Filho de Deus" (Mc 15,39). Em Lucas, ele diz que Jesus era justo (Lc 23,47).',
       'O nome "Longino" aparece mais tarde, em escritos apócrifos, como o Evangelho de Nicodemos, e vem provavelmente da palavra grega para "lança". Com o tempo, a tradição juntou o soldado da lança e o centurião numa só figura, e passou a contar que ele se converteu, deixou o exército e morreu como mártir, na Capadócia. Esses relatos são tradições, sem confirmação histórica.',
       'O Martirológio Romano atual não o apresenta como mártir. Ele o recorda em 16 de outubro, em Jerusalém, como o soldado que abriu o lado do Senhor. No calendário antigo da Igreja de rito latino, a memória caía em 15 de março, e é essa a data que ficou na devoção popular brasileira.',
       'O costume de dar três pulinhos, quando se encontra o que se perdeu, é uma devoção popular. Faz-se uma promessa de que, achando o objeto, se dará três pulinhos e um grito de agradecimento. A origem dessa prática é incerta: há várias explicações populares, mas nenhuma é documentada. A Igreja não ensina nem proíbe esse costume; ele é uma expressão de confiança simples e de bom humor.',
@@ -107,7 +108,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
       'A devoção do dia 15 de março é popular. Para a Igreja, Longino não está no calendário geral. O Martirológio Romano o menciona em 16 de outubro, e a tradição latina antiga o recordava em 15 de março. Aqui, o dia é o que o fiel encontra no Brasil.',
     fontes: [
       'Martirológio Romano, 16 de outubro (Longino, soldado que abriu o lado do Senhor).',
-      'Evangelho segundo João 19,31-37; Evangelho segundo Marcos 15,39.',
+      'Evangelho segundo João 19,31-37; Evangelho segundo Marcos 15,39; Evangelho segundo Lucas 23,47.',
       'Evangelho de Nicodemos (Atos de Pilatos), texto apócrifo dos séculos IV e V.',
     ],
   },
@@ -118,18 +119,18 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     celebrationIds: ['sao-oscar-romero'],
     dataFesta: '24 de março',
     resumo:
-      'Arcebispo de San Salvador de 1977 a 1980, Óscar Romero denunciou em suas homilias a violência contra os pobres durante a guerra civil de El Salvador e foi assassinado a tiros, em 24 de março de 1980, quando celebrava a Missa. Foi canonizado pelo Papa Francisco em 2018.',
+      'Arcebispo de San Salvador de 1977 a 1980, Óscar Romero denunciou em suas homilias a violência contra os pobres nos anos que levaram à guerra civil de El Salvador e foi assassinado com um tiro, em 24 de março de 1980, quando celebrava a Missa. Foi canonizado pelo Papa Francisco em 2018.',
     historia: [
       'Óscar Arnulfo Romero nasceu em Ciudad Barrios, El Salvador, em 15 de agosto de 1917. Estudou em Roma, foi ordenado padre em 1942 e trabalhou durante décadas como pároco e secretário da conferência episcopal. Era visto como um bispo discreto e conservador. Foi nomeado arcebispo de San Salvador em fevereiro de 1977.',
       'Pouco depois, em março de 1977, foi assassinado o padre jesuíta Rutilio Grande, amigo dele, que defendia os camponeses. O fato transformou Romero. Passou a denunciar as torturas, os desaparecimentos e os assassinatos cometidos no país, e a defender os pobres e os perseguidos. As suas homilias, transmitidas por rádio, eram ouvidas em todo o país.',
-      'Em 23 de março de 1980, no último domingo, dirigiu-se aos soldados e lhes pediu, em nome de Deus, que deixassem de reprimir o povo. No dia seguinte, 24 de março, celebrava a Missa na capela do Hospital da Divina Providência, em San Salvador. No momento do ofertório, foi morto com um tiro. A guerra civil prosseguiria até 1992.',
+      'Em 23 de março de 1980, no último domingo, dirigiu-se aos soldados e lhes pediu, em nome de Deus, que deixassem de reprimir o povo. No dia seguinte, 24 de março, celebrava a Missa na capela do Hospital da Divina Providência, em San Salvador. No momento do ofertório, foi morto com um tiro. A guerra civil, que então começava, duraria até 1992.',
       'Foi beatificado em San Salvador, em 23 de maio de 2015, como mártir, e canonizado em Roma pelo Papa Francisco, em 14 de outubro de 2018, no mesmo dia que Paulo VI.',
     ],
     milagres: [
       {
         titulo: 'Martírio e cura reconhecida',
         texto:
-          'Para a beatificação, a Igreja o reconheceu como mártir, morto por ódio à fé, e não foi preciso um milagre. Para a canonização, foi reconhecida a cura inexplicável de uma jovem mãe salvadorenha, em 2014, durante uma gravidez de risco, depois de orações pedindo a intercessão de Romero.',
+          'Para a beatificação, a Igreja o reconheceu como mártir, morto por ódio à fé, e não foi preciso um milagre. Para a canonização, foi reconhecida a cura inexplicável de uma mãe salvadorenha, Cecilia Flores, que em 2015 esteve à beira da morte depois do parto e se recuperou após orações pedindo a intercessão de Romero.',
       },
     ],
     comoReconhecer:
@@ -139,9 +140,10 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     oracao:
       'São Óscar Romero, pastor que deu a vida pelo seu povo, dai-nos a coragem de falar a verdade com caridade, de defender os pobres e de permanecer fiéis a Cristo, mesmo quando isso custa caro. Amém.',
     nota:
-      'O Martirológio Romano o registra em 24 de março, dia da morte. A figura de Romero foi muito discutida, em vida, por motivos políticos; a Igreja o reconheceu como mártir da fé, que defendeu a dignidade das pessoas. Não deve ser confundido com Santo Oscar (Anscário), bispo missionário do século IX, lembrado em 3 de fevereiro.',
+      'A sua memória é celebrada em 24 de março, dia da morte. A figura de Romero foi muito discutida, em vida, por motivos políticos; a Igreja o reconheceu como mártir da fé, que defendeu a dignidade das pessoas. Não deve ser confundido com Santo Oscar (Anscário), bispo missionário do século IX, lembrado em 3 de fevereiro.',
     fontes: [
-      'Martirológio Romano, 24 de março.',
+      'Vatican News, Santo do dia, 24 de março: Santo Óscar Romero, mártir (vaticannews.va).',
+      'Avvenire, reportagem de Lucia Capuzzi com Cecilia Flores sobre o milagre da canonização, 2018 (avvenire.it).',
       'Francisco, homilia da canonização de Paulo VI, Óscar Romero e outros, 14 de outubro de 2018 (vatican.va).',
       'Arquidiocese de San Salvador, Fundação Monsenhor Romero, biografia e homilias (Monseñor Romero, Homilías).',
     ],
@@ -190,8 +192,8 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     resumo:
       'Jovem de Lucca, na Itália, órfã e pobre, Gema Galgani viveu uma devoção intensa à Paixão de Cristo e foi acompanhada por fenômenos místicos, que a Igreja avaliou com prudência. Morreu aos 25 anos, em 1903, e foi canonizada em 1940.',
     historia: [
-      'Gema Galgani nasceu em Camigliano, perto de Lucca, em 12 de março de 1878, a quinta de oito filhos de um farmacêutico. A mãe morreu quando ela tinha sete anos, e o pai, anos depois, arruinado, deixou a família na pobreza. Estudou com as irmãs de Santa Zita, em Lucca, e já cedo tinha uma vida de oração muito fervorosa.',
-      'Aos 19 anos, órfã de pai, foi acolhida pela família Giannini, em Lucca, onde viveu até a morte. Em 1899 adoeceu gravemente da coluna e foi curada, e as biografias atribuem a cura à intercessão do jovem passionista Gabriel da Virgem Dolorosa. Desejava ser religiosa, mas não foi admitida por causa da saúde.',
+      'Gema Galgani nasceu em Camigliano, perto de Lucca, em 12 de março de 1878, a quinta de oito filhos de um farmacêutico. A mãe morreu quando ela tinha oito anos, e o pai, anos depois, arruinado, deixou a família na pobreza. Estudou com as irmãs de Santa Zita, em Lucca, e já cedo tinha uma vida de oração muito fervorosa.',
+      'Aos 19 anos perdeu também o pai e passou um tempo com uma tia, em Camaiore. Voltou a Lucca gravemente doente da coluna e foi curada em março de 1899, depois de uma novena a Santa Margarida Maria Alacoque; durante a doença, tinha se confiado ao jovem passionista Gabriel da Virgem Dolorosa. Desejava ser religiosa, mas não foi admitida por causa da saúde. Em 1900 foi acolhida pela família Giannini, em Lucca, que cuidou dela até a morte.',
       'Em junho de 1899, segundo o seu testemunho e o de pessoas próximas, começou a receber os sinais da Paixão de Cristo no corpo, os chamados estigmas, que reapareciam nas quintas e sextas-feiras. O seu diretor espiritual, o passionista padre Germano, acompanhou o caso com cautela. A Igreja não obriga ninguém a crer em fenômenos assim; o que ela reconhece é a santidade da vida.',
       'Morreu em Lucca em 11 de abril de 1903, Sábado Santo, depois de uma doença longa, aos 25 anos. Foi beatificada por Pio XI em 1933 e canonizada por Pio XII em 2 de maio de 1940. O corpo dela repousa no mosteiro das passionistas, em Lucca.',
     ],
@@ -209,10 +211,10 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     oracao:
       'Santa Gema, que amastes Jesus crucificado e oferecestes as vossas dores pelos pecadores, alcançai-nos o amor à cruz, a paciência na doença e a confiança na misericórdia de Deus. Amém.',
     nota:
-      'O Martirológio Romano a recorda em 11 de abril. O culto popular lhe dá o título de "flor da Paixão", e a devoção é forte entre os passionistas.',
+      'O Martirológio Romano a recorda em 11 de abril; os passionistas e a arquidiocese de Lucca a celebram em 16 de maio. A mãe morreu em setembro de 1886, quando Gema tinha oito anos; algumas biografias dizem sete. O culto popular lhe dá o título de "flor da Paixão", e a devoção é forte entre os passionistas.',
     fontes: [
       'Martirológio Romano, 11 de abril.',
-      'Pio XII, decreto de canonização de Gema Galgani, 2 de maio de 1940 (Acta Apostolicae Sedis).',
+      'Dicastério das Causas dos Santos, biografia de Santa Gema Galgani (causesanti.va).',
       'Santuário de Santa Gema, Lucca, e Congregação da Paixão, biografia de Santa Gema Galgani (passionisti.org).',
     ],
   },
@@ -303,7 +305,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
       'O santuário fica em Genazzano, uma cidade a cerca de 50 quilômetros de Roma. Uma antiga Igreja de Santa Maria, entregue aos agostinianos, estava em reforma no século XV, e os trabalhos eram conduzidos por uma viúva devota, Petruccia de Geneo, que não tinha como concluí-los.',
       'Segundo a tradição, em 25 de abril de 1467, durante a festa de São Marcos, a cidade ouviu uma música suave e viu uma nuvem pousar sobre a Igreja inacabada. Uma imagem de Nossa Senhora com o Menino apareceu sobre uma parede. Uma lenda acrescenta que essa pintura teria vindo da cidade albanesa de Shkodër, ameaçada pelos turcos, e que a imagem sumira de lá. Essas narrativas são tradição, e os historiadores as avaliam com cautela.',
       'O que é documentado é que, a partir de 1467, o santuário passou a receber peregrinos, e que um registro de curas e graças foi iniciado no mesmo ano. O Papa Paulo II mandou investigar os fatos. A devoção cresceu ao longo dos séculos, sustentada pelos agostinianos.',
-      'Em 1893, o Papa Leão XIII aprovou a Pia União de Nossa Senhora do Bom Conselho e, em 1903, incluiu a invocação "Mãe do Bom Conselho" na Ladainha de Nossa Senhora. A devoção também chegou ao Brasil, onde há muitas igrejas e cidades com esse nome, como Bom Conselho, em Pernambuco.',
+      'A Pia União de Nossa Senhora do Bom Conselho foi aprovada por Bento XIV, em 1753. O Papa Leão XIII aprovou, em 1893, o escapulário branco do Bom Conselho e, em 1903, incluiu a invocação "Mãe do Bom Conselho" na Ladainha de Nossa Senhora. A devoção também chegou ao Brasil, onde há muitas Igrejas e cidades com esse nome, como Bom Conselho, em Pernambuco.',
     ],
     milagres: [
       {
@@ -323,6 +325,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     fontes: [
       'Santuário de Nossa Senhora do Bom Conselho, Genazzano, história do santuário e da imagem.',
       'Leão XIII, inclusão da invocação "Mater boni consilii" na Ladainha Lauretana, 1903.',
+      'Catholic Encyclopedia, verbete "Our Lady of Good Counsel" (newadvent.org).',
       'Missal e calendário da Ordem de Santo Agostinho, 26 de abril.',
     ],
   },
@@ -335,9 +338,9 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     resumo:
       'Zita viveu no século XIII, em Lucca, na Itália, e trabalhou quase cinquenta anos como empregada doméstica na casa de uma família, transformando o serviço humilde em oração e generosidade. É padroeira das empregadas domésticas e invocada para achar chaves perdidas.',
     historia: [
-      'Zita nasceu por volta de 1212, em Monsagrati, perto de Lucca, numa família camponesa pobre e muito religiosa. Aos doze anos foi trabalhar como empregada na casa de Fatinelli, uma família de comerciantes de Lucca, onde permaneceria por quase cinquenta anos, até a morte.',
+      'Zita nasceu por volta de 1218, em Monsagrati, perto de Lucca, numa família camponesa pobre e muito religiosa. Aos doze anos foi trabalhar como empregada na casa de Fatinelli, uma família de comerciantes de Lucca, onde permaneceria por quase cinquenta anos, até a morte.',
       'No início, foi mal compreendida. Os colegas de trabalho e, às vezes, até os patrões estranhavam a sua devoção e a sua generosidade com os pobres. Mas ela insistia em fazer tudo com cuidado e paciência, e em rezar a toda hora, antes mesmo do trabalho. Aos poucos, ganhou o respeito de todos, e a família passou a confiar a ela a administração da casa.',
-      'Dividia o que tinha com os necessitados, incluindo o próprio pão, e visitava presos e doentes. Participava da Missa diária, mesmo quando isso custava levantar-se de madrugada. Morreu em 27 de abril de 1272, em Lucca, e o povo da cidade a venerou imediatamente como santa. O culto foi confirmado por Inocêncio XII, em 1696.',
+      'Dividia o que tinha com os necessitados, incluindo o próprio pão, e visitava presos e doentes. Participava da Missa diária, mesmo quando isso custava levantar-se de madrugada. Morreu em 27 de abril de 1278, em Lucca, e o povo da cidade a venerou imediatamente como santa. O culto foi confirmado por Inocêncio XII, em 1696.',
       'O corpo dela é guardado na basílica de São Frediano, em Lucca. No Brasil, o Dia da Empregada Doméstica é lembrado em 27 de abril, em associação à memória de Santa Zita.',
     ],
     milagres: [
@@ -359,7 +362,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_B: readonly Saint[] = [
     oracao:
       'Santa Zita, que santificastes o trabalho humilde com a oração e a caridade, ajudai quem serve nas casas dos outros, para que sejam respeitados e, em cada tarefa, encontrem Deus. Amém.',
     nota:
-      'O Martirológio Romano a recorda em 27 de abril. A ligação com as chaves perdidas é costume popular. A data é lembrada no Brasil como Dia da Empregada Doméstica.',
+      'O Martirológio Romano a recorda em 27 de abril e dá 1278 como ano da morte; outras fontes indicam 1212 para o nascimento e 1272 para a morte. A ligação com as chaves perdidas é costume popular. A data é lembrada no Brasil como Dia da Empregada Doméstica.',
     fontes: [
       'Martirológio Romano, 27 de abril.',
       'Butler, Vidas dos Santos, 27 de abril (Santa Zita).',

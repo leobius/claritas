@@ -8,18 +8,18 @@ export const SAINTS_DEVOCAO_SET_DEZ_2: readonly Saint[] = [
     celebrationIds: ['santa-carmen-rendiles'],
     dataFesta: '9 de maio',
     resumo:
-      'Madre Carmen Rendiles, de Caracas, viveu com uma deficiência física no braço esquerdo e fez dela um motivo de entrega a Deus: serviu como educadora e superiora e fundou em 1965 a congregação das Servas de Jesus. Morreu em 9 de maio de 1977 e foi canonizada por Leão XIV em 19 de outubro de 2025, a primeira santa nascida na Venezuela.',
+      'Madre Carmen Rendiles, de Caracas, nasceu sem o braço esquerdo e fez dessa limitação um motivo de entrega a Deus: serviu como educadora e superiora e fundou em 1965 a congregação das Servas de Jesus. Morreu em 9 de maio de 1977 e foi canonizada por Leão XIV em 19 de outubro de 2025, a primeira santa nascida na Venezuela.',
     historia: [
-      'Carmen Elena Rendiles Martínez nasceu em Caracas, em 11 de agosto de 1903, a terceira de sete filhos. Veio ao mundo com uma deficiência no braço esquerdo, que a acompanhou por toda a vida. Cresceu numa família cristã e, desde jovem, sentiu o chamado à vida religiosa.',
-      'Em 1927 entrou na congregação das Servas de Jesus no Santíssimo Sacramento e recebeu o nome de Madre María del Monte Carmelo. Foi mestra de noviças, superiora em 1947 e superiora provincial em 1951, sempre lembrada pela bondade e pela simplicidade.',
-      'Em 1965 fundou, com a aprovação da Santa Sé, a congregação das Servas de Jesus na Venezuela, de que foi a primeira superiora geral. Madre Carmen morreu em Caracas, em 9 de maio de 1977.',
+      'Carmen Elena Rendiles Martínez nasceu em Caracas, em 11 de agosto de 1903, a terceira de nove filhos, sem o braço esquerdo. Cresceu numa família cristã e, desde jovem, sentiu o chamado à vida religiosa.',
+      'Em 1927 entrou na congregação das Servas de Jesus no Santíssimo Sacramento e ficou conhecida como Madre María Carmen. Foi mestra de noviças de 1935 a 1943, depois superiora e responsável pelas casas da Venezuela e da Colômbia, sempre lembrada pela bondade e pela simplicidade.',
+      'Em 1965, com as casas da Venezuela e da Colômbia, separou-se do ramo francês da congregação para conservar o seu espírito de origem. A Santa Sé autorizou o novo instituto, as Servas de Jesus, em 23 de novembro daquele ano. Madre Carmen morreu em Caracas, em 9 de maio de 1977.',
       'Foi beatificada em 16 de junho de 2018, em Caracas. Reconhecido um segundo milagre, foi canonizada por Leão XIV em 19 de outubro de 2025, na mesma celebração em que foram proclamados santos o médico José Gregorio Hernández, também venezuelano, e Bartolo Longo.',
     ],
     milagres: [
       {
         titulo: 'Os milagres da causa',
         texto:
-          'Para a beatificação, o papa Francisco reconheceu uma cura atribuída à sua intercessão, no fim de 2017. Para a canonização, foi aprovado em março de 2025 um segundo milagre, a recuperação inesperada de uma mulher venezuelana. A Igreja os reconhece depois de exame médico e teológico.',
+          'Para a beatificação, o papa Francisco reconheceu, no fim de 2017, a cura, em 2003, em Caracas, de uma médica que tinha a mão direita atingida por uma forte descarga elétrica. Para a canonização, foi aprovado em março de 2025 um segundo milagre, a recuperação, em 2018, de uma jovem de Caracas com hidrocefalia, que estava em estado vegetativo. A Igreja os reconhece depois de exame médico e teológico.',
       },
     ],
     comoReconhecer:
@@ -45,9 +45,9 @@ export const SAINTS_DEVOCAO_SET_DEZ_2: readonly Saint[] = [
     resumo:
       'Nuno Álvares Pereira foi o comandante que garantiu a independência de Portugal nas batalhas de Atoleiros e Aljubarrota, em 1384 e 1385. Viúvo e já idoso, deu os seus bens e entrou como religioso na Ordem do Carmo, com o nome de Frei Nuno de Santa Maria. Morreu em 1431 e foi canonizado por Bento XVI em 2009.',
     historia: [
-      'Nuno Álvares Pereira nasceu em 24 de junho de 1360, em Cernache do Bonjardim, filho de Álvaro Gonçalves Pereira, prior do Crato. Educado na corte, casou-se aos dezesseis anos com Leonor de Alvim, viúva e rica, de quem teve uma filha, Beatriz. Leonor morreu em 1388, e Nuno não voltou a se casar.',
+      'Nuno Álvares Pereira nasceu em 24 de junho de 1360, em Cernache do Bonjardim, filho de Álvaro Gonçalves Pereira, prior do Crato. Educado na corte, casou-se aos dezesseis anos com Leonor de Alvim, viúva e rica, de quem teve três filhos; os dois meninos morreram pequenos, e só a filha, Beatriz, chegou à idade adulta. Leonor morreu em 1387, e Nuno não voltou a se casar.',
       'Com a morte do rei dom Fernando, em 1383, Portugal ficou sem herdeiro direto, e Castela quis tomar o reino. Nuno apoiou o Mestre de Avis, dom João, e foi o chefe militar da resistência. Venceu em Atoleiros, em abril de 1384, e comandou o exército português na batalha de Aljubarrota, em 14 de agosto de 1385, que assegurou a independência do reino. Foi nomeado Condestável, o maior posto militar.',
-      'Era um soldado de oração: ouvia Missa todos os dias, rezava o terço, tinha grande devoção a Nossa Senhora e, em cumprimento de um voto, mandou construir em Lisboa o convento do Carmo. Distribuiu as terras que o rei lhe dera entre os que o serviam e ajudou os pobres. A sua filha Beatriz casou-se com dom Afonso, filho de dom João I, e dela descende a Casa de Bragança, que reinou em Portugal e deu ao Brasil os seus imperadores.',
+      'Era um soldado de oração: ouvia Missa todos os dias, jejuava em honra da Virgem Maria, tinha grande devoção a Nossa Senhora e, em cumprimento de um voto, mandou construir em Lisboa o convento do Carmo. Distribuiu as terras que o rei lhe dera entre os que o serviam e ajudou os pobres. A sua filha Beatriz casou-se com dom Afonso, filho de dom João I, e dela descende a Casa de Bragança, que reinou em Portugal e deu ao Brasil os seus imperadores.',
       'Em 1423 despiu as armas e foi recebido como irmão donato no Carmo que fundara, com o nome de Frei Nuno de Santa Maria. Viveu humildemente, pedindo esmolas para os pobres, até a morte, em 1º de novembro de 1431. Foi beatificado por Bento XV, em 23 de janeiro de 1918, e canonizado por Bento XVI, em 26 de abril de 2009.',
     ],
     milagres: [
@@ -69,10 +69,11 @@ export const SAINTS_DEVOCAO_SET_DEZ_2: readonly Saint[] = [
     oracao:
       'São Nuno de Santa Maria, que defendestes a pátria com a espada e depois servistes a Deus na pobreza, ensinai-nos a lutar pelo que é justo sem perder a mansidão. Alcançai-nos a devoção a Maria e o amor aos pobres. Amém.',
     nota:
-      'O Martirológio Romano o recorda em 1º de novembro, dia da sua morte, mas esse dia é Todos os Santos. Em Portugal e na Ordem do Carmo, a festa é celebrada em 6 de novembro.',
+      'O Martirológio Romano o recorda em 1º de novembro, dia da sua morte, mas esse dia é Todos os Santos. Em Portugal e na Ordem do Carmo, a festa é celebrada em 6 de novembro. A biografia da canonização publicada pela Santa Sé dá outra data para a morte, o domingo de Páscoa, 1º de abril de 1431; o decreto de 1918 que confirmou o seu culto traz 1º de novembro.',
     fontes: [
       'Martirológio Romano, 1º de novembro.',
       'Fernão Lopes, Crónica de D. João I; e Crónica do Condestabre de Portugal (primeira edição de 1526).',
+      'Congregação dos Ritos, decreto Clementissimus Deus, janeiro de 1918 (Acta Apostolicae Sedis, v. 10).',
       'Santa Sé, ficha litúrgica da canonização de Nuno de Santa Maria Álvares Pereira, 26 de abril de 2009.',
     ],
   },
@@ -83,10 +84,10 @@ export const SAINTS_DEVOCAO_SET_DEZ_2: readonly Saint[] = [
     celebrationIds: ['santa-elisabete-da-trindade'],
     dataFesta: '8 de novembro',
     resumo:
-      'Jovem francesa, boa pianista e de temperamento vivo, Élisabeth Catez entrou no Carmelo de Dijon aos vinte anos e morreu aos vinte e seis, em 1906. Deixou cartas e a oração "Ó meu Deus, Trindade que adoro", em que se oferece a Deus como "louvor de glória". Foi canonizada por Francisco em 2016.',
+      'Jovem francesa, boa pianista e de temperamento vivo, Élisabeth Catez entrou no Carmelo de Dijon aos vinte e um anos e morreu aos vinte e seis, em 1906. Deixou cartas e a oração "Ó meu Deus, Trindade que adoro", em que se oferece a Deus como "louvor de glória". Foi canonizada por Francisco em 2016.',
     historia: [
       'Élisabeth Catez nasceu em 18 de julho de 1880, numa base militar em Avord, perto de Bourges, na França, filha de um oficial do exército que morreu quando ela tinha sete anos. A mãe se mudou com as duas filhas para Dijon. Élisabeth era viva, de gênio forte, e tocava piano tão bem que ganhou prêmios no conservatório.',
-      'Muito cedo descobriu a oração, e, depois da primeira Comunhão, fez o voto de ser toda de Deus. A mãe, porém, só consentiu na entrada no Carmelo quando ela completou vinte e um anos. Entrou no Carmelo de Dijon em 2 de agosto de 1901, onde buscou viver em silêncio a presença da Santíssima Trindade dentro da alma.',
+      'Muito cedo descobriu a oração, e, aos catorze anos, fez por conta própria o voto de virgindade perpétua. A mãe, porém, só consentiu na entrada no Carmelo quando ela completou vinte e um anos. Entrou no Carmelo de Dijon em 2 de agosto de 1901, onde buscou viver em silêncio a presença da Santíssima Trindade dentro da alma.',
       'Em 1904 escreveu a oração "Ó meu Deus, Trindade que adoro", que se tornou muito conhecida. Passou a chamar-se também "Laudem Gloriae", "louvor de glória", segundo a carta aos Efésios (1,12): quem vive de modo que tudo em si seja louvor a Deus. Em 1905, uma doença sem cura, a de Addison, a deixou muito debilitada.',
       'Morreu em 9 de novembro de 1906, depois de grandes sofrimentos, que aceitou em paz. Diz-se que as suas últimas palavras foram que ia à luz, ao amor, à vida. Foi beatificada por João Paulo II, em 25 de novembro de 1984, e canonizada por Francisco, em 16 de outubro de 2016. O teólogo Hans Urs von Balthasar lhe dedicou um estudo.',
     ],
@@ -94,7 +95,7 @@ export const SAINTS_DEVOCAO_SET_DEZ_2: readonly Saint[] = [
       {
         titulo: 'O milagre da canonização',
         texto:
-          'Para a canonização, o papa Francisco aprovou, em março de 2016, um milagre atribuído à sua intercessão, uma cura inexplicável examinada por médicos e teólogos, depois de inquérito na diocese em que ocorreu.',
+          'Para a canonização, o papa Francisco aprovou, em março de 2016, um milagre atribuído à sua intercessão: a cura de uma mulher belga que sofria da síndrome de Sjögren, uma doença grave, durante uma peregrinação em 2002. O inquérito foi feito na diocese de Dijon, em 2012, e o caso passou pelo exame de médicos e teólogos.',
       },
     ],
     comoReconhecer:
@@ -127,9 +128,9 @@ export const SAINTS_DEVOCAO_SET_DEZ_2: readonly Saint[] = [
     ],
     milagres: [
       {
-        titulo: 'A cura de um recém-nascido em Chicago',
+        titulo: 'A cura de um recém-nascido em Nova York',
         texto:
-          'Para a canonização, a Igreja reconheceu a cura de um bebê recém-nascido, em 1921, que tinha ficado cego por um erro de medicação e que, segundo os processos, recuperou a visão depois de as irmãs rezarem à sua fundadora. A cura foi examinada por médicos e teólogos.',
+          'Um dos milagres da beatificação foi a cura de um bebê recém-nascido, Peter Smith, em março de 1921, no hospital das irmãs em Nova York. Por engano, a enfermeira pingou nos olhos dele uma solução de nitrato de prata forte demais, que os queimou. As irmãs rezaram à sua fundadora, e o menino ficou com a visão perfeita. A cura foi examinada por médicos e teólogos.',
       },
       {
         titulo: 'Uma obra em favor dos migrantes (fato documentado)',
@@ -163,7 +164,7 @@ export const SAINTS_DEVOCAO_SET_DEZ_2: readonly Saint[] = [
       'Paolo Girolamo Casanova nasceu em Porto Maurício, na Ligúria, em 20 de dezembro de 1676. Estudou em Roma e, em 1697, entrou entre os franciscanos da Observância, tomando o nome de Leonardo. Foi ordenado padre e viveu longos anos em Florença, no convento de Incontro, e depois em Roma, no Retiro de São Boaventura, casa franciscana de oração e de vida austera.',
       'Dessas casas saía para pregar missões populares, conhecidas pelo fervor e pela simplicidade, em cidades e povoados da Itália, em especial na Toscana e na região de Roma. Pregava durante dias, e muitas vezes a multidão era tão grande que ele falava em praças. Insistia na conversão, na confissão, na devoção ao Santíssimo Sacramento e à Virgem Maria.',
       'Dedicou-se muito à Via-Sacra, que ainda era uma prática pouco difundida. Montou mais de quinhentas, e a mais conhecida foi a do Coliseu, em Roma, inaugurada em 1750, por ocasião do Ano Santo, com a bênção do papa Bento XIV.',
-      'Morreu em Roma, no Retiro de São Boaventura, em 26 de novembro de 1751. Foi beatificado por Pio VI, em 1796, e canonizado por Pio IX, em 29 de junho de 1867. É considerado padroeiro dos missionários populares.',
+      'Morreu em Roma, no Retiro de São Boaventura, em 26 de novembro de 1751. Foi beatificado por Pio VI, em 1796, e canonizado por Pio IX, em 29 de junho de 1867. Em 1923, Pio XI o declarou padroeiro dos missionários que pregam nos países católicos.',
     ],
     milagres: [
       {
@@ -235,14 +236,14 @@ export const SAINTS_DEVOCAO_SET_DEZ_2: readonly Saint[] = [
     historia: [
       'Charles nasceu em Estrasburgo, em 15 de setembro de 1858, e ficou órfão aos seis anos. Criado pelo avô, perdeu a fé na adolescência. Seguiu a carreira militar, serviu na Argélia e levou uma vida de luxo e indisciplina. Depois deixou o exército para explorar o Marrocos, em 1883 e 1884, viagem que lhe valeu uma medalha de ouro da Sociedade de Geografia de Paris.',
       'Em outubro de 1886, em Paris, voltou à fé com a ajuda da prima Marie de Bondy e do padre Henri Huvelin. Em 1888 e 1889 peregrinou à Terra Santa, e em Nazaré descobriu o desejo de imitar a vida escondida de Jesus. Entrou na Trapa em 1890, viveu em Akbès, na Síria, e, em 1897, deixou a ordem para viver como servo de um convento de clarissas em Nazaré.',
-      'Foi ordenado padre em 9 de junho de 1901, aos quarenta e três anos, e foi para o Saara argelino, primeiro em Béni Abbès e depois em Tamanrasset, entre os tuaregues, cuja língua estudou. Não queria converter à força; queria ser "irmão universal", amigo de todos, com uma vida simples de oração, hospitalidade e trabalho. Compilou um dicionário e textos da língua tuaregue.',
+      'Foi ordenado padre em 9 de junho de 1901, aos quarenta e dois anos, e foi para o Saara argelino, primeiro em Béni Abbès e depois em Tamanrasset, entre os tuaregues, cuja língua estudou. Não queria converter à força; queria ser "irmão universal", amigo de todos, com uma vida simples de oração, hospitalidade e trabalho. Compilou um dicionário e textos da língua tuaregue.',
       'Em 1º de dezembro de 1916, em meio à instabilidade da guerra, foi morto por um bando que invadiu o seu eremitério. Foi beatificado em 13 de novembro de 2005, por Bento XVI, e canonizado por Francisco em 15 de maio de 2022. Hoje, os seus escritos inspiram os Pequenos Irmãos de Jesus, fundados em 1933, as Pequenas Irmãs de Jesus, em 1939, e várias famílias espirituais.',
     ],
     milagres: [
       {
         titulo: 'Um fato notável: o eremita sem discípulos',
         texto:
-          'Charles morreu sem ter feito nenhum convertido entre os tuaregues e sem ver nascer a sua família religiosa. Os seus escritos e a sua vida, depois de morto, é que atraíram os que o seguiram. A canonização foi precedida do reconhecimento de um milagre, aprovado por decreto em maio de 2020.',
+          'Charles morreu sem ter feito quase nenhum convertido entre os tuaregues e sem ver nascer a sua família religiosa. Os seus escritos e a sua vida, depois de morto, é que atraíram os que o seguiram. A canonização foi precedida do reconhecimento de um milagre, aprovado por decreto em maio de 2020.',
       },
     ],
     comoReconhecer:
@@ -252,8 +253,7 @@ export const SAINTS_DEVOCAO_SET_DEZ_2: readonly Saint[] = [
     oracao:
       'São Charles de Foucauld, irmão universal, ensinai-nos a ver Cristo em cada pessoa e a viver com simplicidade e hospitalidade. Dai-nos a confiança de quem se entrega ao Pai sem reservas. Amém.',
     fontes: [
-      'Martirológio Romano, 1º de dezembro.',
-      'Santa Sé, canonização de 15 de maio de 2022: biografia de Charles de Foucauld.',
+      'Dicastério para as Causas dos Santos, Charles de Foucauld: biografia e canonização de 15 de maio de 2022 (causesanti.va).',
       'Jean-François Six, Itinerário espiritual de Charles de Foucauld (biografia).',
     ],
   },
@@ -309,7 +309,7 @@ export const SAINTS_DEVOCAO_SET_DEZ_2: readonly Saint[] = [
       'Adelaide nasceu em 931, em Orbe, na Borgonha, filha do rei Rodolfo II. Aos dezesseis anos casou-se com Lotário II, rei da Itália, que morreu em 950, provavelmente envenenado por Berengário, que tomou o poder. Berengário quis casá-la à força com o seu filho. Ela se recusou e foi presa quatro meses no castelo de Garda.',
       'Conseguiu escapar, com ajuda de um padre e de um servo, e pediu proteção ao rei da Germânia, Otão I, que a desposou em 951 e foi coroado imperador em 962, com Adelaide a seu lado. Seu casamento foi feliz, e ela interveio na política e na vida da Igreja.',
       'Depois da morte do marido, teve atritos com o filho Otão II e com a nora Teofânia e chegou a ser exilada por um tempo, mas houve reconciliação. Com a morte de Teofânia, em 991, foi regente em nome do neto, Otão III, ainda menino.',
-      'Cercada pela amizade dos abades de Cluny, especialmente Odilão, que escreveu o seu elogio, fundou o mosteiro de Seltz, na Alsácia, e ajudou muitos outros. Morreu em Seltz, em 16 de dezembro de 999, quando ia ajudar o sobrinho. Urbano II a canonizou em 1097.',
+      'Cercada pela amizade dos abades de Cluny, especialmente Odilão, que escreveu o seu elogio, fundou o mosteiro de Seltz, na Alsácia, e ajudou muitos outros. Morreu em Seltz, em 16 de dezembro de 999, pouco depois de uma viagem à Borgonha para pacificar o reino do sobrinho, Rodolfo III. Urbano II a canonizou em 1097.',
     ],
     milagres: [
       {
@@ -340,7 +340,7 @@ export const SAINTS_DEVOCAO_SET_DEZ_2: readonly Saint[] = [
     historia: [
       'A devoção vem da antiga liturgia espanhola. O X Concílio de Toledo, em 656, mandou celebrar uma festa de Maria oito dias antes do Natal, em 18 de dezembro, segundo a explicação tradicional, porque a Anunciação, em 25 de março, cai muitas vezes na Quaresma, e a Igreja espanhola quis celebrá-la num tempo mais festivo. Em Toledo, Santo Ildefonso, arcebispo, a defendeu e promoveu.',
       'A festa recebeu o nome de "Expectação do Parto" ou "Nossa Senhora da Esperança", e o povo passou a chamá-la também de "do Ó". A explicação mais comum para esse nome é ligada às antífonas do Advento, que começam com a exclamação "Ó", como "Ó Sabedoria" e "Ó Adonai", cantadas nos dias que precedem o Natal. Outra explicação popular é a imagem da Virgem de ventre cheio, que lembra o círculo dessa letra.',
-      'A devoção se espalhou pela Espanha e por Portugal, onde é padroeira de dezenas de paróquias, e acompanhou os portugueses ao Brasil. A Capela de Nossa Senhora do Ó, em Sabará, em Minas Gerais, é tombada pelo Iphan. Há o bairro da Freguesia do Ó, em São Paulo, a matriz de Valença do Piauí, com uma festa de dezembro muito concorrida, as celebrações de Icó, no Ceará, e a novena de Traipu, em Alagoas.',
+      'A devoção se espalhou pela Espanha e por Portugal, onde é padroeira de dezenas de paróquias, e acompanhou os portugueses ao Brasil. A Capela de Nossa Senhora do Ó, em Sabará, em Minas Gerais, é tombada pelo Iphan. Há o bairro da Freguesia do Ó, em São Paulo, a cidade de Icó, no Ceará, que cresceu em torno de uma capela dedicada a ela, a festa da padroeira em Traipu, em Alagoas, e o Círio de Nossa Senhora do Ó em Mosqueiro, distrito de Belém do Pará.',
       'A festa não faz parte do Calendário Romano Geral, mas continua em muitas dioceses e comunidades, sobretudo de origem ibérica. Reza-se, nesse dia, com os olhos postos em Maria grávida, que espera o Salvador com fé, e o povo faz dela um modelo de quem espera Deus.',
     ],
     milagres: [

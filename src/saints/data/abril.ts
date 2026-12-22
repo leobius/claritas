@@ -73,7 +73,7 @@ const SANTA_BERNADETE: Saint = {
   oracao:
     'Santa Bernadete, que vistes a Imaculada e escolhestes a vida escondida, ensinai-nos a simplicidade, a oração pelos pecadores e a paciência nos sofrimentos. Rogai por nós. Amém.',
   nota:
-    'A festa de Santa Bernadete é celebrada em 16 de abril na França e em vários outros lugares; em algumas regiões, em 18 de fevereiro. Não está no calendário romano universal.',
+    'O Martirológio Romano recorda Santa Bernadete em 16 de abril, dia da sua morte, e assim ela é celebrada em muitos lugares. Na França e no Santuário de Lourdes, a festa é em 18 de fevereiro, dia da terceira aparição. Não está no calendário romano universal.',
   fontes: [
     'Depoimentos e cartas de Santa Bernadete, reunidos por René Laurentin em Lourdes: documents authentiques e Bernadette vous parle.',
     'Relatórios médicos das exumações de 1909, 1919 e 1925, arquivos das Irmãs da Caridade de Nevers.',
@@ -127,10 +127,10 @@ const SAO_JORGE: Saint = {
   resumo:
     'Soldado cristão martirizado em Lida, na Palestina, provavelmente no começo do século IV, venerado no Oriente e no Ocidente desde a Antiguidade. A famosa luta com o dragão é uma lenda medieval que representa a vitória da fé sobre o mal. É um dos santos mais populares do Brasil.',
   historia: [
-    'O culto de Jorge é muito antigo: no século V já havia uma Igreja sobre o seu túmulo em Lida, a antiga Dióspolis, perto da atual Tel Aviv, e muitas outras no Oriente. Ele é provavelmente um soldado morto na perseguição de Diocleciano, por volta de 303.',
-    'Os detalhes da sua vida, porém, se perderam cedo. As Paixões que circulavam eram tão cheias de prodígios que um documento romano do fim do século V, o chamado Decreto Gelasiano, as pôs entre os escritos que não deviam ser lidos na Igreja, dizendo que Jorge era um dos santos "cujos nomes são justamente venerados entre os homens, mas cujos atos só Deus conhece".',
-    'A história do dragão aparece séculos depois e foi popularizada pela Legenda Áurea, no século XIII. Segundo ela, um dragão aterrorizava a cidade de Silene, na Líbia, e exigia vítimas humanas; quando a sorte caiu sobre a filha do rei, Jorge apareceu a cavalo, feriu o dragão com a lança em nome de Cristo, e o povo da cidade se converteu e foi batizado. Os cruzados levaram a devoção para a Europa, e Jorge se tornou padroeiro da Inglaterra, de Portugal e de muitos exércitos.',
-    'Na reforma do calendário de 1969, a sua memória deixou de ser obrigatória no calendário universal por falta de dados históricos seguros, mas nunca deixou de ser celebrada. Na edição de 2002 do Missal Romano, voltou como memória facultativa em toda a Igreja.',
+    'O culto de Jorge é muito antigo: os peregrinos que foram à Terra Santa a partir do século VI já falam do seu túmulo em Lida, a antiga Dióspolis, perto da atual Tel Aviv, e inscrições de Igrejas antigas do Oriente trazem o seu nome. Ele é provavelmente um soldado morto na perseguição de Diocleciano, por volta de 303.',
+    'Os detalhes da sua vida, porém, se perderam cedo. As Paixões que circulavam eram tão cheias de prodígios que um antigo documento latino, o chamado Decreto Gelasiano, as pôs entre os escritos que não se liam na Igreja de Roma, por serem de autor desconhecido ou suspeito. O mesmo texto acrescenta que a Igreja venera com devoção todos os mártires e os seus combates, mais conhecidos por Deus do que pelos homens.',
+    'A história do dragão aparece séculos depois e foi popularizada pela Legenda Áurea, no século XIII. Segundo ela, um dragão aterrorizava a cidade de Silene, na Líbia, e exigia vítimas humanas; quando a sorte caiu sobre a filha do rei, Jorge apareceu a cavalo, feriu o dragão com a lança em nome de Cristo, e o povo da cidade se converteu e foi batizado. A devoção já existia na Europa e cresceu muito com os cruzados, e Jorge se tornou padroeiro da Inglaterra, de Portugal e de muitos exércitos.',
+    'Muita gente pensa que ele foi retirado do calendário em 1969, mas não foi: a reforma manteve São Jorge no calendário de toda a Igreja, como memória facultativa. Desde a edição de 2002 do Missal Romano, ele divide o dia 23 de abril com Santo Adalberto.',
     'No Brasil, a devoção chegou com os portugueses e é fortíssima, sobretudo no Rio de Janeiro, onde o dia 23 de abril é feriado estadual e a Igreja de São Jorge, no centro, recebe multidões desde a madrugada.',
   ],
   milagres: [
@@ -142,7 +142,7 @@ const SAO_JORGE: Saint = {
     {
       titulo: 'Os tormentos da Paixão',
       texto:
-        'As Paixões antigas contam que Jorge sobreviveu a vários suplícios, a roda, o veneno, a cal viva, antes de ser decapitado. São narrativas que a própria Igreja, desde o século V, considerou pouco confiáveis.',
+        'As Paixões antigas contam que Jorge sobreviveu a vários suplícios, a roda, o veneno, a cal viva, antes de ser decapitado. São narrativas que a própria Igreja, já na Antiguidade, considerou pouco confiáveis.',
     },
   ],
   comoReconhecer:
@@ -155,7 +155,8 @@ const SAO_JORGE: Saint = {
     'São Jorge é um mártir verdadeiro, mas quase nada se sabe da sua vida; o dragão é lenda. No Rio de Janeiro, o seu dia coincide com celebrações de religiões afro-brasileiras que o associam a Ogum. O santo católico é um mártir de Cristo e não se confunde com essas tradições.',
   fontes: [
     'Martirológio Romano, 23 de abril.',
-    'Decreto Gelasiano (fim do século V), sobre as Paixões de São Jorge.',
+    'Decreto Gelasiano, sobre as Paixões de São Jorge (atribuído ao papa Gelásio I; a compilação é provavelmente do século VI).',
+    'Catholic Encyclopedia (1909), "St. George".',
     'Jacopo de Varazze, Legenda Áurea, capítulo sobre São Jorge (tradição).',
     'Missal Romano, terceira edição típica (2002), calendário geral.',
   ],
@@ -211,7 +212,7 @@ const SANTA_GIANNA_BERETTA_MOLLA: Saint = {
   historia: [
     'Gianna Beretta nasceu em Magenta, perto de Milão, em 4 de outubro de 1922, a décima de treze filhos de uma família muito católica. Participou da Ação Católica desde jovem, formou-se em medicina e cirurgia na Universidade de Pávia em 1949 e abriu um consultório em Mesero em 1950. Em 1952 se especializou em pediatria em Milão. Atendia de preferência os pobres, as mães e as crianças.',
     'Pensou em ser missionária no Brasil, onde um irmão dela trabalhava, mas a saúde não permitiu. Casou-se com o engenheiro Pietro Molla em 24 de setembro de 1955, na basílica de São Martinho, em Magenta. Tiveram Pierluigi em 1956, Mariolina em 1957 e Laura em 1959. Gianna continuou a trabalhar como médica e a cuidar da casa, gostava de esquiar, da montanha e da música.',
-    'Em setembro de 1961, no segundo mês da quarta gravidez, descobriu-se um fibroma no útero. Como médica, ela sabia as alternativas, e escolheu a cirurgia que retirava só o fibroma e preservava a gravidez, mesmo sabendo dos riscos para si. Nos meses seguintes, disse aos médicos: "Se deveis decidir entre mim e o filho, nenhuma hesitação: salvai a criança."',
+    'Em setembro de 1961, no segundo mês da quarta gravidez, descobriu-se um fibroma no útero. Como médica, ela sabia as alternativas, e escolheu a cirurgia que retirava só o fibroma e preservava a gravidez, mesmo sabendo dos riscos para si. Nos meses seguintes, disse aos médicos: "Se deveis decidir entre mim e o filho, nenhuma hesitação: escolhei, e isto o exijo, a criança. Salvai-a."',
     'Gianna Emanuela nasceu em 21 de abril de 1962, Sábado Santo. Gianna teve uma infecção grave depois do parto e morreu em casa, em 28 de abril de 1962, aos 39 anos, repetindo: "Jesus, eu te amo, eu te amo." Foi beatificada por São João Paulo II em 24 de abril de 1994 e canonizada em 16 de maio de 2004, na presença do marido e dos filhos. A filha Gianna Emanuela também se tornou médica.',
   ],
   milagres: [
@@ -223,7 +224,7 @@ const SANTA_GIANNA_BERETTA_MOLLA: Saint = {
     {
       titulo: 'O milagre de Franca',
       texto:
-        'Para a canonização foi aprovado o caso de Elisabete Comparini Arcolino, de Franca (SP). No ano 2000, no quarto mês de gravidez, ela perdeu todo o líquido amniótico por uma lesão na placenta, e os médicos consideraram que o bebê não sobreviveria. Ela e a família rezaram a Gianna, a gravidez continuou e a menina, Gianna Maria, nasceu saudável.',
+        'Para a canonização foi aprovado o caso de Elisabete Comparini Arcolino, de Franca (SP). No ano 2000, no quarto mês de gravidez, ela perdeu todo o líquido amniótico, e os médicos consideraram que o bebê não sobreviveria. Ela e a família rezaram a Gianna, a gravidez continuou e a menina, Gianna Maria, nasceu saudável.',
     },
   ],
   comoReconhecer:
@@ -235,7 +236,7 @@ const SANTA_GIANNA_BERETTA_MOLLA: Saint = {
   fontes: [
     'Biografia oficial da canonização, 16 de maio de 2004 (vatican.va).',
     'São João Paulo II, homilia de canonização, 16 de maio de 2004 (vatican.va).',
-    'Pietro Molla e Elio Guerriero, Santa Gianna Beretta Molla: o amor conjugal e a maternidade.',
+    'Pietro Molla e Elio Guerriero, Saint Gianna Molla: Wife, Mother, Doctor (Ignatius Press, 2004).',
   ],
 }
 
@@ -252,7 +253,7 @@ const SANTA_CATARINA_DE_SENA: Saint = {
     'Por volta de 1364 entrou para as Mantellate, leigas ligadas à Ordem Dominicana que viviam em casa. Passou três anos em silêncio e oração num pequeno quarto da casa dos pais. Por volta de 1367 recebeu o que chamou de desposório místico com Cristo, e a partir daí saiu para servir: cuidava de doentes, leprosos e pobres, e em 1374, durante a peste, de muitos moribundos.',
     'Em torno dela se formou uma "família" de discípulos, padres e leigos. Ditava cartas, pois aprendeu a escrever muito tarde, a papas, reis, cardeais, mercenários e gente simples. Em 1375, em Pisa, recebeu os estigmas, que, a pedido dela, ficaram invisíveis até a morte. Em 1376 foi a Avignon e insistiu com o papa Gregório XI para que voltasse a Roma, sede de Pedro; ele voltou em janeiro de 1377.',
     'Entre 1377 e 1378 ditou o Diálogo da Divina Providência. Quando começou o Grande Cisma, em 1378, o papa Urbano VI a chamou a Roma, onde gastou as últimas forças rezando e escrevendo pela unidade da Igreja. Morreu em Roma em 29 de abril de 1380, aos 33 anos. O corpo está na Igreja de Santa Maria sopra Minerva, em Roma, e a cabeça, na basílica de São Domingos, em Sena.',
-    'Foi canonizada pelo papa Pio II, também de Sena, em 1461. Pio XII a declarou padroeira da Itália, com São Francisco, em 1939; São Paulo VI a proclamou Doutora da Igreja em 4 de outubro de 1970, junto com Santa Teresa de Ávila, as primeiras mulheres com esse título; e São João Paulo II, copadroeira da Europa em 1999.',
+    'Foi canonizada pelo papa Pio II, também de Sena, em 1461. Pio XII a declarou padroeira da Itália, com São Francisco, em 1939; São Paulo VI a proclamou Doutora da Igreja em 4 de outubro de 1970, uma semana depois de Santa Teresa de Ávila, e as duas foram as primeiras mulheres com esse título; e São João Paulo II, copadroeira da Europa em 1999.',
   ],
   milagres: [
     {

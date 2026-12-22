@@ -78,7 +78,7 @@ export const SAINTS_EXTRA_JULHO: readonly Saint[] = [
     fontes: [
       'São João Paulo II, homilia da beatificação de Pier Giorgio Frassati, 20 de maio de 1990 (vatican.va).',
       'Leão XIV, homilia da canonização dos beatos Pier Giorgio Frassati e Carlo Acutis, 7 de setembro de 2025 (vatican.va).',
-      'Luciana Frassati, Mio fratello Pier Giorgio: la fede (Roma, 1951).',
+      'Luciana Frassati, Mio fratello Pier Giorgio. La fede (Paoline, Roma, 2004).',
       'Catholic News Agency, "The miracle that makes possible Pier Giorgio Frassati’s canonization", 2024.',
     ],
   },
@@ -123,7 +123,7 @@ export const SAINTS_EXTRA_JULHO: readonly Saint[] = [
     resumo:
       'Menina pobre do campo italiano, Maria Goretti foi atacada aos onze anos por um jovem que tentou violentá-la e, ao resistir, recebeu golpes de punhal. Antes de morrer, perdoou o agressor, que mais tarde se converteu.',
     historia: [
-      'Maria Goretti nasceu em Corinaldo, nas Marcas, em 16 de outubro de 1890, numa família de camponeses pobres. Em busca de trabalho, a família foi para os pântanos do Lácio, perto de Nettuno, e dividia uma casa com a família Serenelli. Em 1900 o pai morreu de malária, e Maria, ainda criança, cuidava da casa e dos irmãos menores enquanto a mãe, Assunta, trabalhava no campo. Fez a primeira comunhão em 1901.',
+      'Maria Goretti nasceu em Corinaldo, nas Marcas, em 16 de outubro de 1890, numa família de camponeses pobres. Em busca de trabalho, a família foi para os pântanos do Lácio, perto de Nettuno, e dividia uma casa com a família Serenelli. Em 1900 o pai morreu de malária, e Maria, ainda criança, cuidava da casa e dos irmãos menores enquanto a mãe, Assunta, trabalhava no campo. Fez a primeira comunhão em 1902, segundo a biografia oficial; o registro do santuário de Nettuno traz junho de 1901.',
       'Alessandro Serenelli, de vinte anos, filho do sócio do pai, passou a assediá-la. Em 5 de julho de 1902, sozinha em casa, ela resistiu à violência dizendo que aquilo era pecado e que ele iria para o inferno. Ele a feriu com catorze golpes de punhal.',
       'Levada ao hospital de Nettuno, sofreu quase um dia inteiro. Recebeu os sacramentos e, perguntada pelo padre se perdoava o agressor, respondeu que sim, por amor de Jesus, e que o queria com ela no paraíso. Morreu em 6 de julho de 1902, com onze anos.',
       'Alessandro foi condenado a trinta anos de prisão. Após anos endurecido, contou ter visto em sonho Maria oferecendo-lhe lírios, e se converteu. Libertado, pediu perdão à mãe de Maria, que o perdoou; viveu depois como terciário e trabalhador num convento capuchinho até morrer em 1970. Pio XII canonizou Maria Goretti em 24 de junho de 1950, diante de uma multidão e com a presença da mãe, Assunta.',
@@ -137,7 +137,7 @@ export const SAINTS_EXTRA_JULHO: readonly Saint[] = [
       {
         titulo: 'Curas reconhecidas',
         texto:
-          'Para a beatificação, em 1947, e a canonização, a Igreja reconheceu curas atribuídas à sua intercessão.',
+          'A beatificação, em 1947, teve como base o martírio. Para a canonização, em 1950, foram examinadas curas atribuídas à sua intercessão.',
       },
     ],
     comoReconhecer:
@@ -149,7 +149,8 @@ export const SAINTS_EXTRA_JULHO: readonly Saint[] = [
     nota:
       'A Igreja não honra Maria Goretti por ter sido vítima, mas pela fé e pelo perdão. Nenhuma vítima de violência tem culpa pelo que sofreu. Quem sofreu violência sexual no Brasil pode procurar ajuda pelo Disque 100 e pelo 180.',
     fontes: [
-      'Pio XII, homilia da canonização de Santa Maria Goretti, 24 de junho de 1950 (vatican.va).',
+      'Pio XII, discurso na canonização de Santa Maria Goretti, 24 de junho de 1950 (vatican.va).',
+      'Dicastério para as Causas dos Santos, biografia de Maria Goretti (causesanti.va).',
       'Martirológio Romano, 6 de julho.',
       'Butler, Vidas dos Santos, 6 de julho.',
     ],
@@ -177,7 +178,7 @@ export const SAINTS_EXTRA_JULHO: readonly Saint[] = [
       {
         titulo: 'Milagre da canonização',
         texto:
-          'Em 1992, em Rio Branco, no Acre, a menina Iza Bruna Vieira de Souza, desenganada pelos médicos por uma grave doença no cérebro, foi curada depois das orações da família à beata. A cura foi reconhecida como milagre pela Santa Sé em 2001.',
+          'Em junho de 1992, em Rio Branco, no Acre, Iza Bruna Vieira de Souza, recém-nascida com uma malformação no cérebro, passou por uma cirurgia de emergência e foi desenganada pelos médicos. A família rezou à beata, e a menina se curou. A cura foi reconhecida como milagre pela Santa Sé em 2001.',
       },
     ],
     comoReconhecer:
@@ -191,7 +192,8 @@ export const SAINTS_EXTRA_JULHO: readonly Saint[] = [
     fontes: [
       'Santa Sé, biografia de Paulina do Coração Agonizante de Jesus (Amabile Visintainer), canonização de 19 de maio de 2002 (vatican.va).',
       'São João Paulo II, homilia da canonização, 19 de maio de 2002 (vatican.va).',
-      'Gazeta do Povo, "Freira italiana é a primeira santa brasileira", 2002.',
+      'Gazeta do Povo, "Freira italiana é a primeira santa brasileira".',
+      'Lucas Baccetto, "Comprovando um milagre: as ciências médicas nos processos de canonização da Igreja Católica", Debates do NER, n. 41, 2022.',
     ],
   },
   {
@@ -199,13 +201,13 @@ export const SAINTS_EXTRA_JULHO: readonly Saint[] = [
     nome: 'Santo Agostinho Zhao Rong e companheiros',
     subtitulo: 'Presbítero e mártires da China',
     celebrationIds: ['agostinho-zhao-rong'],
-    dataFesta: '9 de julho',
+    dataFesta: '8 de julho no Brasil (9 de julho no calendário geral)',
     resumo:
       'A Igreja lembra neste dia 120 mártires da China, mortos entre 1648 e 1930: padres e bispos missionários, catequistas, pais de família e crianças. Agostinho Zhao Rong, soldado que se converteu ao ver a fé de um bispo condenado, tornou-se padre e morreu na prisão em 1815.',
     historia: [
       'O Evangelho chegou à China em vários momentos, e os cristãos chineses passaram por longos períodos de perseguição. São João Paulo II canonizou, em 1º de outubro de 2000, um grupo de 120 mártires: 87 chineses e 33 missionários estrangeiros. O primeiro é o dominicano espanhol Francisco Fernández de Capillas, morto em 1648; a maioria morreu em 1900, na revolta dos Boxers, que matou milhares de cristãos.',
       'Agostinho Zhao Rong era um soldado chinês encarregado de escoltar o bispo missionário francês João Gabriel Taurin Dufresse, preso e depois executado em 1815. Impressionado com a paciência e a fé do prisioneiro, pediu o batismo, foi formado e ordenado padre. Durante uma nova perseguição, foi preso, torturado e morreu na prisão em 1815.',
-      'Entre os companheiros há famílias inteiras e crianças, como Ana Wang, de catorze anos, e André Wang Tianqing, de nove, mortos em 1900 por não renegarem a fé. A memória está em 9 de julho porque nesse dia, em 1900, foram mortos em Taiyuan o bispo Gregório Grassi e outros missionários franciscanos e fiéis chineses.',
+      'Entre os companheiros há famílias inteiras e crianças, como Ana Wang, de catorze anos, e André Wang Tianqing, de nove, mortos em 1900 por não renegarem a fé. No Calendário Romano Geral, a memória está em 9 de julho porque nesse dia, em 1900, foram mortos em Taiyuan o bispo Gregório Grassi e outros missionários franciscanos e fiéis chineses. No Brasil, a memória passou para 8 de julho, porque o dia 9 é de Santa Paulina.',
     ],
     milagres: [
       {
@@ -221,7 +223,9 @@ export const SAINTS_EXTRA_JULHO: readonly Saint[] = [
       'Santos mártires da China, que derramastes o sangue por Cristo, intercedei pela Igreja na China e por todos os cristãos perseguidos, para que permaneçam firmes na fé e unidos ao sucessor de Pedro. Amém.',
     fontes: [
       'São João Paulo II, homilia da canonização dos mártires da China, 1º de outubro de 2000 (vatican.va).',
+      'Santa Sé, biografias de Agostinho Zhao Rong e 119 companheiros, 1º de outubro de 2000 (vatican.va).',
       'Martirológio Romano, 9 de julho.',
+      'CNBB, Calendário Próprio dos Santos no Brasil (cnbb.org.br).',
     ],
   },
   {
@@ -295,6 +299,40 @@ export const SAINTS_EXTRA_JULHO: readonly Saint[] = [
       'São Boaventura, Legenda Maior de São Francisco, prólogo, e Itinerário da mente para Deus (Liturgia das Horas, 15 de julho).',
       'Bento XVI, catequeses sobre São Boaventura, 3, 10 e 17 de março de 2010 (vatican.va).',
       'Martirológio Romano, 15 de julho.',
+    ],
+  },
+  {
+    id: 'inacio-de-azevedo',
+    nome: 'Bem-aventurados Inácio de Azevedo e companheiros',
+    subtitulo: 'Jesuítas, os Quarenta Mártires do Brasil',
+    celebrationIds: ['inacio-de-azevedo'],
+    dataFesta: '17 de julho',
+    resumo:
+      'Jesuíta português, Inácio de Azevedo percorreu as missões do Brasil, viu quanto faltavam braços e voltou à Europa para buscar gente. Em 1570, já a caminho de volta, foi morto com os companheiros por corsários calvinistas, perto das ilhas Canárias.',
+    historia: [
+      'Inácio nasceu na região do Porto, por volta de 1526 ou 1527, numa família nobre. Aos vinte e poucos anos, depois de um retiro em Coimbra, deixou a herança e entrou na Companhia de Jesus, em 28 de dezembro de 1548. Foi reitor do colégio de Santo Antão, em Lisboa, e do colégio de São Paulo, em Braga.',
+      'Em 1566, São Francisco de Borja, superior geral dos jesuítas, o enviou como visitador ao Brasil. Inácio passou cerca de dois anos entre a Bahia, o Espírito Santo, o Rio de Janeiro e São Vicente, e conviveu com o padre Manuel da Nóbrega e com São José de Anchieta. Viu que os missionários eram muito poucos para tanta terra e voltou para pedir reforços.',
+      'Na Europa, reuniu dezenas de jesuítas portugueses e espanhóis, quase todos muito jovens, e passou meses com eles perto de Lisboa, em oração e preparação. A frota partiu em junho de 1570. Inácio seguia na nau Santiago, com um grupo de companheiros; os outros iam nos demais navios.',
+      'Em 15 de julho de 1570, perto da ilha de La Palma, nas Canárias, a nau foi tomada por corsários huguenotes comandados por Jacques Sourie. Boa parte da tripulação foi poupada, mas os jesuítas foram mortos por serem missionários católicos, e os corpos lançados ao mar. O papa Pio IX confirmou o culto dos quarenta mártires em 11 de maio de 1854.',
+    ],
+    milagres: [
+      {
+        titulo: 'A imagem que ele não soltou (tradição)',
+        texto:
+          'Conta a tradição da Companhia de Jesus que Inácio enfrentou os corsários segurando uma imagem de Nossa Senhora que trazia da Europa, e que ninguém conseguiu tirá-la das suas mãos. O relato vem de testemunhos recolhidos depois do ataque; o culto deles foi reconhecido pelo martírio.',
+      },
+    ],
+    comoReconhecer:
+      'Inácio aparece de batina preta de jesuíta, com uma imagem de Nossa Senhora nas mãos, no convés de um navio ou entre os companheiros, com as palmas do martírio.',
+    oracao:
+      'Bem-aventurados Inácio e companheiros, que destes a vida a caminho do Brasil, pedi por nós ao Senhor da messe: que não faltem missionários à nossa terra, e que cada um de nós anuncie o Evangelho com alegria e coragem. Amém.',
+    nota:
+      'O Martirológio Romano os recorda em 15 de julho, dia da morte. No Brasil a memória é em 17 de julho. O Martirológio fala em Inácio e trinta e oito companheiros mortos na nau; a tradição conta quarenta mártires, com um jovem candidato que se juntou ao grupo na viagem.',
+    fontes: [
+      'CNBB, Calendário Próprio do Brasil, Missal Romano, 3ª edição, 17 de julho.',
+      'Martirológio Romano, 15 de julho.',
+      'Catholic Encyclopedia, "Bl. Ignacio de Azevedo" (1910).',
+      'Manuel G. da Costa, SJ, Inácio de Azevedo, o homem e o mártir da civilização do Brasil, Braga, 1946.',
     ],
   },
   {
@@ -430,7 +468,7 @@ export const SAINTS_EXTRA_JULHO: readonly Saint[] = [
     fontes: [
       'Evangelho de Lucas 10,38-42; Evangelho de João 11,1-44; 12,1-8.',
       'Congregação para o Culto Divino e a Disciplina dos Sacramentos, Decreto sobre a celebração dos santos Marta, Maria e Lázaro no Calendário Romano Geral, 26 de janeiro de 2021 (vatican.va).',
-      'Vatican News, "Santa Marta de Betânia", fevereiro de 2021.',
+      'Vatican News, "Os três irmãos de Betânia, amigos de Jesus", fevereiro de 2021.',
     ],
   },
   {
@@ -442,7 +480,7 @@ export const SAINTS_EXTRA_JULHO: readonly Saint[] = [
     resumo:
       'Bispo de Ravena quando a cidade era capital do Império do Ocidente, Pedro foi um pregador de sermões breves, claros e calorosos, que lhe valeram o nome de Crisólogo, "palavra de ouro".',
     historia: [
-      'Pedro nasceu em Ímola, na Emília, por volta de 380, e foi diácono da Igreja local. Por volta de 431 tornou-se bispo de Ravena, então residência da corte imperial e da imperatriz Gala Placídia, que o estimava.',
+      'Pedro nasceu em Ímola, na Emília, por volta de 380, segundo a data mais repetida, ou em 406, segundo outros, e foi diácono da Igreja local. No início da década de 430 tornou-se bispo de Ravena, então residência da corte imperial e da imperatriz Gala Placídia, que o estimava.',
       'Conservam-se cerca de 180 sermões seus, reunidos no século VIII pelo bispo Félix de Ravena. São curtos, porque, dizia ele, um sermão longo cansa os ouvintes, e explicam o Evangelho, o Credo, o Pai-Nosso, a Encarnação e a misericórdia de Deus, com imagens vivas. O título de Crisólogo aparece só no século IX.',
       'Em 449, o monge Eutiques, condenado em Constantinopla por negar a plena humanidade de Cristo, escreveu-lhe pedindo apoio. Pedro respondeu exortando-o a obedecer ao bispo de Roma, "porque São Pedro, que vive e preside na sua própria sé, oferece a verdade da fé a quem a busca". Morreu em Ímola por volta de 450. Bento XIII o declarou doutor da Igreja em 1729.',
     ],

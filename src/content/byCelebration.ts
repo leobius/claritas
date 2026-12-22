@@ -69,7 +69,7 @@ export const CARDS_BY_CELEBRATION: Readonly<Record<string, CardContent>> = {
   'sexta-feira-santa': {
     titulo: 'A Paixão do Senhor',
     texto:
-      'O único dia do ano sem Missa. A Igreja lê a Paixão, reza pelo mundo inteiro e adora a Cruz. É dia de silêncio.',
+      'Hoje não se celebra a Missa. A Igreja lê a Paixão, reza pelo mundo inteiro e adora a Cruz. É dia de silêncio.',
     paraViverHoje: 'Jejum e abstinência. Às três da tarde, parar e rezar diante de um crucifixo.',
     ilustracao: 'cruz',
   },

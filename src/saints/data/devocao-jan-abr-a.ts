@@ -11,7 +11,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Jovem consagrada a Deus ainda menina, em Nanterre, perto de Paris, no século V, Genoveva ficou conhecida por animar os parisienses a não abandonar a cidade quando os hunos de Átila avançavam, em 451, e por socorrer o povo com trigo durante um cerco. É a padroeira de Paris.',
     historia: [
       'Genoveva nasceu por volta de 420, em Nanterre, na Gália romana, hoje nos arredores de Paris. A fonte principal sobre a sua vida é uma biografia anônima em latim, escrita algumas décadas depois da sua morte, que mistura fatos e relatos de milagres. Por isso os historiadores distinguem o que é bem atestado do que é tradição.',
-      'Segundo essa biografia, por volta de 429 o bispo Germano de Auxerre passou por Nanterre, a caminho da Bretanha, notou a menina no meio da multidão e a abençoou, incentivando-a a viver inteiramente para Deus. Ela fez depois o voto de virgindade e foi viver em Paris, onde se dedicou à oração, ao jejum e ao cuidado dos pobres.',
+      'Segundo essa biografia, por volta de 429 o bispo Germano de Auxerre passou por Nanterre, a caminho da Grã-Bretanha, notou a menina no meio da multidão e a abençoou, incentivando-a a viver inteiramente para Deus. Ela fez depois o voto de virgindade e foi viver em Paris, onde se dedicou à oração, ao jejum e ao cuidado dos pobres.',
       'Em 451, quando se anunciou a chegada de Átila e dos hunos, os parisienses pensaram em fugir levando os seus bens. Genoveva os exortou a ficar, rezar e jejuar, com a certeza de que a cidade seria poupada. Os hunos acabaram por tomar outro caminho, e a memória dessa confiança deu a ela a fama de protetora da cidade. Mais tarde, durante um cerco dos francos, organizou barcos pelo Sena para trazer trigo à população faminta.',
       'Morreu em Paris por volta de 502 e foi sepultada na Igreja dos Santos Apóstolos, mandada construir por Clóvis, que depois passou a levar o nome dela. A sua devoção se espalhou pela França inteira. Durante a Revolução Francesa, em 1793, as relíquias foram queimadas, mas o culto continuou na Igreja de Saint-Étienne-du-Mont, em Paris.',
     ],
@@ -48,22 +48,22 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['santa-isabel-ana-seton'],
     dataFesta: '4 de janeiro',
     resumo:
-      'Nascida em Nova York em 1774, numa família episcopaliana, Elizabeth Ann Seton ficou viúva aos 29 anos com cinco filhos pequenos, converteu-se ao catolicismo em 1805 e fundou a primeira comunidade religiosa feminina dos Estados Unidos, as Irmãs da Caridade de São José. Foi a primeira santa nascida em solo americano.',
+      'Nascida em Nova York em 1774, numa família episcopaliana, Elizabeth Ann Seton ficou viúva aos 29 anos com cinco filhos pequenos, converteu-se ao catolicismo em 1805 e fundou a primeira congregação religiosa feminina nascida nos Estados Unidos, as Irmãs da Caridade de São José. Foi a primeira pessoa nascida no país a ser canonizada.',
     historia: [
       'Elizabeth Ann Bayley nasceu em Nova York, em 28 de agosto de 1774, numa família da alta sociedade, e foi criada na Igreja Episcopal. Em 1794 casou-se com William Magee Seton, comerciante, com quem teve cinco filhos. Desde jovem lia a Bíblia e rezava com seriedade. Depois da falência do marido e do agravamento da tuberculose dele, o casal viajou para a Itália, em 1803, na esperança de que o clima o ajudasse.',
       'William morreu em Pisa, em dezembro de 1803. Elizabeth ficou hospedada, durante meses, em casa dos Filicchi, amigos católicos do marido. Ali conheceu a fé católica, a Eucaristia e a devoção a Maria, e voltou a Nova York decidida a se tornar católica. Foi recebida na Igreja em 14 de março de 1805. A decisão custou a ela o afastamento de parentes e amigos e dificuldades econômicas.',
-      'Para sustentar os filhos, abriu uma escola. Em 1808 mudou-se para Baltimore, a convite do bispo John Carroll, e no ano seguinte foi para Emmitsburg, em Maryland, onde fundou a comunidade das Irmãs da Caridade de São José, inspirada nas Filhas da Caridade de São Vicente de Paulo. Ali nasceu um dos primeiros modelos de escola paroquial católica do país.',
-      'A saúde dela foi enfraquecendo, como a de muitos próximos, em parte vítimas da tuberculose. Morreu em Emmitsburg em 4 de janeiro de 1821, com 46 anos. Foi beatificada por João XXIII em 1963 e canonizada por Paulo VI em 14 de setembro de 1975, a primeira cidadã dos Estados Unidos a ser proclamada santa.',
+      'Para sustentar os filhos, abriu uma escola. Em 1808 mudou-se para Baltimore, a convite do padre sulpiciano William Dubourg, com o apoio do bispo John Carroll, e no ano seguinte foi para Emmitsburg, em Maryland, onde fundou a comunidade das Irmãs da Caridade de São José, inspirada nas Filhas da Caridade de São Vicente de Paulo. Ali nasceu um dos primeiros modelos de escola paroquial católica do país.',
+      'A saúde dela foi enfraquecendo, como a de muitos próximos, em parte vítimas da tuberculose. Morreu em Emmitsburg em 4 de janeiro de 1821, com 46 anos. Foi beatificada por João XXIII em 1963 e canonizada por Paulo VI em 14 de setembro de 1975, a primeira pessoa nascida nos Estados Unidos a ser proclamada santa.',
     ],
     milagres: [
       {
         titulo: 'Curas reconhecidas para a beatificação e a canonização',
         texto:
-          'Para a beatificação foi reconhecida a cura inexplicável de uma menina de Baltimore, em 1952, gravemente doente de leucemia. Para a canonização, a cura de um menino, em 1963, acometido de meningite. A Igreja aceitou os dois casos depois de longos exames médicos e teológicos.',
+          'Para a beatificação foram reconhecidas a cura da Irmã Gertrude Korzendorfer, em 1935, de um tumor no pâncreas, e a da menina Ann O’Neill, de Baltimore, em 1952, gravemente doente de leucemia. Para a canonização, a cura de Carl Kalin, um homem adulto, em 1963, de uma doença gravíssima do cérebro. A Igreja aceitou os casos depois de longos exames médicos e teológicos.',
       },
     ],
     comoReconhecer:
-      'É representada em hábito escuro de viúva, com a touca e o xale característicos das Irmãs da Caridade, quase sempre de perfil, como no retrato pintado por Amabilia Filicchi durante a sua estadia na Itália.',
+      'É representada em hábito escuro de viúva, com a touca e o xale característicos das Irmãs da Caridade.',
     padroeiro:
       'Padroeira das escolas católicas, dos professores, das viúvas e dos que passam pela perda do cônjuge ou dos filhos.',
     oracao:
@@ -73,7 +73,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     fontes: [
       'Martirológio Romano, 4 de janeiro.',
       'Paulo VI, homilia da canonização de Elizabeth Ann Seton, 14 de setembro de 1975 (vatican.va).',
-      'Irmãs da Caridade de São José, biografia de Santa Elizabeth Ann Seton (setonheritage.org).',
+      'Santuário Nacional de Santa Elizabeth Ann Seton, Emmitsburg, biografia (setonshrine.org).',
     ],
   },
   {
@@ -83,7 +83,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['sao-joao-neumann'],
     dataFesta: '5 de janeiro',
     resumo:
-      'Nascido na Boêmia em 1811, João Nepomuceno Neumann emigrou para os Estados Unidos como padre, tornou-se redentorista e, em 1852, bispo de Filadélfia. Organizou a rede de escolas católicas da diocese, visitou incansavelmente as paróquias e morreu subitamente na rua, aos 48 anos, em 1860.',
+      'Nascido na Boêmia em 1811, João Nepomuceno Neumann emigrou para os Estados Unidos, onde foi ordenado padre, tornou-se redentorista e, em 1852, bispo de Filadélfia. Organizou a rede de escolas católicas da diocese, visitou incansavelmente as paróquias e morreu subitamente na rua, aos 48 anos, em 1860.',
     historia: [
       'João Nepomuceno Neumann nasceu em 28 de março de 1811 em Prachatice, na Boêmia, então parte do Império Austríaco. Estudou em Praga e, não sendo ordenado na sua terra por excesso de candidatos, atravessou o Atlântico em 1836. Em Nova York foi ordenado sacerdote e enviado como missionário às comunidades de imigrantes do oeste do estado, nas vizinhanças das cataratas do Niágara.',
       'Para um padre que rodava a cavalo por povoados dispersos, a solidão pesava. Em 1840 ingressou na Congregação do Santíssimo Redentor, os redentoristas, tornando-se o primeiro redentorista a professar nos Estados Unidos. Trabalhou em Pittsburgh e em Baltimore, e chegou a ser superior da comunidade redentorista em solo americano. Falava vários idiomas, o que o ajudava a confessar imigrantes de línguas variadas.',
@@ -94,7 +94,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       {
         titulo: 'Curas reconhecidas para a beatificação e a canonização',
         texto:
-          'A Igreja examinou curas atribuídas à intercessão de Neumann, inexplicáveis para a medicina, uma delas no processo que levou à beatificação em 1963 e outra no que levou à canonização, em 1977. O seu corpo repousa na Igreja de São Pedro, em Filadélfia, num santuário muito visitado.',
+          'A Igreja examinou curas atribuídas à intercessão de Neumann, inexplicáveis para a medicina: para a beatificação, em 1963, a de Eva Benassi, na Itália, em 1923, e a de Kent Lenahan, nos Estados Unidos, em 1949; para a canonização, em 1977, a do menino Michael Flanigan, que tinha um câncer nos ossos. O seu corpo repousa na Igreja de São Pedro, em Filadélfia, num santuário muito visitado.',
       },
     ],
     comoReconhecer:
@@ -197,7 +197,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     historia: [
       'Vicente Pallotti nasceu em Roma, em 21 de abril de 1795, filho de comerciantes. Foi ordenado padre em 1818 e logo se tornou conhecido pela dedicação ao confessionário, ao ensino do catecismo aos pobres e ao cuidado dos doentes. Passava longas horas ouvindo pessoas de todas as classes, de camponeses a cardeais.',
       'Tinha uma convicção que, na época, era pouco comum: o apostolado não é exclusivo dos padres e religiosos, mas cabe a todos os batizados. Em 1835 fundou a Sociedade do Apostolado Católico, em que padres, religiosos e leigos colaboravam, e mais tarde um ramo feminino. Hoje os palotinos são uma sociedade de vida apostólica, com presença missionária em diversos continentes.',
-      'Em 1836, na Igreja de Sant’Andrea della Valle, em Roma, iniciou a Oitava da Epifania, uma celebração em que a Missa é celebrada em várias línguas e ritos, como sinal da universalidade da Igreja. A prática ainda é mantida em Roma.',
+      'Em 1836 iniciou em Roma a Oitava da Epifania, uma celebração em que a Missa é celebrada em várias línguas e ritos, como sinal da universalidade da Igreja. A primeira foi na Igreja do Espírito Santo dos Napolitanos, e anos depois a celebração se fixou em Sant’Andrea della Valle.',
       'Morreu em Roma em 22 de janeiro de 1850, aos 54 anos, depois de uma doença rápida. Foi beatificado por Pio XII em 1950 e canonizado por João XXIII em 20 de janeiro de 1963, durante o Concílio Vaticano II, que também insistiu no papel dos leigos no apostolado. No Brasil, os palotinos estão sobretudo no Sul, onde mantêm paróquias, escolas e obras sociais.',
     ],
     milagres: [
@@ -230,7 +230,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     resumo:
       'Jesuíta nascido em Lisboa em 1647, João de Brito foi missionário no sul da Índia, onde adotou o modo de vida dos ascetas hindus para anunciar o Evangelho aos tâmeis. Preso e decapitado em 1693, por ter convertido um príncipe, foi canonizado em 1947.',
     historia: [
-      'João de Brito nasceu em Lisboa, em 1º de março de 1647, de uma família nobre. Foi pajem na corte do infante Pedro, futuro Pedro II. Em 1663 ingressou na Companhia de Jesus. Desde cedo sonhava com as missões, e em 1673 partiu para a Índia, onde se dedicou à região do Maduré, no sul do país.',
+      'João de Brito nasceu em Lisboa, em 1º de março de 1647, de uma família nobre. Foi pajem na corte do infante Pedro, futuro Pedro II. Em dezembro de 1662, com quinze anos, ingressou na Companhia de Jesus. Desde cedo sonhava com as missões, e em 1673 partiu para a Índia, onde se dedicou à região do Maduré, no sul do país.',
       'Seguindo o método de adaptação cultural dos jesuítas, vestiu-se como os sannyasis, ascetas locais, de túnica ocre, e passou a viver de modo simples, com alimentação vegetariana, aprendendo a língua tâmil. Para ele, era preciso mostrar que o cristianismo não era a religião dos estrangeiros, mas uma boa notícia para todo povo. Assim se aproximou de pessoas de todas as classes.',
       'Foi preso e torturado mais de uma vez. Em 1687 voltou a Portugal como procurador da missão e recusou ficar na corte, apesar dos pedidos do rei. Regressou à Índia em 1690. Em 1692, converteu um príncipe local, que, ao receber o Batismo, teve de deixar as várias esposas, ficando com uma. A medida provocou a ira de parentes e de autoridades.',
       'Foi preso e condenado à morte por ordem do rei local. Decapitado em Oriyur, em 4 de fevereiro de 1693. Foi beatificado em 1853 por Pio IX e canonizado por Pio XII em 22 de junho de 1947. A sua memória é muito viva no Maduré, entre os cristãos tâmeis, e em Portugal.',
@@ -266,7 +266,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Apolônia foi uma cristã idosa de Alexandria, no Egito, que morreu como mártir por volta do ano 249, numa revolta popular contra os cristãos. Segundo a carta de um bispo da época, a multidão lhe quebrou os dentes a pancadas e a ameaçou lançar à fogueira, e ela entrou nas chamas por conta própria. Por isso é invocada contra a dor de dente.',
     historia: [
       'A principal fonte sobre Santa Apolônia é uma carta do bispo Dionísio de Alexandria a Fábio, bispo de Antioquia, transcrita pelo historiador Eusébio de Cesareia na História Eclesiástica. Ela descreve a perseguição que, em Alexandria, aconteceu antes mesmo do decreto imperial de Décio, pela fúria de um grupo que incitava a multidão contra os cristãos.',
-      'Segundo essa carta, Apolônia era uma virgem de idade avançada, chamada de "mulher admirável". Os perseguidores a prenderam e a espancaram no rosto até lhe quebrar todos os dentes. Depois acenderam uma fogueira fora da cidade e a ameaçaram queimar viva se ela não pronunciasse blasfêmias contra Cristo.',
+      'Segundo essa carta, Apolônia era uma virgem de idade avançada, a quem o bispo chama de admirável. Os perseguidores a prenderam e a espancaram no rosto até lhe quebrar todos os dentes. Depois acenderam uma fogueira fora da cidade e a ameaçaram queimar viva se ela não pronunciasse blasfêmias contra Cristo.',
       'Apolônia pediu um breve momento, como se fosse refletir, e, solta, lançou-se por vontade própria ao fogo, para não negar a sua fé. A carta resume o episódio com sobriedade e sem os relatos extraordinários que aparecem em versões posteriores.',
       'A devoção a Santa Apolônia se difundiu cedo, no Oriente e no Ocidente. Por causa do tormento dos dentes, passou a ser invocada contra a dor de dente e adotada como padroeira dos dentistas. Na Idade Média, a pintura e a escultura a representaram com uma tenaz segurando um dente.',
     ],
@@ -289,7 +289,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     oracao:
       'Santa Apolônia, que preferistes as chamas a negar o Senhor, alcançai-nos a coragem na fé, a paciência nas dores do corpo e o alívio dos que sofrem. Amém.',
     nota:
-      'A memória foi retirada do calendário geral na reforma de 1969, mas o Martirológio Romano continua a registrá-la em 9 de fevereiro. É muito celebrada por dentistas e por devotos em todo o Brasil.',
+      'A memória foi retirada do calendário geral na reforma de 1969, mas o Martirológio Romano continua a registrá-la em 9 de fevereiro. É lembrada sobretudo pelos dentistas.',
     fontes: [
       'Martirológio Romano, 9 de fevereiro.',
       'Eusébio de Cesareia, História Eclesiástica, VI, 41 (carta de Dionísio de Alexandria a Fábio de Antioquia).',
@@ -305,16 +305,16 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     resumo:
       'Garoto mexicano de Sahuayo, José Sánchez del Río foi preso aos 14 anos durante a Guerra Cristera, torturado e morto em 10 de fevereiro de 1928 por não renegar a fé, gritando "Viva Cristo Rei e Santa Maria de Guadalupe". Foi canonizado pelo Papa Francisco em 2016.',
     historia: [
-      'José nasceu em Sahuayo, no estado de Michoacán, em 28 de março de 1913, numa família católica. Nessa época, o governo mexicano aplicava leis duras contra a Igreja: proibia o culto público, fechava igrejas e perseguia padres. Em 1926 começou a Guerra Cristera, em que católicos pegaram em armas contra o governo.',
+      'José nasceu em Sahuayo, no estado de Michoacán, em 28 de março de 1913, numa família católica. Nessa época, o governo mexicano aplicava leis duras contra a Igreja: proibia o culto público, fechava Igrejas e perseguia padres. Em 1926 começou a Guerra Cristera, em que católicos pegaram em armas contra o governo.',
       'Com pouco mais de treze anos, ele pediu à mãe permissão para entrar no exército cristero. Ela, receosa, não queria deixá-lo ir. José teria respondido que nunca foi tão fácil ganhar o céu. Acabou aceito como porta-bandeira e cuidava dos cavalos e das armas dos soldados. Em fevereiro de 1928, foi capturado em combate, em Cotija, depois de ceder o seu cavalo ao general.',
-      'Foi encerrado na Igreja de Sahuayo, transformada em prisão, onde viu a profanação do altar. Escreveu à mãe e a uma tia, dizendo-se pronto para morrer por Cristo. Em 10 de fevereiro de 1928, os captores o torturaram e o obrigaram a caminhar até o cemitério, entre ferimentos. Ele continuou a gritar vivas a Cristo Rei e foi morto a tiros, em Sahuayo, aos catorze anos.',
+      'Foi encerrado na Igreja de Sahuayo, transformada em prisão, onde viu a profanação do altar. Escreveu à mãe e a uma tia, dizendo-se pronto para morrer por Cristo. Em 10 de fevereiro de 1928, os captores o torturaram e o obrigaram a caminhar até o cemitério, entre ferimentos. Ele continuou a gritar vivas a Cristo Rei, foi apunhalado e morto com um tiro, em Sahuayo, aos catorze anos.',
       'Foi beatificado em 20 de novembro de 2005, em Guadalajara, junto com outros mártires da perseguição mexicana, e canonizado pelo Papa Francisco em 16 de outubro de 2016. A sua figura é lembrada como exemplo de coragem de um adolescente diante da perseguição religiosa.',
     ],
     milagres: [
       {
         titulo: 'Martírio por ódio à fé',
         texto:
-          'A Igreja o reconheceu como mártir, ou seja, morto por não renegar a fé. Para a canonização foi reconhecida uma cura atribuída à sua intercessão, examinada pelos médicos e pelos teólogos da Congregação das Causas dos Santos.',
+          'A Igreja o reconheceu como mártir, ou seja, morto por não renegar a fé. Para a canonização foi reconhecida a cura de uma menina mexicana que sofria de tuberculose, com graves lesões no cérebro, examinada pelos médicos e pelos teólogos da Congregação das Causas dos Santos.',
       },
     ],
     comoReconhecer:
@@ -398,7 +398,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     fontes: [
       'Martirológio Romano, 18 de fevereiro.',
       'Vida de São Teotônio (Vita Theotonii), escrita no mosteiro de Santa Cruz de Coimbra, século XII.',
-      'Dicionário de História de Portugal, verbete "Teotónio, São".',
+      'Aires A. Nascimento (ed.), Hagiografia de Santa Cruz de Coimbra (Lisboa, Colibri, 1998).',
     ],
   },
   {
@@ -410,7 +410,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     resumo:
       'Irmãos de Aljustrel, aldeia de Fátima, em Portugal, Francisco e Jacinta Marto, de 8 e 7 anos, viram Nossa Senhora, com a prima Lúcia, em 1917. Morreram de gripe espanhola, Francisco em 1919 e Jacinta em 1920. São os santos não mártires mais jovens da Igreja. Foram canonizados em 2017.',
     historia: [
-      'Francisco nasceu em 11 de junho de 1908 e Jacinta em 11 de março de 1910, em Aljustrel, perto de Fátima. Eram filhos de pais camponeses, Manuel Pedro Marto e Olímpia de Jesus. Ajudavam a cuidar do rebanho, junto com a prima Lúcia dos Santos.',
+      'Francisco nasceu em 11 de junho de 1908 e Jacinta em 5 de março de 1910, em Aljustrel, perto de Fátima. Eram filhos de pais camponeses, Manuel Pedro Marto e Olímpia de Jesus. Ajudavam a cuidar do rebanho, junto com a prima Lúcia dos Santos.',
       'Em 1916, segundo o testemunho de Lúcia, um anjo apareceu aos três e os ensinou a rezar e a oferecer sacrifícios. Em 13 de maio de 1917, na Cova da Iria, apareceu-lhes uma Senhora "mais brilhante que o sol". Houve aparições mensais, até 13 de outubro. Francisco via, mas não ouvia a Senhora, e Jacinta ouvia tudo. A mensagem pedia oração, o terço, penitência e reparação pelos pecadores.',
       'Os três foram interrogados, pressionados e até presos, mas se mantiveram firmes. Em 13 de outubro, milhares de pessoas disseram ter visto o "milagre do sol". Francisco, silencioso e contemplativo, dizia que queria "consolar Jesus". Jacinta, mais viva, se preocupava com a conversão dos pecadores.',
       'Os dois adoeceram na epidemia de gripe espanhola. Francisco morreu em casa, em 4 de abril de 1919, depois de comungar. Jacinta foi internada em Lisboa e morreu sozinha, num hospital, em 20 de fevereiro de 1920. Foram beatificados por João Paulo II, em Fátima, em 13 de maio de 2000, e canonizados pelo Papa Francisco, no mesmo lugar, em 13 de maio de 2017.',
@@ -424,7 +424,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       {
         titulo: 'A cura de um menino brasileiro',
         texto:
-          'Para a canonização, foi reconhecida a cura do menino Lucas Maeda Batista, de Juranda, no Paraná, que em 2013, com cinco anos, caiu de uma janela e sobreviveu sem sequelas depois de orações aos pastorinhos.',
+          'Para a canonização, foi reconhecida a cura do menino Lucas Maeda de Oliveira, de Juranda, no Paraná, que em 2013, com cinco anos, caiu de uma janela e sobreviveu sem sequelas depois de orações aos pastorinhos.',
       },
     ],
     comoReconhecer:
@@ -434,7 +434,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     oracao:
       'São Francisco e Santa Jacinta, pastorinhos de Fátima, ensinai-nos a rezar o terço com simplicidade, a oferecer os pequenos sacrifícios por amor e a consolar Jesus e Nossa Senhora com a nossa vida. Amém.',
     nota:
-      'A memória é celebrada em 20 de fevereiro, dia da morte de Jacinta. Em Portugal, a memória dos dois consta do calendário próprio. A festa de Nossa Senhora de Fátima é em 13 de maio, e Francisco morreu em 4 de abril.',
+      'A memória é celebrada em 20 de fevereiro, dia da morte de Jacinta. Em Portugal, a memória dos dois consta do calendário próprio. A festa de Nossa Senhora de Fátima é em 13 de maio, e Francisco morreu em 4 de abril. Muitos livros dizem que Jacinta nasceu em 11 de março de 1910; aqui seguimos a data dada pelo Santuário de Fátima, 5 de março.',
     fontes: [
       'Martirológio Romano, 20 de fevereiro.',
       'Francisco, homilia da canonização dos beatos Francisco e Jacinta Marto, Fátima, 13 de maio de 2017 (vatican.va).',
@@ -448,12 +448,12 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['sao-gabriel-da-virgem-dolorosa'],
     dataFesta: '27 de fevereiro',
     resumo:
-      'Francisco Possenti, nascido em Assis em 1838, deixou uma vida alegre e promissora para entrar na Congregação da Paixão, onde recebeu o nome de Gabriel da Virgem Dolorosa. Morreu de tuberculose aos 24 anos, em 1862. É padroeiro dos estudantes e da juventude.',
+      'Francisco Possenti, nascido em Assis em 1838, deixou uma vida alegre e promissora para entrar na Congregação da Paixão, onde recebeu o nome de Gabriel da Virgem Dolorosa. Morreu de tuberculose aos 23 anos, em 1862. É padroeiro dos estudantes e da juventude.',
     historia: [
       'Francisco Possenti nasceu em Assis em 1º de março de 1838, o décimo primeiro de treze filhos. O pai era advogado e governador. A família se mudou para Spoleto, onde Francisco estudou com os jesuítas. Era vivo, elegante, gostava de teatro, caça e festas e tinha muitos amigos.',
       'Adoeceu algumas vezes, e prometeu mudar de vida, mas adiou. Em 1856, durante uma procissão com um ícone de Nossa Senhora, em Spoleto, sentiu-se interpelado a deixar o mundo. Entrou na Congregação da Paixão, os passionistas, e recebeu o nome de Gabriel da Virgem Dolorosa, em referência à devoção à Mãe de Jesus ao pé da cruz.',
       'No noviciado e no estudantado, viveu os deveres de cada dia com fidelidade, sem fazer coisas extraordinárias. O que o marcou foi a regularidade, a bondade com os colegas e o amor à Paixão de Cristo. Adoeceu de tuberculose e foi levado para o convento de Isola del Gran Sasso, em Abruzzo.',
-      'Morreu em 27 de fevereiro de 1862, aos 24 anos, antes de ser ordenado. Foi beatificado por Pio X em 1908 e canonizado por Bento XV em 13 de maio de 1920. O túmulo dele, no santuário de Isola del Gran Sasso, recebe milhares de peregrinos por ano.',
+      'Morreu em 27 de fevereiro de 1862, dois dias antes de completar 24 anos, sem chegar a ser ordenado padre. Foi beatificado por Pio X em 1908 e canonizado por Bento XV em 13 de maio de 1920. O túmulo dele, no santuário de Isola del Gran Sasso, recebe milhares de peregrinos por ano.',
     ],
     milagres: [
       {

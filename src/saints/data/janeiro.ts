@@ -62,7 +62,7 @@ const BASILIO_E_GREGORIO: Saint = {
     {
       titulo: 'O filho do imperador',
       texto:
-        'Os historiadores da Igreja do século V, como Sócrates e Teodoreto, contam que o filho pequeno do imperador Valente adoeceu gravemente e que Basílio, chamado ao palácio, rezou por ele e o menino melhorou; depois o imperador o fez batizar por bispos arianos, e a criança morreu. É uma tradição antiga, transmitida por esses autores, e não um fato documentado em detalhe.',
+        'São Gregório Nazianzeno, na oração fúnebre do amigo, conta que o filho pequeno do imperador Valente adoeceu gravemente, que a doença cedeu quando Basílio chegou e que o menino acabou morrendo porque o pai recorreu também aos arianos. Historiadores do século V, como Sócrates e Teodoreto, dão versões um pouco diferentes: Basílio teria posto como condição a fé católica, o imperador não aceitou, e a criança morreu. É uma tradição antiga, transmitida por esses autores, e não um fato documentado em detalhe.',
     },
     {
       titulo: 'A caridade que virou cidade',
@@ -80,6 +80,7 @@ const BASILIO_E_GREGORIO: Saint = {
     'O ano da morte de Basílio é discutido: a data tradicional é 379, mas alguns historiadores propõem 377 ou 378.',
   fontes: [
     'São Gregório Nazianzeno, Oração 43, oração fúnebre em honra de São Basílio.',
+    'Sócrates, História Eclesiástica, IV,26; Teodoreto, História Eclesiástica, IV,16.',
     'São Basílio Magno, Sobre o Espírito Santo e Regras monásticas.',
     'Martirológio Romano, 2 de janeiro.',
     'Bento XVI, catequeses sobre São Basílio e São Gregório Nazianzeno, 2007 (vatican.va).',
@@ -138,7 +139,7 @@ const SAO_SEBASTIAO: Saint = {
   celebrationIds: ['sao-sebastiao'],
   dataFesta: '20 de janeiro',
   resumo:
-    'Mártir romano do início do século IV, venerado desde muito cedo na Via Ápia, em Roma. A tradição o apresenta como oficial do exército imperial que encorajava os cristãos presos e que sobreviveu às flechas antes de ser morto a pauladas. É o padroeiro da cidade do Rio de Janeiro.',
+    'Mártir romano do fim do século III ou do começo do IV, venerado desde muito cedo na Via Ápia, em Roma. A tradição o apresenta como oficial do exército imperial que encorajava os cristãos presos e que sobreviveu às flechas antes de ser morto a pauladas. É o padroeiro da cidade do Rio de Janeiro.',
   historia: [
     'O que se sabe com segurança é pouco e antigo. O calendário romano de 354, a Depositio Martyrum, registra a sua sepultura em 20 de janeiro "nas catacumbas" da Via Ápia, onde hoje está a basílica que leva o seu nome. Santo Ambrósio, no fim do século IV, menciona Sebastião como mártir nascido em Milão que sofreu em Roma.',
     'O resto vem da Paixão de São Sebastião, escrita em Roma no século V, que mistura memória e elaboração piedosa. Segundo ela, Sebastião era capitão da guarda pretoriana dos imperadores Diocleciano e Maximiano e usava o posto para visitar e animar os cristãos presos, entre eles os irmãos Marcos e Marceliano.',
@@ -157,9 +158,9 @@ const SAO_SEBASTIAO: Saint = {
         'Paulo Diácono, historiador do século VIII, conta que em 680 uma peste devastava Roma e Pavia e cessou quando se dedicou um altar a São Sebastião. Desde então ele é invocado contra epidemias, talvez também porque as flechas eram imagem antiga da peste.',
     },
     {
-      titulo: 'A batalha de Uruçumirim',
+      titulo: 'O combatente das canoas',
       texto:
-        'Uma tradição carioca diz que, na batalha de 20 de janeiro de 1567, um guerreiro jovem foi visto lutando ao lado dos portugueses, e o povo o identificou com São Sebastião. É devoção popular, sem registro contemporâneo.',
+        'Frei Vicente do Salvador, na História do Brasil, do começo do século XVII, conta que, numa batalha de canoas na guerra pelo Rio de Janeiro, os inimigos disseram ter visto um combatente desconhecido, de grande beleza, saltar nas suas canoas, e que os portugueses creram que era São Sebastião. Os jesuítas já lembravam essa proteção do santo nas festas da cidade por volta de 1585. É uma tradição antiga, não um fato comprovado.',
     },
   ],
   comoReconhecer:
@@ -175,6 +176,7 @@ const SAO_SEBASTIAO: Saint = {
     'Santo Ambrósio, Comentário ao Salmo 118, 20,44.',
     'Passio Sancti Sebastiani (século V), tradição.',
     'Paulo Diácono, História dos Lombardos, VI,5.',
+    'Frei Vicente do Salvador, História do Brasil (1627), livro III, capítulo X.',
     'Martirológio Romano, 20 de janeiro.',
   ],
 }
@@ -275,8 +277,8 @@ const CONVERSAO_DE_SAO_PAULO: Saint = {
     'Saulo nasceu em Tarso, na Cilícia, judeu da tribo de Benjamim e cidadão romano. Foi educado em Jerusalém "aos pés de Gamaliel" (At 22,3) e se tornou fariseu zeloso. Aprovou o apedrejamento de Santo Estêvão, guardando as roupas dos que o matavam (At 7,58), e passou a perseguir os cristãos, entrando nas casas e levando homens e mulheres para a prisão.',
     'Por volta do ano 34, a caminho de Damasco com cartas do sumo sacerdote para prender os discípulos, foi envolvido por uma luz do céu. Caiu por terra e ouviu uma voz: "Saulo, Saulo, por que me persegues?" Perguntou: "Quem és tu, Senhor?" E a resposta: "Eu sou Jesus, a quem tu persegues" (At 9,4-5). Levantou-se cego e foi levado pela mão até a cidade.',
     'Passou três dias sem ver, sem comer e sem beber. O Senhor mandou a ele um discípulo chamado Ananias, que lhe impôs as mãos. Caíram-lhe dos olhos como que escamas, recuperou a vista e foi batizado. Logo começou a pregar nas sinagogas que Jesus é o Filho de Deus.',
-    'O próprio Paulo conta o acontecimento três vezes nos Atos e o resume na Carta aos Gálatas: Deus "houve por bem revelar em mim o seu Filho, para que eu o anunciasse entre os gentios" (Gl 1,16). Daí em diante, fez as suas viagens missionárias pelo mundo grego, escreveu as cartas que estão no Novo Testamento e morreu mártir em Roma, decapitado, por volta do ano 67.',
-    'Em 25 de janeiro de 1554, os jesuítas Manuel da Nóbrega e José de Anchieta celebraram a Missa de fundação do colégio de Piratininga, origem da cidade de São Paulo, que por isso leva o nome do apóstolo. A festa encerra a Semana de Oração pela Unidade dos Cristãos.',
+    'Os Atos contam o acontecimento três vezes, duas delas pela boca do próprio Paulo, que também o resume na Carta aos Gálatas: Deus "houve por bem revelar em mim o seu Filho, para que eu o anunciasse entre os gentios" (Gl 1,16). Daí em diante, fez as suas viagens missionárias pelo mundo grego, escreveu as cartas que estão no Novo Testamento e morreu mártir em Roma, decapitado, por volta do ano 67.',
+    'Em 25 de janeiro de 1554, os jesuítas enviados pelo padre Manuel da Nóbrega, entre eles o irmão José de Anchieta, inauguraram o colégio de Piratininga com uma Missa celebrada pelo padre Manuel de Paiva. Foi a origem da cidade de São Paulo, que por isso leva o nome do apóstolo. No hemisfério norte, a festa encerra a Semana de Oração pela Unidade dos Cristãos; no Brasil, essa semana é celebrada entre a Ascensão e Pentecostes.',
   ],
   milagres: [
     {
@@ -393,9 +395,9 @@ const SAO_JOAO_BOSCO: Saint = {
   celebrationIds: ['sao-joao-bosco'],
   dataFesta: '31 de janeiro',
   resumo:
-    'Padre italiano do século XIX que acolheu os meninos pobres de Turim e criou para eles oratórios, escolas e oficinas. Fundou os Salesianos e as Filhas de Maria Auxiliadora. No Brasil, é padroeiro de Brasília, por causa de um sonho que teve em 1883.',
+    'Padre italiano do século XIX que acolheu os meninos pobres de Turim e criou para eles oratórios, escolas e oficinas. Fundou os Salesianos e as Filhas de Maria Auxiliadora. No Brasil, é padroeiro de Brasília, ao lado de Nossa Senhora Aparecida, por causa de um sonho que teve em 1883.',
   historia: [
-    'João Bosco nasceu em 16 de agosto de 1815 em Becchi, perto de Castelnuovo, no Piemonte, numa família de camponeses pobres. O pai morreu quando ele tinha dois anos, e a mãe, Margarida Occhiena, o criou com firmeza e fé. Aos nove anos teve um sonho que marcou a sua vida: via meninos brigando e blasfemando e ouvia que não os venceria com pancadas, mas com mansidão e caridade.',
+    'João Bosco nasceu em 16 de agosto de 1815 em Becchi, perto de Castelnuovo, no Piemonte, numa família de camponeses pobres. O pai morreu quando ele ainda não tinha dois anos, e a mãe, Margarida Occhiena, o criou com firmeza e fé. Aos nove anos teve um sonho que marcou a sua vida: via meninos brigando e blasfemando e ouvia que não os venceria com pancadas, mas com mansidão e caridade.',
     'Estudou à custa de muito trabalho e foi ordenado padre em 5 de junho de 1841, em Turim. A cidade crescia com a indústria e estava cheia de rapazes vindos do campo, sem família, explorados no trabalho ou presos. Em 8 de dezembro de 1841 começou o seu oratório com um único rapaz, Bartolomeu Garelli. Em pouco tempo eram centenas.',
     'Em 1846 se estabeleceu em Valdocco, onde abriu uma casa, escolas e oficinas de aprendizes. A mãe veio morar com ele e foi chamada de Mamãe Margarida pelos meninos. O seu método, que chamou de sistema preventivo, se apoiava em três coisas: razão, religião e bondade. Entre os seus alunos estava São Domingos Sávio.',
     'Em 1859 fundou a Sociedade de São Francisco de Sales, os Salesianos, e em 1872, com Santa Maria Domingas Mazzarello, as Filhas de Maria Auxiliadora. Construiu em Turim a basílica de Maria Auxiliadora, consagrada em 1868. Em 1875 enviou os primeiros missionários à Argentina; em 1883 os salesianos chegaram ao Brasil, em Niterói.',
@@ -421,7 +423,7 @@ const SAO_JOAO_BOSCO: Saint = {
   comoReconhecer:
     'Padre de batina preta, sorridente, cercado de meninos, às vezes com a mão sobre a cabeça de um deles ou com uma imagem de Maria Auxiliadora ao fundo.',
   padroeiro:
-    'Padroeiro de Brasília, dos jovens, dos estudantes, dos aprendizes e dos editores.',
+    'Padroeiro de Brasília, ao lado de Nossa Senhora Aparecida; dos jovens, dos estudantes, dos aprendizes e dos editores católicos.',
   oracao:
     'São João Bosco, pai e mestre da juventude, que tanto trabalhastes pela salvação dos jovens, sede nosso guia: ensinai-nos a amar Jesus Sacramentado e Maria Auxiliadora. Rogai por nós. Amém.',
   fontes: [

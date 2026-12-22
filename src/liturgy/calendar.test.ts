@@ -111,9 +111,24 @@ describe('tempos e cores', () => {
     expect(day('2027-03-07').color).toBe('rosa')
   })
 
-  it('transfere a Imaculada Conceição quando cai em domingo do Advento', () => {
-    expect(day('2024-12-08').celebration).toBeUndefined()
-    expect(day('2024-12-09').celebration?.id).toBe('imaculada-conceicao')
+  it.each(['2024-12-08', '2030-12-08', '2027-12-08'])('no Brasil, a Imaculada Conceição fica no dia 8, mesmo em domingo do Advento (%s)', (key) => {
+    expect(day(key).celebration?.id).toBe('imaculada-conceicao')
+    expect(day(key).color).toBe('branco')
+    expect(findDate(Number(key.slice(0, 4)), 'imaculada-conceicao')).toBe(key)
+  })
+
+  it('segue o calendário próprio do Brasil nas datas e nos graus', () => {
+    const carmo = day('2027-07-16').celebration
+    expect([carmo?.id, carmo?.rank]).toEqual(['nossa-senhora-do-carmo', 'festa'])
+    const azevedo = day('2027-07-17').celebration
+    expect([azevedo?.id, azevedo?.rank, day('2027-07-17').color]).toEqual(['inacio-de-azevedo', 'memoria', 'vermelho'])
+    const optional = (key: string) => day(key).commemorations.map((c) => c.id)
+    expect(optional('2027-10-05')).toEqual(['sao-benedito'])
+    expect(optional('2027-10-06')).toContain('santa-faustina')
+    expect(optional('2027-06-08')).toContain('santo-efrem')
+    expect(optional('2027-07-08')).toContain('agostinho-zhao-rong')
+    expect(optional('2027-08-12')).toContain('ponciano-e-hipolito')
+    expect(day('2028-07-04').commemorations.map((c) => c.id)).toContain('santa-isabel-de-portugal')
   })
 
   it('celebra a festa na Quaresma, mas não a memória obrigatória', () => {

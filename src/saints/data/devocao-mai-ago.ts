@@ -11,10 +11,10 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Louis Martin, relojoeiro, e Marie-Azélie Guérin, a Zélia, rendeira, casaram-se em Alençon, na França, em 1858 e criaram nove filhos, dos quais cinco meninas chegaram à vida adulta, entre elas Santa Teresinha do Menino Jesus. Foram canonizados juntos pelo papa Francisco em 18 de outubro de 2015, o primeiro casal a receber esse reconhecimento em uma só cerimônia.',
     historia: [
-      'Louis Martin nasceu em Bordeaux, em 22 de agosto de 1823, filho de um oficial do exército. Quis ser monge no hospício do Grande São Bernardo, nos Alpes, mas foi recusado por não saber latim, e aprendeu o ofício de relojoeiro. Marie-Azélie Guérin, chamada Zélia, nasceu em Gandelain, na Normandia, em 23 de dezembro de 1831. Também pensou na vida religiosa e foi recusada pelas Filhas da Caridade; aprendeu então a fazer a famosa renda de Alençon e abriu o próprio negócio. Conheceram-se em 1858 e, cerca de três meses depois, casaram-se na basílica de Notre-Dame de Alençon, em 13 de julho de 1858. A memória de 12 de julho é a véspera do aniversário do casamento.',
+      'Louis Martin nasceu em Bordeaux, em 22 de agosto de 1823, filho de um oficial do exército. Quis ser monge no hospício do Grande São Bernardo, nos Alpes, mas foi recusado por não saber latim, e aprendeu o ofício de relojoeiro. Marie-Azélie Guérin, chamada Zélia, nasceu em Gandelain, na Normandia, em 23 de dezembro de 1831. Também pensou na vida religiosa e foi recusada pelas Filhas da Caridade; aprendeu então a fazer a famosa renda de Alençon e abriu o próprio negócio. Conheceram-se em 1858 e, cerca de três meses depois, casaram-se na basílica de Notre-Dame de Alençon, à meia-noite, já no dia 13 de julho de 1858. O casamento civil tinha sido horas antes, na noite do dia 12, a data escolhida para a memória dos dois.',
       'Depois de dez meses de casamento vivido como irmão e irmã, por escolha de Louis, tiveram nove filhos entre 1860 e 1873: Marie, Pauline, Léonie, Hélène, dois meninos chamados Joseph, Céline, Mélanie-Thérèse e Thérèse. Quatro morreram ainda crianças, e Zélia sofreu muito com cada perda. As cinco filhas que sobreviveram entraram todas para a vida religiosa. Louis vendeu a relojoaria para cuidar da administração da renda, e o casal sustentava a casa com o trabalho, frequentava a Missa cedo, guardava o domingo e acolhia os pobres. As cerca de duzentas cartas de Zélia que se conservaram, escritas à família, mostram uma mulher trabalhadora, bem-humorada e de fé firme.',
       'Zélia descobriu um tumor no seio em 1865 e o câncer a levou em 28 de agosto de 1877, em Alençon, aos 45 anos, quando Teresinha tinha quatro. Louis mudou-se com as filhas para Lisieux, perto da família Guérin, e ali viveu até que Teresinha, aos quinze anos, entrou no Carmelo, em 1888. Em 1889, uma série de derrames e a arteriosclerose cerebral o levaram a passar três anos num hospital em Caen. Voltou a Lisieux em 1892, cuidado pelas filhas, e morreu em 29 de julho de 1894, no castelo de La Musse, perto de Évreux.',
-      'Teresinha escreveu em sua autobiografia que Deus lhe dera pais mais dignos do Céu que da terra. A causa deles foi aberta no século XX. Foram beatificados em 19 de outubro de 2008, em Lisieux, e canonizados em 18 de outubro de 2015, na Praça de São Pedro, durante o Sínodo sobre a família. A Igreja os propõe como exemplo de santidade vivida no casamento, no trabalho, na educação dos filhos e na aceitação do sofrimento.',
+      'Teresinha escreveu em 1897, numa carta ao padre Maurice Bellière, que Deus lhe dera pais mais dignos do Céu que da terra. A causa deles foi aberta no século XX. Foram beatificados em 19 de outubro de 2008, em Lisieux, e canonizados em 18 de outubro de 2015, na Praça de São Pedro, durante o Sínodo sobre a família. A Igreja os propõe como exemplo de santidade vivida no casamento, no trabalho, na educação dos filhos e na aceitação do sofrimento.',
     ],
     milagres: [
       {
@@ -35,13 +35,13 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     oracao:
       'São Luís e Santa Zélia, que fizestes do vosso lar uma pequena Igreja, ensinai-nos a rezar em família, a trabalhar com honestidade, a receber os filhos como dom de Deus e a confiar na Providência nos dias de dor. Amém.',
     nota:
-      'O Martirológio Romano põe a memória em 12 de julho, véspera do aniversário de casamento. Eles são os primeiros esposos canonizados juntos; antes deles havia casais santos, mas reconhecidos em separado. Os restos mortais dos dois são venerados em Lisieux.',
+      'A memória é celebrada em 12 de julho, dia do casamento civil. Eles são os primeiros esposos canonizados juntos; antes deles havia casais santos, mas reconhecidos em separado. Os restos mortais dos dois são venerados em Lisieux.',
     fontes: [
       'Papa Francisco, homilia da Missa de canonização de Louis Martin e Marie-Azélie Guérin, Praça de São Pedro, 18 de outubro de 2015.',
       'Dicastério para as Causas dos Santos, decretos de 2008 e de 18 de março de 2015 sobre os milagres atribuídos a Louis e Zélie Martin.',
       'Église catholique en France, dossiê de imprensa da canonização dos esposos Martin, 2015.',
       'Santuário de Lisieux, biografia de Louis e Zélie Martin.',
-      'Martirológio Romano, 12 de julho.',
+      'Santa Teresinha do Menino Jesus, carta 261, ao padre Bellière, 26 de julho de 1897 (archives.carmeldelisieux.fr).',
     ],
   },
   {
@@ -51,10 +51,10 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     celebrationIds: ['sao-peregrino-laziosi'],
     dataFesta: '4 de maio',
     resumo:
-      'Peregrino Laziosi nasceu em Forlì, na Itália, por volta de 1260, entrou na Ordem dos Servos de Maria e passou a vida em oração, penitência e serviço aos doentes. Morreu em 1345 e é invocado pelos que sofrem de câncer, por uma cura tradicionalmente atribuída a ele.',
+      'Peregrino Laziosi nasceu em Forlì, na Itália, por volta de 1265, entrou na Ordem dos Servos de Maria e passou a vida em oração, penitência e serviço aos doentes. Morreu em 1345 e é invocado pelos que sofrem de câncer, por uma cura tradicionalmente atribuída a ele.',
     historia: [
-      'Peregrino nasceu em Forlì, na região da Romanha, por volta de 1260, de família abastada. Na juventude, num tempo de lutas entre partidos políticos, militava entre os adversários do papa. Segundo a tradição servita, em 1283 o frei Filipe Benício, superior da Ordem dos Servos de Maria, foi enviado a Forlì para pacificar a cidade, e Peregrino, numa multidão hostil, deu-lhe uma bofetada. A mansidão do frade o tocou e mudou sua vida (tradição).',
-      'Pouco depois, Peregrino entrou na Ordem dos Servos de Maria, e a tradição diz que fez a formação em Siena. Voltou a Forlì e ali viveu como frade humilde: era conhecido pelo silêncio, pelo jejum e pelo cuidado com os enfermos e os pobres da cidade. Antigas biografias dizem que durante anos evitou sentar-se, para fazer penitência, mas esse detalhe pertence à tradição piedosa.',
+      'Peregrino nasceu em Forlì, na região da Romanha, por volta de 1265, de família abastada. Na juventude, num tempo de lutas entre partidos políticos, militava entre os adversários do papa. Segundo a tradição servita, em 1283 o frei Filipe Benício, superior da Ordem dos Servos de Maria, foi enviado a Forlì para pacificar a cidade, e Peregrino, numa multidão hostil, deu-lhe uma bofetada. A mansidão do frade o tocou e mudou sua vida (tradição).',
+      'Por volta dos trinta anos, Peregrino entrou na Ordem dos Servos de Maria, e a tradição diz que fez a formação em Siena. Voltou a Forlì e ali viveu como frade humilde: era conhecido pelo silêncio, pelo jejum e pelo cuidado com os enfermos e os pobres da cidade. Antigas biografias dizem que durante trinta anos evitou sentar-se, para fazer penitência, mas esse detalhe pertence à tradição piedosa.',
       'Morreu em Forlì em 1º de maio de 1345, com cerca de oitenta anos, e o povo logo o venerou. Foi beatificado por Paulo V, em 1609, e canonizado por Bento XIII, em 1726. Seu corpo é venerado na Igreja dos servitas de Forlì.',
     ],
     milagres: [
@@ -70,11 +70,11 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     oracao:
       'São Peregrino, que levastes ao Crucificado a vossa dor e fostes curado, intercedei pelos que lutam contra o câncer e por suas famílias. Dai-lhes coragem, paciência e confiança na bondade de Deus. Amém.',
     nota:
-      'O Martirológio Romano o traz em 1º de maio, data de sua morte, mas a Ordem dos Servos de Maria o celebra em 4 de maio, que é o dia em que o povo brasileiro costuma encontrá-lo nos calendários da devoção.',
+      'O Martirológio Romano o traz em 1º de maio, data de sua morte, mas a Ordem dos Servos de Maria o celebra em 4 de maio, que é o dia em que o povo brasileiro costuma encontrá-lo nos calendários da devoção. Alguns autores põem o nascimento em 1260.',
     fontes: [
       'Martirológio Romano, 1º de maio.',
       'Ordem dos Servos de Maria, biografia de São Peregrino Laziosi, com as bulas de beatificação (1609) e de canonização (1726).',
-      'Catholic Encyclopedia, verbete "St. Peregrine Laziosi".',
+      'Santi e Beati, "San Pellegrino Laziosi" (santiebeati.it).',
     ],
   },
   {
@@ -87,7 +87,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Parisiense nascida em 1591, filha ilegítima de um nobre, casou-se, ficou viúva cedo e, orientada por são Vicente de Paulo, fundou as Filhas da Caridade, mulheres que serviam os pobres nas ruas, nas casas e nos hospitais sem viver em clausura. Morreu em 1660 e foi canonizada em 1934.',
     historia: [
       'Luísa nasceu em Paris em 12 de agosto de 1591, filha de Louis de Marillac, que não era casado com a mãe dela, e viveu uma infância sem mãe e sem lar fixo. Estudou num convento dominicano e teve a vida religiosa em vista, mas a saúde frágil e a opinião de um confessor a desviaram. Em 1613 casou-se com Antoine Le Gras, secretário da rainha Maria de Médici, e teve um filho, Michel. O marido adoeceu, e ela o assistiu até a morte, em 1625.',
-      'Viúva, passou por uma grande crise espiritual, da qual saiu com a ajuda de Vicente de Paulo, que se tornou seu diretor espiritual. Ele a convidou a coordenar as Confrarias da Caridade, formadas por damas que visitavam os pobres, mas que precisavam de moças do povo, sem o conforto das ricas, para o serviço diário. Em 29 de novembro de 1633, Luísa recebeu em sua casa as primeiras jovens, entre elas Marguerite Naseau, e nasceu a Companhia das Filhas da Caridade.',
+      'Viúva, passou por uma grande crise espiritual, da qual saiu com a ajuda de Vicente de Paulo, que se tornou seu diretor espiritual. Ele a convidou a coordenar as Confrarias da Caridade, formadas por damas que visitavam os pobres, mas que precisavam de moças do povo, sem o conforto das ricas, para o serviço diário. Em 29 de novembro de 1633, Luísa recebeu em sua casa as primeiras jovens, e nasceu a Companhia das Filhas da Caridade. O caminho tinha sido aberto por Marguerite Naseau, uma camponesa que servia os doentes e morrera da peste em fevereiro daquele ano.',
       'A novidade era grande: mulheres consagradas que não viviam em clausura e tinham por convento as casas dos doentes, por claustro as ruas da cidade. Luísa redigiu as regras, formou as irmãs, abriu escolas, cuidou de órfãos, de crianças abandonadas, de soldados feridos e de presos. Sofria de saúde frágil, mas viajou por toda a França para visitar as casas. Morreu em Paris em 15 de março de 1660, poucos meses antes de Vicente de Paulo.',
       'Foi beatificada em 1920 por Bento XV e canonizada em 11 de março de 1934 por Pio XI. Em 1960, João XXIII a declarou padroeira dos que se dedicam às obras sociais cristãs.',
     ],
@@ -99,7 +99,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       },
     ],
     comoReconhecer:
-      'Aparece com o hábito antigo das Filhas da Caridade, com a grande touca branca de abas, junto de crianças e de doentes ou ao lado de são Vicente de Paulo.',
+      'Aparece vestida de preto, como viúva, com a cabeça coberta por um véu ou uma touca, junto de crianças e de doentes ou ao lado de são Vicente de Paulo. A grande touca branca de abas é das Filhas da Caridade, que a adotaram em 1685, depois da morte dela.',
     padroeiro:
       'Padroeira dos assistentes sociais e das obras de caridade, invocada também por viúvas e por pessoas que sofrem rejeição na família.',
     oracao:
@@ -122,7 +122,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Jozef De Veuster, belga, tornou-se o padre Damião, missionário dos Sagrados Corações, e em 1873 foi viver entre os doentes de hanseníase da ilha havaiana de Molokai. Adoeceu da mesma doença e morreu entre eles em 1889; foi canonizado em 2009.',
     historia: [
       'Jozef De Veuster nasceu em Tremelo, na Bélgica, em 3 de janeiro de 1840, numa família de camponeses. Entrou na congregação dos Sagrados Corações (Picpus), em Lovaina, em 1859, tomando o nome de Damião. Em 1864 foi enviado ao Havaí, no lugar do irmão, que adoecera, e foi ordenado padre em Honolulu naquele ano.',
-      'Naquele tempo, o governo havaiano isolava na península de Kalawao, na ilha de Molokai, as pessoas com hanseníase, então chamada lepra, deixando-as quase sem cuidados. Em 10 de maio de 1873, Damião chegou ali, de início para uma estadia curta, mas pediu para ficar. Construiu casas e Igreja, cavou sepulturas, tratou feridas, organizou a comunidade, ensinou o catecismo e levou os doentes à Missa e aos sacramentos.',
+      'Naquele tempo, o governo havaiano isolava na península de Kalaupapa, na ilha de Molokai, as pessoas com hanseníase, então chamada lepra, deixando-as quase sem cuidados. Em 10 de maio de 1873, Damião chegou ali, de início para uma estadia curta, mas pediu para ficar. Construiu casas e Igreja, cavou sepulturas, tratou feridas, organizou a comunidade, ensinou o catecismo e levou os doentes à Missa e aos sacramentos.',
       'Em 1885, sentiu que tinha contraído a doença. Continuou o trabalho com a ajuda de outros colaboradores, entre os quais se destaca a irmã franciscana Marianne Cope, hoje também santa, que assumiu o cuidado das mulheres e das crianças. Morreu em 15 de abril de 1889, aos 49 anos, e foi sepultado em Kalawao. Em 1936 os restos foram levados à Bélgica, e em 1995 uma relíquia voltou a Molokai. Foi beatificado por João Paulo II em 4 de junho de 1995 e canonizado por Bento XVI em 11 de outubro de 2009.',
     ],
     milagres: [
@@ -195,7 +195,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     historia: [
       'João nasceu por volta de 1345 em Pomuk, a atual Nepomuk, na Boêmia. Estudou em Praga e em Pádua, onde seguiu o direito canônico, e serviu a Igreja como notário e padre. Em 1393 era vigário-geral do arcebispo de Praga, Jan de Jenštejn, na catedral de São Vito.',
       'Naquele tempo, o rei Venceslau IV disputava com o arcebispo o controle das rendas da abadia de Kladruby, e os dois lados chegaram à violência. Em 20 de março de 1393, João foi preso, torturado e lançado ao rio Moldava, a partir da ponte de Praga, que hoje se chama Ponte Carlos. O corpo foi encontrado depois e sepultado na catedral.',
-      'A lenda mais conhecida diz que o rei matou João porque ele se recusara a revelar o que a rainha Sofia lhe dissera em confissão. Esse relato só aparece na segunda metade do século XV, e os historiadores o consideram uma tradição piedosa, não um fato comprovado. O que é certo é que João morreu por causa da disputa entre o rei e o arcebispo, e que a Igreja o venerou como mártir.',
+      'A lenda mais conhecida diz que o rei matou João porque ele se recusara a revelar o que a rainha lhe dissera em confissão. Esse relato só aparece na segunda metade do século XV, e os historiadores o consideram uma tradição piedosa, não um fato comprovado. O que é certo é que João morreu por causa da disputa entre o rei e o arcebispo, e que a Igreja o venerou como mártir.',
       'Foi beatificado em 1721 e canonizado por Bento XIII em 1729. Uma estátua dele, de 1683, na Ponte Carlos, serviu de modelo para milhares de outras, em geral em pontes, com uma auréola de cinco estrelas.',
     ],
     milagres: [
@@ -247,7 +247,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     fontes: [
       'Martirológio Romano, 19 de maio.',
       'Clemente VI, canonização de Ivo Hélory de Kermartin, 1347, e processo de canonização de 1330.',
-      'Catholic Encyclopedia, verbete "St. Ivo of Kermartin".',
+      'Catholic Encyclopedia, verbete "St. Ives" (1910).',
     ],
   },
   {
@@ -280,7 +280,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Quase nada na vida de Santa Quitéria é histórico, e as lendas não coincidem entre si. A Igreja a mantém no Martirológio por causa da antiguidade do culto em Aire-sur-l’Adour.',
     fontes: [
       'Martirológio Romano, 22 de maio.',
-      'Paróquia e cidade de Aire-sur-l’Adour, história de Sainte-Quitterie e de seu santuário.',
+      'Santi e Beati, "Santa Quiteria" (santiebeati.it).',
       'Governo do Estado do Ceará (IPECE), perfil municipal de Santa Quitéria.',
     ],
   },
@@ -313,9 +313,9 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     nota:
       'O santuário de Farroupilha mantém a romaria principal em maio, mas as famílias de origem italiana mantêm a devoção durante o ano todo.',
     fontes: [
-      'Santuário di Santa Maria del Fonte, Caravaggio (Bérgamo), história da aparição de 1432.',
+      'Santuario di Santa Maria del Fonte, Caravaggio (Bérgamo), história da aparição de 1432.',
       'Santuário Nossa Senhora de Caravaggio, Farroupilha (RS), história da devoção no Brasil.',
-      'Clemente XI, decreto de coroação, 1708, e Pio X, elevação a basílica menor, 1906.',
+      'Santi e Beati, "Santa Maria del Fonte presso Caravaggio" (santiebeati.it).',
     ],
   },
   {
@@ -346,7 +346,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'São João Batista Scalabrini, pastor atento aos que deixam a pátria, protegei os migrantes e os refugiados, abri nossos corações para acolhê-los e fazei de nós construtores de fraternidade. Amém.',
     fontes: [
       'Papa Francisco, homilia da Missa de canonização de Scalabrini e Zatti, 9 de outubro de 2022.',
-      'Vatican News, "João Batista Scalabrini canonizado", maio de 2022.',
+      'Dicastério para as Causas dos Santos, biografia de Giovanni Battista Scalabrini (causesanti.va).',
       'Missionários de São Carlos (Scalabrinianos), biografia de São João Batista Scalabrini.',
     ],
   },
@@ -399,7 +399,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       {
         titulo: 'A obra educativa',
         texto:
-          'O fato mais notável é histórico: os Irmãos Maristas, que começaram com dois jovens, passaram de cinco mil na virada do ano 2000, e trabalham em dezenas de países com escolas, obras sociais e missões; com forte presença no Brasil.',
+          'O fato mais notável é histórico: os Irmãos Maristas, que começaram com dois jovens, chegaram a mais de nove mil por volta de 1960 e trabalham hoje em dezenas de países com escolas, obras sociais e missões; com forte presença no Brasil.',
       },
     ],
     comoReconhecer:
@@ -422,9 +422,9 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Arcebispo armênio católico de Mardin, na atual Turquia, Inácio Maloyan foi preso e morto em 11 de junho de 1915, durante o genocídio armênio, depois de se recusar a renegar a fé em Cristo. Foi beatificado em 2001 e canonizado pelo papa Leão XIV em 19 de outubro de 2025.',
     historia: [
-      'Chukrallah Maloyan nasceu em 8 de abril de 1869, em Mardin, no Império Otomano, numa família armênia católica. Entrou no mosteiro de Bzommar, no Líbano, onde tomou o nome Inácio, e foi ordenado padre em 1896. Trabalhou como padre em comunidades armênias do Oriente Médio. Em 1911, foi nomeado arcebispo de Mardin e recebeu a ordenação episcopal em Roma.',
+      'Chukrallah Maloyan nasceu em abril de 1869, em Mardin, no Império Otomano, numa família armênia católica. Entrou no mosteiro de Bzommar, no Líbano, onde tomou o nome Inácio, e foi ordenado padre em 1896. Trabalhou como padre em comunidades armênias do Oriente Médio. Em 1911, foi nomeado arcebispo de Mardin e recebeu a ordenação episcopal em Roma.',
       'Em 1915, durante a Primeira Guerra Mundial, o governo otomano iniciou a deportação e o massacre dos armênios. Entre 3 e 4 de junho, dom Inácio e cerca de quatrocentos cristãos importantes de Mardin foram presos. Foi pressionado a se converter ao islã e a entregar a comunidade, e recusou. Segundo as testemunhas, antes de ser levado, distribuiu a Eucaristia aos companheiros e os animou a ser fiéis.',
-      'Na noite de 10 de junho, o grupo foi levado ao deserto. Em 11 de junho de 1915, perto de Mardin, depois de nova recusa de renegar a fé, o arcebispo foi morto a tiros. Seus companheiros também foram mortos.',
+      'Na noite de 10 de junho, o grupo foi levado ao deserto. Em 11 de junho de 1915, em Kara-Kenpru, perto de Diyarbakir, depois de nova recusa de renegar a fé, o arcebispo foi morto a tiros. Seus companheiros também foram mortos.',
       'Foi beatificado por João Paulo II em 7 de outubro de 2001. O papa Francisco aprovou o decreto da canonização em 2025, e Leão XIV o proclamou santo na Praça de São Pedro em 19 de outubro de 2025, junto com outros seis novos santos.',
     ],
     milagres: [
@@ -440,8 +440,10 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Venerado pelos cristãos armênios e do Oriente Médio, e invocado pelos perseguidos por causa da fé.',
     oracao:
       'Santo Inácio, pastor fiel até o martírio, sustentai os cristãos perseguidos, dai coragem aos que sofrem por causa do Evangelho e fazei-nos construtores de paz entre os povos. Amém.',
+    nota:
+      'As fontes não coincidem no dia do nascimento: a página do Dicastério para as Causas dos Santos traz 15 de abril de 1869, e outras biografias trazem 19 de abril.',
     fontes: [
-      'Vatican News, "Inácio Maloyan, mártir armênio" e cobertura da canonização de 19 de outubro de 2025.',
+      'Dicastério para as Causas dos Santos, "Ignazio Maloyan", biografia, beatificação e canonização (causesanti.va).',
       'Dicastério para as Causas dos Santos, decreto de 31 de março de 2025 e boletim da Sala de Imprensa da Santa Sé de 19 de outubro de 2025.',
       'João Paulo II, beatificação de Inácio Maloyan, 7 de outubro de 2001.',
     ],
@@ -455,7 +457,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Eremita do deserto do alto Egito, que teria vivido sozinho por cerca de setenta anos, vestido só com os próprios cabelos e uma cinta de folhas. A vida que se conta vem de um único relato antigo, de valor mais edificante que histórico, e a devoção é muito difundida.',
     historia: [
-      'A principal fonte sobre Onofre é a narração atribuída a um monge chamado Pafnúcio, que teria atravessado o deserto da Tebaida e, depois de dezessete dias, encontrado um homem de aspecto selvagem, coberto de cabelo e de folhas. O desconhecido lhe disse que se chamava Onofre, que fora monge num grande mosteiro e que vivia ali, sozinho, havia cerca de setenta anos.',
+      'A principal fonte sobre Onofre é a narração atribuída a um monge chamado Pafnúcio, que teria atravessado o deserto da Tebaida e, depois de muitos dias de caminhada, encontrado um homem de aspecto selvagem, coberto de cabelo e de folhas. O desconhecido lhe disse que se chamava Onofre, que fora monge num grande mosteiro e que vivia ali, sozinho, havia cerca de setenta anos.',
       'Contou que o pão e a água lhe eram trazidos todos os dias por um anjo e que recebia a comunhão aos domingos. Antes de morrer, pediu a Pafnúcio que contasse aos irmãos o que vira e se lembrasse dele nas orações. Onofre morreu depois de abençoá-lo, e Pafnúcio o enterrou numa fenda de rocha.',
       'Não se sabe ao certo em que século viveu: a tradição o põe no século IV, outros autores no V. O relato é um texto de edificação, e a Igreja o mantém no Martirológio, em 12 de junho, porque o culto é muito antigo, no Oriente e no Ocidente. Sua devoção se espalhou pela Itália e por Portugal.',
     ],
@@ -469,15 +471,15 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     comoReconhecer:
       'É representado como homem muito velho, de longa barba e cabelos brancos, coberto só com uma cinta de folhas, em um deserto, às vezes com um cajado ou rezando diante de um crucifixo.',
     padroeiro:
-      'Padroeiro dos tecelões, em razão do cabelo e das folhas de que se vestia, e dos juristas, por uma tradição que diz que estudara direito antes de ser monge. Também invocado para encontrar objetos perdidos.',
+      'Padroeiro dos tecelões, em razão do cabelo e das folhas de que se vestia. Na devoção popular brasileira, é invocado também contra o alcoolismo.',
     oracao:
       'Santo Onofre, que buscastes a Deus no silêncio do deserto e Dele recebestes tudo, ensinai-nos a confiar na Providência e a amar a oração. Amém.',
     nota:
-      'Como a vida dele nos chegou por um só relato, vale ler os detalhes como tradição. O que não oferece dúvida é o culto antigo e difundido a esse eremita.',
+      'Como a vida dele nos chegou por um só relato, vale ler os detalhes como tradição. O Martirológio Romano fala em sessenta anos de deserto; os relatos, em setenta. O que não oferece dúvida é o culto antigo e difundido a esse eremita.',
     fontes: [
       'Martirológio Romano, 12 de junho.',
       'Vida de Onofre, atribuída a Pafnúcio (texto antigo, traduções grega, latina e copta).',
-      'Catholic Encyclopedia, verbete "St. Onuphrius".',
+      'Santi e Beati, "Sant’Onofrio" (santiebeati.it).',
     ],
   },
   {
@@ -489,7 +491,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Jovem mártir da perseguição de Diocleciano, no início do século IV, na Sicília ou na Lucânia, no sul da Itália. A Igreja o recorda desde a Antiguidade, mas os dados históricos sobre ele são raríssimos, e o que se conta vem de relatos legendários.',
     historia: [
-      'Há poucos fatos seguros sobre Vito. O culto é muito antigo: seu nome já aparece nos antigos martirológios, do século V, em 15 de junho, e uma Igreja foi construída em sua honra na Lucânia, no sul da Itália. Os estudiosos aceitam que houve um mártir com esse nome, e quase nada além disso.',
+      'Há poucos fatos seguros sobre Vito. O culto é muito antigo: seu nome já aparece nos antigos martirológios, do século V, em 15 de junho, e o papa Gelásio I (492-496) já menciona um santuário dedicado a ele. Os estudiosos aceitam que houve um mártir com esse nome, e quase nada além disso.',
       'A lenda, escrita séculos depois, diz que Vito era um menino de uns doze anos, de família pagã da Sicília, convertido ao cristianismo com o seu preceptor Modesto e a ama Crescência. Denunciados ao imperador Diocleciano, teriam sido torturados e escapado milagrosamente de vários suplícios, antes de morrerem pela fé.',
       'O culto passou à Alemanha na Idade Média, onde Vito foi tomado como protetor, e seu nome ficou ligado a uma doença nervosa que se acreditava curar com sua intercessão, a "dança de São Vito". Está entre os Catorze Santos Auxiliares.',
     ],
@@ -511,7 +513,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     fontes: [
       'Martirológio Romano, 15 de junho.',
       'Martirológio Jeronimiano (século V), 15 de junho.',
-      'Catholic Encyclopedia, verbete "St. Vitus".',
+      'Catholic Encyclopedia (1912), verbete "Sts. Vitus, Modestus, and Crescentia".',
     ],
   },
   {
@@ -531,7 +533,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       {
         titulo: 'A cura da irmã Concepción Boullón Rubio (beatificação)',
         texto:
-          'A religiosa espanhola Concepción Boullón Rubio, que sofria de lipomatose, uma doença rara, ficou curada em 1976, depois de rezar a Josemaria Escrivá. Foi o milagre aprovado para a beatificação.',
+          'A religiosa espanhola Concepción Boullón Rubio, de setenta anos, que tinha tumores dolorosos causados por uma doença rara, ficou curada em junho de 1976, depois que outras pessoas pediram por ela a intercessão de Josemaria Escrivá. Foi o milagre aprovado para a beatificação.',
       },
       {
         titulo: 'A cura do doutor Manuel Nevado Rey (canonização)',

@@ -64,7 +64,7 @@ const SAO_NICOLAU: Saint = {
     {
       titulo: 'Os dotes das três moças',
       texto:
-        'A história mais antiga e mais conhecida: um homem empobrecido, sem dote para casar as três filhas, pensava em entregá-las à prostituição. Nicolau, de noite e às escondidas, jogou pela janela da casa um saco de ouro, e repetiu o gesto para cada uma das moças. É tradição antiga, contada pelas biografias e pela Legenda Áurea, e explica os três sacos ou as três bolas de ouro das suas imagens.',
+        'A história mais conhecida: um homem empobrecido, sem dote para casar as três filhas, pensava em entregá-las à prostituição. Nicolau, de noite e às escondidas, jogou pela janela da casa um saco de ouro, e repetiu o gesto para cada uma das moças. É tradição antiga, contada pelas biografias e pela Legenda Áurea, e explica os três sacos ou as três bolas de ouro das suas imagens.',
     },
     {
       titulo: 'Os três oficiais inocentes',
@@ -259,7 +259,7 @@ const SAO_JOAO_DA_CRUZ: Saint = {
     {
       titulo: '"Padecer e ser desprezado por vós"',
       texto:
-        'Os primeiros biógrafos contam que, em Segóvia, rezando diante de um crucifixo, João ouviu o Senhor perguntar o que queria em recompensa pelos seus trabalhos, e respondeu: "Senhor, padecer e ser desprezado por vós". É uma tradição dos primeiros testemunhos, não algo escrito por ele.',
+        'Os primeiros biógrafos contam que, em Segóvia, rezando diante de uma pintura de Cristo com a cruz, João ouviu o Senhor perguntar o que queria em recompensa pelos seus trabalhos, e respondeu: "Senhor, padecer e ser desprezado por vós". É uma tradição dos primeiros testemunhos, não algo escrito por ele.',
     },
   ],
   comoReconhecer:
@@ -270,7 +270,7 @@ const SAO_JOAO_DA_CRUZ: Saint = {
   fontes: [
     'São João da Cruz, Obras Completas (Cântico Espiritual, Noite Escura, Subida do Monte Carmelo, Ditos de luz e amor).',
     'Martirológio Romano, 14 de dezembro.',
-    'Pio XI, carta apostólica Die vicesima quarta, 1926, proclamação como doutor da Igreja.',
+    'Pio XI, carta apostólica Die vicesima septima, 24 de agosto de 1926, proclamação como doutor da Igreja.',
     'Bento XVI, catequese sobre São João da Cruz, 16 de fevereiro de 2011 (vatican.va).',
   ],
 }
@@ -338,7 +338,7 @@ const SAO_JOAO_EVANGELISTA: Saint = {
     {
       titulo: 'O cálice envenenado',
       texto:
-        'Um relato dos Atos de João, livro apócrifo, recolhido pela Legenda Áurea, conta que lhe deram um cálice com veneno e que, ao abençoá-lo, o veneno saiu do cálice em forma de serpente. É lenda. Dela vem a bênção do vinho no dia 27 de dezembro, costume de várias regiões da Europa, e a serpente no cálice das suas imagens.',
+        'Um relato apócrifo ligado à tradição dos Atos de João, recolhido pela Legenda Áurea, conta que lhe deram um cálice com veneno e que, ao abençoá-lo, o veneno saiu do cálice em forma de serpente. É lenda. Dela vem a bênção do vinho no dia 27 de dezembro, costume de várias regiões da Europa, e a serpente no cálice das suas imagens.',
     },
     {
       titulo: '"Filhinhos, amai-vos uns aos outros"',

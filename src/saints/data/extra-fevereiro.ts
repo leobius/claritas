@@ -43,14 +43,14 @@ const SANTO_OSCAR: Saint = {
 const SAO_JERONIMO_EMILIANI: Saint = {
   id: 'sao-jeronimo-emiliani',
   nome: 'São Jerônimo Emiliani',
-  subtitulo: 'Presbítero, pai dos órfãos',
+  subtitulo: 'Leigo, pai dos órfãos',
   celebrationIds: ['sao-jeronimo-emiliani'],
   dataFesta: '8 de fevereiro',
   resumo:
     'Nobre veneziano e soldado, converteu-se depois de ser preso numa guerra e passou o resto da vida recolhendo órfãos, doentes e pobres. Fundou os Padres Somascos e morreu de peste contraída cuidando dos doentes. Pio XI o declarou padroeiro universal dos órfãos e da juventude abandonada.',
   historia: [
     'Jerônimo (Girolamo) Miani, ou Emiliani, nasceu em Veneza em 1486, numa família nobre. Jovem, seguiu a carreira militar a serviço da República. Em 1511, durante a guerra da Liga de Cambrai, comandava a fortaleza de Castelnuovo, perto de Treviso, quando ela caiu; foi feito prisioneiro e acorrentado num cárcere.',
-    'Na prisão, abandonado e esperando a morte, recorreu à Virgem Maria. Segundo a tradição dos Somascos, conseguiu escapar e foi depositar as correntes no santuário de Nossa Senhora Grande, em Treviso. A partir daí mudou de vida: deixou as ambições, dedicou-se à oração e à caridade e foi ordenado presbítero em 1518.',
+    'Na prisão, abandonado e esperando a morte, recorreu à Virgem Maria. Segundo a tradição dos Somascos, conseguiu escapar e foi depositar as correntes no santuário de Nossa Senhora Grande, em Treviso. A partir daí mudou de vida: deixou as ambições e dedicou-se à oração e à caridade, sem deixar de ser leigo.',
     'Em 1528 e nos anos seguintes, a fome e a peste devastaram o norte da Itália. Jerônimo vendeu os seus bens, recolheu órfãos nas ruas de Veneza, abriu casas para eles e para mulheres arrependidas e hospitais para doentes. Ensinava as crianças a ler, a rezar e a trabalhar num ofício, e usava com elas perguntas e respostas para o catecismo, um método então pouco comum.',
     'Reuniu companheiros leigos e padres numa Companhia dos Servos dos Pobres, com sede em Somasca, perto de Bérgamo; dela nasceu a Ordem dos Clérigos Regulares de Somasca, os Padres Somascos. Em 1537, cuidando dos doentes numa nova epidemia, contraiu a peste e morreu em Somasca em 8 de fevereiro. Foi canonizado por Clemente XIII em 1767, e Pio XI o proclamou, em 1928, padroeiro universal dos órfãos e da juventude abandonada.',
   ],
@@ -67,13 +67,16 @@ const SAO_JERONIMO_EMILIANI: Saint = {
     },
   ],
   comoReconhecer:
-    'Padre de batina preta, cercado de crianças, às vezes com correntes nas mãos ou aos pés, lembrança da prisão de que foi libertado.',
+    'Homem de roupa escura e simples, cercado de crianças, às vezes com correntes nas mãos ou aos pés, lembrança da prisão de que foi libertado.',
   padroeiro: 'Padroeiro universal dos órfãos e da juventude abandonada; patrono dos Padres Somascos.',
   oracao:
     'Ó Deus, Pai de misericórdia, que suscitastes São Jerônimo Emiliani como pai e amparo dos órfãos, concedei-nos, por sua intercessão, guardar fielmente o espírito de adoção que nos torna vossos filhos e acolher os pequenos e abandonados. Por Cristo, nosso Senhor. Amém.',
+  nota:
+    'Algumas biografias dizem que ele foi ordenado padre em 1518, mas São João Paulo II o chama de leigo, e o Martirológio Romano não lhe dá o título de presbítero.',
   fontes: [
     'Martirológio Romano, 8 de fevereiro.',
     'Pio XI, carta apostólica de 14 de março de 1928, que o declara padroeiro universal dos órfãos.',
+    'São João Paulo II, carta aos Clérigos Regulares Somascos, 11 de janeiro de 1986 (vatican.va).',
     'Butler, Vidas dos Santos, 8 de fevereiro.',
   ],
 }
@@ -128,7 +131,7 @@ const SAO_JOSE_ALLAMANO: Saint = {
     'José (Giuseppe) Allamano nasceu em 21 de janeiro de 1851 em Castelnuovo, no Piemonte, a mesma terra de São João Bosco. A mãe era irmã de São José Cafasso, que foi, portanto, seu tio. Menino, estudou quatro anos no oratório de Dom Bosco, em Valdocco, e depois entrou no seminário de Turim. Foi ordenado padre em 20 de setembro de 1873.',
     'Em 1880, com apenas 29 anos, foi nomeado reitor do santuário da Consolata, o mais querido de Turim, e do internato eclesiástico que formava os jovens padres. Ficou no cargo até a morte, por quase meio século. Restaurou o santuário, cuidou da formação do clero e promoveu a causa de canonização do tio, José Cafasso, beatificado em 1925.',
     'Desejava ir às missões, mas a saúde frágil não permitiu. Em 29 de janeiro de 1901 fundou o Instituto dos Missionários da Consolata, e em 29 de janeiro de 1910, as Irmãs Missionárias da Consolata. Os primeiros partiram para o Quênia em 1902. Allamano os formava de perto e insistia que fossem primeiro santos e depois missionários. Pediu também ao papa um dia mundial de oração pelas missões, ideia que inspirou o Dia Mundial das Missões, instituído por Pio XI em 1926.',
-    'Morreu em Turim em 16 de fevereiro de 1926. São João Paulo II o beatificou em 7 de outubro de 1990, e o papa Francisco o canonizou na basílica de São Pedro em 20 de outubro de 2024, Dia Mundial das Missões.',
+    'Morreu em Turim em 16 de fevereiro de 1926. São João Paulo II o beatificou em 7 de outubro de 1990, e o papa Francisco o canonizou na Praça São Pedro em 20 de outubro de 2024, Dia Mundial das Missões.',
   ],
   milagres: [
     {
@@ -198,7 +201,7 @@ const SAO_PEDRO_DAMIAO: Saint = {
   resumo:
     'Órfão pobre de Ravena, tornou-se mestre de retórica, depois monge eremita e, por fim, cardeal. Foi uma das vozes mais fortes da reforma da Igreja no século XI contra a simonia e a vida desregrada do clero. Leão XII o declarou doutor da Igreja.',
   historia: [
-    'Pedro nasceu em Ravena em 1007, o último de muitos filhos de uma família pobre. Ficou órfão cedo e foi maltratado por um dos irmãos, que o punha para cuidar de porcos. Outro irmão, Damião, arcipreste, o acolheu e pagou os seus estudos; em gratidão, Pedro passou a usar o nome dele. Estudou em Faenza e Parma e se tornou um professor de retórica muito procurado.',
+    'Pedro nasceu em Ravena em 1007, o último de muitos filhos de uma família nobre, mas empobrecida. Ficou órfão cedo e foi maltratado por um dos irmãos, que o punha para cuidar de porcos. Outro irmão, Damião, arcipreste, o acolheu e pagou os seus estudos; em gratidão, Pedro passou a usar o nome dele. Estudou em Faenza e Parma e se tornou um professor de retórica muito procurado.',
     'Por volta de 1035, deixou a carreira e entrou no eremitério de Fonte Avellana, nos Apeninos, que seguia o modo de vida de São Romualdo. Ali viveu em oração, jejum e estudo da Escritura; em 1043 foi eleito prior e fundou outros eremitérios. Escreveu muito: cartas, sermões, tratados sobre a vida monástica e a Vida de São Romualdo.',
     'A sua palavra chegou a Roma. Num tempo em que cargos da Igreja eram comprados e muitos clérigos viviam em concubinato, escreveu com dureza contra esses males e colaborou com os papas da reforma. Em 1057 o papa Estêvão IX o fez cardeal-bispo de Óstia, contra a sua vontade. Cumpriu missões delicadas em Milão, na França e na Alemanha, sempre buscando a paz e a reforma.',
     'Pediu muitas vezes para voltar à cela de Fonte Avellana. Morreu em Faenza, voltando de uma missão em Ravena, na noite de 22 para 23 de fevereiro de 1072. Leão XII o declarou doutor da Igreja em 1828.',
@@ -207,12 +210,12 @@ const SAO_PEDRO_DAMIAO: Saint = {
     {
       titulo: 'Um reformador sem prodígios',
       texto:
-        'As biografias antigas, como a de seu discípulo João de Lodi, falam de curas atribuídas à sua oração, mas o que marcou a memória da Igreja foram a penitência, os escritos e a coragem de corrigir até papas e bispos. Pedro mesmo desconfiava de quem procurava sinais extraordinários.',
+        'As biografias antigas, como a de seu discípulo João de Lodi, falam de curas atribuídas à sua oração, mas o que marcou a memória da Igreja foram a penitência, os escritos e a coragem de corrigir até papas e bispos.',
     },
   ],
   comoReconhecer:
     'Cardeal com o chapéu ou a veste vermelha, às vezes de hábito de monge camaldulense, segurando um livro ou um flagelo, sinal das penitências, ou com o crânio sobre a mesa.',
-  padroeiro: 'Invocado contra dores de cabeça, segundo a devoção popular italiana; patrono de Faenza e Fonte Avellana.',
+  padroeiro: 'Invocado contra dores de cabeça, segundo a devoção popular italiana; muito venerado em Faenza, onde morreu, e em Fonte Avellana.',
   oracao:
     'Concedei-nos, ó Deus todo-poderoso, seguir os ensinamentos e exemplos de São Pedro Damião, para que, nada antepondo a Cristo e sempre dedicados ao serviço da vossa Igreja, cheguemos às alegrias da luz eterna. Por Cristo, nosso Senhor. Amém.',
   fontes: [
@@ -267,7 +270,7 @@ const SAO_GREGORIO_DE_NAREK: Saint = {
   historia: [
     'Gregório nasceu por volta de 950 na Armênia, numa família de clérigos e estudiosos. A mãe morreu cedo, e o pai, Cosroes, que depois se tornou bispo, confiou-o ao mosteiro de Narek, junto ao lago de Van, hoje na Turquia, dirigido por um parente, Ananias de Narek. Ali viveu praticamente toda a vida, como monge, padre e mestre.',
     'Escreveu um comentário ao Cântico dos Cânticos, hinos, panegíricos sobre a Virgem Maria, a Santa Cruz e os santos, e sobretudo o Livro das Lamentações, terminado por volta de 1002. São 95 orações, cada uma intitulada "Palavras a Deus desde o fundo do coração". Nelas o autor se reconhece pecador diante de Deus, e fala em nome de todos, mas nunca perde a confiança na misericórdia.',
-    'Gregório morreu por volta de 1003, e foi venerado como santo na Igreja Armênia. O seu livro, chamado popularmente de "Narek", é guardado nas casas armênias, lido junto aos doentes e considerado uma obra-prima da literatura do país.',
+    'Gregório morreu por volta de 1003, ou de 1010 segundo outras fontes, e foi venerado como santo na Igreja Armênia. O seu livro, chamado popularmente de "Narek", é guardado nas casas armênias, lido junto aos doentes e considerado uma obra-prima da literatura do país.',
     'Em 12 de abril de 2015, ao celebrar na basílica de São Pedro a memória do centenário do genocídio armênio, o papa Francisco o proclamou doutor da Igreja, o primeiro de tradição armênia. Em 2021 a sua memória facultativa foi inscrita no Calendário Romano Geral, em 27 de fevereiro.',
   ],
   milagres: [
@@ -283,7 +286,7 @@ const SAO_GREGORIO_DE_NAREK: Saint = {
   oracao:
     'Ó Deus, que concedestes a São Gregório de Narek, abade, o dom de falar convosco do fundo do coração, concedei-nos, por sua intercessão, reconhecer com humildade os nossos pecados e confiar sempre na vossa misericórdia. Por Cristo, nosso Senhor. Amém.',
   nota:
-    'São Gregório de Narek é venerado também pela Igreja Apostólica Armênia, que não está em plena comunhão com Roma. O "Narek" tem tradução portuguesa com o título Livro das Lamentações.',
+    'São Gregório de Narek é venerado também pela Igreja Apostólica Armênia, que não está em plena comunhão com Roma. Algumas elegias do "Narek" foram traduzidas para o português no livro Poesia armênia cristã (USP, 2021).',
   fontes: [
     'São Gregório de Narek, Livro das Lamentações.',
     'Papa Francisco, mensagem aos armênios e proclamação como doutor da Igreja, 12 de abril de 2015, vatican.va.',

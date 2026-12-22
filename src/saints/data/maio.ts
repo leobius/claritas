@@ -85,7 +85,7 @@ export const SAINTS_MAIO: readonly Saint[] = [
     resumo:
       'Entre maio e outubro de 1917, em Portugal, a Virgem Maria apareceu a três crianças pastoras, Lúcia, Francisco e Jacinta, pedindo oração do terço, penitência e conversão. Na última aparição, milhares de pessoas viram o chamado milagre do sol.',
     historia: [
-      'Em 1917, Portugal vivia um governo republicano hostil à Igreja, e a Europa estava em guerra. Na aldeia de Aljustrel, perto de Fátima, três primos cuidavam de ovelhas: Lúcia dos Santos, de 10 anos, e os irmãos Francisco e Jacinta Marto, de 9 e 7. Segundo as Memórias que Lúcia escreveu mais tarde, em 1916 um anjo lhes apareceu três vezes, ensinou-lhes orações e os preparou.',
+      'Em 1917, Portugal vivia um governo republicano hostil à Igreja, e a Europa estava em guerra. Na aldeia de Aljustrel, perto de Fátima, três primos cuidavam de ovelhas: Lúcia dos Santos, de 10 anos, e os irmãos Francisco e Jacinta Marto, de 8 e 7. Segundo as Memórias que Lúcia escreveu mais tarde, em 1916 um anjo lhes apareceu três vezes, ensinou-lhes orações e os preparou.',
       'Em 13 de maio de 1917, na Cova da Iria, viram sobre uma pequena azinheira uma Senhora "mais brilhante que o sol". Ela pediu que voltassem no dia 13 de cada mês e que rezassem o terço todos os dias pela paz do mundo. Lúcia via, ouvia e falava com ela; Jacinta via e ouvia; Francisco apenas via.',
       'Em 13 de julho, a Senhora mostrou às crianças uma visão do inferno e confiou-lhes um segredo em três partes, pedindo a devoção ao seu Imaculado Coração e a consagração da Rússia. Em agosto, as crianças foram retidas pelo administrador do concelho e a aparição aconteceu dias depois, nos Valinhos. Em 13 de outubro, a Senhora disse ser "a Senhora do Rosário".',
       'Francisco morreu em 4 de abril de 1919 e Jacinta em 20 de fevereiro de 1920, vítimas da epidemia de gripe, aceitando o sofrimento pela conversão dos pecadores. Lúcia tornou-se religiosa, depois carmelita em Coimbra, onde morreu em 13 de fevereiro de 2005. Francisco e Jacinta foram canonizados pelo papa Francisco em Fátima, em 13 de maio de 2017.',
@@ -95,12 +95,12 @@ export const SAINTS_MAIO: readonly Saint[] = [
       {
         titulo: 'O milagre do sol',
         texto:
-          'Em 13 de outubro de 1917, sob chuva, uma multidão estimada pelos jornais em dezenas de milhares de pessoas viu, depois que as nuvens se abriram, o sol girar, mudar de cores e parecer precipitar-se sobre a terra. Testemunhas disseram que as roupas encharcadas secaram. O fenômeno foi descrito no dia seguinte por jornalistas, inclusive por Avelino de Almeida, do jornal anticlerical O Século.',
+          'Em 13 de outubro de 1917, sob chuva, uma multidão estimada pelos jornais em dezenas de milhares de pessoas viu, depois que as nuvens se abriram, o sol girar, mudar de cores e parecer precipitar-se sobre a terra. Testemunhas disseram que as roupas encharcadas secaram. O fenômeno foi descrito nos dias seguintes por jornalistas, inclusive por Avelino de Almeida, do jornal anticlerical O Século.',
       },
       {
         titulo: 'A bala na coroa',
         texto:
-          'Um ano depois do atentado de 1981, João Paulo II foi a Fátima agradecer. A bala retirada do seu corpo foi depois engastada na coroa da imagem de Nossa Senhora, na Capelinha das Aparições, onde está até hoje.',
+          'Um ano depois do atentado de 1981, João Paulo II foi a Fátima agradecer. A bala que o atingiu foi oferecida ao Santuário e, em 1989, engastada na coroa preciosa de Nossa Senhora. Essa coroa fica guardada no museu do Santuário e é posta na imagem da Capelinha das Aparições nas grandes peregrinações.',
       },
       {
         titulo: 'Os milagres das canonizações',
@@ -135,7 +135,7 @@ export const SAINTS_MAIO: readonly Saint[] = [
     historia: [
       'Tudo o que a Bíblia diz de Matias está nos Atos dos Apóstolos (1,15-26). Entre a Ascensão e Pentecostes, Pedro reuniu cerca de cento e vinte irmãos e disse que era preciso completar o número dos Doze. O escolhido devia ser alguém que tivesse andado com eles todo o tempo em que o Senhor Jesus viveu no meio deles, para ser com eles testemunha da Ressurreição.',
       'Foram apresentados dois: José, chamado Barsabás, e Matias. Os apóstolos rezaram: "Tu, Senhor, que conheces o coração de todos, mostra qual destes dois escolheste". Tiraram a sorte, que caiu sobre Matias, e ele foi contado entre os onze. É o único apóstolo escolhido depois da Ascensão por esse meio.',
-      'Depois disso a Escritura não fala mais dele. Clemente de Alexandria e Eusébio o contam entre os setenta e dois discípulos enviados por Jesus. As tradições sobre a sua missão variam: umas o põem na Judeia, outras na Capadócia ou na Etiópia, e falam de martírio por apedrejamento e decapitação.',
+      'Depois disso a Escritura não fala mais dele. Eusébio registra a notícia de que ele fazia parte do grupo maior de discípulos, os setenta, que Jesus enviou. As tradições sobre a sua missão variam: umas o põem na Judeia, outras na Capadócia ou na Etiópia, e falam de martírio por apedrejamento e decapitação.',
       'Segundo uma tradição medieval, Santa Helena, mãe de Constantino, fez levar parte das suas relíquias para Tréveris, na Alemanha, onde a Abadia de São Matias guarda o que seria o único túmulo de apóstolo ao norte dos Alpes. Outra parte é venerada em Roma, na Basílica de Santa Maria Maior. A festa, antes em 24 de fevereiro, foi transferida em 1969 para 14 de maio, mais perto do tempo em que ele foi escolhido.',
     ],
     milagres: [
@@ -236,10 +236,10 @@ export const SAINTS_MAIO: readonly Saint[] = [
     resumo:
       'Rita viveu na Úmbria, Itália, no século XV. Foi esposa paciente de um homem violento, mãe que perdeu os dois filhos, viúva que perdoou os assassinos do marido e, por fim, monja agostiniana em Cássia, onde trouxe na fronte, durante quinze anos, a chaga de um espinho.',
     historia: [
-      'Rita nasceu por volta de 1381 em Roccaporena, aldeia perto de Cássia, filha única de pais já idosos. Desejava a vida religiosa, mas, segundo as biografias antigas, casou-se ainda jovem por vontade dos pais com Paolo Mancini, homem de temperamento difícil. Com paciência e oração, ela o teria levado a uma vida mais mansa. Tiveram dois filhos.',
+      'Rita nasceu em 1371 ou 1381, conforme a tradição que se siga, em Roccaporena, aldeia perto de Cássia, filha única de pais já idosos. Desejava a vida religiosa, mas, segundo as biografias antigas, casou-se ainda jovem por vontade dos pais com Paolo Mancini, homem de temperamento difícil. Com paciência e oração, ela o teria levado a uma vida mais mansa. Tiveram dois filhos.',
       'O marido foi assassinado numa emboscada, em meio às rixas entre famílias da região. Rita perdoou os assassinos e, segundo a tradição, temendo que os filhos vingassem o pai e perdessem a alma, pediu a Deus que antes os levasse. Os dois morreram de doença pouco depois.',
       'Viúva e sozinha, pediu para entrar no mosteiro agostiniano de Santa Maria Madalena, em Cássia, e foi recusada mais de uma vez, talvez por causa da violência que envolvia a família do marido. Só foi aceita depois de promover a reconciliação pública entre as famílias. A tradição acrescenta que foi levada milagrosamente para dentro do mosteiro por seus santos protetores, São João Batista, Santo Agostinho e São Nicolau de Tolentino.',
-      'Por volta de 1432, depois de ouvir um sermão sobre a Paixão, rezando diante do Crucificado, recebeu na fronte uma ferida como a de um espinho da coroa de Cristo. Trouxe essa chaga até a morte, em 22 de maio de 1457. Foi beatificada em 1627 e canonizada pelo papa Leão XIII em 24 de maio de 1900. O seu corpo é venerado na basílica de Cássia.',
+      'Por volta de 1432, depois de ouvir um sermão sobre a Paixão, rezando diante do Crucificado, recebeu na fronte uma ferida como a de um espinho da coroa de Cristo. Trouxe essa chaga por quinze anos, até a morte, em 22 de maio de 1447 ou 1457. Foi beatificada em 1627 e canonizada pelo papa Leão XIII em 24 de maio de 1900. O seu corpo é venerado na basílica de Cássia.',
     ],
     milagres: [
       {
@@ -265,12 +265,13 @@ export const SAINTS_MAIO: readonly Saint[] = [
     oracao:
       'Ó poderosa Santa Rita, chamada santa das causas impossíveis, que soubestes perdoar e sofrer com Cristo, intercedei por nós junto de Deus e alcançai-nos a graça de que tanto precisamos, se for para a sua glória e o bem da nossa alma. Amém.',
     nota:
-      'As fontes mais antigas sobre Rita são o processo de 1626 e a biografia de Agostino Cavallucci (1610), escrita mais de 150 anos depois da sua morte. Por isso os detalhes da infância e do casamento devem ser lidos com cautela.',
+      'As datas de Rita são incertas: uns a põem entre 1371 e 1447, outros entre 1381 e 1457. Os testemunhos mais antigos são o livro de milagres iniciado em 1457 e as inscrições da urna em que o seu corpo foi posto; a primeira biografia impressa, de Agostino Cavallucci, é de 1610, e o processo, de 1626, mais de 150 anos depois da sua morte. Por isso os detalhes da infância e do casamento devem ser lidos com cautela.',
     fontes: [
       'Martirológio Romano, 22 de maio.',
       'Agostino Cavallucci, Vita della beata Rita da Cascia, 1610.',
       'Processo de beatificação de 1626 (Processus Cassiae).',
       'Basílica de Santa Rita de Cássia, site oficial (santaritadacascia.org).',
+      'Dizionario Biografico degli Italiani (Treccani), "Rita da Cascia, santa".',
     ],
   },
   {
@@ -282,8 +283,8 @@ export const SAINTS_MAIO: readonly Saint[] = [
     resumo:
       'Maria Auxílio dos Cristãos é invocada há séculos nas horas de perigo da Igreja. A festa foi instituída por Pio VII depois de voltar a Roma do cativeiro imposto por Napoleão, e a devoção se espalhou pelo mundo com São João Bosco e os salesianos.',
     historia: [
-      'A ideia de Maria como auxílio dos cristãos é antiga. São João Crisóstomo e outros Padres já a chamavam de socorro. A invocação Auxilium Christianorum, "Auxílio dos Cristãos", está na Ladainha de Nossa Senhora. Uma tradição a liga à vitória cristã na batalha naval de Lepanto, em 1571, quando São Pio V pediu a toda a cristandade que rezasse o rosário; historiadores notam que a invocação já aparecia antes disso.',
-      'Em 1809, o papa Pio VII foi preso por ordem de Napoleão e levado para a França, onde ficou cativo por quase cinco anos. Libertado, entrou em Roma em 24 de maio de 1814. Em agradecimento a Maria, instituiu em 1815 a festa de Maria Auxiliadora, nesse dia.',
+      'A ideia de Maria como auxílio dos cristãos é antiga. A invocação Auxilium Christianorum, "Auxílio dos Cristãos", está na Ladainha de Nossa Senhora. Uma tradição a liga à vitória cristã na batalha naval de Lepanto, em 1571, quando São Pio V pediu a toda a cristandade que rezasse o rosário; historiadores notam que a invocação já aparecia antes disso.',
+      'Em 1809, o papa Pio VII foi preso por ordem de Napoleão e levado para Savona e depois para a França, num cativeiro de quase cinco anos. Libertado, entrou em Roma em 24 de maio de 1814. Em agradecimento a Maria, instituiu em 1815 a festa de Maria Auxiliadora, nesse dia.',
       'No século XIX, São João Bosco, em Turim, fez de Maria Auxiliadora a protetora da sua obra pelos jovens pobres. Dizia que ela fazia tudo e que ele era só o instrumento. Construiu em sua honra a Basílica de Maria Auxiliadora, consagrada em 1868, e encomendou ao pintor Tommaso Lorenzone o grande quadro do altar-mor. Com os salesianos e as Filhas de Maria Auxiliadora, fundadas com Santa Maria Domingas Mazzarello, a devoção chegou ao mundo todo.',
       'Os salesianos chegaram ao Brasil em 1883, em Niterói, e a devoção se espalhou com os seus colégios e oratórios. Em muitas cidades brasileiras, o dia 24 de cada mês é dedicado a Maria Auxiliadora.',
     ],
@@ -338,7 +339,7 @@ export const SAINTS_MAIO: readonly Saint[] = [
     comoReconhecer:
       'Filipe aparece idoso, de barba branca, com a veste sacerdotal, muitas vezes com casula vermelha, o rosto levantado em êxtase, às vezes com um lírio ou diante de uma visão de Nossa Senhora com o Menino.',
     padroeiro:
-      'Padroeiro de Roma, ao lado de Pedro e Paulo, dos educadores, dos humoristas e da alegria cristã. Os padres do Oratório estão presentes no Brasil, por exemplo em Pernambuco desde o período colonial.',
+      'Padroeiro de Roma, ao lado de Pedro e Paulo, dos educadores, dos humoristas e da alegria cristã. Os padres do Oratório estiveram em Pernambuco no período colonial e hoje estão presentes em São Paulo.',
     oracao:
       'São Filipe Néri, que servistes a Deus com alegria e conquistastes muitas almas com bondade e bom humor, alcançai-nos um coração ardente no amor de Deus e paciente com o próximo. Amém.',
     nota:
@@ -346,8 +347,9 @@ export const SAINTS_MAIO: readonly Saint[] = [
     fontes: [
       'Martirológio Romano, 26 de maio.',
       'Il primo processo per San Filippo Neri, ed. Giovanni Incisa della Rocchetta e Nello Vian (Biblioteca Apostólica Vaticana).',
-      'Antonio Gallonio, Vita del beato padre Filippo Neri, 1600.',
-      'Bento XVI, carta pelo IV centenário da morte, 2015, e São João Paulo II, carta de 1995 (vatican.va).',
+      'Antonio Gallonio, Vita del beato p. Filippo Neri, 1601 (edição latina de 1600).',
+      'São João Paulo II, carta pelo IV centenário da morte de São Filipe Néri, 7 de outubro de 1994 (vatican.va).',
+      'Francisco, mensagem pelo V centenário do nascimento de São Filipe Néri, 26 de maio de 2015 (vatican.va).',
     ],
   },
   {

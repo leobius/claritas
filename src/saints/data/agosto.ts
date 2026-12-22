@@ -35,7 +35,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
     comoReconhecer:
       'O Cura d’Ars aparece magro, de batina preta e sobrepeliz branca com estola, cabelos brancos compridos, às vezes sentado no confessionário ou segurando um terço. Seu corpo, revestido de uma máscara de cera, é visto numa urna em Ars.',
     padroeiro:
-      'Padroeiro dos párocos e dos sacerdotes. No Brasil, o dia 4 de agosto é celebrado como Dia do Padre.',
+      'Padroeiro dos párocos e modelo de todos os sacerdotes. No Brasil, o dia 4 de agosto é celebrado como Dia do Padre.',
     oracao:
       'Eu vos amo, ó meu Deus, e o meu único desejo é amar-vos até o último suspiro da minha vida. Eu vos amo, ó Deus infinitamente amável, e prefiro morrer amando-vos a viver um só instante sem vos amar. Amém.',
     nota:
@@ -143,9 +143,9 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
     resumo:
       'Jovem nobre de Assis, Clara fugiu de casa aos 18 anos para seguir São Francisco na pobreza. Viveu 42 anos no mosteiro de São Damião e foi a primeira mulher a escrever uma regra de vida para mulheres aprovada por um papa.',
     historia: [
-      'Clara nasceu em Assis em 1193 ou 1194, filha do cavaleiro Favarone di Offreduccio e de Ortolana, mulher piedosa. Desde menina dava aos pobres parte da sua comida. Ouvindo São Francisco pregar, decidiu seguir o mesmo caminho. Na noite do Domingo de Ramos de 1212, saiu de casa às escondidas e foi à Porciúncula, onde Francisco lhe cortou os cabelos e lhe deu um hábito de penitência.',
+      'Clara nasceu em Assis em 1193 ou 1194, filha do cavaleiro Favarone di Offreduccio e de Ortolana, mulher piedosa. Desde menina dava aos pobres parte da sua comida. Ouvindo São Francisco pregar, decidiu seguir o mesmo caminho. Na noite do Domingo de Ramos de 1211 ou 1212, saiu de casa às escondidas e foi à Porciúncula, onde Francisco lhe cortou os cabelos e lhe deu um hábito de penitência.',
       'A família tentou trazê-la de volta à força, mas ela se agarrou ao altar e mostrou a cabeça raspada. Pouco depois, a irmã Inês juntou-se a ela, e mais tarde a mãe e outra irmã. Francisco as instalou no pequeno convento de São Damião, que ele mesmo tinha restaurado. Ali Clara viveu até a morte, com as suas irmãs, as "damas pobres", em oração, trabalho e pobreza absoluta.',
-      'Clara defendeu com firmeza o "privilégio da pobreza", isto é, o direito de não ter propriedades, que obteve do papa Inocêncio III e depois de Gregório IX. Ficou doente durante cerca de 28 anos, mas continuou a guiar a comunidade e a fiar e bordar panos para os altares. Escreveu cartas a Santa Inês de Praga e uma Regra própria.',
+      'Clara defendeu com firmeza o "privilégio da pobreza", isto é, o direito de não ter propriedades, que obteve do papa Gregório IX e, provavelmente, já antes de Inocêncio III. Ficou doente durante cerca de 28 anos, mas continuou a guiar a comunidade e a fiar e bordar panos para os altares. Escreveu cartas a Santa Inês de Praga e uma Regra própria.',
       'Em 9 de agosto de 1253, recebeu a bula do papa Inocêncio IV que aprovava a sua Regra. Morreu dois dias depois, em 11 de agosto, dizendo: "Vai em paz, minha alma, porque tens boa escolta. Quem te criou te santificou". Foi canonizada pelo papa Alexandre IV em 1255.',
     ],
     milagres: [
@@ -162,7 +162,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       {
         titulo: 'O pão abençoado',
         texto:
-          'Segundo a tradição, o papa Gregório IX, visitando São Damião, pediu a Clara que abençoasse os pães, e apareceu uma cruz sobre cada um. É relato da tradição franciscana posterior.',
+          'Segundo a tradição, um papa, visitando São Damião, pediu a Clara que abençoasse os pães, e apareceu uma cruz sobre cada um. É relato da tradição franciscana posterior.',
       },
     ],
     comoReconhecer:
@@ -187,7 +187,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
     resumo:
       'Uma semana depois da Assunção, a Igreja celebra Maria coroada no céu como rainha, junto de seu Filho, o Rei do universo. A memória foi instituída por Pio XII em 1954.',
     historia: [
-      'Jesus é chamado na Escritura de Filho de Davi e Rei, e o anjo disse a Maria que Deus daria ao seu Filho "o trono de Davi, seu pai, e o seu reino não terá fim" (Lc 1,32-33). No antigo Israel, a mãe do rei, a "gebirah", tinha lugar de honra junto ao trono. Os cristãos viram em Maria a rainha-mãe do reino de Cristo.',
+      'Jesus é chamado na Escritura de Filho de Davi e Rei, e o anjo disse a Maria que Deus daria ao seu Filho "o trono de Davi, seu pai", e que "o seu reino não terá fim" (Lc 1,32-33). No antigo Israel, a mãe do rei, a "gebirah", tinha lugar de honra junto ao trono. Os cristãos viram em Maria a rainha-mãe do reino de Cristo.',
       'Desde os primeiros séculos, os Padres a chamaram de Senhora e Rainha. As grandes antífonas marianas da Igreja, Salve Rainha e Rainha do Céu, cantam esse título há quase mil anos. A Ladainha de Nossa Senhora a invoca como Rainha dos anjos, dos patriarcas, dos profetas, dos apóstolos, dos mártires, de todos os santos e da paz.',
       'Em 11 de outubro de 1954, no Ano Mariano do centenário do dogma da Imaculada Conceição, Pio XII publicou a encíclica Ad caeli Reginam, explicando os fundamentos dessa realeza: Maria é rainha por ser Mãe de Deus e por ter sido associada de modo único à obra da Redenção. Instituiu a festa para 31 de maio. Na reforma de 1969, a memória foi transferida para 22 de agosto, oitavo dia da Assunção, para mostrar que a coroação é o fruto da sua glorificação.',
       'A realeza de Maria não é poder sobre os outros, mas serviço e intercessão. O Concílio Vaticano II diz que ela foi exaltada pelo Senhor como Rainha do universo para que mais plenamente se conformasse com o seu Filho (Lumen Gentium 59).',
@@ -202,7 +202,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
     comoReconhecer:
       'A cena clássica é a Coroação da Virgem: Maria, ajoelhada ou sentada, recebe a coroa da Santíssima Trindade, ou só de Cristo, rodeada de anjos e santos. Em imagens isoladas, aparece com coroa e cetro.',
     padroeiro:
-      'No Brasil, a coroação de Nossa Senhora é costume muito vivo no mês de maio, quando crianças vestidas de anjo coroam a imagem nas paróquias. Nossa Senhora Aparecida foi coroada como Rainha do Brasil em 1904.',
+      'No Brasil, a coroação de Nossa Senhora é costume muito vivo no mês de maio, quando crianças vestidas de anjo coroam a imagem nas paróquias. A imagem de Nossa Senhora Aparecida foi coroada em 8 de setembro de 1904, e Pio XI a declarou padroeira do Brasil em 1930.',
     oracao:
       'Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e, depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria. Amém.',
     fontes: [
@@ -258,7 +258,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       'Mulher africana do século IV que rezou e chorou por anos pela conversão do marido e do filho. Viu os dois convertidos: o marido antes de morrer, e o filho, Agostinho, que se tornou um dos maiores santos da Igreja.',
     historia: [
       'Quase tudo o que sabemos de Mônica foi escrito pelo próprio filho, Santo Agostinho, nas Confissões, sobretudo no livro IX. Ela nasceu por volta de 331, numa família cristã de Tagaste, na Numídia, atual Argélia. Casou-se com Patrício, um pagão de temperamento violento, e teve pelo menos três filhos. Com paciência e bondade, conseguiu que o marido se convertesse e fosse batizado pouco antes de morrer, em 371.',
-      'Agostinho, o filho mais velho, inteligente e ambicioso, abandonou a fé, viveu com uma companheira, com quem teve um filho, e aderiu à seita dos maniqueus. Mônica chorava e rezava por ele. Um bispo, cansado dos seus pedidos, lhe disse: "Vai em paz; não é possível que se perca o filho de tantas lágrimas" (Confissões III,12).',
+      'Agostinho, inteligente e ambicioso, abandonou a fé, viveu com uma companheira, com quem teve um filho, e aderiu à seita dos maniqueus. Mônica chorava e rezava por ele. Um bispo, cansado dos seus pedidos, lhe disse: "Vai em paz; não é possível que se perca o filho de tantas lágrimas" (Confissões III,12).',
       'Quando Agostinho fugiu para a Itália, ela o seguiu até Roma e Milão. Lá, conheceu Santo Ambrósio, que a admirava. Em 386, Agostinho se converteu, e na Vigília Pascal de 387 foi batizado por Ambrósio. Mônica tinha visto o que pedira por mais de quinze anos.',
       'Preparando-se para voltar à África, mãe e filho estavam em Óstia, o porto de Roma. Junto a uma janela que dava para um jardim, conversaram sobre a vida eterna e, diz Agostinho, tocaram-na por um instante. Poucos dias depois ela adoeceu e disse: "Enterrai este corpo em qualquer lugar; só vos peço que vos lembreis de mim no altar do Senhor, onde quer que estejais". Morreu aos 56 anos, em 387. As suas relíquias estão em Roma, na Igreja de Santo Agostinho, desde 1430.',
     ],
@@ -288,7 +288,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
     celebrationIds: ['santo-agostinho'],
     dataFesta: '28 de agosto',
     resumo:
-      'Professor de retórica que buscou a verdade em filosofias e seitas até encontrá-la em Cristo, aos 32 anos. Bispo de Hipona por 35 anos, escreveu as Confissões e A Cidade de Deus, e é um dos maiores mestres da fé cristã.',
+      'Professor de retórica que buscou a verdade em filosofias e seitas até encontrá-la em Cristo, aos 32 anos. Bispo de Hipona por cerca de 35 anos, escreveu as Confissões e A Cidade de Deus, e é um dos maiores mestres da fé cristã.',
     historia: [
       'Agostinho nasceu em 13 de novembro de 354 em Tagaste, na África romana, filho de Patrício, pagão, e de Mônica, cristã fervorosa. Estudou em Cartago e lá, aos 19 anos, leu o Hortênsio, de Cícero, que lhe acendeu o amor à sabedoria. Mas desprezou a Bíblia, que achou simples demais, e passou nove anos entre os maniqueus. Viveu com uma companheira, de quem teve o filho Adeodato.',
       'Ensinou retórica em Cartago, Roma e, a partir de 384, em Milão, onde ouviu as pregações do bispo Ambrósio. Aos poucos entendeu a Escritura e a fé da Igreja, mas não conseguia mudar de vida. Em 386, num jardim em Milão, angustiado, ouviu uma voz de criança que cantava "Toma e lê, toma e lê". Abriu as cartas de São Paulo e leu: "Revesti-vos do Senhor Jesus Cristo" (Rm 13,14). "Toda a sombra de dúvida se dissipou", escreveu.',
@@ -346,7 +346,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
     comoReconhecer:
       'Maria sobe ao céu sobre nuvens, rodeada de anjos, com os braços abertos e o olhar para o alto, às vezes vestida de branco e azul. Embaixo, os apóstolos olham espantados para o túmulo vazio, cheio de flores. Nas imagens orientais da Dormição, Maria jaz no leito e Cristo segura a sua alma como uma criança.',
     padroeiro:
-      'Nossa Senhora da Assunção é padroeira da França e titular de muitas catedrais, como a de Mariana, em Minas Gerais. No Brasil, a festa se mistura com as devoções de Nossa Senhora da Glória e da Boa Morte; a Irmandade da Boa Morte, em Cachoeira, na Bahia, celebra em agosto uma das festas mais antigas do país.',
+      'Nossa Senhora da Assunção é padroeira da França e titular de muitas catedrais, como a de Mariana, em Minas Gerais. No Brasil, a festa se mistura com as devoções de Nossa Senhora da Glória e da Boa Morte; a Irmandade da Boa Morte, em Cachoeira, na Bahia, celebra em agosto uma festa que vem do século XIX e é patrimônio imaterial da Bahia.',
     oracao:
       'Ó Deus todo-poderoso, que elevastes à glória do céu em corpo e alma a Imaculada Virgem Maria, Mãe do vosso Filho, concedei que, voltados sempre para as coisas do alto, mereçamos participar da sua glória. Amém.',
     nota:
@@ -401,10 +401,10 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
     resumo:
       'Religiosa baiana que dedicou a vida aos pobres e doentes de Salvador, começando num galinheiro e terminando num dos maiores complexos de saúde do Brasil. Morreu em 1992 e foi canonizada em 2019, a primeira santa nascida no Brasil.',
     historia: [
-      'Maria Rita de Souza Brito Lopes Pontes nasceu em Salvador em 26 de maio de 1914. Perdeu a mãe aos seis anos. Aos treze, começou a acolher mendigos e doentes na porta de casa, que a família chamou de "portaria de São Francisco". Em 1933, entrou na Congregação das Irmãs Missionárias da Imaculada Conceição da Mãe de Deus, em São Cristóvão, Sergipe, e em 13 de agosto daquele ano fez os votos e recebeu o nome de Irmã Dulce, em homenagem à mãe.',
+      'Maria Rita de Souza Brito Lopes Pontes nasceu em Salvador em 26 de maio de 1914. Perdeu a mãe em 1921, aos sete anos. Aos treze, começou a acolher mendigos e doentes na porta de casa, que a família chamou de "portaria de São Francisco". Em 1933, entrou na Congregação das Irmãs Missionárias da Imaculada Conceição da Mãe de Deus, em São Cristóvão, Sergipe, e em 13 de agosto daquele ano recebeu o hábito e o nome de Irmã Dulce, em homenagem à mãe. Fez os votos em 15 de agosto de 1934.',
       'De volta a Salvador, trabalhou com operários e fundou com o franciscano frei Hildebrando Kruthaup o Círculo Operário da Bahia. Começou a recolher doentes nas ruas e a abrigá-los em casas abandonadas, de onde era expulsa. Em 1949, pediu à superiora licença para usar o galinheiro do convento de Santo Antônio, e ali acomodou setenta doentes. Desse galinheiro nasceu o Hospital Santo Antônio e, em 1959, as Obras Sociais Irmã Dulce.',
-      'Pequena e frágil, com a saúde pulmonar muito comprometida, dormia durante décadas sentada numa cadeira. Pedia ajuda a ricos e poderosos e dizia que tudo era para os pobres. Em 1988, foi indicada ao Prêmio Nobel da Paz. São João Paulo II a encontrou em 1980 e, em 1991, visitou-a no leito em Salvador, já muito doente.',
-      'Morreu em Salvador em 13 de março de 1992. Foi beatificada em Salvador em 22 de maio de 2011, e a sua memória foi fixada em 13 de agosto, dia da sua profissão religiosa. O papa Francisco a canonizou em Roma em 13 de outubro de 2019. O seu corpo repousa no Santuário de Santa Dulce dos Pobres, junto ao hospital que fundou.',
+      'Pequena e frágil, com a saúde pulmonar muito comprometida, dormiu durante décadas sentada numa cadeira, por uma promessa feita pela saúde da irmã Dulcinha. Pedia ajuda a ricos e poderosos e dizia que tudo era para os pobres. Em 1988, foi indicada ao Prêmio Nobel da Paz. São João Paulo II a encontrou em 1980 e, em 1991, visitou-a no leito em Salvador, já muito doente.',
+      'Morreu em Salvador em 13 de março de 1992. Foi beatificada em Salvador em 22 de maio de 2011, e a sua memória foi fixada em 13 de agosto, aniversário do dia em que recebeu o hábito. O papa Francisco a canonizou em Roma em 13 de outubro de 2019. O seu corpo repousa no Santuário de Santa Dulce dos Pobres, junto ao hospital que fundou.',
     ],
     milagres: [
       {
@@ -444,7 +444,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       'Entrou nos franciscanos conventuais em 1910, com o nome de Maximiliano, e estudou em Roma, onde se doutorou em filosofia e teologia. Em 1917, em Roma, fundou com alguns colegas a Milícia da Imaculada, para a conversão dos pecadores e dos inimigos da Igreja pela consagração a Maria. Ordenado em 1918, voltou à Polônia doente de tuberculose, mas criou a revista O Cavaleiro da Imaculada, que chegou a tiragens enormes.',
       'Em 1927, fundou perto de Varsóvia Niepokalanów, a "Cidade da Imaculada", um convento com centenas de frades, gráfica, rádio e jornais. De 1930 a 1936, missionou no Japão e fundou em Nagasaki um convento semelhante. Com a invasão nazista da Polônia, Niepokalanów acolheu milhares de refugiados, entre eles muitos judeus. Em 17 de fevereiro de 1941, Kolbe foi preso pela Gestapo e, em maio, levado para Auschwitz, com o número 16670.',
       'No fim de julho de 1941, um prisioneiro fugiu, e o comandante escolheu dez homens para morrer de fome no bunker. Um deles, o sargento Franciszek Gajowniczek, gritou que tinha mulher e filhos. Kolbe saiu da fila e pediu para morrer no lugar dele, dizendo que era padre católico. Foi aceito. No bunker, conduziu os companheiros em orações e cantos. Duas semanas depois, ainda vivo, foi morto com uma injeção de ácido fênico em 14 de agosto de 1941, véspera da Assunção. Gajowniczek sobreviveu à guerra e esteve presente na canonização.',
-      'São Paulo VI o beatificou em 17 de outubro de 1971, e São João Paulo II o canonizou como mártir em 10 de outubro de 1982, chamando-o de "padroeiro do nosso difícil século".',
+      'São Paulo VI o beatificou em 17 de outubro de 1971, e São João Paulo II, que já o tinha chamado de "padroeiro do nosso difícil século", o canonizou como mártir em 10 de outubro de 1982.',
     ],
     milagres: [
       {
@@ -455,7 +455,7 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
       {
         titulo: 'Os milagres da beatificação',
         texto:
-          'Para a beatificação, a Igreja reconheceu duas curas atribuídas à sua intercessão, ocorridas na Itália depois da Segunda Guerra. A canonização como mártir dispensava novo milagre.',
+          'Para a beatificação, a Igreja reconheceu, em junho de 1971, duas curas atribuídas à sua intercessão. A canonização como mártir dispensava novo milagre.',
       },
     ],
     comoReconhecer:
@@ -522,8 +522,8 @@ export const SAINTS_AGOSTO: readonly Saint[] = [
     historia: [
       'Isabel Flores de Oliva nasceu em Lima em 20 de abril de 1586, filha de Gaspar Flores, arcabuzeiro da guarda do vice-rei, e de María de Oliva, nascida em Lima. Segundo a tradição, uma empregada da casa viu o rosto da menina transformado numa rosa, e desde então passaram a chamá-la Rosa. Foi crismada por São Turíbio de Mogrovejo, arcebispo de Lima, e tomou o nome de Rosa como próprio.',
       'Tinha como modelo Santa Catarina de Sena. Recusou os casamentos que a família lhe propunha, cortou os cabelos e, em 1606, entrou na Ordem Terceira de São Domingos, vivendo em casa, no jardim dos pais, numa pequena cela que ela mesma construiu. Trabalhava em bordados e cultivava flores para ajudar a família, que passava por dificuldades.',
-      'Fazia penitências muito duras, que a Igreja admira sem propor como modelo a imitar. Acolhia em casa doentes, indígenas e escravos, e os tratava. Teve longos períodos de aridez espiritual e também grandes graças místicas, examinadas por teólogos e médicos do seu tempo. Era amiga de São Martinho de Porres e de São João Macías.',
-      'Morreu em Lima em 24 de agosto de 1617, aos 31 anos. O povo inteiro da cidade acompanhou o enterro. Foi beatificada em 1668 e canonizada pelo papa Clemente X em 12 de abril de 1671, a primeira pessoa nascida nas Américas a ser declarada santa. Clemente X a proclamou padroeira da América, das Índias e das Filipinas.',
+      'Fazia penitências muito duras, que a Igreja admira sem propor como modelo a imitar. Acolhia em casa doentes, indígenas e escravos, e os tratava. Teve longos períodos de aridez espiritual e também grandes graças místicas, examinadas por teólogos e médicos do seu tempo. Viveu em Lima no mesmo tempo que São Martinho de Porres, também da família dominicana.',
+      'Morreu em Lima em 24 de agosto de 1617, aos 31 anos. O povo inteiro da cidade acompanhou o enterro. Foi beatificada em 1668 e canonizada pelo papa Clemente X em 12 de abril de 1671, a primeira pessoa nascida nas Américas a ser declarada santa. O mesmo papa já a tinha proclamado, em 1670, padroeira da América, das Índias e das Filipinas.',
     ],
     milagres: [
       {

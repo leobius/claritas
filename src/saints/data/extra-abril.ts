@@ -7,7 +7,7 @@ const SAO_FRANCISCO_DE_PAULA: Saint = {
   celebrationIds: ['sao-francisco-de-paula'],
   dataFesta: '2 de abril',
   resumo:
-    'Eremita da Calábria do século XV, fundou a Ordem dos Mínimos, cujo lema é uma só palavra: Charitas, caridade. Viveu em penitência rigorosa e passou os últimos vinte e cinco anos na França, chamado pelo rei Luís XI, conselheiro de reis sem deixar de ser pobre.',
+    'Eremita da Calábria do século XV, fundou a Ordem dos Mínimos, cujo lema é uma só palavra: Charitas, caridade. Viveu em penitência rigorosa e passou os últimos anos, cerca de vinte e cinco, na França, chamado pelo rei Luís XI, conselheiro de reis sem deixar de ser pobre.',
   historia: [
     'Francisco nasceu em Paola, na Calábria, sul da Itália, em 1416, filho de Giacomo Martolilla e Vienna da Fuscaldo, um casal humilde que, depois de anos sem filhos, o tinha pedido a São Francisco de Assis, de quem lhe deram o nome. Ainda menino, por um voto dos pais, passou um ano num convento franciscano em San Marco Argentano. Depois de uma peregrinação a Assis e a Roma com a família, voltou e foi viver como eremita numa gruta perto de Paola, quando tinha uns quinze anos.',
     'A fama da sua vida de oração atraiu discípulos. Com eles construiu um eremitério e uma Igreja, e assim começou a comunidade que o papa Sisto IV aprovou em 1474. Francisco quis que os seus frades se chamassem Mínimos, os menores de todos, e acrescentou aos votos de pobreza, castidade e obediência um quarto voto: a vida quaresmal perpétua, isto é, a abstinência permanente de carne e de derivados de leite e ovos. Ele mesmo comia pouco, dormia no chão e andava descalço.',
@@ -29,11 +29,12 @@ const SAO_FRANCISCO_DE_PAULA: Saint = {
   comoReconhecer:
     'Velho eremita de barba longa e branca, com o hábito escuro dos Mínimos e um bastão, muitas vezes com um sol ou medalhão onde se lê CHARITAS. Às vezes aparece atravessando o mar sobre o manto.',
   padroeiro:
-    'Padroeiro da Calábria e da gente do mar na Itália, título dado por Pio XII em 1943.',
+    'Padroeiro da gente do mar na Itália, título dado por Pio XII em 1943, e da Calábria, título dado por São João XXIII em 1962.',
   oracao:
     'Ó Deus, que exaltais os humildes, por intercessão de São Francisco de Paula, que escolheu ser o menor de todos e fez da caridade a sua regra, dai-nos um coração simples e penitente, para buscarmos em tudo a vossa vontade. Por Cristo, nosso Senhor. Amém.',
   fontes: [
     'Martirológio Romano, 2 de abril.',
+    'São João Paulo II, discurso em Paola, 5 de outubro de 1984 (vatican.va).',
     'Catholic Encyclopedia (1909), "St. Francis of Paula".',
     'Alban Butler, Vidas dos Santos, 2 de abril.',
   ],
@@ -88,7 +89,7 @@ const SAO_JOAO_BATISTA_DE_LA_SALLE: Saint = {
   resumo:
     'Padre francês de família rica, deixou cargos e fortuna para formar professores e abrir escolas gratuitas para os filhos dos pobres. Fundou os Irmãos das Escolas Cristãs, os lassalistas, e mudou a maneira de ensinar na França. É o padroeiro dos educadores.',
   historia: [
-    'João Batista nasceu em Reims, na França, em 30 de abril de 1651, o mais velho de uma família nobre e abastada. Aos dezesseis anos já era cônego da catedral de Reims. Estudou no seminário de São Sulpício, em Paris, e, com a morte dos pais, teve de voltar para cuidar dos irmãos mais novos. Foi ordenado sacerdote em 1678 e se doutorou em teologia dois anos depois.',
+    'João Batista nasceu em Reims, na França, em 30 de abril de 1651, o mais velho de uma família nobre e abastada. Aos quinze anos já era cônego da catedral de Reims. Estudou no seminário de São Sulpício, em Paris, e, com a morte dos pais, teve de voltar para cuidar dos irmãos mais novos. Foi ordenado sacerdote em 1678 e se doutorou em teologia dois anos depois.',
     'Em 1679 conheceu Adrien Nyel, um leigo que queria abrir escolas para meninos pobres em Reims. La Salle o ajudou, primeiro com dinheiro, depois acolhendo os professores, homens rudes e mal preparados, na própria casa, para formá-los. A família e os colegas cônegos se escandalizaram. Pouco a pouco ele entendeu que Deus o chamava a dedicar a vida a esses mestres: renunciou ao canonicato e, na fome de 1684, distribuiu os seus bens aos pobres, para viver como eles.',
     'Com esses professores nasceu o Instituto dos Irmãos das Escolas Cristãs, religiosos leigos consagrados ao ensino. Em 1691, ele e dois irmãos fizeram o chamado voto heroico de manter a obra mesmo que restassem só os três e tivessem de viver de esmola. La Salle ensinou a ler em francês, e não em latim, reuniu os alunos em classes por nível, criou escolas para formar professores, escolas dominicais para jovens trabalhadores e uma casa para rapazes infratores. Escreveu o Guia das Escolas Cristãs, que organizou esse método.',
     'Enfrentou processos, a oposição de mestres de outras escolas, a desconfiança de autoridades e crises dentro do próprio instituto. Morreu numa Sexta-feira Santa, 7 de abril de 1719, em Saint-Yon, perto de Rouen. As suas últimas palavras foram: "Adoro em todas as coisas a vontade de Deus a meu respeito." Leão XIII o canonizou em 1900, e Pio XII o proclamou padroeiro de todos os educadores em 1950. Os lassalistas mantêm até hoje escolas e universidades no Brasil.',
@@ -166,7 +167,7 @@ const SAO_MARTINHO_I: Saint = {
     'Papa de 649 a 655, condenou a heresia monotelita contra a vontade do imperador de Constantinopla. Foi preso em Roma, levado para o Oriente, julgado como traidor e exilado na Crimeia, onde morreu de fome e maus-tratos. É o último papa venerado como mártir.',
   historia: [
     'Martinho nasceu em Todi, na Úmbria, no fim do século VI. Antes de ser papa, foi representante do bispo de Roma junto à corte de Constantinopla e conhecia bem as disputas teológicas do Oriente. Naquele tempo, para agradar aos que não aceitavam o Concílio de Calcedônia, os imperadores apoiavam o monotelismo, a doutrina de que Cristo teria uma só vontade, e não uma vontade divina e uma humana.',
-    'Eleito em 649, Martinho foi consagrado sem esperar a confirmação do imperador, como era costume. Poucos meses depois, reuniu na Basílica de Latrão um concílio com cerca de cento e cinquenta bispos, com a participação de monges orientais ligados a São Máximo, o Confessor. O concílio condenou o monotelismo e também o Typos, o decreto do imperador Constante II que proibia qualquer discussão sobre o tema.',
+    'Eleito em 649, Martinho foi consagrado sem esperar a confirmação do imperador, como era costume. Poucos meses depois, reuniu na Basílica de Latrão um concílio com pouco mais de cem bispos, com a participação de monges orientais ligados a São Máximo, o Confessor. O concílio condenou o monotelismo e também o Typos, o decreto do imperador Constante II que proibia qualquer discussão sobre o tema.',
     'O imperador mandou prendê-lo. Em junho de 653, o exarca Teodoro Calíopas entrou em Roma com soldados e levou o papa, doente, da Basílica de Latrão. Depois de uma longa viagem, Martinho ficou meses preso em Constantinopla, foi julgado por traição, exposto publicamente, despojado das vestes e condenado. A pena de morte foi trocada pelo exílio em Quersoneso, na Crimeia.',
     'Das suas cartas escritas no exílio restaram duas, em que conta que passava fome e que os amigos de Roma o tinham esquecido. Morreu ali em setembro de 655. A Igreja o venera como mártir, e o VI Concílio Ecumênico, em Constantinopla, em 680-681, confirmou a doutrina das duas vontades de Cristo pela qual ele tinha sofrido.',
   ],
@@ -178,14 +179,15 @@ const SAO_MARTINHO_I: Saint = {
     },
   ],
   comoReconhecer:
-    'Papa com tiara ou pálio, às vezes com uma moeda ou um ganso, símbolos de uma confusão antiga com São Martinho de Tours, ou com correntes e grades, sinal da prisão.',
+    'Papa com tiara ou pálio, às vezes com correntes ou atrás de grades, sinal da prisão.',
   oracao:
     'Ó Deus, que destes ao papa São Martinho I a força de não ceder diante das ameaças nem dos sofrimentos, concedei-nos, por sua intercessão, suportar as provações com fé firme e amor à verdade. Por Cristo, nosso Senhor. Amém.',
   nota:
-    'Ele morreu em 16 de setembro de 655, mas a Igreja latina o celebra desde a Idade Média em abril; no calendário romano atual, em 13 de abril.',
+    'Ele morreu em 16 de setembro de 655, segundo a maioria dos historiadores; o Martirológio Romano atual traz o ano 656. A Igreja latina o celebrou durante séculos em 12 de novembro e, desde a reforma de 1969, o celebra em 13 de abril, no mesmo dia da Igreja grega.',
   fontes: [
     'Liber Pontificalis, vida de Martinho I.',
-    'São Martinho I, cartas do exílio (Epistolae XIV e XV).',
+    'São Martinho I, cartas do exílio (Epistolae XVI e XVII, Patrologia Latina 87).',
+    'Enciclopedia dei Papi (Treccani), "Martino I, santo".',
     'Martirológio Romano, 13 de abril.',
   ],
 }
@@ -199,7 +201,7 @@ const SANTO_ANSELMO: Saint = {
   resumo:
     'Monge italiano que se tornou abade na Normandia e arcebispo de Cantuária, na Inglaterra. Foi um dos maiores pensadores da Idade Média: definiu a teologia como a fé que busca compreender e escreveu sobre a existência de Deus e o sentido da Encarnação. Sofreu dois exílios para defender a liberdade da Igreja.',
   historia: [
-    'Anselmo nasceu em Aosta, no norte da Itália, em 1033. Quis ser monge ainda jovem, mas o pai se opôs. Depois da morte da mãe e de desentendimentos com o pai, deixou a casa e atravessou os Alpes. Chegou à abadia de Bec, na Normandia, atraído pela fama do mestre Lanfranco, e ali se fez monge em 1060. Foi prior e, em 1078, abade.',
+    'Anselmo nasceu em Aosta, no norte da Itália, em 1033. Quis ser monge ainda jovem, mas o pai se opôs. Depois da morte da mãe e de desentendimentos com o pai, deixou a casa e atravessou os Alpes. Chegou à abadia de Bec, na Normandia, atraído pela fama do mestre Lanfranco, e ali se fez monge em 1060. Foi prior e, com a morte do abade Herluíno, em 1078, foi eleito para suceder-lhe.',
     'Em Bec escreveu as obras que o tornaram famoso. No Monológio e no Proslógio procura mostrar, pela razão, que Deus existe, e define Deus como "aquilo acima do qual nada maior se pode pensar". O lema da sua teologia é "a fé que busca compreender": crer não para deixar de pensar, mas para entender aquilo que se crê. Mais tarde, no livro Por que Deus se fez homem, explicou a Redenção como a obra do amor de Deus que repara o pecado.',
     'Em 1093 foi nomeado arcebispo de Cantuária, quase à força, sucedendo a Lanfranco. Defendeu a liberdade da Igreja diante dos reis Guilherme II e Henrique I, sobretudo na questão de quem tinha o direito de nomear os bispos, e por isso passou dois períodos no exílio. No Concílio de Bari, em 1098, defendeu diante dos bispos gregos a fé latina sobre o Espírito Santo. Num concílio em Londres, em 1102, fez proibir o costume de vender pessoas como se fossem animais.',
     'Morreu em Cantuária em 21 de abril de 1109. O monge Eadmero, seu secretário, escreveu a sua vida pouco depois. O papa Clemente XI o declarou doutor da Igreja em 1720.',
@@ -208,7 +210,7 @@ const SANTO_ANSELMO: Saint = {
     {
       titulo: 'Relatos de Eadmero',
       texto:
-        'Eadmero, que conviveu com ele, reúne na Vida de Anselmo alguns relatos de curas e de fatos extraordinários atribuídos ao santo, contados com sobriedade e quase sempre a partir de testemunhas. O próprio Eadmero diz que Anselmo não gostava de que se falasse desses fatos.',
+        'Eadmero, que conviveu com ele, reúne na Vida de Anselmo alguns relatos de curas e de fatos extraordinários atribuídos ao santo, contados com sobriedade e quase sempre a partir de testemunhas. O próprio Eadmero conta que Anselmo, por humildade, mandou destruir os cadernos em que a sua vida estava sendo escrita, e que ele obedeceu, mas só depois de guardar uma cópia.',
     },
   ],
   comoReconhecer:
@@ -271,9 +273,9 @@ const SAO_FIDELIS_DE_SIGMARINGA: Saint = {
   resumo:
     'Advogado alemão chamado de "advogado dos pobres", deixou a profissão para ser frade capuchinho. Pregou na Suíça, numa região em guerra religiosa, e foi morto ao sair de um sermão em 1622. É o primeiro mártir da Congregação para a Propagação da Fé.',
   historia: [
-    'Marcos Roy nasceu em 1578 em Sigmaringen, no sudoeste da Alemanha. Estudou filosofia e direito na Universidade de Friburgo, onde se doutorou. Durante alguns anos acompanhou jovens nobres em viagens de estudo pela Europa e, segundo os biógrafos, comungava com frequência e se distinguia pela caridade com os pobres.',
+    'Marcos Roy nasceu em 1577 ou 1578 em Sigmaringen, no sudoeste da Alemanha. Estudou filosofia e direito na Universidade de Friburgo, onde se doutorou. Durante alguns anos acompanhou jovens nobres em viagens de estudo pela Europa e, segundo os biógrafos, comungava com frequência e se distinguia pela caridade com os pobres.',
     'Começou a advogar em Ensisheim, na Alsácia, e defendia de graça os que não podiam pagar, o que lhe valeu o apelido de advogado dos pobres. Desgostou-se com a corrupção e as artimanhas da profissão e, em 1612, entrou para os Capuchinhos em Friburgo, onde o irmão já era frade. Recebeu o nome de Fidélis, tirado do Apocalipse: "Sê fiel até a morte, e eu te darei a coroa da vida" (Ap 2,10).',
-    'Ordenado sacerdote, foi pregador e guardião de conventos na Suíça e na Áustria, e cuidou dos doentes numa epidemia entre os soldados. Em 1622, a recém-criada Congregação para a Propagação da Fé o enviou com outros frades à região dos Grisões, na Suíça, de maioria calvinista, onde havia conflito político e militar entre católicos e protestantes e tropas austríacas ocupavam o território.',
+    'Ordenado sacerdote, foi pregador e guardião de conventos na Suíça e na Áustria, e cuidou dos doentes numa epidemia entre os soldados. Em 1621 foi enviado com outros frades à região dos Grisões, na Suíça, de maioria calvinista, onde havia conflito político e militar entre católicos e protestantes e tropas austríacas ocupavam o território. Em 1622, a recém-criada Congregação para a Propagação da Fé o nomeou superior dessa missão.',
     'Em 24 de abril de 1622, depois de pregar na Igreja de Seewis, foi cercado por homens armados e morto a golpes. Foi beatificado em 1729 e canonizado por Bento XIV em 1746. As suas relíquias estão em Feldkirch, na Áustria, e na catedral de Chur, na Suíça.',
   ],
   milagres: [
@@ -304,7 +306,7 @@ const SAO_PEDRO_CHANEL: Saint = {
   resumo:
     'Padre francês da Sociedade de Maria, os maristas, foi missionário na pequena ilha de Futuna, no Pacífico, onde trabalhou quase quatro anos com pouquíssimas conversões. Foi morto em 1841, e pouco depois a ilha inteira se tornou cristã. É o primeiro mártir da Oceania.',
   historia: [
-    'Pedro Luís Maria Chanel nasceu em 12 de julho de 1803 em Cuet, perto de Belley, no leste da França, numa família de camponeses. Era pastor de ovelhas quando o pároco da região percebeu a sua inteligência e piedade e o preparou para o seminário. Foi ordenado em 1827 e trabalhou como vigário e pároco, até entrar na nascente Sociedade de Maria, fundada pelo padre João Cláudio Colin.',
+    'Pedro Luís Maria Chanel nasceu em 12 de julho de 1803 em Cuet, na diocese de Belley, no leste da França, numa família de camponeses. Era pastor de ovelhas quando o pároco da região percebeu a sua inteligência e piedade e o preparou para o seminário. Foi ordenado em 1827 e trabalhou como vigário e pároco, até entrar na nascente Sociedade de Maria, fundada pelo padre João Cláudio Colin.',
     'Em 1836, a Santa Sé confiou aos maristas a missão da Oceania ocidental. Chanel partiu no fim daquele ano com o bispo Pompallier e outros missionários e, em novembro de 1837, desembarcou em Futuna, uma ilha pequena entre Fiji e Samoa, acompanhado apenas por um irmão leigo, Marie-Nizier. O rei Niuliki os recebeu bem no começo.',
     'O trabalho foi lento: aprendeu a língua, cuidou dos doentes, batizou crianças à beira da morte e alguns poucos adultos. Os nativos o chamavam de "o homem de bom coração". Quando o filho do rei, Meitala, pediu para ser batizado, o rei, temendo perder a autoridade ligada à religião tradicional, se voltou contra a missão. Em 28 de abril de 1841, um grupo enviado por ele atacou Pedro Chanel, que foi morto a golpes de clava e machado.',
     'Poucos anos depois da sua morte, praticamente toda a população de Futuna pediu o batismo. Foi beatificado em 1889 e canonizado por Pio XII em 1954. As suas relíquias, levadas para a França, voltaram depois a Futuna, onde há um santuário no lugar do martírio.',
@@ -325,7 +327,7 @@ const SAO_PEDRO_CHANEL: Saint = {
     'Atribui-se a ele a frase "Amar Maria e fazê-la amar", que resume a espiritualidade marista.',
   fontes: [
     'Martirológio Romano, 28 de abril.',
-    'Catholic Encyclopedia (1911), "Blessed Peter Chanel".',
+    'Catholic Encyclopedia (1911), "Blessed Peter-Louis-Marie Chanel".',
     'Alban Butler, Vidas dos Santos, 28 de abril.',
   ],
 }

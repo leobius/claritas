@@ -23,7 +23,7 @@ const GREGORIO_MAGNO: Saint = {
     {
       titulo: 'A pomba do Espírito Santo',
       texto:
-        'A tradição, registrada na vida escrita por João Diácono no século IX, diz que um secretário viu uma pomba pousada no ombro de Gregório, ditando-lhe ao ouvido enquanto ele escrevia. É uma imagem lendária que exprime a fé da Igreja de que o seu ensino foi inspirado pelo Espírito Santo.',
+        'Uma história atribuída ao diácono Pedro, secretário do papa, e repetida nas vidas medievais, conta que Gregório ditava as homilias sobre Ezequiel atrás de um véu, e que por uma abertura viram uma pomba junto à cabeça dele, com o bico nos seus lábios. É uma imagem lendária que exprime a fé da Igreja de que o seu ensino foi inspirado pelo Espírito Santo.',
     },
   ],
   comoReconhecer:
@@ -35,6 +35,7 @@ const GREGORIO_MAGNO: Saint = {
   fontes: [
     'Bento XVI, Audiências gerais de 28 de maio e 4 de junho de 2008 sobre São Gregório Magno (vatican.va).',
     'São Gregório Magno, Regra Pastoral e Homilias sobre Ezequiel (Liturgia das Horas, Ofício das Leituras de 3 de setembro).',
+    'Catholic Encyclopedia, verbete "Pope St. Gregory I (the Great)" (New Advent).',
     'Martirológio Romano, 3 de setembro.',
   ],
 }
@@ -69,7 +70,7 @@ const PEDRO_CLAVER: Saint = {
   fontes: [
     'Martirológio Romano, 9 de setembro.',
     'Alban Butler, Vidas dos Santos, 9 de setembro.',
-    'Ángel Valtierra, S.J., San Pedro Claver, el santo que liberó una raza (Cartagena, 1980).',
+    'Ángel Valtierra, S.J., El santo que libertó una raza: San Pedro Claver, S.J. (Bogotá, 1954).',
   ],
 }
 
@@ -85,18 +86,18 @@ const VICENTA_POLONI: Saint = {
     'Luísa (Luigia) Poloni nasceu em Verona, no norte da Itália, em 26 de janeiro de 1802, a última dos doze filhos de Gaetano Poloni e Margherita Biadego, comerciantes. Cresceu numa família de fé e ajudava nos negócios do pai. Teve como diretor espiritual o padre Carlos Steeb, um alemão convertido do luteranismo que se tornara sacerdote em Verona e dedicava a vida aos doentes.',
     'Em 1836, durante uma grave epidemia de cólera, Luísa serviu no setor de isolamento dos doentes, arriscando a própria vida. Em 1840, com três companheiras, foi morar no Pio Ricovero, o asilo da cidade, para cuidar dos idosos e dos doentes crônicos. Assim nasceu a nova família religiosa. O padre Steeb escreveu as regras, inspirado na espiritualidade de São Vicente de Paulo.',
     'Em 10 de setembro de 1848, Luísa e outras doze irmãs fizeram os votos religiosos, e ela recebeu o nome de Vicenta Maria. O instituto se estendeu ao cuidado de órfãos e abriu comunidades em várias cidades próximas. Ela pedia que os pobres fossem servidos como se servisse ao próprio Jesus Cristo.',
-    'Morreu em Verona em 11 de novembro de 1855, depois de uma longa doença, e foi sepultada numa vala comum do cemitério da cidade. Bento XVI reconheceu as suas virtudes heroicas em 2006, e ela foi beatificada em Verona em 21 de setembro de 2008. O papa Leão XIV a canonizou na praça de São Pedro em 19 de outubro de 2025.',
+    'Morreu em Verona em 11 de novembro de 1855, depois de uma longa doença, e foi sepultada no cemitério da cidade; mais tarde os seus restos foram reunidos aos de outras irmãs numa sepultura comum. Bento XVI reconheceu as suas virtudes heroicas em 2006, e ela foi beatificada em Verona em 21 de setembro de 2008. O papa Leão XIV a canonizou na praça de São Pedro em 19 de outubro de 2025.',
   ],
   milagres: [
     {
       titulo: 'A cura de Irmã Virgínia Agostini',
       texto:
-        'Para a beatificação, a Igreja reconheceu em 2007 como milagrosa a cura, ocorrida em 1939, da Irmã Virgínia Agostini, atribuída à intercessão de Vicenta Maria Poloni.',
+        'Para a beatificação, a Igreja reconheceu em 2007 como milagrosa a cura, ocorrida em 1939, da Irmã Virgínia Agostini, que tinha um câncer de mama avançado, já espalhado pelo corpo. A cura foi atribuída à intercessão de Vicenta Maria Poloni.',
     },
     {
       titulo: 'O milagre da canonização',
       texto:
-        'Em janeiro de 2025 foi aprovado o segundo milagre: a cura de uma irmã da congregação de um tumor maligno de mama, considerada sem explicação médica.',
+        'Em janeiro de 2025 foi aprovado o segundo milagre, ocorrido na diocese de Santa María de los Ángeles, no Chile. Em 16 de dezembro de 2013, durante uma cirurgia de vesícula, uma mulher sofreu uma laceração da aorta, com hemorragia gravíssima e muitas complicações. O neto dela e muitas outras pessoas rezaram pedindo a intercessão de Vicenta Maria, e ela teve alta em 31 de janeiro de 2014, sem sequelas.',
     },
   ],
   padroeiro:
@@ -104,9 +105,10 @@ const VICENTA_POLONI: Saint = {
   oracao:
     'Santa Vicenta Maria Poloni, que vistes nos pobres e doentes os vossos patrões e neles servistes a Jesus Cristo, ensinai-nos a misericórdia concreta e intercedei por todos os que sofrem. Amém.',
   nota:
-    'A data de 10 de setembro, aniversário dos seus votos religiosos, foi fixada no calendário próprio da diocese de Verona quando ela foi beatificada. Ela não está inscrita no Calendário Romano Geral; o aplicativo a apresenta como memória facultativa por ser uma santa recém-canonizada.',
+    'A data de 10 de setembro, aniversário dos seus votos religiosos, foi fixada no calendário próprio da diocese de Verona quando ela foi beatificada. O Dicastério para as Causas dos Santos indica outra data, 11 de novembro, dia da sua morte. Ela não está inscrita no Calendário Romano Geral; o aplicativo a apresenta como memória facultativa por ser uma santa recém-canonizada.',
   fontes: [
     'Vatican.va, biografia da beata Vincenza Maria Poloni para a beatificação de 21 de setembro de 2008.',
+    'Dicastério para as Causas dos Santos, página de Santa Vincenza Maria Poloni, com os milagres da beatificação e da canonização (causesanti.va).',
     'Diocese de Verona, textos litúrgicos da beata Vincenza Maria Poloni (memória facultativa, 10 de setembro).',
     'Leão XIV, homilia da Missa de canonização de 19 de outubro de 2025 (vatican.va).',
   ],
@@ -255,7 +257,7 @@ const ROBERTO_BELARMINO: Saint = {
   resumo:
     'Jesuíta italiano, Roberto Belarmino foi o grande teólogo da Igreja nos debates com a Reforma protestante, autor de um catecismo usado por séculos e cardeal que viveu com simplicidade de pobre. Pio XI o declarou doutor da Igreja.',
   historia: [
-    'Roberto Belarmino nasceu em Montepulciano, na Toscana, em 4 de outubro de 1542. A mãe era sobrinha do papa Marcelo II. Entrou na Companhia de Jesus em 1560 e, ainda jovem, foi mandado para Lovaina, onde ensinou teologia e pregou em latim aos estudantes durante sete anos.',
+    'Roberto Belarmino nasceu em Montepulciano, na Toscana, em 4 de outubro de 1542. A mãe era irmã do cardeal Marcelo Cervini, que depois foi o papa Marcelo II. Entrou na Companhia de Jesus em 1560 e, ainda jovem, foi mandado para Lovaina, onde ensinou teologia e pregou em latim aos estudantes durante sete anos.',
     'Chamado ao Colégio Romano, deu aulas sobre as controvérsias da fé. Delas nasceu a obra Disputas sobre as controvérsias da fé cristã, que expunha com clareza e honestidade a doutrina católica diante das objeções protestantes; os próprios adversários a respeitavam. Escreveu também dois catecismos, um breve e um mais desenvolvido, traduzidos em dezenas de línguas e usados até o século XX.',
     'Clemente VIII o fez cardeal em 1599, e por alguns anos foi arcebispo de Cápua. Na Cúria, participou de muitos assuntos delicados, entre eles o primeiro exame das ideias de Galileu, em 1616, quando lhe coube comunicar ao cientista que não defendesse o heliocentrismo como certo. Mesmo cardeal, vivia com pouco, dava tudo aos pobres e reservava tempo para escrever livros de piedade, como A subida da mente a Deus.',
     'Morreu em Roma em 17 de setembro de 1621, no noviciado de Santo André no Quirinal. Foi canonizado por Pio XI em 1930 e declarado doutor da Igreja em 1931. O seu corpo repousa na Igreja de Santo Inácio, em Roma, perto de São Luís Gonzaga, de quem foi diretor espiritual.',
@@ -325,7 +327,7 @@ const ANDRE_KIM: Saint = {
     'A fé católica chegou à Coreia pela iniciativa de leigos, antes de qualquer missionário. Entre 1839 e 1866, milhares de cristãos foram mortos. A Igreja venera 103 deles como santos, entre eles André Kim, o primeiro sacerdote coreano, e o catequista leigo Paulo Chong Hasang.',
   historia: [
     'No fim do século XVIII, intelectuais coreanos conheceram o cristianismo através de livros chineses. Em 1784, um deles, Yi Seung-hun, foi batizado em Pequim e, de volta à Coreia, batizou outros. Assim nasceu uma Igreja formada por leigos, que durante décadas viveu quase sem padres e sob perseguição, porque a fé cristã era vista como ameaça à ordem tradicional.',
-    'Paulo Chong Hasang, filho e sobrinho de mártires, foi um dos líderes leigos da comunidade. Fez várias viagens a Pequim para pedir sacerdotes ao bispo e escreveu ao papa. Quando finalmente chegaram missionários franceses, foi preso na perseguição de 1839 e decapitado em 22 de setembro daquele ano. Antes de morrer, escreveu uma defesa da fé dirigida ao governo.',
+    'Paulo Chong Hasang, filho e irmão de mártires, foi um dos líderes leigos da comunidade. Fez várias viagens a Pequim para pedir sacerdotes ao bispo e escreveu ao papa. Quando finalmente chegaram missionários franceses, foi preso na perseguição de 1839 e decapitado em 22 de setembro daquele ano. Antes de morrer, escreveu uma defesa da fé dirigida ao governo.',
     'André Kim Taegon nasceu em 1821 numa família cristã; o pai também foi martirizado. Estudou no seminário de Macau e foi ordenado em Xangai em 1845, o primeiro padre nascido na Coreia. Voltou ao país clandestinamente, mas foi preso no ano seguinte ao tentar abrir um caminho por mar para a entrada de missionários. Foi decapitado perto de Seul em 16 de setembro de 1846, aos vinte e cinco anos.',
     'Entre os 103 mártires canonizados há bispos e padres franceses, mas a maioria são leigos coreanos: homens, mulheres, idosos e jovens, inclusive crianças. São João Paulo II os canonizou em Seul, em 6 de maio de 1984, na primeira canonização feita fora de Roma em séculos.',
   ],
@@ -333,13 +335,13 @@ const ANDRE_KIM: Saint = {
     {
       titulo: 'Uma Igreja que cresceu do martírio',
       texto:
-        'Mais do que prodígios, a Igreja da Coreia aponta como fruto dos mártires o crescimento da fé no país. Para a canonização de 1984, São João Paulo II dispensou o milagre exigido normalmente, como já se fizera em outras canonizações de grupos de mártires.',
+        'Mais do que prodígios, a Igreja da Coreia aponta como fruto dos mártires o crescimento da fé no país. Na homilia da canonização, em 1984, São João Paulo II disse que a florescência da Igreja na Coreia é fruto do testemunho heroico deles.',
     },
   ],
   comoReconhecer:
     'São representados com roupas tradicionais coreanas. André Kim costuma aparecer com o chapéu alto de crina preta dos letrados e uma estola de sacerdote; Paulo Chong, como leigo, com um livro ou uma carta.',
   padroeiro:
-    'Os mártires são os padroeiros do clero e do povo católico da Coreia. André Kim é padroeiro dos sacerdotes coreanos.',
+    'Os mártires são venerados como protetores da Igreja na Coreia. André Kim, o primeiro padre do país, é lembrado de modo especial pelos sacerdotes coreanos.',
   oracao:
     'Ó Deus, que fizestes crescer a vossa Igreja em toda a terra e tornastes fecundo o sangue dos mártires da Coreia, concedei-nos, pela sua intercessão, permanecer fiéis aos vossos mandamentos até a morte. Por Cristo, nosso Senhor. Amém.',
   fontes: [
@@ -400,17 +402,18 @@ const LOURENCO_RUIZ: Saint = {
     {
       titulo: 'A cura de uma menina',
       texto:
-        'Para a canonização, a Igreja reconheceu como milagrosa a cura de uma menina filipina gravemente doente, atribuída à intercessão de Lourenço Ruiz.',
+        'Para a canonização, a Igreja reconheceu como milagrosa a cura de Cecilia Alegria Policarpio, de dois anos, que sofria de paralisia cerebral. Aconteceu em Manila, em 1983, e foi atribuída à intercessão de Lourenço Ruiz e dos companheiros.',
     },
   ],
   comoReconhecer:
     'Lourenço Ruiz aparece em trajes filipinos do século XVII, com um rosário nas mãos, às vezes ao lado do patíbulo da fossa.',
   padroeiro:
-    'Padroeiro das Filipinas (com São Pedro Calungsod), dos trabalhadores filipinos no exterior e dos imigrantes.',
+    'Protomártir das Filipinas, muito venerado no país. É invocado pelos trabalhadores filipinos no exterior e pelos imigrantes.',
   oracao:
     'Senhor nosso Deus, concedei-nos a perseverança dos santos mártires Lourenço e companheiros no serviço a vós e ao próximo, pois são felizes os que sofrem perseguição por causa da justiça. Por Cristo, nosso Senhor. Amém.',
   fontes: [
     'São João Paulo II, homilia da Missa de canonização de Lourenço Ruiz e companheiros, 18 de outubro de 1987 (vatican.va).',
+    'Santa Sé, notas biográficas de Lourenço Ruiz e companheiros para a canonização de 1987 (vatican.va).',
     'Martirológio Romano, 28 de setembro.',
   ],
 }

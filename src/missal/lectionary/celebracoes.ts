@@ -11,6 +11,7 @@ export const CELEBRACOES: Readonly<Record<string, Celebration | ByCycle<Celebrat
   'sao-matias': ['At 1,15-17.20-26', 'Sl 112(113),1-2.3-4.5-6.7-8', '', 'Jo 15,9-17'],
   visitacao: ['Sf 3,14-18a ou Rm 12,9-16', 'Is 12,2-3.4bcd.5-6', '', 'Lc 1,39-56'],
   'sao-tome': ['Ef 2,19-22', 'Sl 116(117),1bc.2', '', 'Jo 20,24-29'],
+  'nossa-senhora-do-carmo': ['Zc 2,14-17', 'Lc 1,46-47.48-49.50-51.52-53.54-55', '', 'Mt 12,46-50'],
   'santa-maria-madalena': ['Ct 3,1-4b ou 2Cor 5,14-17', 'Sl 62(63),2.3-4.5-6.8-9', '', 'Jo 20,1-2.11-18'],
   'sao-tiago': ['2Cor 4,7-15', 'Sl 125(126),1bc-2ab.2cd-3.4-5.6', '', 'Mt 20,20-28'],
   'sao-lourenco': ['2Cor 9,6-10', 'Sl 111(112),1-2.5-6.7-8.9', '', 'Jo 12,24-26'],

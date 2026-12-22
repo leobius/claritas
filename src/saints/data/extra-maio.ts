@@ -47,7 +47,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     historia: [
       'João de Ávila nasceu por volta de 1499 ou 1500 em Almodóvar del Campo, na Espanha, filho único de uma família rica. Estudou leis em Salamanca, mas abandonou o curso para levar vida de oração. Depois estudou artes e teologia em Alcalá e foi ordenado padre em 1526. Quando os pais morreram, distribuiu a herança aos pobres.',
       'Quis partir como missionário para a América, mas o arcebispo de Sevilha, impressionado com a sua pregação, pediu que ficasse na Andaluzia, então muito necessitada de evangelização. Por volta de 1531 foi denunciado à Inquisição por algumas frases dos seus sermões e passou cerca de um ano na prisão. Foi absolvido, e, segundo a tradição, foi no cárcere que começou a escrever o Audi, filia, o seu livro mais conhecido sobre a vida espiritual.',
-      'Pregou por toda a Andaluzia, fundou colégios e a Universidade de Baeza, e dedicou-se sobretudo à formação e à santidade dos padres. Ao ouvi-lo pregar em Granada, em 1537, o português João Cidade se converteu e veio a ser São João de Deus. Santa Teresa de Jesus lhe enviou o manuscrito da sua Vida para que o examinasse. São Francisco de Borja e São João de Ribera também o tiveram como conselheiro. Doente nos últimos anos, morreu em Montilla em 10 de maio de 1569.',
+      'Pregou por toda a Andaluzia, fundou colégios e a Universidade de Baeza, e dedicou-se sobretudo à formação e à santidade dos padres. Ao ouvi-lo pregar em Granada, por volta de 1537, o português João Cidade se converteu e veio a ser São João de Deus. Santa Teresa de Jesus lhe enviou o manuscrito da sua Vida para que o examinasse. São Francisco de Borja e São João de Ribera também o tiveram como conselheiro. Doente nos últimos anos, morreu em Montilla em 10 de maio de 1569.',
       'Foi canonizado por São Paulo VI em 1970. Pio XII o declarou padroeiro do clero secular espanhol, e Bento XVI o proclamou doutor da Igreja em 7 de outubro de 2012. Em 2021, o Papa Francisco inscreveu a sua memória no Calendário Romano Geral.',
     ],
     milagres: [
@@ -64,7 +64,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'Ó Deus, que fizestes de São João de Ávila um mestre exemplar para o vosso povo pela santidade de vida e pela pregação apostólica, concedei que também em nossos dias a vossa Igreja cresça em santidade pelo zelo de pastores fiéis. Por nosso Senhor Jesus Cristo. Amém.',
     fontes: [
       'Bento XVI, Carta apostólica que proclama São João de Ávila doutor da Igreja universal, 7 de outubro de 2012 (vatican.va).',
-      'Congregação para o Culto Divino, decreto de inscrição de São João de Ávila e Santa Hildegarda no Calendário Romano Geral, 25 de janeiro de 2021 (vatican.va).',
+      'Congregação para o Culto Divino, decreto de inscrição de São Gregório de Narek, São João de Ávila e Santa Hildegarda no Calendário Romano Geral, 25 de janeiro de 2021 (vatican.va).',
       'Luis de Granada, Vida del Padre Maestro Juan de Ávila, 1588.',
     ],
   },
@@ -109,7 +109,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     historia: [
       'Segundo a tradição, Pancrácio era muito jovem, talvez de apenas catorze anos, quando foi decapitado em Roma pela fé, provavelmente na perseguição de Diocleciano, por volta de 304. Foi sepultado no cemitério da Via Aurélia, que depois tomou o seu nome. Os relatos sobre ele foram escritos bem mais tarde e misturam história e lenda: dizem que era órfão, vindo da Frígia, na atual Turquia, e que foi para Roma com um tio.',
       'O culto é antigo e seguro. Por volta do ano 500, o Papa São Símaco construiu uma basílica sobre o seu túmulo, reconstruída depois por Honório I. São Gregório de Tours, no século VI, conta que os romanos levavam ao seu túmulo quem precisava fazer um juramento solene, porque se acreditava que o santo castigava os perjuros.',
-      'O Papa São Gregório Magno enviou relíquias de São Pancrácio à Inglaterra com Santo Agostinho de Cantuária, e a primeira Igreja que Agostinho dedicou em Cantuária levou o seu nome. Assim o culto do jovem mártir romano se espalhou por toda a Europa. Na Espanha e na Itália, é invocado popularmente como protetor da saúde e do trabalho.',
+      'Segundo a tradição, Santo Agostinho de Cantuária, enviado à Inglaterra pelo Papa São Gregório Magno, dedicou ali uma Igreja a São Pancrácio. No século VII, conta São Beda, o Papa São Vitaliano mandou relíquias dele ao rei Oswiu, da Nortúmbria. Assim o culto do jovem mártir romano se espalhou por toda a Europa. Na Espanha e na Itália, é invocado popularmente como protetor da saúde e do trabalho.',
     ],
     milagres: [
       {
@@ -126,6 +126,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'Alegre-se, ó Deus, a vossa Igreja, confiada na intercessão de São Pancrácio, e, pelas suas preces gloriosas, permaneça devotada a vós e firme na paz. Por nosso Senhor Jesus Cristo. Amém.',
     fontes: [
       'São Gregório de Tours, Liber in gloria martyrum, 38.',
+      'São Beda, História Eclesiástica do Povo Inglês, III,29.',
       'Martirológio Romano, 12 de maio.',
       'Butler, Lives of the Saints, 12 de maio.',
     ],
@@ -183,13 +184,13 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     comoReconhecer:
       'Frade franciscano magro, de rosto encovado e sem dentes, segurando uma tábua com o monograma IHS dentro de um sol. Aos seus pés, às vezes, três mitras, lembrando os bispados que recusou.',
     padroeiro:
-      'Padroeiro dos publicitários e dos que trabalham com comunicação, título dado por Pio XII em 1956, e invocado contra doenças pulmonares e da garganta.',
+      'Padroeiro dos publicitários e dos que trabalham com comunicação, título dado pela Santa Sé no século XX, e invocado contra doenças pulmonares e da garganta.',
     oracao:
       'Ó Deus, que destes a São Bernardino de Sena um amor admirável pelo santo nome de Jesus, concedei-nos, por seus méritos e intercessão, que sejamos sempre inflamados pelo espírito do vosso amor. Por nosso Senhor Jesus Cristo. Amém.',
     nota:
       'O monograma IHS que Bernardino difundiu é o mesmo que depois a Companhia de Jesus adotou como emblema e que aparece em muitas Igrejas do Brasil.',
     fontes: [
-      'Bento XVI, catequese sobre São Bernardino de Sena, 3 de fevereiro de 2010 (vatican.va).',
+      'Catholic Encyclopedia (1907), "St. Bernardine of Siena".',
       'São Bernardino de Sena, Sermões (Liturgia das Horas, 20 de maio, segunda leitura).',
       'Martirológio Romano, 20 de maio.',
     ],
@@ -222,7 +223,8 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'Deus todo-poderoso e eterno, que concedestes a São Cristóvão e seus companheiros a graça de serem fiéis a Cristo Rei até o martírio, concedei-nos, por sua intercessão, perseverar na confissão da verdadeira fé e servir com fidelidade aos nossos irmãos. Por nosso Senhor Jesus Cristo. Amém.',
     fontes: [
       'São João Paulo II, homilia na canonização dos mártires mexicanos, 21 de maio de 2000 (vatican.va).',
-      'Martirológio Romano.',
+      'Biografia oficial de Cristóbal Magallanes Jara, canonização de 21 de maio de 2000 (vatican.va).',
+      'Martirológio Romano, 21 de maio.',
     ],
   },
   {
@@ -246,7 +248,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       },
     ],
     comoReconhecer:
-      'Monge beneditino idoso, de hábito negro, escrevendo ou com um livro e uma pena; às vezes com um jarro, lembrando a sua morte serena.',
+      'Monge beneditino idoso, de hábito negro, escrevendo ou com um livro e uma pena.',
     padroeiro: 'Padroeiro dos historiadores e dos estudiosos, e dos escritores ingleses.',
     oracao:
       'Ó Deus, que iluminais a vossa Igreja com a sabedoria de São Beda, presbítero, concedei aos vossos servos ser sempre esclarecidos por sua sabedoria e ajudados por seus méritos. Por nosso Senhor Jesus Cristo. Amém.',
@@ -369,7 +371,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       {
         titulo: 'Duas crianças ainda no ventre',
         texto:
-          'Os dois milagres reconhecidos pela Igreja envolvem bebês antes de nascer. Para a beatificação, a cura de uma criança na Califórnia, nos anos 1990, cujos exames indicavam graves problemas e que nasceu saudável. Para a canonização, o caso de uma menina cuja mãe, da província de Verona, sofria em 2014 uma complicação gravíssima na gravidez, com risco para as duas; ela rezou a Paulo VI no santuário de Santa Maria das Graças, em Bréscia, e a criança nasceu saudável.',
+          'Os dois milagres reconhecidos pela Igreja envolvem bebês antes de nascer. Para a beatificação, a cura de uma criança nos Estados Unidos, em 2001, cujos exames indicavam graves problemas e que nasceu saudável. Para a canonização, o caso de uma menina cuja mãe, da província de Verona, sofria em 2014 uma complicação gravíssima na gravidez, com risco para as duas; ela rezou a Paulo VI no santuário de Santa Maria das Graças, em Bréscia, e a criança nasceu saudável.',
       },
     ],
     comoReconhecer:

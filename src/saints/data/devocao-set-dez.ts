@@ -30,7 +30,7 @@ const SAINTS_DEVOCAO_SET_DEZ_A: readonly Saint[] = [
     oracao:
       'Santa Rosália, que preferistes o silêncio da gruta aos prazeres da corte, ensinai-nos a buscar a Deus acima de tudo. Protegei-nos nas doenças e nas provações e alcançai-nos um coração fiel na oração. Amém.',
     nota:
-      'Em Palermo, a festa maior é o Festino, em 14 e 15 de julho, que lembra a descoberta das relíquias em 1624; o Martirológio Romano a recorda em 4 de setembro. Como a documentação antiga é escassa, a história da sua vida deve ser lida como tradição.',
+      'Em Palermo, a festa maior é o Festino, em 14 e 15 de julho, que lembra a descoberta das relíquias em 1624; o Martirológio Romano a recorda em 4 de setembro. O ano da morte varia conforme a fonte, de 1160 a 1170. Como a documentação antiga é escassa, a história da sua vida deve ser lida como tradição.',
     fontes: [
       'Martirológio Romano, 4 de setembro.',
       'Giordano Cascini, Di S. Rosalia vergine palermitana libri tre, Palermo, 1651.',
@@ -65,7 +65,7 @@ const SAINTS_DEVOCAO_SET_DEZ_A: readonly Saint[] = [
       {
         titulo: 'As aves que voltaram a voar (lenda)',
         texto:
-          'Uma lenda diz que, no leito de doente, ele abençoou duas aves assadas que lhe serviram, e elas voltaram a voar. Não aparece nas fontes mais antigas; é a imagem popular do seu desprendimento e da sua caridade.',
+          'Uma lenda diz que, no leito de doente, ele abençoou duas aves assadas que lhe serviram, e elas voltaram a voar. É a imagem popular do seu desprendimento e da sua caridade.',
       },
     ],
     comoReconhecer:
@@ -188,10 +188,10 @@ const SAINTS_DEVOCAO_SET_DEZ_A: readonly Saint[] = [
     oracao:
       'Santa Efigênia, que a tradição apresenta como virgem fiel até nas chamas, intercedei por nós. Protegei os nossos lares do mal, aumentai a nossa fé e livrai-nos de toda discriminação e injustiça. Amém.',
     nota:
-      'Santa Efigênia não consta do Martirológio Romano nem do Calendário Romano Geral; o dia 21 de setembro é o da tradição popular, que coincide com a festa de São Mateus. O nome aparece também como Ifigênia.',
+      'O antigo Martirológio Romano lembrava Santa Efigênia em 21 de setembro, mas ela não consta da edição atual nem do Calendário Romano Geral; o dia 21 de setembro é o da tradição popular, que coincide com a festa de São Mateus. O nome aparece também como Ifigênia.',
     fontes: [
       'Vatican News, Santo do dia, 21 de setembro: Santa Efigênia.',
-      'Antônio José Martins de Oliveira, "Devoção e identidades: significados do culto de Santo Elesbão e Santa Ifigênia no Rio de Janeiro e nas Minas Gerais no Setecentos", Topoi, v. 7, n. 12, 2006.',
+      'Anderson José Machado de Oliveira, "Devoção e identidades: significados do culto de Santo Elesbão e Santa Efigênia no Rio de Janeiro e nas Minas Gerais no Setecentos", Topoi, v. 7, n. 12, 2006.',
       'Narrativas apócrifas e medievais sobre a pregação e a paixão do apóstolo São Mateus.',
     ],
   },
@@ -323,7 +323,7 @@ const SAINTS_DEVOCAO_SET_DEZ_A: readonly Saint[] = [
       {
         titulo: 'As curas reconhecidas nas causas',
         texto:
-          'Para a beatificação foi reconhecida a cura inexplicável de uma senhora de 86 anos, em 1994, de um câncer uterino. Para a canonização, a recuperação de um médico colombiano com lúpus e grave dano nos rins, aprovada por Bento XVI em dezembro de 2012.',
+          'Para a beatificação foi reconhecida a cura inexplicável de uma senhora colombiana, na década de 1990, de um câncer uterino. Para a canonização, a recuperação de um médico colombiano com lúpus e grave dano nos rins, aprovada por Bento XVI em dezembro de 2012.',
       },
     ],
     comoReconhecer:
@@ -365,7 +365,7 @@ const SAINTS_DEVOCAO_SET_DEZ_A: readonly Saint[] = [
       },
     ],
     comoReconhecer:
-      'Dois irmãos jovens, de vestes simples, segurando ferramentas de sapateiro, como a forma, o martelo e o sovela, ou sapatos, com a palma do martírio e, às vezes, a mó ao pescoço.',
+      'Dois irmãos jovens, de vestes simples, segurando ferramentas de sapateiro, como a forma, o martelo e a sovela, ou sapatos, com a palma do martírio e, às vezes, a mó ao pescoço.',
     padroeiro:
       'Padroeiros dos sapateiros, curtidores, seleiros e de todos os que trabalham com couro.',
     oracao:
@@ -411,11 +411,12 @@ const SAINTS_DEVOCAO_SET_DEZ_A: readonly Saint[] = [
     oracao:
       'Santo Elesbão, rei que guardou a fé e a deixou depois para servir a Deus na pobreza, intercedei por nós. Ajudai-nos a usar bem o que temos e a defender os que sofrem perseguição. Amém.',
     nota:
-      'O dia 27 de outubro é o da tradição ocidental e do antigo Martirológio; não localizei a menção na edição atual. As Igrejas da Etiópia o veneram como santo Kaleb em outras datas.',
+      'O dia 27 de outubro é o da tradição ocidental e do antigo Martirológio; a edição atual o recorda em 15 de maio. As Igrejas da Etiópia o veneram como santo Kaleb em outras datas.',
     fontes: [
       'Procópio de Cesareia, História das Guerras, I, 19-20 (campanha do rei de Axum no Iêmen).',
-      'Antônio José Martins de Oliveira, "Devoção e identidades: significados do culto de Santo Elesbão e Santa Ifigênia no Rio de Janeiro e nas Minas Gerais no Setecentos", Topoi, v. 7, n. 12, 2006.',
-      'Arquidiocese de São Paulo, Santo do dia: Santo Elesbão.',
+      'Anderson José Machado de Oliveira, "Devoção e identidades: significados do culto de Santo Elesbão e Santa Efigênia no Rio de Janeiro e nas Minas Gerais no Setecentos", Topoi, v. 7, n. 12, 2006.',
+      'Frei José Pereira de Santana, Os dois atlantes de Etiópia, Lisboa, 1735-1738.',
+      'Martirológio Romano, 15 de maio (edição de 2004).',
     ],
   },
 ]

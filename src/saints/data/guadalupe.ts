@@ -47,7 +47,7 @@ export const GUADALUPE: Saint = {
   comoReconhecer:
     'Maria aparece de pé, com as mãos juntas em oração, a cabeça levemente inclinada e o rosto moreno de uma jovem. Está diante de raios de sol e sobre a lua, e o manto azul-esverdeado é coberto de estrelas. Costuma-se ler nesses sinais uma mensagem para os astecas, que adoravam o sol e a lua: ali está alguém maior que eles, que mesmo assim reza a Outro. Também é comum ver na faixa escura da cintura o sinal de uma mulher grávida. Essas leituras são interpretações da devoção, não parte do relato original.',
   padroeiro:
-    'Bento XIV a declarou padroeira da Nova Espanha em 1754, e São Pio X, padroeira da América Latina em 1910. Em 1945, Pio XII a chamou de Imperatriz das Américas. Em 1999, São João Paulo II a apresentou como Mãe e Evangelizadora da América e estendeu a festa a todo o continente. A devoção também a invoca pelas gestantes e pela vida desde a concepção.',
+    'Bento XIV a declarou padroeira da Nova Espanha em 1754, e São Pio X, padroeira da América Latina em 1910. Em 1945, Pio XII a chamou de Imperatriz da América e Rainha do México. Em 1999, São João Paulo II a apresentou como Mãe e Evangelizadora da América e estendeu a festa a todo o continente. A devoção também a invoca pelas gestantes e pela vida desde a concepção.',
   oracao:
     'Nossa Senhora de Guadalupe, Mãe do verdadeiríssimo Deus por quem se vive, vós que dissestes a Juan Diego "não estou eu aqui, que sou tua mãe?", guardai-nos debaixo da vossa sombra e da vossa proteção, a nós e às nossas famílias. Amém.',
   nota:
@@ -56,6 +56,7 @@ export const GUADALUPE: Saint = {
     'Nican Mopohua, relato em náuatle do século XVI, publicado por Luis Lasso de la Vega em 1649 (Huei tlamahuiçoltica).',
     'Informaciones Jurídicas de 1666, depoimentos sobre a vida de Juan Diego.',
     'Philip S. Callahan, The Tilma under Infra-red Radiation, CARA, 1981.',
+    'Acta Apostolicae Sedis 2 (1910), sobre a proclamação como padroeira de toda a América Latina (vatican.va).',
     'Pio XII, radiomensagem ao México, 12 de outubro de 1945 (vatican.va).',
     'São João Paulo II, exortação Ecclesia in America, 1999, n. 11 (vatican.va).',
   ],

@@ -11,7 +11,7 @@ const NOSSA_SENHORA_DOS_NAVEGANTES: Saint = {
   historia: [
     'Não há uma aparição nem um fato fundador por trás deste título. Ele nasceu da vida dos marinheiros de Portugal e da Espanha nos séculos das grandes navegações: antes de partir, as tripulações se confiavam à Virgem, e ao voltar levavam ex-votos às Igrejas dos portos. Em Sevilha, a capela da Casa de Contratação, de onde saíam as frotas para a América, tinha um retábulo da Virgem dos Navegantes, pintado por Alejo Fernández por volta de 1531, em que Maria abriga sob o manto os navegadores e, aos seus pés, aparecem os navios.',
     'No Brasil, a devoção se espalhou pelo litoral e pelos rios. Ficou ligada ao dia 2 de fevereiro, festa da Purificação de Nossa Senhora e da Apresentação do Senhor, chamada popularmente de Candelária ou Nossa Senhora das Candeias, por causa das velas que se benzem nesse dia. Em muitos lugares, Nossa Senhora das Candeias e Nossa Senhora dos Navegantes passaram a ser celebradas juntas.',
-    'Em Porto Alegre, a festa é celebrada há cerca de 150 anos. Começou como procissão fluvial: a imagem descia de barco pelo Guaíba, do centro até a Igreja de Nossa Senhora dos Navegantes. Hoje, por restrição das autoridades do porto, a procissão é feita por terra, da Igreja do Rosário, no centro histórico, até o santuário dos Navegantes, e reúne dezenas de milhares de pessoas. A festa é patrimônio imaterial da cidade desde 2010. Há também festas antigas em cidades como Navegantes, em Santa Catarina, e em muitas colônias de pescadores.',
+    'Em Porto Alegre, a festa é celebrada há cerca de 150 anos. Começou como procissão fluvial: a imagem descia de barco pelo Guaíba, do centro até a Igreja de Nossa Senhora dos Navegantes. Desde 1989, por determinação da Capitania dos Portos, a procissão principal é feita por terra, da Igreja do Rosário, no centro histórico, até o santuário dos Navegantes, e reúne dezenas de milhares de pessoas. A festa é patrimônio imaterial da cidade desde 2010. Há também festas antigas em cidades como Navegantes, em Santa Catarina, e em muitas colônias de pescadores.',
     'Para o católico, o centro da festa é a liturgia do dia: a Apresentação de Jesus no Templo, quando o velho Simeão o chamou de "luz para iluminar as nações" (Lc 2,32). Maria leva o Menino ao Templo como leva os seus filhos através das águas: a devoção dos navegantes é um modo popular de pedir que ela nos conduza a Cristo, porto seguro.',
   ],
   milagres: [
@@ -106,7 +106,7 @@ const SANTA_AGUEDA: Saint = {
   comoReconhecer:
     'Jovem com um prato onde estão os seios cortados, às vezes com uma tenaz, a palma do martírio e um véu. A Santa Águeda de Zurbarán, no museu de Montpellier, é um exemplo clássico.',
   padroeiro:
-    'Padroeira de Catânia e da Sicília, das enfermeiras, das mulheres com doenças da mama e das amas de leite; invocada contra incêndios, erupções e terremotos. Os fundidores de sinos também a tomaram como padroeira.',
+    'Padroeira de Catânia, de Malta e de San Marino, das enfermeiras, das mulheres com doenças da mama e das amas de leite; invocada contra incêndios, erupções e terremotos. Os fundidores de sinos também a tomaram como padroeira.',
   oracao:
     'Santa Águeda, que preferistes a morte à infidelidade, protegei as mulheres que sofrem no corpo e na alma, e livrai-nos do fogo e de todo mal. Rogai por nós. Amém.',
   fontes: [
@@ -129,7 +129,7 @@ const PAULO_MIKI: Saint = {
     'O cristianismo chegou ao Japão com São Francisco Xavier em 1549 e cresceu muito nas décadas seguintes. Em 1587, o senhor do país, Toyotomi Hideyoshi, ordenou a expulsão dos missionários, mas a ordem foi aplicada de forma irregular. Em 1596, depois do naufrágio do galeão espanhol San Felipe, ele passou a ver os cristãos como ameaça e mandou prender os missionários de Quioto e Osaka.',
     'Foram presos seis frades franciscanos, entre eles São Pedro Batista, três jesuítas japoneses, Paulo Miki, João de Goto e Tiago Kisai, e dezessete leigos japoneses, catequistas, artesãos e três meninos, o mais novo, Luís Ibaraki, com doze anos. Tiveram parte da orelha esquerda cortada e foram levados a pé, em pleno inverno, por cerca de um mês, até Nagasaki, para servir de exemplo.',
     'Paulo Miki era filho de um samurai, educado pelos jesuítas, e estava perto de ser ordenado padre. Era conhecido como pregador. Segundo o relato de uma testemunha, conservado na Liturgia das Horas, do alto da cruz ele disse que era japonês e religioso da Companhia de Jesus, que morria por ter pregado o Evangelho, que perdoava Hideyoshi e todos os que causavam a sua morte e que pedia que se fizessem cristãos.',
-    'Em 5 de fevereiro de 1597, na colina de Nishizaka, os vinte e seis foram pregados ou amarrados em cruzes e mortos com lanças. Os outros cristãos presentes cantavam e rezavam. Foram beatificados em 1627 e canonizados por Pio IX em 8 de junho de 1862.',
+    'Em 5 de fevereiro de 1597, na colina de Nishizaka, os vinte e seis foram presos em cruzes e mortos com lanças. Os outros cristãos presentes cantavam e rezavam. Foram beatificados em 1627 e canonizados por Pio IX em 8 de junho de 1862.',
     'Seguiram-se mais de dois séculos de perseguição. Quando os missionários voltaram ao Japão, em 1865, na Igreja de Oura, em Nagasaki, dedicada justamente aos 26 mártires, um grupo de japoneses procurou o padre Bernard Petitjean e disse que tinham a mesma fé que ele: eram descendentes dos cristãos escondidos, que tinham guardado o batismo e as orações sem padres por gerações.',
   ],
   milagres: [
@@ -141,11 +141,11 @@ const PAULO_MIKI: Saint = {
   ],
   comoReconhecer:
     'Um grupo de cruzes numa colina com os mártires presos a elas e soldados com lanças. Paulo Miki aparece com a batina jesuíta, a cruz e às vezes a palma do martírio; os franciscanos, com hábito marrom.',
-  padroeiro: 'Padroeiros do Japão e invocados pelos cristãos perseguidos.',
+  padroeiro: 'Venerados de modo especial pela Igreja do Japão e invocados pelos cristãos perseguidos.',
   oracao:
     'Ó Deus, fortaleza de todos os santos, que chamastes São Paulo Miki e seus companheiros à vida eterna pelo martírio da cruz, concedei-nos, por sua intercessão, testemunhar até a morte a fé que professamos. Por Cristo, nosso Senhor. Amém.',
   fontes: [
-    'Historia del martirio de los santos mártires del Japón, relato contemporâneo citado na Liturgia das Horas, 6 de fevereiro.',
+    'História do martírio de São Paulo Miki e companheiros, de autor contemporâneo, lida no Ofício das Leituras de 6 de fevereiro (Liturgia das Horas).',
     'Missal Romano, coleta de São Paulo Miki e companheiros.',
     'Martirológio Romano, 6 de fevereiro.',
   ],

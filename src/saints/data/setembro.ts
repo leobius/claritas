@@ -19,7 +19,7 @@ const NATIVIDADE: Saint = {
     {
       titulo: 'O nascimento de uma mulher estéril',
       texto:
-        'O Protoevangelho de Tiago conta que Ana, já idosa e sem filhos, concebeu depois de muita oração, como Sara, a mãe de Isaac, e Ana, a mãe de Samuel, no Antigo Testamento. É tradição antiga e querida, mas não faz parte da Escritura, e a Igreja nunca a definiu como fato.',
+        'O Protoevangelho de Tiago conta que Ana, que não tinha filhos, concebeu depois de muita oração, como Sara, a mãe de Isaac, e Ana, a mãe de Samuel, no Antigo Testamento. É tradição antiga e querida, mas não faz parte da Escritura, e a Igreja nunca a definiu como fato.',
     },
   ],
   comoReconhecer:
@@ -132,7 +132,7 @@ const PADRE_PIO: Saint = {
     'Francesco Forgione nasceu em 25 de maio de 1887 em Pietrelcina, uma aldeia pobre do sul da Itália, numa família de camponeses. Aos quinze anos entrou nos frades menores capuchinhos, em Morcone, e recebeu o nome de frei Pio. Foi ordenado padre em 10 de agosto de 1910, em Benevento. A saúde frágil o obrigou a passar longos períodos em casa.',
     'Em 1916 foi para o convento de San Giovanni Rotondo, na região da Puglia, onde viveu até a morte. Em 20 de setembro de 1918, rezando diante do crucifixo do coro, recebeu os estigmas visíveis: feridas que sangravam nas mãos, nos pés e no lado, e que permaneceram por cinquenta anos. Médicos o examinaram várias vezes sem chegar a uma explicação.',
     'A fama atraiu multidões, e também desconfiança. O Santo Ofício abriu investigações e, entre 1931 e 1933, proibiu que ele celebrasse a Missa em público e atendesse confissões. Padre Pio obedeceu em silêncio. Depois as restrições foram retiradas, e ele voltou a passar até dez ou doze horas por dia no confessionário.',
-    'A sua Missa, celebrada de madrugada, podia durar mais de uma hora, tamanha a sua concentração. Ele fundou os Grupos de Oração, hoje espalhados pelo mundo, e a Casa Alívio do Sofrimento, um hospital inaugurado em 1956 em San Giovanni Rotondo, que se tornou um dos maiores da Itália.',
+    'A sua Missa, celebrada de madrugada, podia durar mais de uma hora, tamanha a sua concentração. Ele fundou os Grupos de Oração, hoje espalhados pelo mundo, e a Casa Alívio do Sofrimento, um hospital inaugurado em 1956 em San Giovanni Rotondo, que atende doentes até hoje.',
     'Morreu na madrugada de 23 de setembro de 1968, com o terço nas mãos. Nos últimos dias os estigmas tinham desaparecido. Mais de cem mil pessoas foram ao funeral. São João Paulo II o beatificou em 2 de maio de 1999 e o canonizou em 16 de junho de 2002.',
   ],
   milagres: [
@@ -164,12 +164,12 @@ const PADRE_PIO: Saint = {
   oracao:
     'Fica comigo, Senhor, pois preciso da tua presença para não te esquecer. São Pio de Pietrelcina, rogai por nós.',
   nota:
-    'A frase mais lembrada de Padre Pio é o conselho que dava a quem o procurava: "Reza, espera e não te preocupes". Muitos fatos atribuídos a ele, como a bilocação e o perfume que acompanharia a sua presença, vêm de testemunhos e não foram julgados pela Igreja.',
+    'A frase mais repetida com o nome de Padre Pio é: "Reza, espera e não te preocupes". Muitos fatos atribuídos a ele, como a bilocação e o perfume que acompanharia a sua presença, vêm de testemunhos e não foram julgados pela Igreja.',
   fontes: [
     'Padre Pio de Pietrelcina, Epistolário (cartas aos diretores espirituais).',
     'São João Paulo II, homilia na canonização de Padre Pio, 16 de junho de 2002 (vatican.va).',
     'Congregação para as Causas dos Santos, biografia oficial de São Pio de Pietrelcina (vatican.va).',
-    'Wanda Półtawska, relato e cartas de Karol Wojtyła a Padre Pio (1962), publicados pelo Arquivo dos Capuchinhos de San Giovanni Rotondo.',
+    'Stefano Campanella, "Una lettera inedita di mons. Wojtyla a Padre Pio", revista Voce di Padre Pio, março de 2008 (sobre as cartas de novembro de 1962).',
   ],
 }
 
@@ -192,7 +192,7 @@ const ARCANJOS: Saint = {
     {
       titulo: 'Monte Gargano',
       texto:
-        'Segundo um relato do século VI, no fim do século V São Miguel apareceu ao bispo de Siponto, no sul da Itália, e pediu que uma gruta do monte Gargano fosse consagrada ao culto cristão. O santuário de Monte Sant’Angelo é desde então destino de peregrinos. O relato é tradição antiga, de fundo histórico incerto.',
+        'Segundo um relato escrito entre os séculos VII e VIII, no fim do século V São Miguel apareceu ao bispo de Siponto, no sul da Itália, e pediu que uma gruta do monte Gargano fosse consagrada ao culto cristão. O santuário de Monte Sant’Angelo é desde então destino de peregrinos. O relato é tradição antiga, de fundo histórico incerto.',
     },
     {
       titulo: 'O anjo sobre o mausoléu de Adriano',
@@ -214,7 +214,7 @@ const ARCANJOS: Saint = {
   fontes: [
     'Daniel 8-10 e 12,1; Tobias 3-12; Lucas 1,11-38; Judas 9; Apocalipse 12,7-9.',
     'Catecismo da Igreja Católica, 328-336.',
-    'Liber de apparitione sancti Michaelis in monte Gargano (século VI).',
+    'Liber de apparitione sancti Michaelis in monte Gargano (séculos VII-VIII).',
     'Jacopo de Varazze, Legenda Áurea, capítulo sobre São Miguel (tradição).',
     'Leão XIII, oração a São Miguel (1886); São João Paulo II, Regina Coeli de 24 de abril de 1994 (vatican.va).',
   ],
@@ -296,13 +296,14 @@ const TERESA_CALCUTA: Saint = {
   oracao:
     'Santa Teresa de Calcutá, que ouvistes Jesus dizer "Tenho sede" e o servistes nos mais pobres, ensinai-nos a reconhecê-lo em quem sofre perto de nós. Rogai por nós. Amém.',
   nota:
-    'A sua memória não está no calendário universal da Igreja. É celebrada como memória facultativa em muitos países e lugares, no dia da sua morte.',
+    'A sua memória foi incluída no Calendário Romano Geral, como memória facultativa em 5 de setembro, dia da sua morte, por um decreto de 24 de dezembro de 2024, publicado em 11 de fevereiro de 2025.',
   fontes: [
     'Madre Teresa, Venha, seja a minha luz: os escritos privados da santa de Calcutá, organizado por Brian Kolodiejchuk (2007).',
     'Madre Teresa, discurso de aceitação do Prêmio Nobel da Paz, Oslo, 11 de dezembro de 1979.',
     'Papa Francisco, homilia na canonização de Madre Teresa, 4 de setembro de 2016 (vatican.va).',
     'Biografia oficial da Santa Sé para a beatificação, 19 de outubro de 2003 (vatican.va).',
     'Depoimentos de Marcílio e Fernanda Andrino à imprensa católica (Catholic News Agency, 2016).',
+    'Dicastério para o Culto Divino, decreto de inscrição de Santa Teresa de Calcutá no Calendário Romano Geral, 24 de dezembro de 2024 (press.vatican.va).',
   ],
 }
 

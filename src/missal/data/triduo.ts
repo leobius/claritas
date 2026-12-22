@@ -14,7 +14,7 @@ const HOLY_THURSDAY: Entry = {
 const GOOD_FRIDAY: Entry = {
   titulo: 'Sexta-feira da Paixão',
   texto: [
-    'É o único dia do ano em que a Igreja não celebra a Missa. Por volta das três da tarde, hora da morte do Senhor, faz-se a Celebração da Paixão: o sacerdote se prostra em silêncio diante do altar nu, lê-se a Paixão segundo São João, e a Igreja faz as orações universais solenes por todos os homens.',
+    'Neste dia, por tradição muito antiga, a Igreja não celebra a Missa, que só volta na Vigília Pascal. Por volta das três da tarde, hora da morte do Senhor, faz-se a Celebração da Paixão: o sacerdote se prostra em silêncio diante do altar nu, lê-se a Paixão segundo São João, e a Igreja faz as orações universais solenes por todos os homens.',
     'Depois vem a adoração da cruz. O sacerdote a descobre cantando Ecce lignum Crucis, in quo salus mundi pependit, "Eis o lenho da cruz, do qual pendeu a salvação do mundo", e o povo responde Venite, adoremus, "Vinde, adoremos". Durante a adoração podem ser cantados os Impropérios: Popule meus, quid feci tibi?, "Meu povo, que te fiz eu?". A comunhão é distribuída com as hóstias consagradas na véspera.',
     'Hoje é dia de jejum e abstinência de carne. No Brasil, em muitas cidades se faz à noite a procissão do Senhor Morto, costume antigo que acompanha a imagem do Cristo morto ao som de cantos fúnebres.',
   ],

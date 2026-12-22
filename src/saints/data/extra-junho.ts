@@ -80,7 +80,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
       'Os Missionários da África, chamados Padres Brancos, chegaram ao reino de Buganda, na atual Uganda, em 1879, alguns anos depois dos missionários anglicanos. A fé se espalhou rapidamente, também entre os jovens pajens da corte real. O rei Mutesa I tolerou os missionários, mas o seu filho Mwanga II, que subiu ao trono em 1884, passou a ver os cristãos como uma ameaça ao seu poder. Os pajens cristãos, além disso, recusavam-se a satisfazer os seus desejos homossexuais.',
       'Em novembro de 1885, o rei mandou decapitar José Mukasa Balikuddembe, chefe dos pajens, que o havia repreendido pela sua conduta e pelo assassinato do bispo anglicano James Hannington. Carlos Lwanga assumiu então a responsabilidade pelos jovens. Na noite de 25 para 26 de maio de 1886, sabendo que a perseguição ia estourar, batizou secretamente vários catecúmenos, entre eles o pequeno Kizito, de cerca de catorze anos.',
       'No dia seguinte, o rei reuniu os pajens e mandou que os cristãos se separassem dos demais. Carlos e os companheiros deram um passo à frente. Foram levados a pé até Namugongo, a cerca de quinze quilômetros, onde, em 3 de junho de 1886, foram enrolados em esteiras de junco e queimados vivos, junto com pajens anglicanos. Carlos foi queimado à parte, começando pelos pés; segundo os testemunhos, disse ao carrasco: "É como se derramasses água sobre mim", e morreu chamando "Meu Deus".',
-      'Bento XV beatificou os vinte e dois mártires católicos em 1920, e São Paulo VI os canonizou em 18 de outubro de 1964, durante o Concílio Vaticano II, lembrando também os mártires anglicanos. Em 1969, Paulo VI foi a Uganda, primeira viagem de um papa à África, e consagrou o altar do santuário de Namugongo, hoje um dos maiores lugares de peregrinação do continente, sobretudo em 3 de junho.',
+      'Bento XV beatificou os vinte e dois mártires católicos em 1920, e São Paulo VI os canonizou em 18 de outubro de 1964, durante o Concílio Vaticano II, lembrando também os mártires anglicanos. Em 1969, Paulo VI foi a Uganda, primeira viagem de um papa à África, e abençoou o altar do santuário de Namugongo, que estava em construção, hoje um dos maiores lugares de peregrinação do continente, sobretudo em 3 de junho.',
     ],
     milagres: [
       {
@@ -169,7 +169,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
     fontes: [
       'Vita Norberti A e Vita Norberti B (século XII), em Monumenta Germaniae Historica, Scriptores XII.',
       'Martirológio Romano, 6 de junho.',
-      'Ordem Premonstratense, site oficial (premontre.org).',
+      'Ordem Premonstratense, site oficial (opraem.org).',
     ],
   },
   {
@@ -177,7 +177,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
     nome: 'Santo Efrém',
     subtitulo: 'Diácono e doutor da Igreja, a harpa do Espírito Santo',
     celebrationIds: ['santo-efrem'],
-    dataFesta: '9 de junho',
+    dataFesta: '8 de junho no Brasil (9 de junho no calendário geral)',
     resumo:
       'Diácono sírio do século IV, poeta e teólogo, que ensinou a fé em hinos cantados pelo povo. Chamado "harpa do Espírito Santo", é o maior escritor da Igreja de língua siríaca e foi declarado doutor da Igreja em 1920.',
     historia: [
@@ -199,7 +199,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
     oracao:
       'Senhor e Mestre da minha vida, afastai de mim o espírito de preguiça, de desânimo, de ambição e de vã palavra. Concedei-me o espírito de castidade, de humildade, de paciência e de caridade. Sim, Senhor e Rei, fazei-me ver os meus pecados e não julgar o meu irmão, porque sois bendito pelos séculos dos séculos. Amém.',
     nota:
-      'A oração acima é a "Oração de Santo Efrém", rezada na Quaresma nas Igrejas de rito bizantino. A atribuição a Efrém é tradicional; o texto chegou em grego, e não se sabe se é dele.',
+      'A oração acima é a "Oração de Santo Efrém", rezada na Quaresma nas Igrejas de rito bizantino. A atribuição a Efrém é tradicional; o texto chegou em grego, e não se sabe se é dele. No Calendário Romano Geral, a memória é em 9 de junho, dia da sua morte; no Brasil passou para 8 de junho, porque o dia 9 é de São José de Anchieta.',
     fontes: [
       'Santo Efrém, Hinos sobre a Natividade e Hinos sobre a Fé (trad. K. McVey, Paulist Press).',
       'Bento XV, encíclica Principi apostolorum Petro, 5 de outubro de 1920 (vatican.va).',
@@ -235,7 +235,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
     ],
     comoReconhecer:
       'Barnabé aparece como apóstolo, com um livro, o Evangelho de Mateus segundo a tradição, e às vezes com pedras, lembrando o martírio, ou um ramo de oliveira.',
-    padroeiro: 'Padroeiro de Chipre e de Milão, onde uma tradição tardia o faz primeiro pregador, e invocado como pacificador.',
+    padroeiro: 'Padroeiro de Chipre e invocado como pacificador. Em Milão também é venerado, porque uma tradição tardia, sem base segura, o faz primeiro bispo da cidade.',
     oracao:
       'Ó Deus, que mandastes separar São Barnabé, homem cheio de fé e do Espírito Santo, para a conversão dos povos, fazei que o Evangelho de Cristo, que ele anunciou com ardor, seja fielmente proclamado por palavras e obras. Por Cristo, nosso Senhor. Amém.',
     nota:
@@ -258,7 +258,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
     historia: [
       'Quase tudo o que sabemos de Romualdo está na Vida escrita por São Pedro Damião cerca de quinze anos depois da sua morte. Nascido em Ravena por volta de 952, da família dos duques Onesti, Romualdo viveu a juventude entre caçadas e prazeres, mas sentia atração pela solidão dos bosques. Aos vinte anos, viu o pai matar um parente num duelo por causa de uma propriedade. Para fazer penitência em seu lugar, retirou-se por quarenta dias no mosteiro de Sant’Apollinare in Classe e ali decidiu tornar-se monge.',
       'Achando a vida do mosteiro pouco exigente, foi viver como eremita perto de Veneza, sob a direção do eremita Marino. Passou depois alguns anos junto ao mosteiro de Cuixà, nos Pireneus. De volta à Itália, percorreu o país por cerca de trinta anos reformando mosteiros e fundando eremitérios. Conseguiu até que o próprio pai, arrependido, se fizesse monge.',
-      'Por volta de 1012, nos montes do Casentino, na Toscana, recebeu um terreno chamado Campo Maldoli, onde fundou o eremitério de Camaldoli, com um mosteiro mais abaixo para acolher os hóspedes e os que se preparavam para a vida solitária. A sua "Breve Regra", conservada por Bruno de Querfurt, começa assim: "Senta-te na tua cela como num paraíso; lança para trás de ti a lembrança do mundo e vigia os teus pensamentos como um bom pescador vigia os peixes".',
+      'Nos montes do Casentino, na Toscana, fundou o eremitério de Camaldoli, num terreno que a tradição chama Campo Maldoli. A data tradicional é 1012, mas os documentos apontam para os anos entre 1023 e 1026. O eremitério tinha um mosteiro mais abaixo para acolher os hóspedes e os que se preparavam para a vida solitária. A sua "Breve Regra", conservada por Bruno de Querfurt, começa assim: "Senta-te na tua cela como num paraíso; lança para trás de ti a lembrança do mundo e vigia os teus pensamentos como um bom pescador vigia os peixes".',
       'Romualdo morreu em 19 de junho de 1027, sozinho na cela, no mosteiro de Val di Castro, nas Marcas. A Ordem Camaldulense, que dele se originou, segue a Regra de São Bento e existe até hoje, também no Brasil.',
     ],
     milagres: [
@@ -277,7 +277,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
       'São Pedro Damião, Vida de São Romualdo (Vita beati Romualdi), c. 1042.',
       'Bruno de Querfurt, Vida dos cinco irmãos, com a "Breve Regra" de São Romualdo.',
       'Martirológio Romano, 19 de junho.',
-      'Congregação Camaldulense, site oficial (camaldoli.it).',
+      'Camaldoli Cultura, história da fundação de Camaldoli (camaldolicultura.it).',
     ],
   },
   {
@@ -291,7 +291,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
     historia: [
       'Pôncio Merópio Paulino nasceu por volta de 354 em Bordéus, na Gália, de uma família riquíssima de senadores. Foi aluno do poeta Ausônio, fez carreira política e por volta de 381 foi governador da Campânia, na Itália. Ali, em Nola, conheceu o túmulo do mártir São Félix e começou a venerá-lo. Casou-se com Terásia, uma nobre espanhola cristã.',
       'Por volta de 389 foi batizado em Bordéus. O casal teve um filho, que morreu poucos dias depois de nascer. A dor os levou a uma decisão radical: venderam grande parte dos bens, deram aos pobres e passaram a viver como irmão e irmã, em continência. Em 394, em Barcelona, o povo pediu que Paulino fosse ordenado presbítero. No ano seguinte o casal se estabeleceu em Nola, junto ao túmulo de Félix, onde viveram com alguns companheiros numa comunidade de oração, acolhendo pobres e peregrinos. Paulino ampliou o santuário e o decorou com mosaicos.',
-      'Por volta de 409, foi eleito bispo de Nola. Governou a Igreja local com mansidão durante as invasões dos godos. Deixou cerca de cinquenta cartas e trinta e cinco poemas, entre eles os "poemas natalícios" compostos a cada ano para a festa de São Félix. É considerado o primeiro grande poeta cristão latino depois de Prudêncio. Morreu em 22 de junho de 431.',
+      'Por volta de 409, foi eleito bispo de Nola. Governou a Igreja local com mansidão durante as invasões dos godos. Deixou cerca de cinquenta cartas e trinta e cinco poemas, entre eles os "poemas natalícios" compostos a cada ano para a festa de São Félix. É considerado, com Prudêncio, um dos maiores poetas cristãos latinos da Antiguidade. Morreu em 22 de junho de 431.',
     ],
     milagres: [
       {
@@ -335,7 +335,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
     ],
     comoReconhecer:
       'Nos ícones orientais, Cirilo aparece como bispo idoso, de barba, com um característico gorro branco bordado com cruzes, próprio dos patriarcas de Alexandria, e um livro. No Ocidente, às vezes segura uma imagem de Maria.',
-    padroeiro: 'Padroeiro de Alexandria e invocado como defensor da fé na Encarnação e da maternidade divina de Maria.',
+    padroeiro: 'Venerado como santo no Oriente e no Ocidente, é invocado como defensor da fé na Encarnação e da maternidade divina de Maria.',
     oracao:
       'Ó Deus, que tornastes o bispo São Cirilo defensor invencível da maternidade divina da Virgem Maria, concedei que nós, que a cremos verdadeira Mãe de Deus, sejamos salvos pela encarnação de Cristo, vosso Filho. Por Cristo, nosso Senhor. Amém.',
     fontes: [
@@ -355,7 +355,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
       'Antigo ícone bizantino de Maria com o Menino, que olha para os instrumentos da Paixão mostrados por dois anjos. Venerado em Roma desde o fim do século XV, foi confiado em 1866 pelo papa Pio IX aos missionários redentoristas, que espalharam a devoção pelo mundo, com a novena perpétua das quartas-feiras.',
     historia: [
       'O ícone é uma pintura sobre madeira de estilo bizantino, provavelmente feita em Creta entre os séculos XIV e XV. Pertence ao tipo chamado "Virgem da Paixão": Maria segura o Menino Jesus, que, assustado ao ver os anjos com a lança, a esponja, a cruz e os cravos, agarra com as duas mãos a mão da Mãe, e uma das sandálias se solta do pé. Maria não olha para o Filho, mas para quem contempla o ícone, como quem convida a confiar.',
-      'Segundo uma tábua antiga colocada junto ao ícone, ele foi levado de Creta para Roma por um mercador por volta de 1480. Em 1499 foi entronizado na Igreja de São Mateus, na Via Merulana, entre as basílicas de Santa Maria Maior e de São João de Latrão, confiada aos agostinianos, e ali foi venerado por quase três séculos. Em 1798, durante a ocupação francesa de Roma, a Igreja foi demolida. Os agostinianos levaram o ícone para outra casa, onde ficou esquecido numa capela.',
+      'Segundo uma tábua antiga colocada junto ao ícone, ele foi levado de Creta para Roma por um mercador no fim do século XV. Em 27 de março de 1499 foi entronizado na Igreja de São Mateus, na Via Merulana, entre as basílicas de Santa Maria Maior e de São João de Latrão, confiada aos agostinianos, e ali foi venerado por quase três séculos. Em 1798, durante a ocupação francesa de Roma, a Igreja foi demolida. Os agostinianos levaram o ícone para outra casa, onde ficou esquecido numa capela.',
       'Em 1863, um jesuíta pregou sobre o ícone perdido, e os redentoristas, que tinham construído a Igreja de Santo Afonso no mesmo terreno da antiga São Mateus, descobriram por meio de um irmão, que servira de coroinha aos agostinianos, onde ele estava. O papa Pio IX, em 1865, mandou que fosse devolvido à Via Merulana e o confiou aos redentoristas com o pedido: "Fazei-a conhecida no mundo inteiro". Em 26 de abril de 1866 foi entronizado na Igreja de Santo Afonso, onde permanece até hoje.',
       'Os redentoristas levaram cópias do ícone a todos os lugares onde pregavam missões. No século XX, a partir de paróquias redentoristas dos Estados Unidos, difundiu-se a "novena perpétua", rezada toda semana, que se espalhou pelo mundo. No Brasil, onde os redentoristas chegaram no fim do século XIX e cuidam do Santuário Nacional de Aparecida, a novena das quartas-feiras reúne multidões em muitas Igrejas.',
     ],
@@ -389,7 +389,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
     resumo:
       'Discípulo de São Policarpo, que por sua vez conhecera o apóstolo João. Bispo de Lyon no século II, escreveu contra as heresias gnósticas e deixou a frase "a glória de Deus é o homem vivente". O papa Francisco o declarou doutor da Igreja em 2022, com o título de doutor da unidade.',
     historia: [
-      'Ireneu nasceu por volta de 130 na Ásia Menor, provavelmente em Esmirna, hoje Izmir. Em criança, ouviu o bispo São Policarpo contar o que tinha escutado do apóstolo João e de outros que viram o Senhor; muitos anos depois, escrevia que se lembrava do lugar onde Policarpo se sentava para ensinar. Esse elo direto com os apóstolos marcou toda a sua teologia.',
+      'Ireneu nasceu entre 130 e 140 na Ásia Menor, provavelmente em Esmirna, hoje Izmir. Em criança, ouviu o bispo São Policarpo contar o que tinha escutado do apóstolo João e de outros que viram o Senhor; muitos anos depois, escrevia que se lembrava do lugar onde Policarpo se sentava para ensinar. Esse elo direto com os apóstolos marcou toda a sua teologia.',
       'Mudou-se para a Gália e tornou-se presbítero em Lyon. Em 177, a comunidade o enviou a Roma com uma carta ao papa Eleutério. Durante a sua ausência, explodiu em Lyon uma violenta perseguição, em que morreram o velho bispo Potino, Santa Blandina e muitos outros. Ao voltar, Ireneu foi escolhido bispo. Pregou o Evangelho também aos povos celtas da região, aprendendo a sua língua.',
       'A sua grande obra, conhecida como Contra as heresias, desmascara as seitas gnósticas, que prometiam um conhecimento secreto reservado a poucos e desprezavam a matéria e o corpo. Ireneu responde que a verdadeira fé é pública, transmitida pelos apóstolos e guardada pela sucessão dos bispos, especialmente da Igreja de Roma; que o mesmo Deus criou o mundo e o salvou; e que o Filho de Deus se fez homem para "recapitular" em si toda a história humana. Por volta de 190, interveio junto ao papa Vítor para que não excomungasse as Igrejas da Ásia por causa da data da Páscoa, fazendo jus ao seu nome, que quer dizer "pacífico".',
       'Morreu por volta de 202. São Jerônimo e São Gregório de Tours, mais tarde, o chamam mártir, mas não há relatos antigos do seu martírio. Em 21 de janeiro de 2022, o papa Francisco o declarou doutor da Igreja, com o título de "doctor unitatis", doutor da unidade, por ter sido ponte entre o Oriente e o Ocidente.',
@@ -411,7 +411,7 @@ export const SAINTS_EXTRA_JUNHO: readonly Saint[] = [
     fontes: [
       'Santo Ireneu, Contra as heresias, III,3-4 e IV,20,7.',
       'Eusébio de Cesareia, História Eclesiástica, V,1-5; V,20; V,24.',
-      'Papa Francisco, decreto que declara Santo Ireneu doutor da Igreja, 21 de janeiro de 2022 (vatican.va).',
+      'Papa Francisco, decreto que declara Santo Ireneu doutor da Igreja, 21 de janeiro de 2022 (press.vatican.va).',
       'Bento XVI, catequese sobre Santo Ireneu, 28 de março de 2007 (vatican.va).',
     ],
   },

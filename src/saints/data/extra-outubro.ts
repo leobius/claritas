@@ -12,8 +12,8 @@ const SAO_BARTOLO_LONGO: Saint = {
     'Bártolo Longo nasceu em Latiano, no sul da Itália, em 10 de fevereiro de 1841, numa família católica. Foi estudar Direito em Nápoles num ambiente universitário muito hostil à Igreja. Ali deixou a fé, frequentou sessões espíritas e acabou ligado a um grupo ocultista, no qual, segundo ele mesmo contou depois, chegou a ser "consagrado" como sacerdote desse culto. Saiu dessa experiência abatido, doente e atormentado.',
     'Um professor amigo, Vincenzo Pepe, e o dominicano frei Alberto Radente o ajudaram a voltar. Bártolo confessou-se, reconciliou-se com a Igreja e, em 1871, tornou-se terciário dominicano. Pouco depois foi trabalhar como administrador das terras da condessa Marianna Farnararo De Fusco no vale de Pompeia, uma região de camponeses pobres, sem Igreja digna e sem catequese. Contou que, num momento de angústia, ouviu interiormente: "Se procuras a salvação, propaga o Rosário".',
     'Começou a ensinar o terço aos camponeses. Em 13 de novembro de 1875 chegou ao vale um velho quadro de Nossa Senhora do Rosário, conseguido em Nápoles, muito estragado, e transportado numa carroça de esterco. Restaurado, tornou-se o centro de uma devoção que cresceu depressa. Em 8 de maio de 1876 foi lançada a pedra fundamental do santuário, construído com pequenas doações de todo o mundo. Bártolo escreveu a Súplica a Nossa Senhora do Rosário de Pompeia, rezada até hoje em 8 de maio e no primeiro domingo de outubro.',
-    'Em 1885, a conselho do papa Leão XIII, casou-se com a condessa De Fusco, com quem já trabalhava, e os dois viveram em castidade, dedicados às obras. Ao lado do santuário fundaram orfanatos para meninas e para filhos de presidiários, algo novo e contestado na época, porque muitos achavam que esses meninos herdariam a criminalidade dos pais. Em 1893 entregaram o santuário e todas as obras à Santa Sé. Bártolo morreu em Pompeia em 5 de outubro de 1926, aos oitenta e cinco anos.',
-    'São João Paulo II o beatificou em 26 de outubro de 1980, chamando-o de "homem de Maria" e "apóstolo do Rosário". O papa Francisco aprovou a canonização em fevereiro de 2025, por um procedimento especial que dispensou o reconhecimento de um novo milagre, e Leão XIV o proclamou santo em 19 de outubro de 2025, na Praça de São Pedro.',
+    'Em 1885, a conselho do papa Leão XIII, casou-se com a condessa De Fusco, com quem já trabalhava, e os dois viveram em castidade, dedicados às obras. Ao lado do santuário fundaram orfanatos para meninas e para filhos de presidiários, algo novo e contestado na época, porque muitos achavam que esses meninos herdariam a criminalidade dos pais. Em 1893 Bártolo doou o santuário ao papa Leão XIII, e em 1906 entregou também as obras a São Pio X. Bártolo morreu em Pompeia em 5 de outubro de 1926, aos oitenta e cinco anos.',
+    'São João Paulo II o beatificou em 26 de outubro de 1980, chamando-o de "homem de Nossa Senhora" e "apóstolo do Rosário". O papa Francisco aprovou a canonização em fevereiro de 2025, por um procedimento especial que dispensou o reconhecimento de um novo milagre, e Leão XIV o proclamou santo em 19 de outubro de 2025, na Praça de São Pedro.',
   ],
   milagres: [
     {
@@ -24,19 +24,20 @@ const SAO_BARTOLO_LONGO: Saint = {
     {
       titulo: 'A conversão',
       texto:
-        'O próprio Bártolo considerava a sua conversão a maior graça que recebeu: de participante de um culto ocultista tornou-se terciário dominicano e um dos grandes divulgadores do Rosário. Na homilia da canonização, Leão XIV lembrou que ele saiu das trevas para a luz da fé.',
+        'O próprio Bártolo considerava a sua conversão a maior graça que recebeu: de participante de um culto ocultista tornou-se terciário dominicano e um dos grandes divulgadores do Rosário. No dia seguinte à canonização, falando aos peregrinos, Leão XIV lembrou que ele se converteu de uma vida longe de Deus e dedicou todas as forças às obras de misericórdia.',
     },
   ],
   comoReconhecer:
     'Aparece como um senhor idoso de barba branca, de terno escuro, segurando o terço, muitas vezes junto ao quadro de Nossa Senhora do Rosário de Pompeia ou cercado de crianças órfãs.',
   padroeiro:
-    'Padroeiro da cidade de Pompeia. É invocado pelos devotos do Rosário, por quem se converte depois de se afastar da fé e por quem se envolveu com o ocultismo.',
+    'Padroeiro da cidade de Pompeia, por decisão confirmada pela Santa Sé e anunciada em setembro de 2026. É invocado pelos devotos do Rosário, por quem se converte depois de se afastar da fé e por quem se envolveu com o ocultismo.',
   oracao:
     'São Bártolo Longo, que fostes arrancado das trevas pela misericórdia de Deus e vos tornastes apóstolo do Rosário, ensinai-nos a rezar com fé o terço e a servir os pequenos e abandonados. Intercedei pelos que se afastaram de Deus. Amém.',
   nota:
-    'A memória de São Bártolo Longo é celebrada em 5 de outubro, dia da sua morte, no calendário próprio de Pompeia e das dioceses da Itália. Ele não está inscrito no Calendário Romano Geral nem no calendário do Brasil; aqui aparece como memória facultativa por devoção.',
+    'A memória de São Bártolo Longo é celebrada em 5 de outubro, dia da sua morte, no calendário próprio de Pompeia. Ele não está inscrito no Calendário Romano Geral nem no calendário do Brasil; aqui aparece como memória facultativa por devoção.',
   fontes: [
-    'Leão XIV, homilia na Missa de canonização, 19 de outubro de 2025 (vatican.va).',
+    'Leão XIV, discurso aos peregrinos vindos para as canonizações, 20 de outubro de 2025 (vatican.va).',
+    'Treccani, Dizionario Biografico degli Italiani, verbete "Longo, Bartolo".',
     'Pontifício Santuário da Beata Virgem do Rosário de Pompeia, biografia de Bártolo Longo (santuario.it).',
     'Dicastério para as Causas dos Santos, notas biográficas dos novos santos de 19 de outubro de 2025.',
   ],
@@ -71,12 +72,12 @@ const SAO_BRUNO: Saint = {
   comoReconhecer:
     'Aparece com o hábito branco dos cartuxos, muitas vezes com o dedo nos lábios pedindo silêncio, contemplando um crucifixo ou uma caveira. Às vezes tem uma estrela no peito ou um ramo de oliveira, e uma mitra ou báculo no chão, lembrando que recusou o episcopado.',
   padroeiro:
-    'Padroeiro da Ordem dos Cartuxos e da Calábria. Invocado por quem busca o silêncio interior e por quem se sente chamado à vida contemplativa.',
+    'Padroeiro da Ordem dos Cartuxos e muito venerado em Serra San Bruno, na Calábria. Invocado por quem busca o silêncio interior e por quem se sente chamado à vida contemplativa.',
   oracao:
     'São Bruno, que deixastes as honras do mundo para viver só com Deus no silêncio, ensinai-nos a encontrar, no meio das ocupações, momentos de recolhimento e de escuta, para que a cruz de Cristo permaneça firme no nosso coração enquanto o mundo gira. Amém.',
   fontes: [
     'São Bruno, Carta a Raul le Verd e Carta aos irmãos da Chartreuse.',
-    'Bento XVI, discurso na Cartuxa de Serra San Bruno, 9 de outubro de 2011 (vatican.va).',
+    'Bento XVI, homilia nas Vésperas na Cartuxa de Serra San Bruno, 9 de outubro de 2011 (vatican.va).',
     'Martirológio Romano, 6 de outubro.',
     'Butler, Vidas dos Santos, 6 de outubro.',
   ],
@@ -245,8 +246,8 @@ const SAO_CARLO_ACUTIS: Saint = {
     'Um adolescente de Milão que gostava de videogames, de futebol e de computadores, e que fez de tudo isso caminho para Deus. Ia à Missa todos os dias e organizou uma exposição sobre os milagres eucarísticos que percorreu o mundo. Morreu de leucemia aos quinze anos, em 2006, e foi canonizado em 2025, o primeiro santo da geração do milênio.',
   historia: [
     'Carlo Acutis nasceu em Londres em 3 de maio de 1991, onde os pais trabalhavam, e poucos meses depois a família voltou para Milão. A família não era muito praticante, mas Carlo, desde pequeno, mostrou um amor espontâneo por Jesus. Fez a primeira comunhão aos sete anos e, a partir daí, procurou ir à Missa todos os dias e passar um tempo em adoração diante do Santíssimo. Confessava-se toda semana. A sua fé acabou levando a própria mãe a se reaproximar da Igreja.',
-    'Era um menino normal: estudava, jogava videogame com limite de tempo que ele mesmo se impunha, gostava de animais e tinha muita facilidade com informática, aprendendo sozinho a programar e a montar páginas na internet. Usou esse talento para evangelizar: criou o site da paróquia e montou uma exposição sobre os milagres eucarísticos reconhecidos pela Igreja ao longo da história, que depois foi apresentada em milhares de paróquias em vários continentes. Dizia que "a Eucaristia é a minha estrada para o Céu" e que "todos nascem originais, mas muitos morrem como fotocópias".',
-    'Na escola defendia os colegas excluídos, ajudava os moradores de rua do bairro e gastava a mesada com eles. No começo de outubro de 2006, adoeceu de uma leucemia fulminante. Ofereceu os seus sofrimentos pelo papa e pela Igreja. Morreu em Monza em 12 de outubro de 2006, aos quinze anos. A pedido dele, foi sepultado em Assis, cidade de São Francisco, que amava. Desde 2019 o seu corpo repousa no Santuário do Despojamento, na Igreja de Santa Maria Maior de Assis.',
+    'Era um menino normal: estudava, jogava videogame com limite de tempo que ele mesmo se impunha, gostava de animais e tinha muita facilidade com informática, aprendendo sozinho a programar e a montar páginas na internet. Usou esse talento para evangelizar: criou o site da paróquia e montou uma exposição sobre os milagres eucarísticos reconhecidos pela Igreja ao longo da história, que depois foi apresentada em milhares de paróquias em vários continentes. Dizia que "a Eucaristia é a minha autoestrada para o Céu" e que "todos nascem originais, mas muitos morrem como fotocópias".',
+    'Na escola defendia os colegas excluídos, ajudava os moradores de rua do bairro e gastava a mesada com eles. No começo de outubro de 2006, adoeceu de uma leucemia fulminante. Ofereceu os seus sofrimentos pelo papa e pela Igreja. Morreu em Monza em 12 de outubro de 2006, aos quinze anos. Foi sepultado primeiro no túmulo da família, em Ternengo, no norte da Itália, e em 2007 levado para Assis, cidade de São Francisco, que amava. Desde 2019 o seu corpo repousa no Santuário do Despojamento, na Igreja de Santa Maria Maior de Assis.',
     'Foi beatificado em Assis em 10 de outubro de 2020. A canonização, prevista para abril de 2025, foi adiada pela morte do papa Francisco, e Leão XIV o proclamou santo em 7 de setembro de 2025, na mesma celebração de São Pier Giorgio Frassati.',
   ],
   milagres: [
@@ -268,10 +269,11 @@ const SAO_CARLO_ACUTIS: Saint = {
   oracao:
     'São Carlo Acutis, que fizestes da Eucaristia a vossa estrada para o Céu, ensinai-nos a amar Jesus presente no Santíssimo Sacramento, a usar bem a internet e os nossos talentos e a viver originais, e não como cópias. Intercedei pelos jovens. Amém.',
   nota:
-    'A memória de São Carlo Acutis foi fixada em 12 de outubro, aniversário da sua morte, para o calendário próprio das dioceses de Assis e de Milão, depois da beatificação. Ele não está inscrito no Calendário Romano Geral. No Brasil, 12 de outubro é a solenidade de Nossa Senhora Aparecida, padroeira do país, que tem precedência; por isso a sua memória não é celebrada na liturgia brasileira nesse dia, e aqui aparece apenas como memória facultativa por devoção.',
+    'A memória de São Carlo Acutis foi fixada em 12 de outubro, aniversário da sua morte, para o calendário próprio das dioceses de Assis e de Milão, depois da beatificação. Ele não está inscrito no Calendário Romano Geral. No Brasil, 12 de outubro é a solenidade de Nossa Senhora Aparecida, padroeira do país, que tem precedência; por isso a sua memória não é celebrada na liturgia brasileira nesse dia, e aqui aparece apenas como memória facultativa por devoção. Em abril de 2026, os bispos do Brasil aprovaram pedir à Santa Sé que a memória passe para 13 de outubro no país; até dezembro de 2026 não encontramos a confirmação de Roma.',
   fontes: [
     'Leão XIV, homilia na Missa de canonização dos santos Pier Giorgio Frassati e Carlo Acutis, 7 de setembro de 2025 (vatican.va).',
     'Francisco, exortação apostólica Christus Vivit, n. 104-106, 25 de março de 2019 (vatican.va).',
+    'Dicastério para as Causas dos Santos, página de São Carlo Acutis (causesanti.va).',
     'Associação Amigos de Carlo Acutis, biografia oficial (carloacutis.com).',
   ],
 }
@@ -367,7 +369,7 @@ const SANTO_INACIO_DE_ANTIOQUIA: Saint = {
     'Pouco se sabe da vida de Inácio antes da prisão. Segundo Eusébio de Cesareia, ele foi o segundo bispo de Antioquia depois de São Pedro, sucedendo a Evódio. Ele mesmo se chamava Teóforo, "o que leva Deus". Governou a Igreja de Antioquia durante muitos anos, numa época em que as testemunhas dos apóstolos ainda estavam vivas.',
     'No reinado do imperador Trajano, foi preso e condenado às feras. Levado por terra através da Ásia Menor, sob a guarda de dez soldados que ele chama de "leopardos", foi recebido pelas comunidades cristãs das cidades por onde passava. De Esmirna, onde encontrou o bispo São Policarpo, escreveu aos efésios, aos magnésios, aos tralianos e aos romanos; de Trôade, aos filadelfienses, aos esmirnenses e ao próprio Policarpo.',
     'As cartas falam da unidade da Igreja em torno do bispo, dos presbíteros e dos diáconos; da Eucaristia como "remédio de imortalidade"; da verdadeira humanidade de Cristo, contra quem dizia que ele só parecia ter corpo. Na carta aos esmirnenses aparece pela primeira vez a expressão "Igreja católica". Aos romanos pede que não tentem salvá-lo: "Sou trigo de Deus e sou moído pelos dentes das feras para me tornar pão puro de Cristo".',
-    'Morreu em Roma, no anfiteatro, provavelmente por volta do ano 107. Os cristãos de Antioquia recolheram o que restou dos seus ossos e os levaram para casa. Desde o século IV a sua memória é celebrada em outubro no Ocidente.',
+    'Morreu em Roma, no anfiteatro, provavelmente por volta do ano 107. Os cristãos de Antioquia recolheram o que restou dos seus ossos e os levaram para casa. Em Antioquia, a sua memória já era celebrada na Antiguidade em 17 de outubro. No calendário romano ela ficou durante séculos em 1º de fevereiro e passou para 17 de outubro na reforma de 1969.',
   ],
   milagres: [
     {
@@ -404,7 +406,7 @@ const BREBEUF_JOGUES_E_COMPANHEIROS: Saint = {
   resumo:
     'Seis padres jesuítas franceses e dois leigos que trabalhavam com eles morreram entre 1642 e 1649 no atual Canadá e no norte do estado de Nova York, onde tinham ido anunciar o Evangelho aos hurões. São os primeiros santos da América do Norte.',
   historia: [
-    'No começo do século XVII, os jesuítas franceses abriram missões entre os hurões (os wendat), povo que vivia junto aos Grandes Lagos. João de Brébeuf, um homem enorme e paciente, chegou em 1626, aprendeu a língua, escreveu uma gramática e um catecismo e passou mais de vinte anos entre eles. Os missionários construíram a missão de Sainte-Marie, no atual Ontário, e procuravam viver como os indígenas, nas suas aldeias.',
+    'No começo do século XVII, os jesuítas franceses abriram missões entre os hurões (os wendat), povo que vivia junto aos Grandes Lagos. João de Brébeuf, um homem enorme e paciente, chegou em 1626, aprendeu a língua, escreveu uma gramática e um catecismo e trabalhou entre eles cerca de quinze anos, em três períodos. Os missionários construíram a missão de Sainte-Marie, no atual Ontário, e procuravam viver como os indígenas, nas suas aldeias.',
     'Os hurões estavam em guerra com os iroqueses, e os missionários ficaram no meio do conflito. Em 1642 Isaac Jogues e o leigo René Goupil foram capturados por mohawks. Goupil foi morto em 29 de setembro de 1642 porque fez o sinal da cruz sobre uma criança. Jogues foi torturado, perdeu partes dos dedos e viveu mais de um ano como escravo, até fugir com a ajuda de holandeses. Na França, o papa Urbano VIII deu-lhe licença para celebrar a Missa com as mãos mutiladas, dizendo que seria injusto impedir um mártir de Cristo de beber o sangue de Cristo.',
     'Jogues voltou e foi morto a machadadas em 18 de outubro de 1646 em Ossernenon, hoje Auriesville, no estado de Nova York; o leigo João de La Lande morreu no dia seguinte. Antônio Daniel foi morto em 4 de julho de 1648, durante um ataque à aldeia onde celebrava a Missa. Em 16 e 17 de março de 1649, Brébeuf e o jovem Gabriel Lalemant foram torturados até a morte. Carlos Garnier morreu em 7 de dezembro de 1649, e Natal Chabanel, que confessava sentir repugnância pela vida na missão mas tinha feito voto de nunca abandoná-la, foi morto no dia seguinte.',
     'O papa Pio XI canonizou os oito em 29 de junho de 1930. São padroeiros secundários do Canadá. Em Ossernenon, alguns anos depois da morte de Jogues, nasceu Santa Catarina Tekakwitha, a primeira santa indígena da América do Norte.',
@@ -433,6 +435,7 @@ const BREBEUF_JOGUES_E_COMPANHEIROS: Saint = {
     'Relações dos Jesuítas da Nova França (Relations des Jésuites), 1632-1673.',
     'Martirológio Romano, 19 de outubro e datas de morte de cada mártir.',
     'Pio XI, canonização em 29 de junho de 1930.',
+    'Dictionary of Canadian Biography, verbetes "Brébeuf, Jean de" e "Jogues, Isaac" (biographi.ca).',
   ],
 }
 
@@ -565,7 +568,7 @@ const SANTO_ANTONIO_MARIA_CLARET: Saint = {
   historia: [
     'Antônio Claret nasceu em Sallent, na Catalunha, em 23 de dezembro de 1807, filho de um tecelão. Trabalhou como tecelão em Barcelona e chegou a ser muito habilidoso no ofício. Aos vinte e poucos anos entrou no seminário de Vic e foi ordenado sacerdote em 1835. Tentou ser cartuxo e depois jesuíta, mas a saúde não permitiu.',
     'Voltou à Catalunha e passou anos pregando missões de aldeia em aldeia, a pé, e depois nas Ilhas Canárias. Em 16 de julho de 1849 fundou em Vic, com cinco companheiros, os Missionários Filhos do Imaculado Coração de Maria. Também fundou uma editora religiosa que publicava livros e folhetos baratos.',
-    'Pouco depois foi nomeado arcebispo de Santiago de Cuba, onde ficou de 1850 a 1857. Visitou toda a diocese, regularizou casamentos, enfrentou a escravidão e fundou escolas e uma caixa de poupança para os pobres. Em 1856, em Holguín, um homem o atacou com uma navalha e feriu-lhe o rosto; Claret pediu que o agressor não fosse condenado à morte.',
+    'Pouco depois foi nomeado arcebispo de Santiago de Cuba. Sagrado bispo em outubro de 1850, chegou à ilha em fevereiro de 1851 e ficou até 1857. Visitou toda a diocese, regularizou casamentos, enfrentou a escravidão e fundou escolas e uma caixa de poupança para os pobres. Em 1856, em Holguín, um homem o atacou com uma navalha e feriu-lhe o rosto; Claret pediu que o agressor não fosse condenado à morte.',
     'Em 1857 tornou-se confessor da rainha Isabel II, em Madri, cargo que aceitou com relutância. Participou do Concílio Vaticano I e defendeu a infalibilidade do papa. Com a revolução de 1868 foi para o exílio com a rainha e morreu em 24 de outubro de 1870 no mosteiro cisterciense de Fontfroide, na França. Pio XII o canonizou em 7 de maio de 1950.',
   ],
   milagres: [
@@ -600,11 +603,11 @@ const SAO_JOSE_GREGORIO_HERNANDEZ: Saint = {
   celebrationIds: ['sao-jose-gregorio-hernandez'],
   dataFesta: '26 de outubro',
   resumo:
-    'Médico e professor venezuelano, José Gregorio Hernández atendia os pobres de graça e levava uma vida de oração intensa. Tentou ser monge e padre, mas voltou à medicina como leigo franciscano. Morreu atropelado em 1919 e foi canonizado em 2025, o primeiro santo da Venezuela.',
+    'Médico e professor venezuelano, José Gregorio Hernández atendia os pobres de graça e levava uma vida de oração intensa. Tentou ser monge e padre, mas voltou à medicina como leigo franciscano. Morreu atropelado em 1919 e foi canonizado em 2025, junto com Madre Carmen Rendiles: são os dois primeiros santos da Venezuela.',
   historia: [
     'José Gregorio nasceu em Isnotú, no estado de Trujillo, nos Andes venezuelanos, em 26 de outubro de 1864. Estudou em Caracas e formou-se em medicina pela Universidade Central da Venezuela em 1888. Com uma bolsa do governo, especializou-se em Paris em histologia, bacteriologia e fisiologia experimental.',
-    'De volta a Caracas em 1891, ajudou a modernizar o ensino da medicina no país: deu aulas na universidade, trouxe instrumentos de laboratório e trabalhou no hospital José María Vargas. Ao mesmo tempo, atendia de graça os pobres e muitas vezes ainda pagava os remédios deles. Ia à Missa todos os dias.',
-    'Queria consagrar-se inteiramente a Deus. Em 1908 entrou na cartuxa de Farneta, na Itália, mas saiu no ano seguinte por motivo de saúde. Em 1913 estudou para o sacerdócio no Colégio Pio Latino-Americano, em Roma, e de novo a doença o fez voltar. Entendeu então que o seu lugar era a medicina, vivida como serviço, e tornou-se membro da Ordem Terceira de São Francisco.',
+    'De volta a Caracas em 1891, ajudou a modernizar o ensino da medicina no país: deu aulas na universidade, trouxe instrumentos de laboratório e trabalhou no hospital José María Vargas. Ao mesmo tempo, atendia de graça os pobres e muitas vezes ainda pagava os remédios deles. Ia à Missa todos os dias e entrou na Ordem Terceira de São Francisco.',
+    'Queria consagrar-se inteiramente a Deus. Em 1908 entrou na cartuxa de Farneta, na Itália, mas saiu no ano seguinte por motivo de saúde. Em 1913 estudou para o sacerdócio no Colégio Pio Latino-Americano, em Roma, e de novo a doença o fez voltar. Entendeu então que o seu lugar era a medicina, vivida como serviço.',
     'Em 29 de junho de 1919, ao sair para levar remédio a uma paciente pobre, foi atropelado por um automóvel em Caracas e morreu. O povo logo o considerou santo, e a devoção cresceu por toda a América Latina. Foi declarado venerável em 1986, beatificado em Caracas em 30 de abril de 2021 e canonizado pelo papa Leão XIV em 19 de outubro de 2025.',
   ],
   milagres: [
@@ -628,6 +631,7 @@ const SAO_JOSE_GREGORIO_HERNANDEZ: Saint = {
   nota:
     'A memória de 26 de outubro, dia do seu nascimento, foi fixada para a Venezuela depois da beatificação de 2021. Ele não está inscrito no Calendário Romano Geral nem no calendário próprio do Brasil; aqui aparece como memória facultativa por devoção.',
   fontes: [
+    'Dicastério para as Causas dos Santos, página de São José Gregorio Hernández Cisneros (causesanti.va).',
     'Vatican News, cobertura da Missa de canonização de 19 de outubro de 2025.',
     'ACI Prensa, "Cada 26 de octubre se recuerda al beato José Gregorio Hernández, médico de los pobres".',
   ],

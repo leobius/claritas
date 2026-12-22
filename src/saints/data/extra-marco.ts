@@ -12,7 +12,7 @@ const SAO_CASIMIRO: Saint = {
     'Casimiro nasceu em Cracóvia em 3 de outubro de 1458, terceiro filho do rei Casimiro IV Jagelão, rei da Polônia e grão-duque da Lituânia, e de Isabel da Áustria. Teve como preceptor o padre e historiador João Długosz, que formou os príncipes na fé e nas letras. Desde cedo chamou a atenção pela seriedade e pela oração: os biógrafos contam que passava longas horas diante do Santíssimo e que, às vezes, ia de noite rezar às portas dos templos fechados.',
     'Em 1471, com treze anos, o pai o mandou à Hungria à frente de um exército, porque parte da nobreza húngara lhe oferecia a coroa contra o rei Matias Corvino. A expedição fracassou, sem batalha, e Casimiro voltou. Mais tarde, entre 1481 e 1483, enquanto o pai estava na Lituânia, administrou o reino da Polônia, e as crônicas elogiam o seu senso de justiça. Recusou o casamento que lhe propunham com uma filha do imperador Frederico III, preferindo viver em castidade.',
     'Vestia-se com simplicidade, sob as roupas de príncipe, e era generoso com os pobres, os doentes e os presos. Amava muito a Virgem Maria; a tradição liga a ele o longo hino latino "Omni die dic Mariae" ("Todos os dias, louva a Maria"), que ele rezava com frequência e que foi colocado no seu túmulo. O hino, na verdade, é mais antigo e costuma ser atribuído a Bernardo de Cluny, do século XII.',
-    'Doente de tuberculose, morreu em Grodno, na Lituânia, em 4 de março de 1484, e foi sepultado na catedral de Vilnius, onde hoje uma capela barroca guarda as suas relíquias. O processo de canonização foi aberto a pedido do seu irmão, o rei Sigismundo, e concluído sob o papa Leão X, por volta de 1521; o culto foi confirmado e estendido no século XVII.',
+    'Doente de tuberculose, morreu em Grodno, então no grão-ducado da Lituânia e hoje na Bielorrússia, em 4 de março de 1484, e foi sepultado na catedral de Vilnius, onde hoje uma capela barroca guarda as suas relíquias. O processo de canonização foi aberto a pedido do seu irmão, o rei Sigismundo, e concluído sob o papa Leão X, por volta de 1521; o culto foi confirmado e estendido no século XVII.',
   ],
   milagres: [
     {
@@ -27,13 +27,13 @@ const SAO_CASIMIRO: Saint = {
     },
   ],
   comoReconhecer:
-    'Jovem príncipe com manto de arminho e às vezes uma coroa ou chapéu de príncipe, segurando um lírio, sinal da pureza. Na tradição de Vilnius, aparece com três mãos, duas segurando o lírio e a cruz e uma terceira, segundo a explicação popular, para mostrar a sua generosidade.',
+    'Jovem príncipe com manto de arminho e às vezes uma coroa ou chapéu de príncipe, segurando um lírio, sinal da pureza. Na tradição de Vilnius, aparece com três mãos: duas direitas, com lírios, e a esquerda, com um rosário. A explicação popular diz que a terceira mão mostra a sua generosidade.',
   padroeiro:
     'Padroeiro da Lituânia e copadroeiro da Polônia; invocado como protetor da juventude, especialmente dos jovens que procuram viver a castidade.',
   oracao:
     'Ó Deus, que destes a São Casimiro a graça de vos servir no meio das honras da corte com pureza de vida e fortaleza, concedei-nos, por sua intercessão, viver neste mundo com justiça e piedade e caminhar sempre para vós. Por Cristo, nosso Senhor. Amém.',
   nota:
-    'A oração acima é uma composição livre inspirada na oração da Missa do dia; não reproduz o texto oficial do Missal.',
+    'A data da canonização varia conforme as fontes: 1521, com Leão X; 1522, com Adriano VI; ou 1602, quando Clemente VIII confirmou o culto. A oração acima é uma composição livre inspirada na oração da Missa do dia; não reproduz o texto oficial do Missal.',
   fontes: [
     'Martirológio Romano, 4 de março.',
     'Butler, Vidas dos Santos, 4 de março.',
@@ -89,7 +89,7 @@ const SAO_JOAO_DE_DEUS: Saint = {
     'Português de Montemor-o-Novo, foi pastor, soldado e livreiro até que, aos quarenta e poucos anos, uma pregação de São João de Ávila mudou a sua vida. Tratado como louco, aprendeu no hospital como eram maltratados os doentes mentais e dedicou o resto da vida aos pobres e doentes de Granada. Dele nasceu a Ordem Hospitaleira de São João de Deus.',
   historia: [
     'João Cidade nasceu em Montemor-o-Novo, no Alentejo, em 1495. Aos oito anos deixou a casa dos pais, em circunstâncias que nunca foram bem esclarecidas, e foi parar em Oropesa, na Espanha, onde trabalhou como pastor para um administrador do conde. Mais tarde se alistou como soldado: lutou em Fuenterrabía e, em 1532, na defesa de Viena contra os turcos. Levou vida desregrada e passou por apuros, entre eles uma condenação injusta da qual escapou por pouco.',
-    'Depois de voltar a ser pastor perto de Sevilha, foi a Ceuta, onde trabalhou para sustentar uma família portuguesa empobrecida. De volta à Espanha, tornou-se vendedor ambulante de livros religiosos e se estabeleceu em Granada. Ali, em janeiro de 1537, ouviu um sermão de São João de Ávila e ficou tão abalado que saiu pelas ruas gritando, pedindo misericórdia e se acusando dos pecados. Foi tomado por louco e internado no Hospital Real, onde os doentes mentais eram tratados com açoites e correntes. São João de Ávila foi visitá-lo e o orientou a canalizar aquele fervor para o serviço do próximo.',
+    'Depois de voltar a ser pastor perto de Sevilha, foi a Ceuta, onde trabalhou para sustentar uma família portuguesa empobrecida. De volta à Espanha, tornou-se vendedor ambulante de livros religiosos e se estabeleceu em Granada. Ali, na festa de São Sebastião, em janeiro de 1539, ouviu um sermão de São João de Ávila e ficou tão abalado que saiu pelas ruas gritando, pedindo misericórdia e se acusando dos pecados. Foi tomado por louco e internado no Hospital Real, onde os doentes mentais eram tratados com açoites e correntes. São João de Ávila foi visitá-lo e o orientou a canalizar aquele fervor para o serviço do próximo.',
     'Ao sair, alugou uma casa e começou a recolher doentes e mendigos, carregando-os nas costas. Pedia esmola à noite pelas ruas com uma cesta, gritando: "Fazei o bem, irmãos, a vós mesmos!". Foi o bispo de Tui quem lhe deu o nome de João de Deus e um hábito. O seu hospital tinha uma ideia nova para a época: cada doente em sua cama, separados conforme a doença, com atenção ao corpo e à alma. Atraiu companheiros, que depois da sua morte formaram a Ordem Hospitaleira, aprovada por São Pio V em 1572.',
     'Em 1550, já esgotado, lançou-se no rio Genil para salvar um rapaz que se afogava e piorou a saúde. Morreu em Granada em 8 de março de 1550, segundo os testemunhos de joelhos, abraçado a um crucifixo. Foi canonizado por Alexandre VIII em 1690. Leão XIII o declarou padroeiro dos hospitais e dos doentes, junto com São Camilo de Lélis, e Pio XI, padroeiro dos enfermeiros.',
   ],
@@ -97,7 +97,7 @@ const SAO_JOAO_DE_DEUS: Saint = {
     {
       titulo: 'O incêndio do Hospital Real',
       texto:
-        'Os primeiros biógrafos contam que, num incêndio no Hospital Real de Granada, ele entrou várias vezes no meio das chamas para tirar os doentes e saiu ileso. O episódio está na biografia de Francisco de Castro, escrita poucos anos depois da sua morte.',
+        'Os primeiros biógrafos contam que, num incêndio no Hospital Real de Granada, ele entrou várias vezes no meio das chamas para tirar os doentes e saiu ileso. O episódio está na biografia de Francisco de Castro, publicada em 1585, trinta e cinco anos depois da sua morte.',
     },
     {
       titulo: 'A romã e a cruz',
@@ -112,7 +112,7 @@ const SAO_JOAO_DE_DEUS: Saint = {
   oracao:
     'Ó Deus, que fizestes São João de Deus transbordar de misericórdia para com os doentes e os pobres, concedei-nos, por sua intercessão, servir com amor os nossos irmãos que sofrem e reconhecer neles o vosso Filho. Por Cristo, nosso Senhor. Amém.',
   nota:
-    'A oração acima é uma composição livre inspirada na oração da Missa do dia; não reproduz o texto oficial do Missal.',
+    'O ano do sermão que o converteu é dado como 1539 em textos da Ordem e como 1537 em outras biografias. A oração acima é uma composição livre inspirada na oração da Missa do dia; não reproduz o texto oficial do Missal.',
   fontes: [
     'Francisco de Castro, História da vida e santas obras de João de Deus (1585).',
     'São João de Deus, Cartas (seis cartas autênticas conservadas).',
@@ -209,18 +209,18 @@ const SAO_TURIBIO_DE_MOGROVEJO: Saint = {
     'Turíbio Afonso de Mogrovejo nasceu em Mayorga, no reino de Leão, em 1538. Estudou direito em Valladolid, Salamanca e Coimbra e foi professor em Salamanca. O rei Filipe II o nomeou presidente do tribunal da Inquisição em Granada, onde ganhou fama de homem íntegro. Em 1579, ainda leigo, foi indicado pelo rei e nomeado pelo papa Gregório XIII arcebispo de Lima, no Peru. Resistiu, alegando os cânones que proibiam fazer bispo um leigo, mas acabou aceitando; recebeu as ordens e foi consagrado em Sevilha em 1580.',
     'Chegou a Lima em 1581. A arquidiocese ia do Panamá ao norte da Argentina, por desertos, montanhas e selvas. Turíbio passou boa parte dos 25 anos de episcopado em visitas pastorais, que somaram, segundo os cálculos, cerca de quarenta mil quilômetros. Aprendeu o quíchua para falar diretamente com os indígenas, crismou centenas de milhares de pessoas, entre elas, segundo a tradição, Santa Rosa de Lima, e denunciou os abusos de encomendeiros e autoridades contra os nativos, o que lhe valeu conflitos com o vice-rei.',
     'Em 1582 e 1583 reuniu o Terceiro Concílio Provincial de Lima, que aplicou o Concílio de Trento à América do Sul e mandou preparar um catecismo e um confessionário em espanhol, quíchua e aimará. Impressa em Lima em 1584, a Doutrina Cristã é considerada o primeiro livro impresso na América do Sul e serviu por séculos à evangelização. Em 1591 fundou em Lima um seminário, o primeiro da América segundo as normas de Trento, e insistia em que os padres falassem as línguas dos povos.',
-    'Morreu em Saña, no norte do Peru, durante uma visita pastoral, em 23 de março de 1606, uma Quinta-feira Santa; conta-se que pediu que tocassem harpa e cantassem o salmo "Alegrei-me quando me disseram" enquanto morria. Foi canonizado por Bento XIII em 1726. São João Paulo II o proclamou padroeiro do episcopado latino-americano em 1983.',
+    'Morreu em Saña, no norte do Peru, durante uma visita pastoral, em 23 de março de 1606, uma Quinta-feira Santa; conta-se que pediu que cantassem o salmo "Alegrei-me quando me disseram" enquanto morria. Foi canonizado por Bento XIII em 1726. São João Paulo II o proclamou padroeiro do episcopado latino-americano em 1983.',
   ],
   milagres: [
     {
       titulo: 'Os milagres da canonização',
       texto:
-        'O processo de canonização reuniu numerosos testemunhos de curas atribuídas à sua intercessão em Lima e em Saña, depois da sua morte. A Igreja os examinou e aprovou os exigidos para a canonização, em 1726. Não convém detalhar aqui relatos cuja versão original não pudemos verificar.',
+        'O processo de canonização reuniu numerosos testemunhos de curas atribuídas à sua intercessão em Lima e em Saña, depois da sua morte. A Igreja os examinou e aprovou os exigidos para a canonização, em 1726.',
     },
   ],
   comoReconhecer:
     'Arcebispo com mitra, capa e báculo, às vezes a cavalo ou a pé numa paisagem de montanhas, ou crismando uma menina, que a tradição identifica com Santa Rosa de Lima.',
-  padroeiro: 'Padroeiro do episcopado latino-americano, do Peru e dos direitos dos povos indígenas.',
+  padroeiro: 'Padroeiro do episcopado latino-americano. O Estado peruano o reconheceu como patrono dos direitos humanos.',
   oracao:
     'Ó Deus, que fizestes crescer a vossa Igreja pelos trabalhos apostólicos e pelo zelo do bispo São Turíbio, concedei ao vosso povo crescer sempre na fé e na santidade. Por nosso Senhor Jesus Cristo, vosso Filho, na unidade do Espírito Santo. Amém.',
   fontes: [

@@ -48,7 +48,7 @@ const BASE_ROWS: readonly Row[] = [
   ['natividade-de-sao-joao-batista', 6, 24, 'Natividade de São João Batista', 'solenidade', 'branco', 'santo'],
   ['sao-tome', 7, 3, 'São Tomé, apóstolo', 'festa', 'vermelho', 'santo'],
   ['sao-bento', 7, 11, 'São Bento, abade', 'memoria', 'branco', 'santo'],
-  ['nossa-senhora-do-carmo', 7, 16, 'Nossa Senhora do Carmo', 'memoria-facultativa', 'branco', 'maria'],
+  ['nossa-senhora-do-carmo', 7, 16, 'Nossa Senhora do Carmo', 'festa', 'branco', 'maria'],
   ['santa-maria-madalena', 7, 22, 'Santa Maria Madalena', 'festa', 'branco', 'santo'],
   ['sao-tiago', 7, 25, 'São Tiago, apóstolo', 'festa', 'vermelho', 'santo'],
   ['joaquim-e-ana', 7, 26, 'São Joaquim e Sant’Ana, pais de Nossa Senhora', 'memoria', 'branco', 'santo'],
@@ -111,7 +111,7 @@ const BASE_ROWS: readonly Row[] = [
   ['cosme-e-damiao', 9, 26, 'São Cosme e São Damião, mártires', 'memoria-facultativa', 'vermelho', 'martir'],
   ['sao-vicente-de-paulo', 9, 27, 'São Vicente de Paulo', 'memoria', 'branco', 'santo'],
   ['sao-benedito', 10, 5, 'São Benedito', 'memoria-facultativa', 'branco', 'santo'],
-  ['santa-faustina', 10, 5, 'Santa Faustina Kowalska', 'memoria-facultativa', 'branco', 'santo'],
+  ['santa-faustina', 10, 6, 'Santa Faustina Kowalska', 'memoria-facultativa', 'branco', 'santo'],
   ['santa-edwiges', 10, 16, 'Santa Edwiges', 'memoria-facultativa', 'branco', 'santo'],
   ['sao-joao-paulo-ii', 10, 22, 'São João Paulo II, papa', 'memoria-facultativa', 'branco', 'santo'],
   ['sao-martinho-de-porres', 11, 3, 'São Martinho de Porres', 'memoria-facultativa', 'branco', 'santo'],
@@ -136,7 +136,7 @@ const BASE_ROWS: readonly Row[] = [
 
 const ROWS: readonly Row[] = [...BASE_ROWS, ...ROWS_JAN_ABR, ...ROWS_MAI_AGO, ...ROWS_SET_DEZ, ...ROWS_DEVOCAO_JAN_ABR, ...ROWS_DEVOCAO_MAI_AGO, ...ROWS_DEVOCAO_SET_DEZ]
 
-const SPECIAL_PRECEDENCE: Readonly<Record<string, number>> = { natal: 2, finados: 3 }
+const SPECIAL_PRECEDENCE: Readonly<Record<string, number>> = { natal: 2, 'imaculada-conceicao': 2, finados: 3 }
 
 export const FIXED_CELEBRATIONS: readonly FixedCelebration[] = ROWS.map(
   ([id, month, day, name, rank, color, kind]) => ({

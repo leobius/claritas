@@ -93,6 +93,12 @@ describe('leituras da Missa', () => {
     expect(readingsFor(dayOf('2027-07-29'))?.evangelho).toMatch(/^Jo 11/)
   })
 
+  it('usa as leituras próprias da festa de Nossa Senhora do Carmo', () => {
+    expect(readingsFor(dayOf('2027-07-16'))).toMatchObject({ primeira: 'Zc 2,14-17', evangelho: 'Mt 12,46-50' })
+    expect(dayOf('2028-07-16').celebration?.id).not.toBe('nossa-senhora-do-carmo')
+    expect(readingsFor(dayOf('2028-07-16'))?.evangelho).toBe('Lc 10,25-37')
+  })
+
   it('tem leituras próprias na Quarta-feira de Cinzas', () => {
     expect(readingsFor(dayOf('2027-02-10'))).toMatchObject({ primeira: 'Jl 2,12-18', evangelho: 'Mt 6,1-6.16-18' })
   })

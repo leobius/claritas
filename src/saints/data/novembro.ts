@@ -14,7 +14,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'Em Roma, por volta do ano 609, o papa Bonifácio IV recebeu do imperador Focas o Panteão, antigo templo de todos os deuses pagãos, e o dedicou a Santa Maria e a todos os mártires, num 13 de maio. Mais tarde, o papa Gregório III (731-741) consagrou na basílica de São Pedro uma capela em honra de todos os santos, e a data de 1º de novembro firmou-se em Roma.',
       'No século IX, o papa Gregório IV, de acordo com o imperador Luís, o Piedoso, estendeu a festa de 1º de novembro a todo o império franco, e daí ela passou a toda a Igreja latina. No dia seguinte, 2 de novembro, a Igreja reza por todos os fiéis defuntos, costume que se espalhou a partir da abadia de Cluny no século XI. As duas datas andam juntas: a Igreja que já chegou ao céu e a Igreja que ainda se purifica.',
       'A liturgia do dia lê o Apocalipse, com a visão de uma multidão imensa, de todas as nações, tribos, povos e línguas, vestida de branco diante do Cordeiro, e o Evangelho das bem-aventuranças. O Concílio Vaticano II lembrou, na constituição Lumen Gentium, que todos os fiéis, de qualquer estado ou condição, são chamados à plenitude da vida cristã e à perfeição da caridade.',
-      'No Brasil, Todos os Santos é solenidade de preceito transferida para o domingo: quando 1º de novembro cai num dia de semana, a festa é celebrada no domingo seguinte.',
+      'No Brasil, a solenidade é transferida para o domingo: quando 1º de novembro cai entre segunda e sexta-feira, a festa é celebrada no domingo seguinte. Quando cai num sábado, fica no próprio dia 1º, porque o domingo já é o dia de Finados.',
     ],
     milagres: [
       {
@@ -30,7 +30,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     oracao:
       'Deus eterno e todo-poderoso, que nos concedeis celebrar numa só festa os méritos de todos os vossos santos, dai-nos, por tantos intercessores, a abundância da vossa misericórdia que desejamos. Por Nosso Senhor Jesus Cristo, vosso Filho, na unidade do Espírito Santo. Amém.',
     nota:
-      'A data litúrgica é 1º de novembro, mas no Brasil a solenidade é transferida para o domingo seguinte quando cai durante a semana, para que os fiéis possam participar da Missa.',
+      'A data litúrgica é 1º de novembro, mas no Brasil a solenidade é transferida para o domingo seguinte quando cai durante a semana, para que os fiéis possam participar da Missa. A exceção é o sábado: nesse caso ela fica no dia 1º, porque 2 de novembro, dia de Finados, cai no domingo.',
     fontes: [
       'Missal Romano, solenidade de Todos os Santos (oração coleta e leituras: Ap 7,2-4.9-14; 1Jo 3,1-3; Mt 5,1-12a).',
       'Concílio Vaticano II, constituição Lumen Gentium, capítulos V e VII (vatican.va).',
@@ -46,9 +46,9 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     celebrationIds: ['sao-carlos-borromeu'],
     dataFesta: '4 de novembro',
     resumo:
-      'Cardeal aos 22 anos, Carlos Borromeu ajudou a concluir o Concílio de Trento e passou o resto da vida pondo-o em prática como arcebispo de Milão. Criou seminários, visitou paróquias por toda a diocese e ficou na cidade durante a peste de 1576, cuidando dos doentes.',
+      'Cardeal aos 21 anos, Carlos Borromeu ajudou a concluir o Concílio de Trento e passou o resto da vida pondo-o em prática como arcebispo de Milão. Criou seminários, visitou paróquias por toda a diocese e ficou na cidade durante a peste de 1576, cuidando dos doentes.',
     historia: [
-      'Carlos nasceu em 2 de outubro de 1538, no castelo de Arona, às margens do Lago Maior, numa família nobre do norte da Itália. Estudou direito em Pavia. Em 1559, seu tio materno foi eleito papa com o nome de Pio IV e chamou o sobrinho a Roma. Em 1560, aos 22 anos, Carlos foi feito cardeal e administrador da arquidiocese de Milão, e passou a cuidar de boa parte dos assuntos da Santa Sé.',
+      'Carlos nasceu em 2 de outubro de 1538, no castelo de Arona, às margens do Lago Maior, numa família nobre do norte da Itália. Estudou direito em Pavia. Em 1559, seu tio materno foi eleito papa com o nome de Pio IV e chamou o sobrinho a Roma. Em 1560, aos 21 anos, Carlos foi feito cardeal e administrador da arquidiocese de Milão, e passou a cuidar de boa parte dos assuntos da Santa Sé.',
       'Foi nessa função que ajudou a reabrir e a concluir o Concílio de Trento, entre 1562 e 1563, acompanhando de Roma o trabalho dos padres conciliares. Depois do concílio, participou da preparação do Catecismo Romano, publicado em 1566. A morte do irmão mais velho, em 1562, foi para ele um ponto de virada: em vez de casar-se para continuar a família, como muitos esperavam, foi ordenado padre em 1563 e bispo pouco depois.',
       'Em 1566 foi morar em Milão, coisa rara num tempo em que muitos bispos viviam longe das suas dioceses. Reuniu sínodos e concílios provinciais, fundou seminários para formar o clero, criou escolas de doutrina cristã para ensinar o catecismo às crianças e visitou pessoalmente as paróquias, inclusive os vales mais pobres dos Alpes. Vivia com grande austeridade e deu aos pobres boa parte dos seus bens.',
       'A reforma encontrou resistência. Em 26 de outubro de 1569, enquanto rezava na capela do arcebispado, um frade da ordem dos Humilhados, que ele tentava reformar, disparou contra ele um tiro de arcabuz. O cardeal ficou ferido de leve e continuou a oração. A ordem foi depois suprimida pelo papa.',
@@ -63,7 +63,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       {
         titulo: 'Curas reconhecidas na canonização',
         texto:
-          'O processo de canonização, aberto poucos anos depois da sua morte, recolheu muitos relatos de curas atribuídas à sua intercessão, examinados pela Santa Sé antes da bula de 1610.',
+          'O processo de canonização, levado à Congregação dos Ritos em 1604, recolheu muitos relatos de curas atribuídas à sua intercessão, examinados pela Santa Sé antes da bula de 1610.',
       },
     ],
     comoReconhecer:
@@ -132,7 +132,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       {
         titulo: 'O catecúmeno ressuscitado',
         texto:
-          'Sulpício Severo conta que, em Ligugé, um catecúmeno morreu sem batismo enquanto Martinho estava fora. Ao voltar, Martinho se estendeu sobre o corpo em oração por horas, e o jovem voltou à vida e foi batizado. Sulpício afirma ter conhecido o homem.',
+          'Sulpício Severo conta que, em Ligugé, um catecúmeno morreu sem batismo enquanto Martinho estava fora. Ao voltar, Martinho se estendeu sobre o corpo em oração, e cerca de duas horas depois o homem voltou à vida. Foi batizado, viveu ainda muitos anos e, segundo Sulpício, contava ele mesmo o que lhe tinha acontecido.',
       },
       {
         titulo: 'O leproso de Paris',
@@ -185,7 +185,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       },
     ],
     comoReconhecer:
-      'Aparece com uma coroa (ou com três coroas, lembrando a princesa, a esposa e a santa) e com o manto cheio de rosas ou de pães. Às vezes veste o hábito franciscano e dá de comer ou de beber a um mendigo, ou cuida de um doente.',
+      'Aparece com uma coroa (ou com três coroas, lembrando a virgem, a esposa e a viúva) e com o manto cheio de rosas ou de pães. Às vezes veste o hábito franciscano e dá de comer ou de beber a um mendigo, ou cuida de um doente.',
     padroeiro:
       'Padroeira da Ordem Franciscana Secular (os franciscanos leigos), das obras de caridade, dos hospitais, dos padeiros e das viúvas.',
     oracao:
@@ -208,7 +208,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'Esta memória lembra a tradição de que Maria, ainda menina, foi levada por seus pais, Joaquim e Ana, ao Templo de Jerusalém e consagrada a Deus. A Bíblia não conta o episódio; a Igreja celebra nele a entrega total de Maria a Deus desde o começo da sua vida.',
     historia: [
       'Os Evangelhos não dizem nada sobre a infância de Maria. O relato da sua apresentação no Templo vem de um escrito do século II, o Protoevangelho de Tiago, que a Igreja não recebeu como Escritura, mas que alimentou a devoção e a arte por muitos séculos. Segundo esse texto, Joaquim e Ana, que tinham recebido a filha depois de muitos anos sem filhos, prometeram consagrá-la ao Senhor e a levaram ao Templo quando ela tinha três anos.',
-      'A festa nasceu no Oriente. Em 21 de novembro de 543 foi dedicada em Jerusalém, junto ao lugar do Templo, a Igreja de Santa Maria Nova, construída pelo imperador Justiniano, e a data passou a lembrar a apresentação de Maria. As Igrejas orientais a celebram até hoje como uma das grandes festas do ano, chamada Entrada da Mãe de Deus no Templo.',
+      'A festa nasceu no Oriente. Em novembro de 543 foi dedicada em Jerusalém, junto ao lugar do Templo, a Igreja de Santa Maria Nova, construída pelo imperador Justiniano, e o dia seguinte à dedicação, 21 de novembro, passou a lembrar a apresentação de Maria. As Igrejas orientais a celebram até hoje como uma das grandes festas do ano, chamada Entrada da Mãe de Deus no Templo.',
       'No Ocidente, a festa entrou mais tarde. Em 1372, o papa Gregório XI, em Avinhão, a celebrou a pedido de um enviado do rei de Chipre que a conhecia do Oriente. São Pio V a retirou do calendário na reforma de 1568, por causa da origem apócrifa do relato, e Sisto V a restabeleceu em 1585.',
       'Na reforma do calendário de 1969, a Igreja manteve a memória explicando o seu sentido: não se trata de afirmar os detalhes da narrativa, mas de celebrar a dedicação que Maria fez de si mesma a Deus, já desde a infância, movida pelo Espírito Santo, de quem estava cheia desde a conceição imaculada. A data é também um dia de oração pelas monjas de clausura.',
     ],
@@ -246,7 +246,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'O que se sabe com segurança é pouco: havia em Roma, desde muito cedo, uma Igreja com o nome de Cecília no bairro do Trastevere, e o seu nome entrou no Cânon Romano, a mais antiga oração eucarística, entre as mártires. A sua vida chegou até nós por uma Paixão escrita por volta do século V, que mistura memória e lenda e por isso deve ser lida com cuidado.',
       'Segundo essa narrativa, Cecília era uma jovem nobre cristã que tinha consagrado a Deus a sua virgindade, mas foi dada em casamento a um pagão chamado Valeriano. Na noite das núpcias contou-lhe que um anjo a guardava e pediu que respeitasse o seu voto. Valeriano foi ter com o papa Urbano, que vivia escondido na Via Ápia, e foi batizado; ao voltar, viu o anjo junto de Cecília. Pouco depois converteu-se também o seu irmão Tibúrcio. Os dois foram presos e martirizados por sepultarem os corpos dos cristãos.',
       'Cecília foi então condenada. Segundo a Paixão, tentaram matá-la sufocada no vapor da sala de banho da sua casa, mas ela sobreviveu um dia e uma noite. O carrasco a golpeou três vezes no pescoço sem conseguir decapitá-la, e a lei proibia um quarto golpe. Viveu ainda três dias, durante os quais deu os seus bens aos pobres e pediu que a sua casa fosse transformada em Igreja.',
-      'O papa Pascoal I, no século IX, transladou o corpo das catacumbas de São Calisto para a Igreja de Santa Cecília no Trastevere. Em 1599, durante uma reforma, o cardeal Paulo Emílio Sfondrato abriu o sarcófago, e o escultor Stefano Maderno fez a famosa estátua da santa deitada de lado, com o pescoço ferido, dizendo que a representou como a viu.',
+      'Segundo a Paixão, Cecília foi sepultada na catacumba de São Calisto. O papa Pascoal I, no século IX, encontrou o seu corpo na catacumba de Pretextato, na Via Ápia, e o levou para a Igreja de Santa Cecília no Trastevere. Em 1599, durante uma reforma, o cardeal Paulo Emílio Sfondrato abriu o sarcófago, e o escultor Stefano Maderno fez a famosa estátua da santa deitada de lado, com o pescoço ferido, dizendo que a representou como a viu.',
     ],
     milagres: [
       {
@@ -329,7 +329,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     historia: [
       'Martinho nasceu em Lima, no Peru, em 9 de dezembro de 1579. Era filho de Juan de Porres, um nobre espanhol, e de Ana Velázquez, uma mulher negra liberta, nascida no Panamá. Como os pais não eram casados, foi registrado como filho de pai desconhecido, e o pai só o reconheceu mais tarde. Cresceu na pobreza com a mãe e a irmã e, ainda jovem, aprendeu o ofício de barbeiro, que naquele tempo incluía pequenas cirurgias e o uso de ervas medicinais.',
       'Por volta dos quinze anos, pediu para entrar no convento dominicano do Santo Rosário, em Lima. As leis da época dificultavam a entrada de mestiços como religiosos, e ele foi aceito como donado, um terceiro que servia a comunidade. Fez os trabalhos mais humildes, a limpeza, a lavanderia, a portaria. Anos depois, os superiores o admitiram como irmão leigo, e ele fez a profissão religiosa em 1603.',
-      'Foi enfermeiro do convento por muitos anos e atendia também os pobres da cidade, escravos, indígenas e espanhóis, sem distinção. Ajudou a fundar um abrigo para crianças abandonadas e distribuía alimento todos os dias na portaria. Rezava longas horas à noite e fazia duras penitências. Era amigo de Santa Rosa de Lima e de São João Macías, também dominicanos.',
+      'Foi enfermeiro do convento por muitos anos e atendia também os pobres da cidade, escravos, indígenas e espanhóis, sem distinção. Ajudou a fundar um abrigo para crianças abandonadas e distribuía alimento todos os dias na portaria. Rezava longas horas à noite e fazia duras penitências. Viveu em Lima no mesmo tempo que Santa Rosa e São João Macías, também dominicanos.',
       'Morreu no convento em 3 de novembro de 1639, aos 59 anos, enquanto os frades rezavam o Credo. A cidade inteira foi ao seu enterro. Foi beatificado por Gregório XVI em 1837 e canonizado por São João XXIII em 6 de maio de 1962.',
     ],
     milagres: [
@@ -341,7 +341,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       {
         titulo: 'Os milagres da canonização',
         texto:
-          'Para a canonização, a Igreja aprovou duas curas: a de uma senhora paraguaia, Dorotea Caballero Escalante, em 1948, e a de um menino de quatro anos em Tenerife, nas Canárias, Antonio Cabrera Pérez, que em 1956 estava ameaçado de amputação por gangrena num pé ferido.',
+          'Para a canonização, a Igreja aprovou duas curas: a de uma senhora idosa de Assunção, no Paraguai, gravemente doente, e a de um menino de Tenerife, nas Canárias, Antonio Cabrera Pérez, que em 1956 foi atingido na perna por um bloco de cimento e estava para sofrer amputação, por causa da gangrena.',
       },
       {
         titulo: 'O cão, o gato e o rato',
@@ -352,13 +352,13 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     comoReconhecer:
       'Aparece como um frade negro com o hábito dos irmãos dominicanos (túnica branca e capa preta), segurando uma vassoura, sinal da humildade dos trabalhos que fazia. Muitas vezes tem aos pés um cão, um gato e um rato comendo juntos, e às vezes um crucifixo na mão.',
     padroeiro:
-      'Padroeiro dos que trabalham pela justiça social e pela paz entre as raças, dos barbeiros, dos enfermeiros e dos trabalhadores domésticos. No Brasil é muito querido no movimento negro católico e nas pastorais da saúde.',
+      'Padroeiro dos que trabalham pela justiça social e pela paz entre as raças, dos barbeiros, dos enfermeiros e dos trabalhadores domésticos.',
     oracao:
       'São Martinho de Porres, que servistes a todos com humildade e vistes Cristo em cada pobre, alcançai-nos um coração sem preconceitos e mãos prontas para servir. Amém.',
     fontes: [
       'Martirológio Romano, 3 de novembro.',
       'São João XXIII, homilia na canonização de Martinho de Porres, 6 de maio de 1962 (vatican.va).',
-      'Processo apostólico de Lima, 1660-1664 (testemunhos).',
+      'Processo de beatificação de frei Martinho de Porres, Lima, 1660-1671 (testemunhos).',
       'Alban Butler, Vidas dos Santos, 3 de novembro.',
     ],
   },
@@ -442,8 +442,8 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     nota:
       'A medalha não é amuleto: a promessa é para quem a usa com confiança, como sinal de fé e de entrega a Maria. A jaculatória da medalha, de 1830, antecipa o dogma da Imaculada Conceição, proclamado em 1854. A data de 27 de novembro é festa na família vicentina e memória popular no Brasil, não do calendário universal.',
     fontes: [
-      'Santa Catarina Labouré, relatos autógrafos das aparições (1856 e 1876), Arquivos das Filhas da Caridade.',
-      'Jean-Marie Aladel, Notice historique sur l’origine et les effets de la Médaille Miraculeuse, 1834.',
+      'Santa Catarina Labouré, relatos escritos das aparições, Arquivos das Filhas da Caridade.',
+      'Jean-Marie Aladel, Notice historique sur l’origine et les effets de la nouvelle médaille frappée en l’honneur de l’Immaculée Conception de la Très-Sainte-Vierge, 1834.',
       'Pio XII, canonização de Santa Catarina Labouré, 27 de julho de 1947.',
       'Santuário da Medalha Milagrosa, 140 rue du Bac, Paris (chapellenotredamedelamedaillemiraculeuse.com).',
     ],

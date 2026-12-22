@@ -140,7 +140,7 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
       'A celebração é memória facultativa no calendário romano. Onde Nossa Senhora das Neves é padroeira, como em João Pessoa, pode ter grau mais elevado no calendário local.',
     fontes: [
       'Martirológio Romano, 5 de agosto.',
-      'Catholic Encyclopedia (1911), verbete "Santa Maria Maggiore", e (1913) "Our Lady of the Snow".',
+      'Catholic Encyclopedia (1911), verbete "Our Lady of the Snow".',
       'Inscrição dedicatória de Sisto III na basílica (Xystus episcopus plebi Dei).',
       'Notícias do Vaticano sobre o sepultamento do papa Francisco em Santa Maria Maior, abril de 2025 (vaticannews.va).',
     ],
@@ -184,7 +184,7 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
     celebrationIds: ['sao-caetano'],
     dataFesta: '7 de agosto',
     resumo:
-      'Caetano de Thiene deixou uma carreira na corte papal para servir os doentes e os pobres e reformar o clero. Confiava totalmente na Providência. No Brasil é muito querido como o santo do pão e do trabalho.',
+      'Caetano de Thiene deixou uma carreira na corte papal para servir os doentes e os pobres e reformar o clero. Confiava totalmente na Providência. É invocado como o santo do pão e do trabalho, sobretudo na Argentina.',
     historia: [
       'Caetano nasceu em Vicenza, na Itália, em 1480, numa família nobre. Doutorou-se em direito em Pádua e foi a Roma, onde o papa Júlio II o nomeou protonotário apostólico. Em Roma entrou no Oratório do Amor Divino, uma associação de padres e leigos que buscavam a santidade com a oração, a comunhão frequente e o serviço aos doentes incuráveis. Foi ordenado presbítero em 1516.',
       'Vendo a decadência de parte do clero, fundou em 1524, com Gian Pietro Carafa, bispo de Chieti (Teate, em latim), que depois seria o papa Paulo IV, uma congregação de clérigos regulares, chamados teatinos. Viviam da Providência, sem pedir esmolas nem ter rendas, dedicados à pregação, aos sacramentos, ao culto digno e ao cuidado dos doentes. Durante o saque de Roma, em 1527, Caetano foi preso e torturado pelos soldados.',
@@ -194,7 +194,7 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
       {
         titulo: 'O Menino em seus braços',
         texto:
-          'Numa carta, o próprio Caetano conta que, na noite de Natal de 1517, rezando em Santa Maria Maior, em Roma, junto às relíquias do presépio, viu Nossa Senhora colocar o Menino Jesus nos seus braços. É uma experiência mística pessoal, narrada por ele mesmo.',
+          'Numa carta à irmã Laura Mignani, o próprio Caetano conta que, numa noite de Natal, em 1516 ou 1517 conforme os autores, rezando em Santa Maria Maior, em Roma, junto às relíquias do presépio, viu Nossa Senhora colocar o Menino Jesus nos seus braços. É uma experiência mística pessoal, narrada por ele mesmo.',
       },
       {
         titulo: 'A Providência',
@@ -205,13 +205,14 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
     comoReconhecer:
       'Caetano aparece de batina preta e sobrepeliz, segurando o Menino Jesus nos braços, às vezes com um lírio ou com espigas de trigo, sinal do pão.',
     padroeiro:
-      'Invocado como padroeiro do pão e do trabalho, dos desempregados e da Providência. No Brasil, dá nome à cidade de São Caetano do Sul, e o seu dia reúne multidões que pedem emprego.',
+      'Invocado como padroeiro do pão e do trabalho, dos desempregados e da Providência. No Brasil, dá nome à cidade de São Caetano do Sul. Na Argentina, o seu dia reúne multidões no santuário de Liniers, em Buenos Aires, para pedir pão e trabalho.',
     oracao:
       'São Caetano, que confiastes inteiramente na Providência de Deus, alcançai-nos o pão de cada dia e um trabalho digno, e ensinai-nos a buscar primeiro o Reino de Deus e a partilhar com quem tem menos. Amém.',
     fontes: [
       'Martirológio Romano, 7 de agosto.',
       'Butler’s Lives of the Saints, 7 de agosto.',
-      'São Caetano, carta a Laura Mignani sobre a noite de Natal de 1517.',
+      'São Caetano, carta à irmã Laura Mignani sobre a noite de Natal em Santa Maria Maior.',
+      'Santi e Beati, "San Gaetano da Thiene" (santiebeati.it).',
     ],
   },
   {
@@ -223,7 +224,7 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
     resumo:
       'Esposa, mãe, viúva e fundadora, Joana de Chantal fundou com São Francisco de Sales a Ordem da Visitação de Santa Maria. Viveu grandes provas interiores com fé firme e deixou uma escola de mansidão e humildade.',
     historia: [
-      'Joana Francisca Frémyot nasceu em Dijon, na França, em 23 de janeiro de 1572. Perdeu a mãe muito cedo. Aos vinte anos casou-se com o barão Cristóvão de Rabutin-Chantal, com quem teve seis filhos, quatro dos quais sobreviveram. Foi uma esposa feliz e uma senhora atenta aos pobres da região. Em 1601 o marido morreu num acidente de caça, e ela, com vinte e oito anos, viveu um luto profundo e perdoou o homem que o havia ferido.',
+      'Joana Francisca Frémyot nasceu em Dijon, na França, em janeiro de 1572. Perdeu a mãe muito cedo. Aos vinte anos casou-se com o barão Cristóvão de Rabutin-Chantal, com quem teve seis filhos, quatro dos quais sobreviveram. Foi uma esposa feliz e uma senhora atenta aos pobres da região. Em 1601 o marido morreu num acidente de caça, e ela, com vinte e oito anos, viveu um luto profundo e perdoou o homem que o havia ferido.',
       'Em 1604, em Dijon, ouviu as pregações de Quaresma de São Francisco de Sales, bispo de Genebra, que se tornou o seu diretor espiritual. Durante anos cuidou dos filhos e do sogro, enquanto amadurecia a vocação religiosa. Em 6 de junho de 1610 fundou com Francisco, em Annecy, a Ordem da Visitação, pensada para mulheres que, por saúde ou idade, não podiam enfrentar as austeridades das ordens antigas, e que buscariam a santidade pela humildade, a doçura e o amor.',
       'Quando Joana deixou Dijon para fundar a Visitação, o filho Celso Benigno, de quinze anos, deitou-se na soleira da porta para impedi-la de partir, e ela passou por cima dele chorando. A cena, contada pelas primeiras biografias, mostra o peso da decisão. Depois da morte de Francisco de Sales, em 1622, governou a Ordem, que chegou a dezenas de mosteiros. Sofreu por anos grande aridez espiritual. Morreu em Moulins em 13 de dezembro de 1641 e foi canonizada por Clemente XIII em 1767.',
     ],
@@ -240,10 +241,10 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
     oracao:
       'Santa Joana Francisca de Chantal, que servistes a Deus como esposa, mãe, viúva e religiosa, alcançai-nos a mansidão e a humildade do Coração de Jesus e a confiança em Deus nas horas de escuridão. Amém.',
     nota:
-      'Antes de 1969 a sua festa era em 21 de agosto. A reforma a levou para 12 de dezembro e, a partir do Missal de 2002, passou para 12 de agosto, deixando o 12 de dezembro para Nossa Senhora de Guadalupe.',
+      'As biografias divergem quanto ao dia do nascimento, 23 ou 28 de janeiro. Antes de 1969 a sua festa era em 21 de agosto. A reforma a levou para 12 de dezembro e, a partir do Missal de 2002, passou para 12 de agosto, deixando o 12 de dezembro para Nossa Senhora de Guadalupe.',
     fontes: [
       'Martirológio Romano, 12 de agosto e 13 de dezembro.',
-      'Santa Joana Francisca de Chantal, Memórias da Madre de Chaugy (Liturgia das Horas, 12 de agosto).',
+      'Madre Françoise-Madeleine de Chaugy, Memórias sobre a vida e as virtudes de Santa Joana Francisca de Chantal (Liturgia das Horas, 12 de agosto).',
       'Butler’s Lives of the Saints, 12 de agosto.',
     ],
   },
@@ -252,7 +253,7 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
     nome: 'São Ponciano e Santo Hipólito',
     subtitulo: 'Papa e presbítero, mártires',
     celebrationIds: ['ponciano-e-hipolito'],
-    dataFesta: '13 de agosto',
+    dataFesta: '12 de agosto',
     resumo:
       'Ponciano, bispo de Roma, e Hipólito, presbítero e teólogo que tinha se oposto aos papas, foram deportados juntos para as minas da Sardenha e ali morreram, reconciliados, por volta de 235.',
     historia: [
@@ -272,11 +273,14 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
     padroeiro: 'Lembrados como sinal de reconciliação e de unidade na Igreja.',
     oracao:
       'Senhor, que a paciência dos vossos santos mártires Ponciano e Hipólito nos faça crescer no vosso amor, e que a sua reconciliação nos ensine a buscar sempre a unidade da Igreja. Amém.',
+    nota:
+      'No calendário universal, a memória é em 13 de agosto, dia em que os dois foram sepultados em Roma. No Brasil é celebrada em 12 de agosto, porque o dia 13 é de Santa Dulce dos Pobres.',
     fontes: [
       'Martirológio Romano, 13 de agosto.',
       'Catálogo Liberiano (Cronógrafo de 354), lista dos bispos de Roma.',
       'Prudêncio, Peristephanon, hino XI.',
-      'Catholic Encyclopedia (1910), verbetes "St. Hippolytus of Rome" e "Pope St. Pontian".',
+      'Catholic Encyclopedia, verbetes "St. Hippolytus of Rome" (1910) e "Pope St. Pontian" (1911).',
+      'CNBB, Calendário Próprio dos Santos no Brasil (cnbb.org.br).',
     ],
   },
   {
@@ -288,9 +292,9 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
     resumo:
       'Primeiro rei cristão da Hungria, Estêvão organizou a Igreja no seu povo, fundou dioceses e mosteiros e deixou ao filho conselhos de governo cristão. Ao morrer, confiou o reino à Virgem Maria.',
     historia: [
-      'Estêvão nasceu por volta de 975, em Esztergom, com o nome pagão de Vajk, filho do grão-príncipe Géza, que começara a abrir o povo magiar ao cristianismo. Foi batizado ainda jovem, recebendo o nome de Estêvão, e casou-se com Gisela da Baviera, irmã do imperador Santo Henrique.',
+      'Estêvão nasceu entre 969 e 975, em Esztergom, com o nome pagão de Vajk, filho do grão-príncipe Géza, que começara a abrir o povo magiar ao cristianismo. Foi batizado ainda jovem, recebendo o nome de Estêvão, e casou-se com Gisela da Baviera, irmã do imperador Santo Henrique.',
       'Sucedeu ao pai em 997 e, depois de vencer revoltas internas, foi coroado rei no ano 1000 ou 1001, segundo a tradição com uma coroa enviada pelo papa Silvestre II. Organizou a Igreja na Hungria, com os arcebispados de Esztergom e Kalocsa e várias dioceses, e favoreceu mosteiros como o de Pannonhalma. Deu leis que protegiam os pobres e determinou que cada dez aldeias construíssem um templo.',
-      'Escreveu ou mandou escrever para o filho Emérico as Admoestações, conselhos sobre a fé, a justiça, a acolhida aos estrangeiros e a misericórdia. Emérico morreu jovem, num acidente de caça, em 1031, para grande dor do pai, que passou os últimos anos doente e com problemas de sucessão. Estêvão morreu em 15 de agosto de 1038, festa da Assunção, depois de confiar o seu reino à Virgem Maria. Foi canonizado em 1083, junto com o filho.',
+      'Escreveu ou mandou escrever para o filho Emérico as Admoestações, conselhos sobre a fé, a justiça, a acolhida aos estrangeiros e a misericórdia. Emérico morreu jovem, num acidente de caça, em 1031, para grande dor do pai, que passou os últimos anos doente e com problemas de sucessão. Estêvão morreu em 15 de agosto de 1038, festa da Assunção, depois de confiar o seu reino à Virgem Maria. Foi canonizado em 1083, no mesmo ano que o filho.',
     ],
     milagres: [
       {
@@ -322,7 +326,7 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
     historia: [
       'João nasceu em 14 de novembro de 1601, em Ri, na Normandia. Estudou com os jesuítas em Caen e entrou em 1623 no Oratório da França, fundado pelo cardeal de Bérulle, sendo ordenado presbítero em 1625. Durante as epidemias de peste de 1627 e 1631 cuidou dos doentes e, para não contagiar os confrades, chegou a viver num grande tonel no meio de um campo.',
       'Pregou mais de cem missões populares, algumas de várias semanas, com catequese, confissões e reconciliações. Percebeu que muitos padres não tinham formação e, em 1643, fundou a Congregação de Jesus e Maria, os eudistas, dedicada aos seminários. Antes, em 1641, tinha iniciado a obra de Nossa Senhora da Caridade, para acolher mulheres que queriam deixar a prostituição. Dela nasceu, no século XIX, a congregação do Bom Pastor.',
-      'Escreveu sobre o Coração de Jesus e o Coração de Maria e compôs Missas e ofícios para celebrá-los. A festa do Coração de Maria foi celebrada pela primeira vez em 1648, e a do Coração de Jesus em 1672, em comunidades por ele fundadas, antes das revelações a Santa Margarida Maria Alacoque. Por isso São Pio X o chamou pai, doutor e apóstolo do culto litúrgico dos Sagrados Corações. Morreu em Caen em 19 de agosto de 1680 e foi canonizado por Pio XI em 1925.',
+      'Escreveu sobre o Coração de Jesus e o Coração de Maria e compôs Missas e ofícios para celebrá-los. A festa do Coração de Maria foi celebrada pela primeira vez em 1648, na catedral de Autun, e a do Coração de Jesus em 1672, nas comunidades por ele fundadas, antes das revelações a Santa Margarida Maria Alacoque. Por isso São Pio X o chamou pai, doutor e apóstolo do culto litúrgico dos Sagrados Corações. Morreu em Caen em 19 de agosto de 1680 e foi canonizado por Pio XI em 1925.',
     ],
     milagres: [
       {
@@ -388,9 +392,9 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
     celebrationIds: ['sao-pio-x'],
     dataFesta: '21 de agosto',
     resumo:
-      'Filho de camponeses pobres, Giuseppe Sarto foi pároco, bispo, patriarca de Veneza e papa de 1903 a 1914. Quis restaurar tudo em Cristo, abriu a comunhão às crianças, incentivou a comunhão frequente e reformou a música sacra e o direito da Igreja.',
+      'De família pobre do campo, Giuseppe Sarto foi pároco, bispo, patriarca de Veneza e papa de 1903 a 1914. Quis restaurar tudo em Cristo, abriu a comunhão às crianças, incentivou a comunhão frequente e reformou a música sacra e o direito da Igreja.',
     historia: [
-      'Giuseppe Melchiorre Sarto nasceu em 2 de junho de 1835, em Riese, no Vêneto, numa família pobre e numerosa. Foi ordenado presbítero em 1858 e trabalhou por dezessete anos como vigário e pároco, dando catequese às crianças e aos adultos e cuidando dos pobres. Foi bispo de Mântua e, a partir de 1893, cardeal patriarca de Veneza.',
+      'Giuseppe Melchiorre Sarto nasceu em 2 de junho de 1835, em Riese, no Vêneto, numa família pobre e numerosa: o pai era mensageiro da prefeitura e cultivava um pedaço de terra, e a mãe era costureira. Foi ordenado presbítero em 1858 e trabalhou por dezessete anos como vigário e pároco, dando catequese às crianças e aos adultos e cuidando dos pobres. Foi bispo de Mântua e, a partir de 1893, cardeal patriarca de Veneza.',
       'Foi eleito papa em 4 de agosto de 1903 e escolheu como lema "Restaurar tudo em Cristo". Logo no início publicou um documento sobre a música sacra, valorizando o canto gregoriano e a participação dos fiéis. Em 1905 recomendou a comunhão frequente, até diária, a todos os fiéis em estado de graça, e em 1910 determinou que as crianças recebessem a primeira comunhão ao chegar ao uso da razão, por volta dos sete anos. Por isso é chamado o papa da Eucaristia.',
       'Promoveu a catequese, com um catecismo simples que leva o seu nome, iniciou a reforma do Código de Direito Canônico, reorganizou a Cúria Romana e, na encíclica Pascendi (1907), condenou o modernismo, que reduzia a fé a sentimento. Viveu com grande simplicidade. Sofreu muito com o início da Primeira Guerra Mundial e morreu em 20 de agosto de 1914. Pio XII o canonizou em 1954; foi o primeiro papa canonizado desde São Pio V.',
     ],
@@ -455,7 +459,7 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
     historia: [
       'José nasceu em 1557, em Peralta de la Sal, em Aragão, na Espanha. Estudou filosofia, direito e teologia e foi ordenado presbítero em 1583. Trabalhou em várias dioceses espanholas e, em 1592, foi para Roma, onde se dedicou às obras de caridade, visitando os pobres dos bairros populares.',
       'Viu que as crianças pobres de Roma cresciam sem instrução e sem fé, porque as escolas cobravam e os professores públicos não aceitavam os mais pobres. Em 1597, na paróquia de Santa Doroteia, no Trastevere, abriu uma escola gratuita, considerada a primeira escola popular gratuita da Europa. A obra cresceu, e em 1617 nasceu a congregação dos Clérigos Regulares Pobres da Mãe de Deus das Escolas Pias, os escolápios, que se tornou ordem em 1621. Calasanz quis ensinar ao mesmo tempo a piedade e as letras. Foi amigo de Galileu e mandou alguns religiosos estudarem com ele.',
-      'Nos últimos anos sofreu uma dura prova: por intrigas internas, foi afastado do governo da Ordem em 1642, e em 1646 o papa Inocêncio X reduziu os escolápios a uma simples associação sem votos. Calasanz aceitou tudo com paciência e morreu em Roma em 25 de agosto de 1648, com noventa anos, prevendo que a obra renasceria. Ela foi restaurada poucos anos depois. Foi canonizado em 1767, e Pio XII o proclamou padroeiro das escolas populares cristãs em 1948.',
+      'Nos últimos anos sofreu uma dura prova: por intrigas internas, foi levado ao Santo Ofício e afastado do governo da Ordem em 1643, e em 1646 o papa Inocêncio X reduziu os escolápios a uma simples associação sem votos. Calasanz aceitou tudo com paciência e morreu em Roma em 25 de agosto de 1648, com cerca de noventa anos, prevendo que a obra renasceria. Ela foi restaurada em etapas, em 1656 e em 1669. Foi canonizado em 1767, e Pio XII o proclamou padroeiro das escolas populares cristãs em 1948.',
     ],
     milagres: [
       {
@@ -469,6 +473,8 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
     padroeiro: 'Padroeiro das escolas populares cristãs, dos professores e dos estudantes.',
     oracao:
       'São José de Calasanz, que vos dedicastes a ensinar as crianças pobres a piedade e as letras, abençoai as escolas, os professores e os alunos, e alcançai-nos paciência e confiança nas provações. Amém.',
+    nota:
+      'O ano do nascimento varia conforme os autores: 1556, 1557 ou 1558. O mais citado é 1557.',
     fontes: [
       'Martirológio Romano, 25 de agosto.',
       'São José de Calasanz, Memorial ao cardeal Tonti sobre as Escolas Pias (Liturgia das Horas, 25 de agosto).',

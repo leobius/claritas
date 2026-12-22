@@ -44,9 +44,9 @@ const NOSSA_SENHORA_DE_LORETO: Saint = {
     'Em Loreto, na Itália, é venerada há mais de sete séculos uma pequena casa de pedra que a tradição identifica com a casa de Nazaré onde Maria recebeu o anúncio do anjo. Em 2019, o papa Francisco incluiu a memória de Nossa Senhora de Loreto no calendário de toda a Igreja.',
   historia: [
     'No interior da grande basílica de Loreto, perto de Ancona, na costa do mar Adriático, está a Santa Casa: três paredes de pedra, sem fundações próprias, envolvidas por um revestimento de mármore esculpido no século XVI. A tradição diz que são as paredes da casa de Nazaré, a que ficava diante da gruta que ainda hoje se venera na Basílica da Anunciação, na Terra Santa.',
-    'Segundo a tradição, em 1291, quando os cruzados perderam a Terra Santa, a casa foi levada pelos anjos primeiro para Tersatto, na atual Croácia, e depois, em 10 de dezembro de 1294, para a região de Loreto. Desde o século XV o santuário se tornou um dos maiores centros de peregrinação mariana da Europa. Ali nasceu a Ladainha Lauretana, a ladainha de Nossa Senhora que rezamos no fim do terço.',
+    'Segundo a tradição, em 1291, quando os cruzados perderam a Terra Santa, a casa foi levada pelos anjos primeiro para Tersatto, na atual Croácia, e depois, em 10 de dezembro de 1294, para a região de Loreto. Desde o século XV o santuário se tornou um dos maiores centros de peregrinação mariana da Europa. Ali se firmou e se difundiu a Ladainha Lauretana, a ladainha de Nossa Senhora que rezamos no fim do terço, formada a partir de ladainhas mais antigas.',
     'Muitos papas, santos e peregrinos foram a Loreto. Em 1920, Bento XV declarou Nossa Senhora de Loreto padroeira dos aviadores, por causa da tradição do voo da casa. São João Paulo II escreveu uma carta para o sétimo centenário do santuário, em 1993, e o papa Francisco assinou ali, em 25 de março de 2019, a exortação Christus vivit, dirigida aos jovens.',
-    'Em 7 de outubro de 2019, por decreto da Congregação para o Culto Divino, o papa Francisco inscreveu a memória facultativa da Bem-aventurada Virgem Maria de Loreto no Calendário Romano Geral, em 10 de dezembro, dia em que ela já era celebrada em Loreto. O decreto lembra que a Santa Casa evoca o mistério da Encarnação e convida as famílias, os jovens e os consagrados a imitar as virtudes da Sagrada Família.',
+    'Em 7 de outubro de 2019, por decreto da Congregação para o Culto Divino, o papa Francisco inscreveu a memória facultativa da Bem-aventurada Virgem Maria de Loreto no Calendário Romano Geral, em 10 de dezembro, dia em que ela já era celebrada em Loreto. O decreto lembra que a Santa Casa evoca o mistério da Encarnação e convida as famílias, os jovens e os consagrados a imitar as virtudes de Maria, discípula perfeita do Evangelho.',
   ],
   milagres: [
     {
@@ -70,6 +70,7 @@ const NOSSA_SENHORA_DE_LORETO: Saint = {
   fontes: [
     'Congregação para o Culto Divino e a Disciplina dos Sacramentos, Decreto sobre a celebração da Bem-aventurada Virgem Maria de Loreto, 7 de outubro de 2019 (vatican.va).',
     'São João Paulo II, Carta pelo VII centenário do Santuário da Santa Casa de Loreto, 15 de agosto de 1993 (vatican.va).',
+    'Catholic Encyclopedia, verbete "Litany of Loreto" (New Advent).',
     'Vatican News, Feast of Our Lady of Loreto added to General Calendar, 31 de outubro de 2019.',
   ],
 }
@@ -117,7 +118,7 @@ const SAO_PEDRO_CANISIO: Saint = {
   resumo:
     'Jesuíta holandês, percorreu por quase cinquenta anos a Alemanha, a Áustria e a Suíça, pregando, fundando colégios e escrevendo catecismos que ensinaram a fé a gerações. É chamado o segundo apóstolo da Alemanha, depois de São Bonifácio.',
   historia: [
-    'Pieter Kanis nasceu em Nimega, nos Países Baixos, em 8 de maio de 1521. Estudou em Colônia, onde conheceu o jesuíta Pedro Fabro, um dos primeiros companheiros de Santo Inácio. Fez com ele os Exercícios Espirituais e entrou na Companhia de Jesus em 1543, como o primeiro jesuíta holandês. Foi ordenado presbítero em 1546.',
+    'Pieter Kanis nasceu em Nimega, nos Países Baixos, em 8 de maio de 1521. Estudou em Colônia. Em Mogúncia, fez os Exercícios Espirituais com o jesuíta Pedro Fabro, um dos primeiros companheiros de Santo Inácio, e entrou na Companhia de Jesus em 1543, como o primeiro jesuíta holandês. Foi ordenado presbítero em 1546.',
     'Participou como teólogo do Concílio de Trento e, depois de um tempo em Roma junto de Santo Inácio, foi mandado para a Alemanha em 1549. Ali a Reforma protestante tinha deixado muitas regiões sem padres e sem instrução religiosa. Canísio pregou em Ingolstadt, Viena, Praga, Augsburgo e muitas outras cidades, fundou colégios jesuítas, aconselhou bispos e príncipes e foi o primeiro provincial dos jesuítas da Alemanha.',
     'A sua obra mais conhecida são os catecismos. Escreveu um maior, para estudantes e sacerdotes, e versões menores para jovens e crianças, em forma de perguntas e respostas, com citações da Escritura e dos Padres. Tiveram centenas de edições e foram traduzidos para muitas línguas. Por séculos, em terras de língua alemã, aprender o catecismo era dizer "aprender o Canísio". Ele preferia expor a fé com clareza e serenidade a atacar os adversários.',
     'Passou os últimos anos em Friburgo, na Suíça, onde fundou o colégio de São Miguel. Mesmo doente, continuou a escrever. Morreu ali em 21 de dezembro de 1597. Pio XI o canonizou e o declarou doutor da Igreja no mesmo ato, em 21 de maio de 1925.',

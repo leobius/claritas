@@ -87,7 +87,7 @@ export const SAINTS_EXTRA_NOVEMBRO: readonly Saint[] = [
       'Margarida nasceu por volta de 1045 na Hungria, onde a família vivia exilada. Era neta do rei inglês Edmundo Braço de Ferro. Voltou à Inglaterra ainda menina, mas depois da conquista normanda de 1066 a família teve de fugir de novo e foi acolhida na Escócia pelo rei Malcolm III.',
       'Por volta de 1070, Margarida casou-se com Malcolm. O rei era um guerreiro rude e não sabia ler, mas, segundo o seu biógrafo, passou a respeitar tanto a fé da esposa que beijava os livros de oração dela e mandou enfeitá-los com ouro e pedras preciosas. Tiveram seis filhos e duas filhas; três dos filhos foram reis da Escócia, entre eles Davi I, e a filha Matilde casou-se com o rei Henrique I da Inglaterra.',
       'Margarida promoveu reuniões do clero para corrigir abusos, aproximar os costumes da Igreja escocesa dos do resto da Igreja latina e fazer respeitar o domingo e a comunhão pascal. Fundou o priorado de Dunfermline, restaurou o mosteiro de Iona e mantinha uma travessia gratuita para os peregrinos que iam a Santo André, lembrada até hoje no nome das cidades de Queensferry.',
-      'A sua vida pessoal era de grande austeridade. Levantava-se de noite para rezar, jejuava longamente na Quaresma e no Advento e, todos os dias, servia antes de comer a órfãos e pobres, a quem lavava os pés. Em novembro de 1093, já doente, recebeu a notícia de que o marido e o filho mais velho, Eduardo, haviam morrido numa batalha em Alnwick. Morreu quatro dias depois, em 16 de novembro, no castelo de Edimburgo.',
+      'A sua vida pessoal era de grande austeridade. Levantava-se de noite para rezar, jejuava longamente na Quaresma e no Advento e, todos os dias, servia antes de comer a órfãos e pobres, a quem lavava os pés. Em novembro de 1093, já doente, recebeu a notícia de que o marido e o filho mais velho, Eduardo, haviam morrido em Alnwick, no dia 13. Morreu logo depois da notícia, em 16 de novembro, no castelo de Edimburgo.',
       'A sua vida foi escrita pouco depois por Turgot, prior de Durham e seu confessor. Foi canonizada pelo papa Inocêncio IV em 1250.',
     ],
     milagres: [
@@ -121,11 +121,11 @@ export const SAINTS_EXTRA_NOVEMBRO: readonly Saint[] = [
     celebrationIds: ['santa-gertrudes'],
     dataFesta: '16 de novembro',
     resumo:
-      'Entregue a um mosteiro aos cinco anos, Gertrudes cresceu entre livros e se tornou uma monja culta. Aos vinte e cinco, depois de uma experiência de Cristo que mudou a sua vida, passou a escrever sobre o amor de Deus. É uma das primeiras grandes testemunhas da devoção ao Coração de Jesus e a única santa mulher chamada "a Grande".',
+      'Entregue a um mosteiro aos cinco anos, Gertrudes cresceu entre livros e se tornou uma monja culta. Aos vinte e cinco, depois de uma experiência de Cristo que mudou a sua vida, passou a escrever sobre o amor de Deus. É uma das primeiras grandes testemunhas da devoção ao Coração de Jesus e a única mulher da Alemanha chamada "a Grande".',
     historia: [
       'Gertrudes nasceu em 6 de janeiro de 1256, provavelmente na Turíngia, na Alemanha. Nada se sabe da sua família. Aos cinco anos foi confiada ao mosteiro de Helfta, perto de Eisleben, um centro de cultura e de vida espiritual então governado pela abadessa Gertrudes de Hackeborn, com quem às vezes é confundida. Ali foi educada pela irmã da abadessa, Santa Matilde de Hackeborn, e estudou latim, a Bíblia, os Padres da Igreja e as artes liberais com grande paixão.',
       'Ela mesma conta que, por anos, os estudos ocupavam o seu coração mais que Deus. Em 27 de janeiro de 1281, aos vinte e cinco anos, depois de um período de inquietação, teve uma experiência interior em que Cristo lhe apareceu como um jovem e lhe disse: "Logo virá a tua salvação; por que te consomes de tristeza?". A partir daí deixou os estudos profanos pela Escritura e pela teologia, e a sua vida de oração tornou-se o centro de tudo.',
-      'Os seus escritos, o Arauto do Amor Divino (Legatus divinae pietatis) e os Exercícios Espirituais, nasceram em parte da sua mão e em parte das anotações de irmãs de comunidade. Falam com grande liberdade e ternura da misericórdia de Deus, da liturgia como lugar do encontro com Cristo e do Coração de Jesus como fonte de todo o amor. Bento XVI disse que neles se respira uma confiança total na bondade de Deus.',
+      'Os seus escritos, o Arauto do Amor Divino (Legatus divinae pietatis) e os Exercícios Espirituais, nasceram em parte da sua mão e em parte das anotações de irmãs de comunidade. Falam com grande liberdade e ternura da misericórdia de Deus, da liturgia como lugar do encontro com Cristo e do Coração de Jesus como fonte de todo o amor. Bento XVI destacou neles a confiança sem limites de Gertrudes na bondade do Senhor.',
       'Gertrudes teve a saúde frágil durante toda a vida. Morreu em Helfta por volta de 1301 ou 1302, talvez em 17 de novembro. Nunca foi canonizada por processo formal, mas o seu culto foi aprovado e estendido a toda a Igreja, e a sua memória entrou no calendário universal.',
     ],
     milagres: [
@@ -182,7 +182,7 @@ export const SAINTS_EXTRA_NOVEMBRO: readonly Saint[] = [
     comoReconhecer:
       'Aparecem com a batina preta dos jesuítas. Roque é mostrado muitas vezes segurando o seu coração, ou junto a um sino, lembrando o momento em que foi morto; os três podem trazer a palma dos mártires.',
     padroeiro:
-      'Padroeiros das missões do sul do continente. Roque é venerado no Paraguai como padroeiro, e no Rio Grande do Sul a memória dos mártires do Caaró é celebrada com romarias.',
+      'Padroeiros das missões do sul do continente. Roque é lembrado como fundador e padroeiro das cidades de Encarnación, no Paraguai, e de Posadas, na Argentina, e no Rio Grande do Sul a memória dos mártires do Caaró é celebrada com romarias.',
     oracao:
       'Senhor, que destes aos santos Roque, Afonso e João a graça de anunciar o Evangelho aos povos guaranis até derramar o sangue, concedei-nos, por sua intercessão, servir com coragem e amor aos mais pobres e levar a todos a vossa palavra. Por Nosso Senhor Jesus Cristo, vosso Filho, na unidade do Espírito Santo. Amém.',
     nota:
@@ -237,11 +237,11 @@ export const SAINTS_EXTRA_NOVEMBRO: readonly Saint[] = [
     resumo:
       'Monge irlandês do século VI, Columbano deixou a sua terra com doze companheiros para levar o Evangelho ao continente. Fundou mosteiros na França, na Suíça e na Itália, enfrentou reis e rainhas, e deixou uma regra de vida austera. Bento XVI o chamou de um dos pais da Europa.',
     historia: [
-      'Columbano nasceu por volta de 543 em Leinster, na Irlanda. Jovem, sentiu-se chamado à vida monástica e, contra a vontade da mãe, deixou a casa. Foi formado no mosteiro de Bangor, sob o abade São Comgall, onde passou cerca de trinta anos em oração, estudo e trabalho.',
+      'Columbano nasceu por volta de 543 em Leinster, na Irlanda. Jovem, sentiu-se chamado à vida monástica e, contra a vontade da mãe, deixou a casa. Com cerca de trinta anos entrou no mosteiro de Bangor, sob o abade São Comgall, onde passou uns vinte anos em oração, estudo e trabalho.',
       'Por volta de 590, já com uns cinquenta anos, partiu com doze companheiros para a Gália, como peregrino por Cristo, segundo o ideal irlandês de deixar a pátria por amor de Deus. Fixou-se nos Vosges, onde fundou os mosteiros de Annegray, Luxeuil e Fontaine. Luxeuil tornou-se um grande centro monástico, e dele saíram dezenas de outras fundações.',
       'Columbano escreveu uma regra para os monges e um penitencial, que ajudou a difundir no continente a confissão individual e frequente. Era exigente e franco: censurou o rei Teodorico II e a avó dele, a rainha Brunilda, pela vida desregrada da corte, e manteve os costumes irlandeses, como a data própria da Páscoa, o que lhe trouxe conflitos com bispos francos. Em 610 foi expulso do reino.',
-      'Depois de uma tentativa de devolvê-lo à Irlanda, que falhou com o navio retido pelo mar, subiu o Reno e pregou entre os alamanos perto de Bregenz, no atual território da Áustria. Ali se separou do discípulo São Galo, que ficou na região da atual Suíça. Columbano atravessou os Alpes e, em 614, com o apoio do rei lombardo Agilulfo, fundou o mosteiro de Bobbio, no norte da Itália. Morreu lá em 23 de novembro de 615.',
-      'As suas cartas, entre elas uma ao papa São Gregório Magno e outra ao papa Bonifácio IV, mostram ao mesmo tempo grande liberdade de palavra e fidelidade à Sé de Pedro. Numa delas fala de "toda a Europa" como um só corpo cristão, uma das primeiras vezes em que a expressão aparece.',
+      'Depois de uma tentativa de devolvê-lo à Irlanda, que falhou com o navio retido pelo mar, subiu o Reno e pregou entre os alamanos perto de Bregenz, no atual território da Áustria. Ali se separou do discípulo São Galo, que ficou na região da atual Suíça. Columbano atravessou os Alpes e, por volta de 612 ou 613, com o apoio do rei lombardo Agilulfo, fundou o mosteiro de Bobbio, no norte da Itália. Morreu lá em 23 de novembro de 615.',
+      'As suas cartas, entre elas uma ao papa São Gregório Magno e outra ao papa Bonifácio IV, mostram ao mesmo tempo grande liberdade de palavra e fidelidade à Sé de Pedro. Na carta a São Gregório Magno, por volta do ano 600, fala de "toda a Europa" como um só corpo cristão, uma das primeiras vezes em que a expressão aparece.',
     ],
     milagres: [
       {
@@ -256,7 +256,7 @@ export const SAINTS_EXTRA_NOVEMBRO: readonly Saint[] = [
       },
     ],
     comoReconhecer:
-      'Aparece com o hábito de monge e o báculo de abade, às vezes com um livro e com um urso aos pés, lembrança do episódio narrado por Jonas de Bobbio. Também pode aparecer com o sol sobre o peito, sinal da sua pregação.',
+      'Aparece com o hábito de monge e o báculo de abade, às vezes com um livro e com um urso aos pés, lembrança do episódio narrado por Jonas de Bobbio. Também pode aparecer com o sol sobre o peito, lembrança do sonho que, segundo Jonas, a mãe teve antes de ele nascer.',
     padroeiro:
       'Padroeiro dos motociclistas na Itália e invocado como um dos padroeiros da Europa cristã. É muito venerado em Bobbio e na Irlanda.',
     oracao:
@@ -264,7 +264,7 @@ export const SAINTS_EXTRA_NOVEMBRO: readonly Saint[] = [
     fontes: [
       'Jonas de Bobbio, Vida de São Columbano (c. 640).',
       'Bento XVI, audiência geral de 11 de junho de 2008, sobre São Columbano (vatican.va).',
-      'São Columbano, Cartas, em especial a carta V ao papa Bonifácio IV.',
+      'São Columbano, Cartas, em especial a carta I ao papa São Gregório Magno e a carta V ao papa Bonifácio IV.',
       'Martirológio Romano, 23 de novembro.',
     ],
   },
@@ -278,9 +278,9 @@ export const SAINTS_EXTRA_NOVEMBRO: readonly Saint[] = [
       'Entre 1745 e 1862, milhares de cristãos foram mortos no território do atual Vietnã. A Igreja canonizou 117 deles, padres, catequistas, leigos, bispos e missionários, vietnamitas, espanhóis e franceses. O padre André Dung-Lac, decapitado em 1839, representa todos eles.',
     historia: [
       'O cristianismo chegou ao Vietnã no século XVI e cresceu com os missionários jesuítas, dominicanos e das Missões Estrangeiras de Paris. Ao longo dos séculos XVIII e XIX, vários soberanos viram na nova fé uma ameaça à ordem tradicional e ao culto dos antepassados, e decretaram perseguições. As mais duras foram sob os imperadores Minh Mang, Thieu Tri e Tu Duc, entre 1820 e 1862.',
-      'Os cristãos eram obrigados a pisar a cruz em sinal de renúncia. Os que se recusavam eram presos, torturados e muitas vezes mortos por decapitação, estrangulamento ou outras penas. Calcula-se que entre 100 mil e 300 mil fiéis tenham morrido nas perseguições do século XIX. Muitas aldeias cristãs foram destruídas e as famílias, dispersas.',
+      'Os cristãos eram obrigados a pisar a cruz em sinal de renúncia. Os que se recusavam eram presos, torturados e muitas vezes mortos por decapitação, estrangulamento ou outras penas. Calcula-se que cerca de 130 mil fiéis tenham morrido nas perseguições, entre os séculos XVII e XIX. Muitas aldeias cristãs foram destruídas e as famílias, dispersas.',
       'André Dung, nascido por volta de 1795 numa família pobre e não cristã do norte do país, foi batizado ainda jovem, tornou-se catequista e depois padre. Era incansável na pregação e no cuidado com os fiéis. Preso várias vezes, foi resgatado por cristãos que pagaram pela sua liberdade, e passou a usar o nome Lac para escapar à perseguição. Preso de novo com o padre Pedro Thi, foi decapitado em Hanói em 21 de dezembro de 1839.',
-      'Entre os companheiros estão o jovem padre Paulo Le Bao Tinh, cuja carta escrita na prisão em 1843 a Igreja lê no Ofício das Leituras desta memória; o missionário francês Teófano Vénard; bispos dominicanos espanhóis como José Maria Díaz Sanjurjo; e muitos leigos, entre eles pais e mães de família. Foram beatificados em vários grupos entre 1900 e 1951 e canonizados juntos por São João Paulo II em 19 de junho de 1988.',
+      'Entre os companheiros estão Paulo Le Bao Tinh, ainda seminarista quando escreveu na prisão, em 1843, a carta que a Igreja lê no Ofício das Leituras desta memória, depois ordenado padre e decapitado em 1857; o missionário francês Teófano Vénard; bispos dominicanos espanhóis como José Maria Díaz Sanjurjo; e muitos leigos, entre eles pais de família e uma única mulher, Inês Le Thi Thanh, mãe de família. Foram beatificados em vários grupos entre 1900 e 1951 e canonizados juntos por São João Paulo II em 19 de junho de 1988.',
     ],
     milagres: [
       {
@@ -291,7 +291,7 @@ export const SAINTS_EXTRA_NOVEMBRO: readonly Saint[] = [
       {
         titulo: 'O martírio dispensa milagre',
         texto:
-          'Para a beatificação de mártires, a Igreja não exige um milagre: basta o reconhecimento de que morreram por causa da fé. A canonização dos 117 mártires seguiu esse caminho.',
+          'Para a beatificação de mártires, a Igreja não exige um milagre: basta o reconhecimento de que morreram por causa da fé.',
       },
     ],
     comoReconhecer:

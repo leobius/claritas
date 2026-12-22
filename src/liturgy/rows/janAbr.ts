@@ -8,7 +8,7 @@ export const ROWS_JAN_ABR: readonly Row[] = [
   ['sao-vicente-diacono', 1, 22, 'São Vicente, diácono e mártir', 'memoria-facultativa', 'vermelho', 'martir'],
   ['santa-angela-merici', 1, 27, 'Santa Ângela Merici, virgem', 'memoria-facultativa', 'branco', 'santo'],
   ['santo-oscar', 2, 3, 'Santo Oscar (Anscário), bispo', 'memoria-facultativa', 'branco', 'santo'],
-  ['sao-jeronimo-emiliani', 2, 8, 'São Jerônimo Emiliani, presbítero', 'memoria-facultativa', 'branco', 'santo'],
+  ['sao-jeronimo-emiliani', 2, 8, 'São Jerônimo Emiliani', 'memoria-facultativa', 'branco', 'santo'],
   ['cirilo-e-metodio', 2, 14, 'São Cirilo, monge, e São Metódio, bispo', 'memoria', 'branco', 'santo'],
   ['sao-jose-allamano', 2, 16, 'São José Allamano, presbítero', 'devocao', 'branco', 'santo'],
   ['sete-santos-fundadores-servitas', 2, 17, 'Sete Santos Fundadores dos Servos de Maria', 'memoria-facultativa', 'branco', 'santo'],
