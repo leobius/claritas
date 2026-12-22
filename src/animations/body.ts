@@ -152,6 +152,25 @@ export function makeBody(input: BodyInput): BodyPose {
   }
 }
 
+const LIPS = vec(0, 0.052, 0.096)
+
+function pitched(p: Vec3, angle: number): Vec3 {
+  return vec(p.x, p.y * Math.cos(angle) - p.z * Math.sin(angle), p.y * Math.sin(angle) + p.z * Math.cos(angle))
+}
+
+function turned(p: Vec3, yaw: number): Vec3 {
+  return vec(p.x * Math.cos(yaw) + p.z * Math.sin(yaw), p.y, p.z * Math.cos(yaw) - p.x * Math.sin(yaw))
+}
+
+export function mouthOf(pose: BodyPose): Vec3 {
+  const inTorso = add(vec(0, NECK, 0), pitched(LIPS, pose.headPitch))
+  return add(vec(pose.x, pose.hipY + SPINE_BASE, pose.z), turned(pitched(inTorso, pose.torsoPitch), pose.yaw))
+}
+
+export function toTorso(pose: Pick<BodyPose, 'x' | 'z' | 'yaw' | 'hipY' | 'torsoPitch'>, point: Vec3): Vec3 {
+  return pitched(turned(sub(point, vec(pose.x, pose.hipY + SPINE_BASE, pose.z)), -pose.yaw), -pose.torsoPitch)
+}
+
 export function standing(along: number, extra: Partial<BodyInput> = {}): BodyPose {
   return makeBody({
     along,

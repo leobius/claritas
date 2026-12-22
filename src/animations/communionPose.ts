@@ -1,4 +1,4 @@
-import { ANKLE_HEIGHT, KNEE_RADIUS, SHIN, STAND_HIP, THIGH, makeBody, mixVec, prayingHand, vec, type BodyPose, type Vec3 } from './body'
+import { ANKLE_HEIGHT, KNEE_RADIUS, SHIN, STAND_HIP, THIGH, makeBody, mixVec, mouthOf, prayingHand, toTorso, vec, type BodyPose, type Vec3 } from './body'
 import { SEATS, assemblyAt, neighborsOf } from './assembly'
 import { cutFade, cycleFade, drift, shotAt, type Choreography, type Frame, type Move } from './choreography'
 import { gait, planWalk, walkAlong, type WalkPlan } from './gait'
@@ -8,8 +8,8 @@ import { KNEEL, bodyInPew } from './pewPoses'
 
 export const DURATION = 27
 export const QUEUE = 0.02
-export const RECEIVE = 0.72
-export const PRIEST_Z = 1.32
+export const RECEIVE = 0.66
+export const PRIEST_Z = 1.36
 const TURN = Math.PI / 2
 const EXIT = 2.4
 
@@ -36,6 +36,7 @@ function routine(from: number, start: number, kneels: boolean): Routine {
 const WOMAN = routine(-0.35, 0.4, false)
 const MAIN = routine(-1.35, WOMAN.turnStart + 0.2, true)
 export const MAIN_TIMES = { bow: MAIN.bowStart + 0.75, receive: MAIN.receive, cut: MAIN.leave.end - 0.6 } as const
+export const WOMAN_TIMES = { receive: WOMAN.receive } as const
 
 function walking(plan: WalkPlan, t: number, origin: { x: number; z: number }, yaw: number, hands: Vec3[], head = 0): BodyPose {
   const along = walkAlong(plan, t)
@@ -111,31 +112,41 @@ export function communicantAt(r: Routine, t: number): BodyPose {
   return walking(r.leave, t, spot, TURN, JOINED, 0.12)
 }
 
-const PRIEST_REST = vec(-0.03, 0.3, 0.31)
-const PRIEST_GIVE = vec(-0.02, 0.53, 0.48)
-const PRIEST_GIVE_LOW = vec(-0.02, 0.2, 0.52)
-const CIBORIUM = vec(0.08, 0.2, 0.3)
+const PRIEST_REST = vec(-0.05, 0.31, 0.3)
+const CUP_REST = vec(0.1, 0.2, 0.29)
+const CUP_LOW = vec(0.1, 0.13, 0.31)
+const FINGERS_KNEELING = vec(0.012, -0.034, 0.05)
+const FINGERS_STANDING = vec(0.012, -0.05, 0.03)
+const LEAN = 0.3
 
 function giving(t: number, receive: number): number {
   return clamp(0, 1, easeInOut((t - (receive - 0.9)) / 0.6) - easeInOut((t - (receive + 0.25)) / 0.6))
 }
 
+function handToLips(r: Routine, away: Vec3, torsoPitch: number): Vec3 {
+  const lips = mouthOf(communicantAt(r, r.receive))
+  const fingers = vec(lips.x + away.x, lips.y + away.y, lips.z + away.z)
+  return toTorso({ x: 0, z: PRIEST_Z, yaw: Math.PI, hipY: STAND_HIP, torsoPitch }, fingers)
+}
+
+const GIVE_STANDING = handToLips(WOMAN, FINGERS_STANDING, 0)
+const GIVE_KNEELING = handToLips(MAIN, FINGERS_KNEELING, LEAN)
+
 export function priestAt(t: number): BodyPose {
   const toWoman = giving(t, WOMAN.receive)
   const toMain = giving(t, MAIN.receive)
-  const reach = Math.max(toWoman, toMain)
-  const give = toMain > toWoman ? PRIEST_GIVE_LOW : PRIEST_GIVE
+  const give = toMain > toWoman ? GIVE_KNEELING : GIVE_STANDING
   return makeBody({
     origin: { x: 0, z: PRIEST_Z },
     yaw: Math.PI,
     along: 0,
     hipY: STAND_HIP,
-    headPitch: 0.15 + 0.1 * reach + 0.2 * toMain,
-    torsoPitch: 0.22 * toMain,
+    headPitch: 0.15 + 0.05 * toWoman + 0.25 * toMain,
+    torsoPitch: LEAN * toMain,
     leftAnkle: { z: 0, y: 0.07 },
     rightAnkle: { z: 0, y: 0.07 },
-    leftHand: CIBORIUM,
-    rightHand: mixVec(PRIEST_REST, give, reach),
+    leftHand: mixVec(CUP_REST, CUP_LOW, toMain),
+    rightHand: mixVec(PRIEST_REST, give, Math.max(toWoman, toMain)),
   })
 }
 
