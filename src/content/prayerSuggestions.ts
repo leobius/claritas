@@ -1,5 +1,6 @@
 import { anchorsFor } from '../liturgy/anchors'
 import { daysBetween, weekday } from '../liturgy/dates'
+import { leadCelebration } from '../liturgy/featured'
 import type { Celebration, CelebrationKind, LiturgicalDay, Season } from '../liturgy/types'
 import { monthDayKey } from './traditions'
 import type { PrayerSuggestion } from './types'
@@ -168,7 +169,7 @@ function uniqueByPrayer(suggestions: readonly PrayerSuggestion[]): readonly Pray
 }
 
 export function suggestPrayers(day: LiturgicalDay): readonly PrayerSuggestion[] {
-  const featured = day.celebration ?? day.commemorations[0]
+  const featured = leadCelebration(day)
   const all = [
     ...(BY_MONTH_DAY[monthDayKey(day.date)] ?? []),
     ...christmasNovena(day),

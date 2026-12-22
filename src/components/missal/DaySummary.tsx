@@ -35,6 +35,9 @@ export function DaySummary({ day }: { readonly day: LiturgicalDay }) {
       {day.commemorations.length > 0 && (
         <p className="summary-note">Também se pode lembrar: {day.commemorations.map((c) => c.name).join('; ')}.</p>
       )}
+      {day.devotions.length > 0 && (
+        <p className="summary-note">No Martirológio e na devoção popular: {day.devotions.map((c) => c.name).join('; ')}.</p>
+      )}
     </section>
   )
 }

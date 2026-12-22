@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { liturgicalDay, monthDays } from '../liturgy/calendar'
 import { fromIsoKey } from '../liturgy/dates'
+import { saintForCelebration } from '../saints'
 import { dayCard } from './dayCard'
 
 const cardOf = (key: string) => dayCard(liturgicalDay(fromIsoKey(key)))
@@ -20,19 +21,21 @@ describe('dayCard', () => {
     expect(card.faixa).toBe('Mês do Rosário')
   })
 
-  it('cai no texto do tempo litúrgico em dia sem celebração', () => {
+  it('conta o Evangelho do dia em dia comum sem celebração', () => {
     const free = monthDays(2027, 7).find((day) => day.season === 'comum' && !day.celebration && day.commemorations.length === 0)
     expect(free).toBeDefined()
     const card = dayCard(free!)
-    expect(card.titulo).toBe('Tempo Comum')
+    expect(card.titulo).not.toBe('Tempo Comum')
+    expect(card.texto).toMatch(/\((Mt|Mc|Lc|Jo) \d/)
     expect(card.tradicao).toBeTruthy()
     expect(card.ilustracao).toBe('ramo')
   })
 
-  it('apresenta o santo do dia mesmo sem texto próprio', () => {
+  it('conta quem foi o santo do dia com o resumo da página dele', () => {
     const card = cardOf('2027-01-28')
     expect(card.titulo).toBe('São Tomás de Aquino')
-    expect(card.texto).toContain('São Tomás de Aquino')
+    expect(card.texto).toBe(saintForCelebration('sao-tomas-de-aquino')?.resumo)
+    expect(card.texto).not.toContain('Tempo Comum')
     expect(card.ilustracao).toBe('lirio')
   })
 

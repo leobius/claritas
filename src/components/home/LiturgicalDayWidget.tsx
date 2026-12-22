@@ -1,6 +1,7 @@
 import { useApp } from '../../app/context'
 import { dayCard } from '../../content/dayCard'
 import { IMAGES } from '../../content/images'
+import { leadCelebration } from '../../liturgy/featured'
 import { shortCelebrationName } from '../../liturgy/format'
 import { COLOR_LABEL, RANK_LABEL, seasonalTitle, shortDate, weekLine } from '../../liturgy/labels'
 import type { LiturgicalDay } from '../../liturgy/types'
@@ -9,7 +10,7 @@ import { RowLink, WidgetFrame } from './WidgetFrame'
 
 export function LiturgicalDayWidget({ day }: { readonly day: LiturgicalDay }) {
   const { selectTab } = useApp()
-  const featured = day.celebration ?? day.commemorations[0]
+  const featured = leadCelebration(day)
   const saint = saintForCelebration(featured?.id)
   const art = featured ? IMAGES[featured.id] : undefined
   const name = featured ? shortCelebrationName(featured.name) : undefined

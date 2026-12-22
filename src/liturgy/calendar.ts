@@ -15,13 +15,14 @@ import { dayTitle } from './titles'
 import type { Celebration, LiturgicalDay } from './types'
 
 const SOLEMNITY_PRECEDENCE = 4
+const DEVOTION_PRECEDENCE = 14
 
 export function precedenceOf(celebration: Celebration): number {
   if (celebration.precedence !== undefined) return celebration.precedence
   if (celebration.rank === 'solenidade') return SOLEMNITY_PRECEDENCE
   if (celebration.rank === 'festa') return celebration.kind === 'senhor' ? 5 : 7
   if (celebration.rank === 'memoria') return 10
-  return 12
+  return celebration.rank === 'memoria-facultativa' ? 12 : DEVOTION_PRECEDENCE
 }
 
 type YearMap = ReadonlyMap<string, readonly Celebration[]>
@@ -88,6 +89,7 @@ export function liturgicalDay(date: Date): LiturgicalDay {
   const commemorations = allowsCommemorations
     ? losers.filter((c) => c.rank === 'memoria' || isOptionalMemorial(c))
     : []
+  const devotions = losers.filter((c) => c.rank === 'devocao')
   const isSunday = weekday(date) === 0
   const color = winner?.color ?? seasonColor(date, season)
   return {
@@ -99,6 +101,7 @@ export function liturgicalDay(date: Date): LiturgicalDay {
     isSunday,
     celebration: winner,
     commemorations,
+    devotions,
     title: winner?.name ?? dayTitle(date, season, week, { gaudete: isGaudete(date), laetare: isLaetare(date) }),
   }
 }

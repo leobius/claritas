@@ -2,7 +2,7 @@ export type LiturgicalColor = 'verde' | 'roxo' | 'rosa' | 'branco' | 'vermelho' 
 
 export type Season = 'advento' | 'natal' | 'comum' | 'quaresma' | 'triduo' | 'pascoa'
 
-export type Rank = 'solenidade' | 'festa' | 'memoria' | 'memoria-facultativa'
+export type Rank = 'solenidade' | 'festa' | 'memoria' | 'memoria-facultativa' | 'devocao'
 
 export type CelebrationKind = 'senhor' | 'maria' | 'martir' | 'santo' | 'anjos' | 'finados' | 'tempo'
 
@@ -24,5 +24,6 @@ export interface LiturgicalDay {
   readonly title: string
   readonly celebration?: Celebration
   readonly commemorations: readonly Celebration[]
+  readonly devotions: readonly Celebration[]
   readonly isSunday: boolean
 }

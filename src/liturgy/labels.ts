@@ -38,6 +38,7 @@ export const RANK_LABEL: Readonly<Record<Rank, string>> = {
   festa: 'Festa',
   memoria: 'Memória',
   'memoria-facultativa': 'Memória facultativa',
+  devocao: 'Martirológio e devoção',
 }
 
 export function longDate(date: Date): string {

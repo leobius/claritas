@@ -1,5 +1,7 @@
+import { celebrationsOf, leadCelebration } from '../liturgy/featured'
 import { shortCelebrationName } from '../liturgy/format'
 import type { Celebration, LiturgicalDay } from '../liturgy/types'
+import { saintForCelebration } from '../saints'
 import { CARDS_BY_CELEBRATION } from './byCelebration'
 import { CARDS_BY_DATE } from './byDate'
 import {
@@ -17,27 +19,36 @@ import { seasonDayContent, type SeasonDayContent } from './seasonDays'
 import { CELEBRATION_COSTUMES, seasonDayCostumes } from './traditions'
 import type { CardContent, Costume, DayCard } from './types'
 
-function saintCard(celebration: Celebration, day: LiturgicalDay): CardContent {
-  return {
-    texto: `Hoje a Igreja ${celebration.rank === 'solenidade' || celebration.rank === 'festa' ? 'celebra' : 'faz memória de'} ${celebration.name}. ${SEASON_TEXTS[day.season].texto}`,
-  }
+function celebrationCard(celebration: Celebration, day: LiturgicalDay): CardContent {
+  const own = CARDS_BY_CELEBRATION[celebration.id]
+  if (own) return own
+  const saint = saintForCelebration(celebration.id)
+  if (saint) return { texto: saint.resumo }
+  const verb = celebration.rank === 'solenidade' || celebration.rank === 'festa' ? 'celebra' : 'lembra'
+  return { texto: `Hoje a Igreja ${verb} ${celebration.name}. ${SEASON_TEXTS[day.season].texto}` }
 }
 
-function featuredOf(day: LiturgicalDay): Celebration | undefined {
-  return day.celebration ?? day.commemorations[0]
+function featuredOf(day: LiturgicalDay, seasonal: SeasonDayContent | undefined): Celebration | undefined {
+  if (seasonal?.privileged) return undefined
+  const official = day.celebration ?? day.commemorations[0]
+  if (official) return official
+  return seasonal && day.season !== 'comum' ? undefined : leadCelebration(day)
 }
 
-function withCommemoration(content: CardContent, commemorated: Celebration | undefined): CardContent {
-  if (!commemorated) return content
-  return { ...content, texto: `${content.texto} Hoje também se pode fazer memória de ${shortCelebrationName(commemorated.name)}.` }
+const LIST = new Intl.ListFormat('pt-BR', { type: 'conjunction' })
+
+function withOthers(content: CardContent, day: LiturgicalDay, featured: Celebration | undefined): CardContent {
+  if (day.isSunday || day.celebration?.rank === 'solenidade') return content
+  const others = celebrationsOf(day).filter((c) => c !== featured)
+  if (others.length === 0) return content
+  return { ...content, texto: `${content.texto} Hoje a Igreja lembra também ${LIST.format(others.map((c) => shortCelebrationName(c.name)))}.` }
 }
 
 function contentFor(day: LiturgicalDay, featured: Celebration | undefined, seasonal: SeasonDayContent | undefined): CardContent {
   const byDate = CARDS_BY_DATE[day.key]
   if (byDate) return byDate
-  if (seasonal?.privileged) return withCommemoration(seasonal.content, day.commemorations[0])
-  if (!featured) return seasonal?.content ?? seasonCard(day.season, day.date.getUTCDate())
-  return CARDS_BY_CELEBRATION[featured.id] ?? saintCard(featured, day)
+  const content = featured ? celebrationCard(featured, day) : (seasonal?.content ?? seasonCard(day.season, day.date.getUTCDate()))
+  return withOthers(content, day, featured)
 }
 
 function nonEmpty(costumes: readonly Costume[] | undefined): readonly Costume[] | undefined {
@@ -50,7 +61,7 @@ function celebrationCostumes(celebration: Celebration): readonly Costume[] | und
 
 export function costumesFor(day: LiturgicalDay, featured: Celebration | undefined): readonly Costume[] {
   const ofDate = nonEmpty(CARDS_BY_DATE[day.key]?.costumes)
-  const candidates = featured ? [featured, ...day.commemorations.filter((c) => c !== featured)] : []
+  const candidates = featured ? [featured, ...celebrationsOf(day).filter((c) => c !== featured)] : []
   const ofCelebration = candidates.map(celebrationCostumes).find((costumes) => costumes !== undefined)
   return ofDate ?? ofCelebration ?? nonEmpty(seasonDayCostumes(day)) ?? []
 }
@@ -72,12 +83,13 @@ export function dayCard(day: LiturgicalDay): DayCard {
 
 function buildCard(day: LiturgicalDay): DayCard {
   const seasonal = seasonDayContent(day)
-  const featured = seasonal?.privileged ? undefined : featuredOf(day)
+  const featured = featuredOf(day, seasonal)
   const content = contentFor(day, featured, seasonal)
   const costumes = costumesFor(day, featured)
   const paraViverHoje = paraViverHojeFor(day, featured, content)
   const tradicao = costumes[0]?.texto ?? paraViverHoje
   return {
+    destaque: featured,
     titulo: content.titulo ?? (featured ? shortCelebrationName(featured.name) : SEASON_SHORT_TITLE[day.season]),
     faixa: MONTH_DEVOTIONS[day.date.getUTCMonth()],
     texto: content.texto,

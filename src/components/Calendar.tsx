@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { monthDays } from '../liturgy/calendar'
+import { leadCelebration } from '../liturgy/featured'
 import { calendarLabel, WEEKDAY_SHORT } from '../liturgy/format'
 import { shiftMonth, type MonthRef } from '../liturgy/month'
 import { MONTH_NAMES, WEEKDAY_NAMES } from '../liturgy/titles'
@@ -20,7 +21,7 @@ function cellLabel(day: LiturgicalDay): string {
 }
 
 function DayCell({ day, isToday, onSelect }: { day: LiturgicalDay; isToday: boolean; onSelect: () => void }) {
-  const featured = day.celebration ?? day.commemorations[0]
+  const featured = leadCelebration(day)
   const classes = ['day-cell', `color-${day.color}`, isToday ? 'is-today' : '', day.isSunday ? 'is-sunday' : '']
   return (
     <button type="button" className={classes.join(' ')} onClick={onSelect} aria-label={cellLabel(day)}>

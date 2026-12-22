@@ -5,11 +5,24 @@ import { prayerById } from '../../prayers'
 import { dayCard } from '../dayCard'
 import { ADVENT_FINAL_DAYS, ADVENT_SUNDAYS, ADVENT_WEEKDAYS } from './advento'
 import { AFTER_EPIPHANY, BEFORE_EPIPHANY, CHRISTMAS_OCTAVE } from './natal'
+import { ORDINARY_WEEKDAYS_01_09 } from './comum-01-09'
+import { ORDINARY_WEEKDAYS_10_17 } from './comum-10-17'
+import { ORDINARY_WEEKDAYS_18_25 } from './comum-18-25'
+import { ORDINARY_WEEKDAYS_26_34 } from './comum-26-34'
+import { ORDINARY_SUNDAYS_A } from './domingos-a'
+import { ORDINARY_SUNDAYS_B } from './domingos-b'
+import { ORDINARY_SUNDAYS_C } from './domingos-c'
+import { EASTER_OCTAVE, EASTER_SUNDAYS, EASTER_WEEKDAYS } from './pascoa'
+import { HOLY_WEEK, LENT_AFTER_ASHES, LENT_SUNDAYS, LENT_WEEKDAYS } from './quaresma'
 import { seasonDayContent } from '.'
 
 const cardOf = (key: string) => dayCard(liturgicalDay(fromIsoKey(key)))
 
 const ALL = [
+  ...[ORDINARY_WEEKDAYS_01_09, ORDINARY_WEEKDAYS_10_17, ORDINARY_WEEKDAYS_18_25, ORDINARY_WEEKDAYS_26_34].flatMap((weeks) => Object.values(weeks)),
+  ...[ORDINARY_SUNDAYS_A, ORDINARY_SUNDAYS_B, ORDINARY_SUNDAYS_C, EASTER_OCTAVE, EASTER_SUNDAYS, HOLY_WEEK, LENT_AFTER_ASHES, LENT_SUNDAYS].flatMap((days) => Object.values(days)),
+  ...Object.values(EASTER_WEEKDAYS),
+  ...Object.values(LENT_WEEKDAYS),
   ...Object.values(ADVENT_SUNDAYS),
   ...Object.values(ADVENT_WEEKDAYS),
   ...Object.values(ADVENT_FINAL_DAYS),
@@ -20,7 +33,7 @@ const ALL = [
 
 const EMOJI = /\p{Extended_Pictographic}/u
 
-describe('textos do Advento e do Natal', () => {
+describe('textos do ano litúrgico', () => {
   it('cada texto tem título, texto e sugestão, sem emoji, com Igreja e Missa em maiúscula', () => {
     for (const content of ALL) {
       expect(content.titulo).toBeTruthy()
@@ -46,6 +59,24 @@ describe('textos do Advento e do Natal', () => {
         expect(seasonDayContent(day), day.key).toBeDefined()
       }
     }
+  })
+})
+
+describe('o ano inteiro', () => {
+  const FIRST = fromIsoKey('2026-11-29')
+  const THREE_CYCLES = 1097
+
+  it('todo dia sem festa própria tem texto escrito para ele, nos três ciclos', () => {
+    const missing = Array.from({ length: THREE_CYCLES }, (_, i) => liturgicalDay(addDays(FIRST, i)))
+      .filter((day) => !day.celebration && day.commemorations.length === 0 && !seasonDayContent(day))
+      .map((day) => `${day.key} ${day.season} ${day.week}`)
+    expect(missing).toEqual([])
+  })
+
+  it('na Quaresma e na Oitava da Páscoa o dia vem antes da memória do santo', () => {
+    expect(cardOf('2027-02-22').texto).toBeTruthy()
+    expect(cardOf('2027-03-30').destaque).toBeUndefined()
+    expect(cardOf('2027-03-22').destaque).toBeUndefined()
   })
 })
 

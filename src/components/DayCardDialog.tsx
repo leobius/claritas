@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { dayCard } from '../content/dayCard'
+import { leadCelebration } from '../liturgy/featured'
 import { MONTH_SHORT } from '../liturgy/format'
 import type { LiturgicalDay } from '../liturgy/types'
 import { saintForCelebration } from '../saints'
@@ -23,7 +24,7 @@ export function DayCardDialog({ day, onClose, onOpenSaint }: Props) {
   }, [day])
 
   const card = day ? dayCard(day) : null
-  const saint = saintForCelebration(day?.celebration?.id ?? day?.commemorations[0]?.id)
+  const saint = saintForCelebration(card?.destaque?.id ?? (day ? leadCelebration(day)?.id : undefined))
 
   return (
     <dialog

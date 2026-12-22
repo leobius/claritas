@@ -1,3 +1,4 @@
+import type { Celebration } from '../liturgy/types'
 import type { ArtImage } from './images'
 
 export type Illustration =
@@ -35,6 +36,7 @@ export interface CardContent {
 }
 
 export interface DayCard {
+  readonly destaque?: Celebration
   readonly titulo: string
   readonly faixa: string
   readonly texto: string

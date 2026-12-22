@@ -1,5 +1,6 @@
 import { liturgicalDay } from './calendar'
 import { addDays, daysBetween, utc } from './dates'
+import { celebrationsOf } from './featured'
 import { FIXED_CELEBRATIONS } from './fixed'
 import type { LiturgicalDay } from './types'
 
@@ -22,7 +23,7 @@ export function nextOccurrence(celebrationId: string, from: Date): Upcoming | un
   return findFrom(
     from,
     0,
-    (day) => day.celebration?.id === celebrationId || day.commemorations.some((c) => c.id === celebrationId),
+    (day) => celebrationsOf(day).some((c) => c.id === celebrationId),
   )
 }
 

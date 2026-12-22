@@ -1,4 +1,5 @@
 import { useApp } from '../../app/context'
+import { celebrationsOf } from '../../liturgy/featured'
 import { RANK_LABEL } from '../../liturgy/labels'
 import type { Celebration, LiturgicalDay } from '../../liturgy/types'
 import { saintForCelebration } from '../../saints'
@@ -23,7 +24,7 @@ function Row({ celebration }: { readonly celebration: Celebration }) {
 }
 
 export function SaintOfDayWidget({ day }: { readonly day: LiturgicalDay }) {
-  const list = [day.celebration, ...day.commemorations].filter((c): c is Celebration => c !== undefined && c.kind !== 'tempo')
+  const list = celebrationsOf(day).filter((c) => c.kind !== 'tempo')
   return (
     <WidgetFrame title="Santos do dia">
       {list.length === 0 ? (

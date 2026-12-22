@@ -3,13 +3,19 @@ import { dayCard } from '../../content/dayCard'
 import { teaser } from '../../home/daily'
 import { shortCelebrationName } from '../../liturgy/format'
 import { RANK_LABEL, weekLine } from '../../liturgy/labels'
-import type { LiturgicalDay } from '../../liturgy/types'
+import type { Celebration, LiturgicalDay } from '../../liturgy/types'
 import { saintForCelebration } from '../../saints'
+
+function eyebrowOf(featured: Celebration | undefined): string {
+  if (!featured) return 'O dia na Igreja'
+  if (featured.rank === 'devocao') return 'Hoje se lembra'
+  return `Hoje a Igreja celebra · ${RANK_LABEL[featured.rank]}`
+}
 
 export function TodayHero({ day }: { readonly day: LiturgicalDay }) {
   const { open, openDay } = useApp()
   const card = dayCard(day)
-  const featured = day.celebration ?? day.commemorations[0]
+  const featured = card.destaque
   const saint = saintForCelebration(featured?.id)
   const title = featured ? shortCelebrationName(featured.name) : card.titulo
   const art = card.arte
@@ -26,7 +32,7 @@ export function TodayHero({ day }: { readonly day: LiturgicalDay }) {
         </figure>
       )}
       <div className="holy-card-body">
-        <p className="eyebrow">{featured ? `Hoje a Igreja celebra · ${RANK_LABEL[featured.rank]}` : 'O dia na Igreja'}</p>
+        <p className="eyebrow">{eyebrowOf(featured)}</p>
         <h2 id="hero-title" className="hero-title">{title}</h2>
         <p className="hero-week">{weekLine(day.season, day.week)}</p>
         <div className="ornament" aria-hidden="true">

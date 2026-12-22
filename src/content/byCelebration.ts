@@ -97,7 +97,7 @@ export const CARDS_BY_CELEBRATION: Readonly<Record<string, CardContent>> = {
   ascensao: {
     texto:
       'Quarenta dias depois da Páscoa, Jesus sobe ao céu diante dos discípulos. No Brasil, a festa é celebrada no domingo.',
-    paraViverHoje: 'Começar a novena ao Espírito Santo, que vai até Pentecostes.',
+    paraViverHoje: 'Rezar a novena ao Espírito Santo, que começou na sexta-feira e vai até a véspera de Pentecostes.',
     ilustracao: 'pomba',
   },
   pentecostes: {
