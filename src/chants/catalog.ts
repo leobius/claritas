@@ -16,6 +16,18 @@ export const CHANTS: readonly Chant[] = [
     duracao: 142,
   },
   {
+    slug: 'veni-veni-emmanuel',
+    titulo: 'Veni, veni, Emmanuel',
+    tema: 'Advento',
+    sobre: '"Vinde, vinde, Emanuel": o hino que põe em versos as antífonas do Ó, de 17 a 23 de dezembro. Letra impressa em Colônia em 1710, com melodia francesa do século XV: é mais novo que o gregoriano antigo, mas se canta no mesmo espírito.',
+    temas: ['advento'],
+    arquivo: '/cantos/veni-veni-emmanuel.ogg',
+    interprete: 'Igreja dos Padres Missionários de Cracóvia, por MeteorTV Misjonarze (sem a abertura do vídeo)',
+    licenca: 'CC BY 3.0',
+    fonte: `${C}Veni,_Veni_Emmanuel_-_Kościele_Księży_Misjonarzy_w_Krakowie.opus`,
+    duracao: 218,
+  },
+  {
     slug: 'alma-redemptoris-mater',
     titulo: 'Alma Redemptoris Mater',
     tema: 'Nossa Senhora, Advento e Natal',
