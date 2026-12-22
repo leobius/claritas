@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { SceneHandle } from '../animations/churchScene'
 import type { Choreography } from '../animations/choreography'
 import { loadFigures } from '../animations/figures/library'
+import { disposeChurch, loadChurch } from '../animations/church/library'
 import type { AnimationEntry } from '../animations/registry'
+import { useSwipe } from '../app/useSwipe'
+import { Icon } from './ui/Icon'
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const MAX_FRAME_STEP = 0.1
@@ -10,18 +13,25 @@ const MAX_FRAME_STEP = 0.1
 interface Props {
   readonly entry: AnimationEntry
   readonly seekTo?: number
-  /** Muda a cada pedido de salto, para repetir o salto ao mesmo ponto. */
   readonly seekToken?: number
   readonly onProgress?: (seconds: number) => void
   readonly onLoad?: (choreography: Choreography) => void
+  readonly top?: ReactNode
+  readonly heading?: ReactNode
+  readonly tag?: string
+  readonly onStep?: (direction: -1 | 1) => void
+  readonly stepLabels?: readonly [string, string]
 }
+
+const stay = () => undefined
 
 function stillTime(choreography: Choreography, elapsed: number | null): number {
   if (elapsed === null) return choreography.staticTime
   return choreography.stillAt ? choreography.stillAt(elapsed) : elapsed
 }
 
-export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad }: Props) {
+export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad, top, heading, tag, onStep, stepLabels = ['Anterior', 'Próxima'] }: Props) {
+  const swipe = useSwipe(onStep ?? stay)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [playing, setPlaying] = useState(() => !prefersReducedMotion())
   const [failedId, setFailedId] = useState<string | null>(null)
@@ -59,11 +69,25 @@ export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad }
     }
     const resizer = new ResizeObserver(fit)
 
-    Promise.all([entry.load(), import('../animations/churchScene'), loadFigures()])
-      .then(([loaded, { createChurchScene }, figures]) => {
-        if (cancelled) return
+    const loadStage = async () => {
+      const loaded = await entry.load()
+      const [{ createChurchScene }, figures, church] = await Promise.all([import('../animations/churchScene'), loadFigures(), loadChurch(loaded.props?.includes('confessional') ?? false)])
+      return { loaded, createChurchScene, figures, church }
+    }
+
+    loadStage()
+      .then(({ loaded, createChurchScene, figures, church }) => {
+        if (cancelled) {
+          disposeChurch(church)
+          return
+        }
+        try {
+          sceneRef.current = createChurchScene(canvas, loaded, figures, church)
+        } catch (error) {
+          disposeChurch(church)
+          throw error
+        }
         current = loaded
-        sceneRef.current = createChurchScene(canvas, loaded, figures)
         resizer.observe(canvas)
         if (elapsedRef.current === null && seekRef.current !== undefined) elapsedRef.current = seekRef.current
         fit()
@@ -128,20 +152,36 @@ export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad }
   }, [choreography, playing])
 
   if (failedId === entry.id) {
-    return <p className="animation-fallback">Não foi possível carregar a animação neste aparelho. Siga os passos abaixo.</p>
+    return <p className="scene-fallback">Não foi possível carregar a animação neste aparelho. Siga os passos abaixo.</p>
   }
 
   return (
-    <figure className="animation">
-      <div className="animation-stage">
-        <canvas ref={canvasRef} className="animation-canvas" aria-label={entry.label} role="img" />
-        <figcaption className="animation-caption" aria-live="polite">
+    <figure className={`scene${choreography ? ' is-ready' : ''}`} {...swipe}>
+      <canvas ref={canvasRef} className="scene-canvas" aria-label={entry.label} role="img" />
+      {!choreography && <p className="scene-wait">Abrindo as portas da Igreja…</p>}
+      {top && <div className="scene-top">{top}</div>}
+      <figcaption className="scene-text">
+        {heading}
+        <p className="scene-caption" aria-live={playing ? 'off' : 'polite'}>
           {caption}
-        </figcaption>
-      </div>
-      <button type="button" className="animation-toggle" onClick={() => setPlaying((p) => !p)}>
-        {playing ? 'Pausar' : 'Ver em movimento'}
-      </button>
+        </p>
+        <div className="scene-controls">
+          {tag && <span className="scene-chip">{tag}</span>}
+          {onStep && (
+            <button type="button" className="glass-button" aria-label={stepLabels[0]} onClick={() => onStep(-1)}>
+              <Icon name="voltar" />
+            </button>
+          )}
+          <button type="button" className="glass-button" aria-label={playing ? 'Pausar' : 'Ver em movimento'} onClick={() => setPlaying((p) => !p)}>
+            <Icon name={playing ? 'pausa' : 'tocar'} />
+          </button>
+          {onStep && (
+            <button type="button" className="glass-button" aria-label={stepLabels[1]} onClick={() => onStep(1)}>
+              <Icon name="avancar" />
+            </button>
+          )}
+        </div>
+      </figcaption>
     </figure>
   )
 }

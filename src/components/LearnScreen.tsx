@@ -1,12 +1,14 @@
 import { Suspense, useState } from 'react'
 import { ANIMATIONS, LazyAnimationPlayer } from '../animations/registry'
 import '../styles/animations.css'
+import '../styles/scene.css'
 import { LiturgicalYear } from './learn/LiturgicalYear'
 import { MassGuide } from './learn/MassGuide'
 import { ChantsGuide } from './learn/ChantsGuide'
 import { ConfessionGuide } from './learn/ConfessionGuide'
 import { NovenaGuide } from './learn/NovenaGuide'
 import { RosaryGuide } from './learn/RosaryGuide'
+import { SceneTop } from './learn/SceneTop'
 import { SacramentsGuide } from './learn/SacramentsGuide'
 import { PageHeader } from './ui/PageHeader'
 import { TileGrid, type Tile } from './ui/TileGrid'
@@ -31,31 +33,38 @@ const STEPS = [
   'Faça a genuflexão ao chegar e ao sair do banco, e sempre que passar diante do sacrário. Quem não consegue dobrar o joelho por idade ou saúde faz uma inclinação profunda com o corpo.',
 ]
 
+const ONE_EACH = ANIMATIONS.map(() => 1)
+
 function Gestures() {
-  const [selectedId, setSelectedId] = useState(ANIMATIONS[0].id)
-  const entry = ANIMATIONS.find((a) => a.id === selectedId) ?? ANIMATIONS[0]
+  const [index, setIndex] = useState(0)
+  const entry = ANIMATIONS[index]
   return (
-    <article className="panel gestures">
-      <p className="eyebrow">Gestos e posturas</p>
-      <h2 className="panel-heading">{entry.title}</h2>
+    <article className="panel scene-panel gestures">
+      <Suspense fallback={<div className="scene" />}>
+        <LazyAnimationPlayer
+          key={entry.id}
+          entry={entry}
+          onStep={(direction) => setIndex((index + direction + ANIMATIONS.length) % ANIMATIONS.length)}
+          stepLabels={['Gesto anterior', 'Próximo gesto']}
+          top={<SceneTop label="Gestos e posturas" index={index} sizes={ONE_EACH} />}
+          heading={<h2 className="scene-title">{entry.title}</h2>}
+        />
+      </Suspense>
       <div className="gesture-picker" role="tablist" aria-label="Gestos e posturas">
-        {ANIMATIONS.map((a) => (
+        {ANIMATIONS.map((a, i) => (
           <button
             key={a.id}
             type="button"
             role="tab"
-            aria-selected={a.id === entry.id}
+            aria-selected={i === index}
             className="gesture-chip"
-            onClick={() => setSelectedId(a.id)}
+            onClick={() => setIndex(i)}
           >
             {a.title}
           </button>
         ))}
       </div>
       <p className="reading">{entry.description}</p>
-      <Suspense fallback={<p className="animation-fallback">Carregando a animação…</p>}>
-        <LazyAnimationPlayer key={entry.id} entry={entry} />
-      </Suspense>
       {entry.notes.length > 0 && (
         <ul className="gesture-notes">
           {entry.notes.map((note) => (

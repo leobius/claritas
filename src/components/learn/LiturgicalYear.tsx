@@ -1,5 +1,4 @@
-import { Suspense, useCallback, useMemo, useState } from 'react'
-import { chapterAt, type Choreography } from '../../animations/choreography'
+import { Suspense, useMemo, useState } from 'react'
 import { LazyAnimationPlayer, type AnimationEntry } from '../../animations/registry'
 import { useApp } from '../../app/context'
 import { COLORS, COLORS_SOURCE, YEAR_PARTS, liturgicalYearMap, type YearPartId } from '../../content/learn/liturgicalYear'
@@ -7,6 +6,8 @@ import { addDays, fromIsoKey } from '../../liturgy/dates'
 import { shortDate } from '../../liturgy/labels'
 import { MONTH_NAMES } from '../../liturgy/titles'
 import { YearWheel } from './YearWheel'
+import { SceneTop } from './SceneTop'
+import { useChapters } from './useChapters'
 
 const COLORS_ENTRY: AnimationEntry = {
   id: 'cores',
@@ -76,32 +77,30 @@ function Seasons() {
   )
 }
 
+const ONE_EACH = COLORS.map(() => 1)
+
 function Colors() {
-  const [index, setIndex] = useState(0)
-  const [seek, setSeek] = useState<{ readonly time: number | undefined; readonly token: number }>({ time: undefined, token: 0 })
-  const [timeline, setTimeline] = useState<Pick<Choreography, 'chapters' | 'duration'> | null>(null)
-  const onProgress = useCallback(
-    (seconds: number) => {
-      if (timeline?.chapters) setIndex(chapterAt(timeline.chapters, timeline.duration, seconds))
-    },
-    [timeline],
-  )
-  const pick = (i: number) => {
-    setIndex(i)
-    setSeek((s) => ({ time: timeline?.chapters?.[i] ?? 0, token: s.token + 1 }))
-  }
+  const { index, seek, go, onLoad, onProgress } = useChapters(COLORS.length)
   const info = COLORS[index]
   return (
-    <article className="panel liturgical-colors">
-      <p className="eyebrow">As cores</p>
-      <h2 className="panel-heading">Por que o padre muda de cor?</h2>
-      <p className="reading">A cor dos paramentos mostra, com um olhar, o tempo ou a festa que a Igreja está celebrando.</p>
-      <Suspense fallback={<p className="animation-fallback">Carregando a animação…</p>}>
-        <LazyAnimationPlayer entry={COLORS_ENTRY} seekTo={seek.time} seekToken={seek.token} onProgress={onProgress} onLoad={setTimeline} />
+    <article className="panel scene-panel liturgical-colors">
+      <Suspense fallback={<div className="scene" />}>
+        <LazyAnimationPlayer
+          entry={COLORS_ENTRY}
+          seekTo={seek.time}
+          seekToken={seek.token}
+          onProgress={onProgress}
+          onLoad={onLoad}
+          onStep={(direction) => go(index + direction)}
+          stepLabels={['Cor anterior', 'Próxima cor']}
+          top={<SceneTop label="As cores da Igreja" index={index} sizes={ONE_EACH} />}
+          heading={<h2 className="scene-title">Por que o padre muda de cor?</h2>}
+        />
       </Suspense>
+      <p className="reading">A cor dos paramentos mostra, com um olhar, o tempo ou a festa que a Igreja está celebrando.</p>
       <div className="gesture-picker" role="tablist" aria-label="Cores litúrgicas">
         {COLORS.map((c, i) => (
-          <button key={c.cor} type="button" role="tab" aria-selected={i === index} className={`gesture-chip season-chip color-${c.cor}`} onClick={() => pick(i)}>
+          <button key={c.cor} type="button" role="tab" aria-selected={i === index} className={`gesture-chip season-chip color-${c.cor}`} onClick={() => go(i)}>
             {c.nome}
           </button>
         ))}

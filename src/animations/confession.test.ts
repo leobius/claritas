@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ANKLE_HEIGHT, KNEE_RADIUS, distance, fingertip, legJoints } from './body'
-import { CONFESSIONAL } from './confessionalModel'
+import { CONFESSIONAL } from './church/measures'
 import { DURATION, TIMES, confession } from './confessionPose'
 
 describe('confissão', () => {

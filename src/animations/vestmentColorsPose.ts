@@ -1,7 +1,8 @@
 import { ANKLE_HEIGHT, STAND_HIP, makeBody, mixVec, prayingHand, vec, type BodyPose } from './body'
-import { cutFade, cycleFade, drift, type Choreography, type Frame } from './choreography'
+import { cutFade, cycleFade, shotAt, type Choreography, type Frame, type Move } from './choreography'
+import { AMBO_BOOK } from './mass/priest'
 import { easeInOut, wrap } from './motion'
-import { PLATFORM } from './sanctuaryModel'
+import { PLATFORM } from './church/measures'
 import { VESTMENT_HEX } from './vestments'
 import type { LiturgicalColor } from '../liturgy/types'
 
@@ -22,12 +23,15 @@ export function colorIndexAt(seconds: number): number {
   return Math.min(ORDER.length - 1, Math.floor(wrap(seconds, DURATION) / CHAPTER))
 }
 
+const SPOT = { x: 0, z: 2.42 } as const
+const TURN = 0.62
+
 function priestAt(local: number): BodyPose {
-  const open = easeInOut((local - 0.9) / 0.7) - easeInOut((local - 3.6) / 0.6)
-  const hand = (side: 1 | -1) => mixVec(prayingHand(side), vec(side * 0.4, 0.4, 0.2), open)
+  const open = easeInOut((local - 0.7) / 0.8) - easeInOut((local - 3.7) / 0.6)
+  const hand = (side: 1 | -1) => mixVec(prayingHand(side), vec(side * 0.42, 0.36, 0.22), open)
   return makeBody({
-    origin: { x: 0, z: 3.95 },
-    yaw: Math.PI,
+    origin: SPOT,
+    yaw: Math.PI + TURN * Math.sin((local / CHAPTER - 0.5) * Math.PI),
     along: 0,
     hipY: STAND_HIP + PLATFORM,
     headPitch: 0.05,
@@ -38,8 +42,10 @@ function priestAt(local: number): BodyPose {
   })
 }
 
-const CAMERA = vec(0.3, 2.2, 2.25)
-const TARGET = vec(0, 1.6, 3.95)
+const VIEW: Move = {
+  from: { position: vec(0.5, 1.45, -0.75), target: vec(0, 1.26, 2.42), fov: 42 },
+  to: { position: vec(-0.5, 1.5, -0.65), target: vec(0, 1.28, 2.42), fov: 42 },
+}
 
 export function frameAt(seconds: number): Frame {
   const t = wrap(seconds, DURATION)
@@ -47,7 +53,8 @@ export function frameAt(seconds: number): Frame {
   const start = index * CHAPTER
   return {
     actors: [priestAt(t - start)],
-    shot: { position: drift(CAMERA, seconds, 0.3), target: TARGET, fov: 40 },
+    items: [AMBO_BOOK],
+    shot: shotAt(VIEW, 0.5 + 0.5 * Math.sin(seconds * 0.22)),
     fade: Math.max(cycleFade(t, DURATION), cutFade(t, start), cutFade(t, start + CHAPTER)),
     vestment: VESTMENT_HEX[ORDER[index]],
   }

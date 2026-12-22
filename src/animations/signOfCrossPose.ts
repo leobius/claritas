@@ -1,9 +1,11 @@
-import { CROSS_BELLY, mixVec, prayingHand, standing, vec, type BodyPose, type Vec3 } from './body'
-import { cycleFade, drift, type Choreography, type Frame } from './choreography'
+import { CROSS_BELLY, SPINE_BASE, STAND_HIP, mixVec, prayingHand, standing, vec, type BodyPose, type Vec3 } from './body'
+import { PRAYING, assemblyAt, neighborsOf } from './assembly'
+import { cycleFade, drift, shotAt, type Choreography, type Frame, type Move as CameraMove, type Trail } from './choreography'
 import { captionAt, easeInOut, sampleKeys, wrap } from './motion'
+import { KNEEL } from './pewPoses'
 
 export const DURATION = 10
-const SPOT = -1.6
+const SPOT = -0.9
 
 export const TOUCH = {
   forehead: vec(0, 0.655, 0.115),
@@ -80,14 +82,38 @@ export function bodyAt(seconds: number): BodyPose {
   })
 }
 
-const CAMERA = vec(0.66, 1.52, SPOT + 1.4)
-const TARGET = vec(-0.02, 1.36, SPOT)
+const VIEW: CameraMove = {
+  from: { position: vec(0.62, 1.6, SPOT + 1.75), target: vec(-0.02, 1.33, SPOT), fov: 42 },
+  to: { position: vec(0.4, 1.5, SPOT + 1.5), target: vec(-0.01, 1.35, SPOT), fov: 40 },
+}
+const BARS = [
+  { from: 2.4, to: 3.1, start: TOUCH.forehead, end: vec(0, 0.09, 0.2) },
+  { from: 5.2, to: 5.8, start: vec(0.21, 0.37, 0.15), end: vec(-0.21, 0.37, 0.15) },
+] as const
+const SPARKS_PER_BAR = 90
+const LIGHT_FADE = [7.6, 9.2] as const
+const IN_FRONT = 0.04
+
+export function trailAt(t: number): Trail {
+  const base = STAND_HIP + SPINE_BASE
+  const points = BARS.flatMap(({ from, to, start, end }) => {
+    const drawn = Math.floor(SPARKS_PER_BAR * easeInOut((t - from) / (to - from)))
+    return Array.from({ length: drawn }, (_, i) => {
+      const p = mixVec(start, end, i / (SPARKS_PER_BAR - 1))
+      return vec(p.x, p.y + base, SPOT + p.z + IN_FRONT)
+    })
+  })
+  return { points, glow: 1 - easeInOut((t - LIGHT_FADE[0]) / (LIGHT_FADE[1] - LIGHT_FADE[0])) }
+}
 
 export function frameAt(seconds: number): Frame {
   const t = wrap(seconds, DURATION)
+  const shot = shotAt(VIEW, t / DURATION)
   return {
     actors: [bodyAt(t)],
-    shot: { position: drift(CAMERA, seconds, 0.25), target: TARGET, fov: 38 },
+    assembly: assemblyAt(PRAYING, KNEEL, KNEEL, 1, 1),
+    shot: { ...shot, position: drift(shot.position, seconds, 0.12) },
+    trail: trailAt(t),
     fade: cycleFade(t, DURATION),
   }
 }
@@ -95,8 +121,9 @@ export function frameAt(seconds: number): Frame {
 export const signOfCross: Choreography = {
   id: 'sinal-da-cruz',
   duration: DURATION,
-  staticTime: HOLDS.leftShoulder,
+  staticTime: HOLDS.rightShoulder,
   cast: ['faithful'],
+  assembly: neighborsOf(PRAYING),
   frame: frameAt,
   caption: (seconds) => captionAt(CAPTIONS, wrap(seconds, DURATION)),
 }

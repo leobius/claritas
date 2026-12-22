@@ -12,7 +12,9 @@ import {
   type BodyPose,
   type Point,
 } from './body'
-import { cycleFade, drift, type Choreography, type Frame } from './choreography'
+import { cycleFade, drift, shotAt, type Choreography, type Frame, type Move } from './choreography'
+import { PRAYING, assemblyAt, neighborsOf } from './assembly'
+import { KNEEL } from './pewPoses'
 import { gait, type Swing } from './gait'
 import { captionAt, easeInOut, sampleKeys, wrap, type Keys } from './motion'
 
@@ -166,21 +168,32 @@ export function bodyAt(seconds: number): BodyPose {
   })
 }
 
-const CAMERA = vec(-2.5, 1.72, -3.05)
-const TARGET = vec(0.35, 1.2, 1.4)
+const ARRIVING: Move = {
+  from: { position: vec(-1.75, 1.7, -4.1), target: vec(0.15, 1.5, 1.6), fov: 50 },
+  to: { position: vec(-1.55, 1.55, -3.2), target: vec(0.1, 1.2, 1.3), fov: 48 },
+}
+const KNEELING: Move = {
+  from: { position: vec(-2.15, 0.92, -0.85), target: vec(0.1, 0.82, 0.25), fov: 46 },
+  to: { position: vec(-1.98, 0.98, -0.5), target: vec(0.1, 0.92, 0.3), fov: 46 },
+}
+const LEAVING_VIEW: Move = {
+  from: { position: vec(0.5, 1.75, -3.4), target: vec(0, 1.6, 3), fov: 46 },
+  to: { position: vec(0.3, 1.8, -2.9), target: vec(0, 1.75, 3), fov: 46 },
+}
+const CUTS = [
+  { from: 0, to: DOWN - 0.1, move: ARRIVING },
+  { from: DOWN - 0.1, to: UP_END + 0.3, move: KNEELING },
+  { from: UP_END + 0.3, to: CYCLE_SECONDS, move: LEAVING_VIEW },
+] as const
 
 export function frameAt(seconds: number): Frame {
   const t = wrap(seconds, CYCLE_SECONDS)
-  const body = bodyAt(t)
-  const push = easeInOut(t / CYCLE_SECONDS) * 0.45
-  const base = drift(CAMERA, seconds, 0.8)
+  const cut = CUTS.find((c) => t < c.to) ?? CUTS[CUTS.length - 1]
+  const shot = shotAt(cut.move, (t - cut.from) / (cut.to - cut.from))
   return {
-    actors: [body],
-    shot: {
-      position: vec(base.x + push * 0.55, base.y - push * 0.1, base.z + push + 0.2 * body.along),
-      target: vec(TARGET.x, TARGET.y, TARGET.z + 0.3 * body.along),
-      fov: 50,
-    },
+    actors: [bodyAt(t)],
+    assembly: assemblyAt(PRAYING, KNEEL, KNEEL, 1, 1),
+    shot: { ...shot, position: drift(shot.position, seconds, 0.2) },
     fade: cycleFade(t, CYCLE_SECONDS),
   }
 }
@@ -190,6 +203,7 @@ export const genuflection: Choreography = {
   duration: CYCLE_SECONDS,
   staticTime: KNEEL_TIME,
   cast: ['faithful'],
+  assembly: neighborsOf(PRAYING),
   frame: frameAt,
   caption: (seconds) => captionAt(CAPTIONS, wrap(seconds, CYCLE_SECONDS)),
 }

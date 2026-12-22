@@ -1,6 +1,8 @@
 import { ANKLE_HEIGHT, STAND_HIP, makeBody, prayingHand, vec, type BodyPose } from './body'
-import { cycleFade, drift, type Choreography, type Frame } from './choreography'
+import { PRAYING, assemblyAt, neighborsOf } from './assembly'
+import { cycleFade, drift, shotAt, type Choreography, type Frame, type Move } from './choreography'
 import { captionAt, sampleKeys, wrap, type Keys } from './motion'
+import { KNEEL } from './pewPoses'
 
 export const DURATION = 12
 export const DEEP_TIME = 3.2
@@ -53,14 +55,23 @@ export function bodyAt(seconds: number): BodyPose {
   })
 }
 
-const CAMERA = vec(-2.75, 1.45, -1.35)
-const TARGET = vec(0.2, 0.92, 0.55)
+const HEAD_CUT = 5.7
+const DEEP_VIEW: Move = {
+  from: { position: vec(-2.55, 1.35, -1.75), target: vec(0.15, 0.95, 0.35), fov: 48 },
+  to: { position: vec(-2.3, 1.3, -1.45), target: vec(0.15, 0.92, 0.4), fov: 46 },
+}
+const HEAD_VIEW: Move = {
+  from: { position: vec(-1.35, 1.6, 0.95), target: vec(0.02, 1.4, 0.05), fov: 40 },
+  to: { position: vec(-1.2, 1.58, 1.0), target: vec(0.02, 1.42, 0.05), fov: 38 },
+}
 
 export function frameAt(seconds: number): Frame {
   const t = wrap(seconds, DURATION)
+  const shot = t < HEAD_CUT ? shotAt(DEEP_VIEW, t / HEAD_CUT) : shotAt(HEAD_VIEW, (t - HEAD_CUT) / (DURATION - HEAD_CUT))
   return {
     actors: [bodyAt(t)],
-    shot: { position: drift(CAMERA, seconds, 0.6), target: TARGET, fov: 48 },
+    assembly: assemblyAt(PRAYING, KNEEL, KNEEL, 1, 1),
+    shot: { ...shot, position: drift(shot.position, seconds, 0.2) },
     fade: cycleFade(t, DURATION),
   }
 }
@@ -70,6 +81,7 @@ export const bows: Choreography = {
   duration: DURATION,
   staticTime: DEEP_TIME,
   cast: ['faithful'],
+  assembly: neighborsOf(PRAYING),
   frame: frameAt,
   caption: (seconds) => captionAt(CAPTIONS, wrap(seconds, DURATION)),
 }

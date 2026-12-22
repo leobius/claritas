@@ -1,4 +1,5 @@
 import type { BodyStyle } from '../figureFile'
+import type { Detail } from './assemble'
 import { ARM_BONES, LEG_BONES, collarPiece, cuffPieces, robePiece, shirt, topBounds, trousersPiece, type TorsoFit } from './garments'
 import { headPieces } from './head'
 import { handPiece, shoePieces } from './limbs'
@@ -86,4 +87,10 @@ export const FIGURE_PIECES: Readonly<Record<BodyStyle, (rig: Rig) => readonly Pi
   woman,
   celebrant,
   confessor,
+  crowdMan: faithful,
+  crowdWoman: woman,
 }
+
+const CROWD: Detail = { keep: 0.16, error: 0.03 }
+
+export const FIGURE_DETAIL: Readonly<Partial<Record<BodyStyle, Detail>>> = { crowdMan: CROWD, crowdWoman: CROWD }

@@ -1,5 +1,4 @@
-import { Suspense, useCallback, useMemo, useState } from 'react'
-import { chapterAt, type Choreography } from '../../animations/choreography'
+import { Suspense, useMemo, useRef } from 'react'
 import { LazyAnimationPlayer, type AnimationEntry } from '../../animations/registry'
 import { VESTMENT_HEX } from '../../animations/vestments'
 import { useApp } from '../../app/context'
@@ -7,64 +6,87 @@ import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
 import { COLOR_NAME } from '../../liturgy/labels'
 import { MASS_PARTS } from '../../missal'
+import type { MassPart } from '../../missal/types'
+import { Icon } from '../ui/Icon'
+import { SceneTop } from './SceneTop'
+import { useChapters } from './useChapters'
+
+interface Rite {
+  readonly nome: string
+  readonly from: number
+  readonly parts: readonly MassPart[]
+}
+
+const RITES: readonly Rite[] = MASS_PARTS.reduce<readonly Rite[]>((rites, part, index) => {
+  const last = rites.at(-1)
+  if (last?.nome !== part.rito) return [...rites, { nome: part.rito, from: index, parts: [part] }]
+  return [...rites.slice(0, -1), { ...last, parts: [...last.parts, part] }]
+}, [])
+
+const RITE_SIZES = RITES.map((rite) => rite.parts.length)
 
 export function MassGuide() {
   const { todayKey } = useApp()
   const color = liturgicalDay(fromIsoKey(todayKey)).color
-  const [index, setIndex] = useState(0)
-  const [seek, setSeek] = useState({ time: 0, token: 0 })
-  const [timeline, setTimeline] = useState<Pick<Choreography, 'chapters' | 'duration'> | null>(null)
+  const stage = useRef<HTMLElement>(null)
+  const { index, seek, go, onLoad, onProgress } = useChapters(MASS_PARTS.length)
 
   const entry = useMemo<AnimationEntry>(
     () => ({
       id: `missa-${color}`,
       title: 'A Missa parte por parte',
       description: '',
-      label: 'Animação da Missa: o sacerdote no altar, o leitor no ambão e um fiel no banco, que fica de pé, senta e ajoelha a cada parte',
+      label: 'Animação da Missa: o sacerdote no altar, o leitor no ambão e a assembleia nos bancos, que fica de pé, senta e ajoelha a cada parte',
       notes: [],
       load: () => import('../../animations/massGuidePose').then((m) => m.massGuide(VESTMENT_HEX[color])),
     }),
     [color],
   )
 
-  const go = (next: number) => {
-    const clamped = Math.max(0, Math.min(MASS_PARTS.length - 1, next))
-    setIndex(clamped)
-    setSeek((s) => ({ time: timeline?.chapters?.[clamped] ?? 0, token: s.token + 1 }))
+  const pick = (target: number) => {
+    go(target)
+    stage.current?.scrollIntoView({ block: 'start' })
   }
-
-  const onProgress = useCallback(
-    (seconds: number) => {
-      if (!timeline?.chapters) return
-      setIndex(chapterAt(timeline.chapters, timeline.duration, seconds))
-    },
-    [timeline],
-  )
 
   const part = MASS_PARTS[index]
   return (
-    <article className="panel mass-guide">
-      <p className="eyebrow">{part.rito}</p>
-      <h2 className="panel-heading">{part.nome}</h2>
-      <p className="mass-guide-meta">
-        <span className={`posture posture-${part.postura.replace(/\s/g, '-')}`}>{part.postura}</span>
-        <span>
-          Parte {index + 1} de {MASS_PARTS.length}
-        </span>
-      </p>
-      <Suspense fallback={<p className="animation-fallback">Carregando a animação…</p>}>
-        <LazyAnimationPlayer entry={entry} seekTo={seek.time} seekToken={seek.token} onProgress={onProgress} onLoad={setTimeline} />
+    <article className="panel scene-panel mass-guide" ref={stage}>
+      <Suspense fallback={<div className="scene" />}>
+        <LazyAnimationPlayer
+          entry={entry}
+          seekTo={seek.time}
+          seekToken={seek.token}
+          onProgress={onProgress}
+          onLoad={onLoad}
+          onStep={(direction) => go(index + direction)}
+          stepLabels={['Parte anterior', 'Próxima parte']}
+          top={<SceneTop label={part.rito} index={index} sizes={RITE_SIZES} />}
+          heading={<h2 className="scene-title">{part.nome}</h2>}
+          tag={part.postura}
+        />
       </Suspense>
-      <div className="mass-guide-nav">
-        <button type="button" className="button secondary" onClick={() => go(index - 1)} disabled={index === 0}>
-          Anterior
-        </button>
-        <button type="button" className="button secondary" onClick={() => go(index + 1)} disabled={index === MASS_PARTS.length - 1}>
-          Próxima
-        </button>
-      </div>
       <p className="reading">{part.oQueAcontece}</p>
       {part.resposta && <p className="mass-response">{part.resposta}</p>}
+      <details className="mass-parts">
+        <summary>
+          Todas as partes da Missa
+          <Icon name="baixo" />
+        </summary>
+        {RITES.map(({ nome, from, parts }) => (
+          <section key={nome}>
+            <h3>{nome}</h3>
+            <ol start={from + 1}>
+              {parts.map((item, i) => (
+                <li key={item.id}>
+                  <button type="button" aria-current={from + i === index ? 'step' : undefined} onClick={() => pick(from + i)}>
+                    {item.nome}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </details>
       <p className="gesture-notes-inline">Na animação, a casula do sacerdote é {COLOR_NAME[color]}, a cor litúrgica de hoje.</p>
     </article>
   )

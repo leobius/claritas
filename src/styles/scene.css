@@ -1,0 +1,233 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: auto;
+  height: min(66dvh, 118vw);
+  min-height: 360px;
+  margin: 14px -20px 18px;
+  background: linear-gradient(180deg, #efe5d4, #d9c6a8 60%, #8a6a4c);
+  touch-action: pan-y;
+}
+
+.scene-panel {
+  overflow: hidden;
+  scroll-margin-top: calc(var(--safe-top) + 12px);
+}
+
+.scene-panel > .scene:first-child {
+  margin-top: -22px;
+}
+
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 700ms ease-out;
+}
+
+.scene.is-ready .scene-canvas {
+  opacity: 1;
+}
+
+.scene-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #5a4632;
+}
+
+.scene-fallback {
+  padding: 28px 12px;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+.scene-top {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  gap: 10px;
+  padding: 14px 18px 34px;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(28, 18, 10, 0.58), rgba(28, 18, 10, 0));
+}
+
+.rite-progress {
+  display: flex;
+  gap: 5px;
+}
+
+.rite-progress i {
+  flex: 1 1 0;
+  overflow: hidden;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.rite-progress b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  transition: width 300ms ease;
+}
+
+.scene-rite {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(20, 12, 6, 0.6);
+}
+
+.scene-rite small {
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.scene-text {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 64px 20px 16px;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(28, 18, 10, 0), rgba(28, 18, 10, 0.62) 32%, rgba(24, 15, 8, 0.84));
+}
+
+.scene-chip {
+  margin-right: auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2a1c10;
+  background: rgba(255, 246, 226, 0.94);
+}
+
+.scene-chip::first-letter {
+  text-transform: uppercase;
+}
+
+.scene-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 6.6vw, 1.95rem);
+  font-weight: 560;
+  line-height: 1.12;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(20, 12, 6, 0.55);
+  text-wrap: balance;
+}
+
+.scene-caption {
+  min-height: 2.7em;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  line-height: 1.35;
+  color: rgba(255, 252, 244, 0.96);
+  text-wrap: pretty;
+}
+
+.scene-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  justify-self: stretch;
+}
+
+.scene-panel > .reading {
+  margin-bottom: 14px;
+}
+
+.mass-guide .mass-response {
+  margin: 0 0 14px;
+  padding-left: 14px;
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-weight: 500;
+}
+
+.mass-parts {
+  margin: 18px 0 12px;
+  border-top: 1px solid var(--line);
+}
+
+.mass-parts summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.mass-parts summary::-webkit-details-marker {
+  display: none;
+}
+
+.mass-parts summary .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--ink-faint);
+  transition: transform 200ms ease;
+}
+
+.mass-parts[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.mass-parts h3 {
+  margin: 14px 0 4px;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.mass-parts ol {
+  margin: 0;
+  padding-left: 30px;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.mass-parts button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-size: 0.98rem;
+  text-align: left;
+  color: var(--ink);
+}
+
+.mass-parts button[aria-current='step'] {
+  font-weight: 700;
+  color: var(--season-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-canvas,
+  .rite-progress b {
+    transition: none;
+  }
+}

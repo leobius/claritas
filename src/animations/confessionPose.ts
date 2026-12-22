@@ -1,6 +1,6 @@
 import { ANKLE_HEIGHT, KNEE_RADIUS, SHIN, SIGN_OF_CROSS, THIGH, makeBody, mixVec, pathAt, prayingHand, vec, type BodyPose, type Vec3 } from './body'
-import { cycleFade, drift, type Choreography, type Frame } from './choreography'
-import { CONFESSIONAL } from './confessionalModel'
+import { cycleFade, drift, shotAt, type Choreography, type Frame, type Move } from './choreography'
+import { CONFESSIONAL } from './church/measures'
 import { captionAt, easeInOut, wrap } from './motion'
 
 export const DURATION = 28
@@ -91,14 +91,34 @@ const CAPTIONS = [
   { from: TIMES.thanks, text: '“Dai graças ao Senhor, porque Ele é bom.” — “Porque a sua misericórdia é eterna.”' },
 ]
 
-const CAMERA = vec(0.55, 1.55, -2.85)
-const TARGET = vec(1.38, 0.85, -0.9)
+const WIDE: Move = {
+  from: { position: vec(0.1, 1.72, -3.9), target: vec(1.5, 1.12, -0.9), fov: 44 },
+  to: { position: vec(0.3, 1.62, -3.45), target: vec(1.5, 1.05, -0.9), fov: 43 },
+}
+const PENITENT_VIEW: Move = {
+  from: { position: vec(0.86, 1.46, -2.75), target: vec(1.06, 1.04, -0.9), fov: 40 },
+  to: { position: vec(1.0, 1.4, -2.5), target: vec(1.06, 1.04, -0.9), fov: 40 },
+}
+const PRIEST_VIEW: Move = {
+  from: { position: vec(0.95, 1.42, -2.55), target: vec(1.78, 1.02, -0.9), fov: 42 },
+  to: { position: vec(0.88, 1.36, -2.3), target: vec(1.74, 1.02, -0.9), fov: 41 },
+}
+const CUTS = [
+  { from: 0, to: TIMES.begin, move: WIDE },
+  { from: TIMES.begin, to: TIMES.counsel, move: PENITENT_VIEW },
+  { from: TIMES.counsel, to: TIMES.contrition, move: PRIEST_VIEW },
+  { from: TIMES.contrition, to: TIMES.absolution, move: PENITENT_VIEW },
+  { from: TIMES.absolution, to: TIMES.thanks, move: PRIEST_VIEW },
+  { from: TIMES.thanks, to: DURATION, move: WIDE },
+] as const
 
 export function frameAt(seconds: number): Frame {
   const t = wrap(seconds, DURATION)
+  const cut = CUTS.find((c) => t < c.to) ?? CUTS[CUTS.length - 1]
+  const shot = shotAt(cut.move, (t - cut.from) / (cut.to - cut.from))
   return {
     actors: [penitentAt(t), priestAt(t)],
-    shot: { position: drift(CAMERA, seconds, 0.3), target: TARGET, fov: 48 },
+    shot: { ...shot, position: drift(shot.position, seconds, 0.12) },
     fade: cycleFade(t, DURATION),
     vestment: '#5b3a7e',
   }
@@ -109,6 +129,7 @@ export const confession: Choreography = {
   duration: DURATION,
   staticTime: TIMES.absolution + 1.5,
   cast: ['faithful', 'confessor'],
+  looks: { 1: 'confessor' },
   frame: frameAt,
   caption: (seconds) => captionAt(CAPTIONS, wrap(seconds, DURATION)),
   props: ['confessional'],

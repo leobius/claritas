@@ -1,11 +1,13 @@
 import { ANKLE_HEIGHT, KNEE_RADIUS, SHIN, STAND_HIP, THIGH, makeBody, mixVec, prayingHand, vec, type BodyPose, type Vec3 } from './body'
-import { cutFade, cycleFade, drift, type Choreography, type Frame } from './choreography'
+import { SEATS, assemblyAt, neighborsOf } from './assembly'
+import { cutFade, cycleFade, drift, shotAt, type Choreography, type Frame, type Move } from './choreography'
 import { gait, planWalk, walkAlong, type WalkPlan } from './gait'
 import { captionAt, clamp, easeInOut, sampleKeys, wrap } from './motion'
-import { KNEEL, PEW_X, ROW_Z, bodyInPew } from './pewPoses'
+import { MOVES } from './mass/moves'
+import { KNEEL, bodyInPew } from './pewPoses'
 
-export const DURATION = 25
-export const QUEUE = 0.3
+export const DURATION = 27
+export const QUEUE = 0.02
 export const RECEIVE = 0.72
 export const PRIEST_Z = 1.32
 const TURN = Math.PI / 2
@@ -32,7 +34,7 @@ function routine(from: number, start: number, kneels: boolean): Routine {
 }
 
 const WOMAN = routine(-0.35, 0.4, false)
-const MAIN = routine(-1.05, WOMAN.receive - 0.2, true)
+const MAIN = routine(-1.35, WOMAN.turnStart + 0.2, true)
 export const MAIN_TIMES = { bow: MAIN.bowStart + 0.75, receive: MAIN.receive, cut: MAIN.leave.end - 0.6 } as const
 
 function walking(plan: WalkPlan, t: number, origin: { x: number; z: number }, yaw: number, hands: Vec3[], head = 0): BodyPose {
@@ -152,21 +154,30 @@ const CAPTIONS = [
   { from: MAIN_TIMES.cut, text: 'De joelhos, faça a sua ação de graças' },
 ]
 
-const LINE_CAMERA = vec(-2.25, 1.62, -0.45)
-const LINE_TARGET = vec(0.1, 1.12, 0.55)
-const PEW_CAMERA = vec(0.75, 1.72, ROW_Z + 1.55)
-const PEW_TARGET = vec(PEW_X + 0.05, 0.72, ROW_Z + 0.15)
+const LINE_VIEW: Move = {
+  from: { position: vec(-2.5, 1.7, -0.7), target: vec(0.05, 1.12, 0.5), fov: 50 },
+  to: { position: vec(-2.35, 1.62, -0.1), target: vec(0.05, 1.1, 0.62), fov: 48 },
+}
+const RECEIVING_VIEW: Move = {
+  from: { position: vec(-1.7, 1.4, 0.62), target: vec(0, 1.08, 0.98), fov: 44 },
+  to: { position: vec(-1.52, 1.36, 0.82), target: vec(0, 1.08, 1.0), fov: 42 },
+}
+const CUTS = [
+  { from: 0, to: MAIN.step.end - 0.2, move: LINE_VIEW },
+  { from: MAIN.step.end - 0.2, to: MAIN.turnStart, move: RECEIVING_VIEW },
+  { from: MAIN.turnStart, to: MAIN_TIMES.cut, move: LINE_VIEW },
+  { from: MAIN_TIMES.cut, to: DURATION, move: MOVES.recolhimento },
+] as const
 
 export function frameAt(seconds: number): Frame {
   const t = wrap(seconds, DURATION)
   const inPew = t >= MAIN_TIMES.cut
-  const main = inPew ? bodyInPew({ ...KNEEL, head: 0.35 }) : communicantAt(MAIN, t)
-  const woman = t < WOMAN.leave.end ? communicantAt(WOMAN, t) : null
+  const cut = CUTS.find((c) => t < c.to) ?? CUTS[CUTS.length - 1]
+  const shot = shotAt(cut.move, (t - cut.from) / (cut.to - cut.from))
   return {
-    actors: [main, inPew ? null : woman, priestAt(t)],
-    shot: inPew
-      ? { position: drift(PEW_CAMERA, seconds, 0.3), target: PEW_TARGET, fov: 50 }
-      : { position: drift(LINE_CAMERA, seconds, 0.5), target: LINE_TARGET, fov: 60 },
+    actors: [inPew ? bodyInPew({ ...KNEEL, head: 0.35 }) : communicantAt(MAIN, t), !inPew && t < WOMAN.leave.end ? communicantAt(WOMAN, t) : null, inPew ? null : priestAt(t)],
+    assembly: assemblyAt(SEATS, KNEEL, KNEEL, 1, 1),
+    shot: { ...shot, position: drift(shot.position, seconds, 0.2) },
     fade: Math.max(cycleFade(t, DURATION), cutFade(t, MAIN_TIMES.cut)),
     hostVisible: hostVisibleAt(t),
   }
@@ -177,6 +188,7 @@ export const communion: Choreography = {
   duration: DURATION,
   staticTime: MAIN.receive - 0.3,
   cast: ['faithful', 'woman', 'priest'],
+  assembly: neighborsOf(SEATS),
   frame: frameAt,
   caption: (seconds) => captionAt(CAPTIONS, wrap(seconds, DURATION)),
 }

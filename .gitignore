@@ -6,3 +6,4 @@ exemplos/
 *.apk
 .chant-staging/
 dist-apk
+__pycache__/

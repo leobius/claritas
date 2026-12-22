@@ -15,15 +15,13 @@ const ENTRY: AnimationEntry = {
 export function ConfessionGuide() {
   const { open } = useApp()
   return (
-    <article className="panel confession-guide">
-      <p className="eyebrow">O sacramento da misericórdia</p>
-      <h2 className="panel-heading">Como se confessar</h2>
+    <article className="panel scene-panel confession-guide">
+      <Suspense fallback={<div className="scene" />}>
+        <LazyAnimationPlayer entry={ENTRY} heading={<h2 className="scene-title">Como se confessar</h2>} />
+      </Suspense>
       <p className="reading">
         Não tenha medo: o padre está ali em nome de Cristo, que acolhe e perdoa. Se for a sua primeira vez, ou se faz muito tempo, diga isso a ele logo no início, e ele vai ajudar.
       </p>
-      <Suspense fallback={<p className="animation-fallback">Carregando a animação…</p>}>
-        <LazyAnimationPlayer entry={ENTRY} />
-      </Suspense>
       <ol className="steps confession-steps">
         {CONFESSION_STEPS.map((step) => (
           <li key={step.titulo}>

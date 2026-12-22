@@ -182,8 +182,6 @@ export function pathAt(keys: HandKeys, t: number): Vec3 {
   return keys[keys.length - 1][1]
 }
 
-// No sinal da cruz a mão desce da testa ao ventre, não ao peito: a linha vertical
-// da cruz fica mais longa que a horizontal, de ombro a ombro.
 export const CROSS_BELLY: Vec3 = { x: 0, y: 0.13, z: 0.14 }
 
 export const SIGN_OF_CROSS: HandKeys = [

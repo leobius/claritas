@@ -4,7 +4,7 @@ import { DEEP_BOW, DEEP_TIME, HEAD_TIME, bodyAt as bowAt, bows } from './bowPose
 import { MAIN_TIMES, communion, hostVisibleAt } from './communionPose'
 import { TIMES, massPostures } from './massPosturesPose'
 import { KNEELER_TOP } from './pewPoses'
-import { HOLDS, TOUCH, bodyAt as crossAt, rightHandAt, signOfCross } from './signOfCrossPose'
+import { HOLDS, TOUCH, bodyAt as crossAt, rightHandAt, signOfCross, trailAt } from './signOfCrossPose'
 
 const FLOOR = 0.012
 
@@ -37,6 +37,23 @@ describe('sinal da cruz', () => {
     expect(signOfCross.caption(HOLDS.leftShoulder)).toBe('e do Espírito')
     expect(signOfCross.caption(HOLDS.rightShoulder)).toBe('Santo.')
     expect(signOfCross.caption(HOLDS.amen)).toBe('Amém.')
+  })
+})
+
+describe('rastro de luz do sinal da cruz', () => {
+  const heights = (t: number) => trailAt(t).points.map((p) => p.y)
+
+  it('desenha a haste e depois os braços da cruz, e se apaga no fim', () => {
+    expect(trailAt(HOLDS.forehead).points).toHaveLength(0)
+    const upright = trailAt(HOLDS.belly).points
+    expect(upright.every((p) => p.x === 0)).toBe(true)
+    expect(Math.max(...heights(HOLDS.belly)) - Math.min(...heights(HOLDS.belly))).toBeGreaterThan(0.5)
+    const cross = trailAt(HOLDS.rightShoulder).points
+    expect(cross.length).toBeGreaterThan(upright.length)
+    expect(cross[upright.length].x).toBeGreaterThan(0)
+    expect(cross.at(-1)!.x).toBeLessThan(0)
+    expect(trailAt(HOLDS.rightShoulder).glow).toBe(1)
+    expect(trailAt(9.5).glow).toBe(0)
   })
 })
 

@@ -9,6 +9,7 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
+  MeshMatcapMaterial,
   Quaternion,
   Skeleton,
   SkinnedMesh,
@@ -16,18 +17,22 @@ import {
   Vector3,
   type Bone,
   type Material,
+  type Texture,
 } from 'three'
 import { FOREARM, UPPER_ARM, shoulderOf, type ArmPose, type BodyPose, type LegPose } from './body'
 import type { ActorStyle } from './choreography'
-import type { FigureData, FigureSet } from './figures/figureFile'
+import type { BodyStyle, FigureData, FigureSet } from './figures/figureFile'
 import { joinedAmount, posedArms, type JoinedArm } from './joinedHands'
+import { SERVER_LOOK, type Look } from './figures/looks'
 import { B, LEG_SPREAD, clearBindPose, createBones, setBindPose } from './figures/skeleton'
 
 const DOWN = new Vector3(0, -1, 0)
 const GRIP = 0.065
 const PARALLEL = 1e-6
-const GOLD = '#d3ab4f'
-const HOST_COLOR = '#fffdf5'
+const RIM = { color: 'vec3(1.0, 0.86, 0.62)', strength: '0.34', power: '3.2' } as const
+const DEEPEST_SHADE = 0.34
+const FULL_SHADE = 255
+const HOST_COLOR = '#fdf6e4'
 const HOST_RADIUS = 0.036
 const CIBORIUM_PROFILE = [
   [0.001, -0.07],
@@ -49,6 +54,7 @@ export interface Figure {
   readonly mesh: SkinnedMesh
   readonly bones: readonly Bone[]
   readonly host: Mesh | null
+  readonly shade: Uint8Array
   readonly vestment: readonly { readonly start: number; readonly count: number }[]
 }
 
@@ -58,42 +64,62 @@ export interface FigureMaterials {
   readonly host: Material
 }
 
-export function createFigureMaterials(): FigureMaterials {
+function withRim(material: MeshLambertMaterial): MeshLambertMaterial {
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      `float edge = pow(1.0 - saturate(dot(normalize(normal), normalize(vViewPosition))), ${RIM.power});
+      outgoingLight += edge * ${RIM.strength} * ${RIM.color} * (0.35 + diffuseColor.rgb);
+      #include <opaque_fragment>`,
+    )
+  }
+  return material
+}
+
+export function createFigureMaterials(gold: Texture | null = null): FigureMaterials {
   return {
-    cloth: new MeshLambertMaterial({ vertexColors: true }),
-    gold: new MeshLambertMaterial({ color: GOLD, side: DoubleSide }),
+    cloth: withRim(new MeshLambertMaterial({ vertexColors: true })),
+    gold: new MeshMatcapMaterial({ ...(gold ? { matcap: gold } : {}), side: DoubleSide }),
     host: new MeshBasicMaterial({ color: HOST_COLOR, side: DoubleSide }),
   }
 }
 
 const tint = new Color()
 
-function paintRange(colors: Float32Array, start: number, count: number, color: string): void {
+function paintRange(colors: Float32Array, shade: Uint8Array, start: number, count: number, color: string): void {
   tint.set(color)
-  for (let i = start * 3; i < (start + count) * 3; i += 3) {
-    colors[i] = tint.r
-    colors[i + 1] = tint.g
-    colors[i + 2] = tint.b
+  for (let v = start; v < start + count; v++) {
+    const light = DEEPEST_SHADE + (1 - DEEPEST_SHADE) * (shade[v] / FULL_SHADE)
+    colors[v * 3] = tint.r * light
+    colors[v * 3 + 1] = tint.g * light
+    colors[v * 3 + 2] = tint.b * light
   }
 }
 
-function geometryOf(data: FigureData): BufferGeometry {
+function keptTriangles(data: FigureData, without: readonly string[]): Uint16Array {
+  const hidden = data.ranges.filter((range) => without.includes(range.color))
+  if (hidden.length === 0) return data.index
+  const isHidden = (v: number) => hidden.some(({ start, count }) => v >= start && v < start + count)
+  return data.index.filter((_, i) => !isHidden(data.index[i - (i % 3)]))
+}
+
+function geometryOf(data: FigureData, look: Look): BufferGeometry {
   const colors = new Float32Array(data.position.length)
-  data.ranges.forEach(({ start, count, color }) => paintRange(colors, start, count, color))
+  data.ranges.forEach(({ start, count, color }) => paintRange(colors, data.shade, start, count, look.colors?.[color] ?? color))
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new BufferAttribute(data.position, 3))
   geometry.setAttribute('normal', new BufferAttribute(data.normal, 3))
   geometry.setAttribute('color', new BufferAttribute(colors, 3))
   geometry.setAttribute('skinIndex', new BufferAttribute(data.skinIndex, 4))
   geometry.setAttribute('skinWeight', new BufferAttribute(data.skinWeight, 4, true))
-  geometry.setIndex(new BufferAttribute(data.index, 1))
+  geometry.setIndex(new BufferAttribute(keptTriangles(data, look.without ?? []), 1))
   return geometry
 }
 
 export function setVestment(figure: Figure, color: string): void {
   if (figure.vestment.length === 0) return
   const colors = figure.mesh.geometry.getAttribute('color') as BufferAttribute
-  figure.vestment.forEach(({ start, count }) => paintRange(colors.array as Float32Array, start, count, color))
+  figure.vestment.forEach(({ start, count }) => paintRange(colors.array as Float32Array, figure.shade, start, count, color))
   colors.needsUpdate = true
 }
 
@@ -110,11 +136,16 @@ function ciborium(materials: FigureMaterials): Mesh {
   return cup
 }
 
-export function buildFigure(style: ActorStyle, figures: FigureSet, materials: FigureMaterials): Figure {
-  const data = figures[style === 'priest' ? 'celebrant' : style]
+function bodyOf(style: ActorStyle | BodyStyle): BodyStyle {
+  if (style === 'priest') return 'celebrant'
+  return style === 'server' ? 'confessor' : style
+}
+
+export function buildFigure(style: ActorStyle | BodyStyle, figures: FigureSet, materials: FigureMaterials, look: Look = style === 'server' ? SERVER_LOOK : {}): Figure {
+  const data = figures[bodyOf(style)]
   const bones = createBones()
   setBindPose(bones, LEG_SPREAD)
-  const mesh = new SkinnedMesh(geometryOf(data), materials.cloth)
+  const mesh = new SkinnedMesh(geometryOf(data, look), materials.cloth)
   mesh.add(bones[B.Root])
   mesh.bind(new Skeleton([...bones]))
   mesh.frustumCulled = false
@@ -125,7 +156,7 @@ export function buildFigure(style: ActorStyle, figures: FigureSet, materials: Fi
   const host = presides ? hostMesh(materials.host) : null
   if (host) bones[B.HandR].add(host)
   if (style === 'priest') bones[B.Prop].add(ciborium(materials))
-  return { mesh, bones, host, vestment: data.ranges.filter((range) => range.recolor) }
+  return { mesh, bones, host, shade: data.shade, vestment: data.ranges.filter((range) => range.recolor) }
 }
 
 const inverse = new Quaternion()
