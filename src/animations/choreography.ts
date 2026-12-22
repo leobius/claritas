@@ -1,7 +1,7 @@
 import type { BodyPose, Vec3 } from './body'
 import { easeInOut, wrap } from './motion'
 
-export type ActorStyle = 'faithful' | 'woman' | 'priest' | 'celebrant'
+export type ActorStyle = 'faithful' | 'woman' | 'priest' | 'celebrant' | 'confessor'
 
 export interface Shot {
   readonly position: Vec3

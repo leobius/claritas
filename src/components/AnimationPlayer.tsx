@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { SceneHandle } from '../animations/churchScene'
 import type { Choreography } from '../animations/choreography'
+import { loadFigures } from '../animations/figures/library'
 import type { AnimationEntry } from '../animations/registry'
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -23,7 +24,7 @@ function stillTime(choreography: Choreography, elapsed: number | null): number {
 export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [playing, setPlaying] = useState(() => !prefersReducedMotion())
-  const [failed, setFailed] = useState(false)
+  const [failedId, setFailedId] = useState<string | null>(null)
   const [caption, setCaption] = useState('')
   const [choreography, setChoreography] = useState<Choreography | null>(null)
   const sceneRef = useRef<SceneHandle | null>(null)
@@ -58,18 +59,20 @@ export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad }
     }
     const resizer = new ResizeObserver(fit)
 
-    Promise.all([entry.load(), import('../animations/churchScene')])
-      .then(([loaded, { createChurchScene }]) => {
+    Promise.all([entry.load(), import('../animations/churchScene'), loadFigures()])
+      .then(([loaded, { createChurchScene }, figures]) => {
         if (cancelled) return
         current = loaded
-        sceneRef.current = createChurchScene(canvas, loaded)
+        sceneRef.current = createChurchScene(canvas, loaded, figures)
         resizer.observe(canvas)
         if (elapsedRef.current === null && seekRef.current !== undefined) elapsedRef.current = seekRef.current
         fit()
         setChoreography(loaded)
         loadRef.current?.(loaded)
       })
-      .catch(() => setFailed(true))
+      .catch(() => {
+        if (!cancelled) setFailedId(entry.id)
+      })
 
     return () => {
       cancelled = true
@@ -124,7 +127,7 @@ export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad }
     }
   }, [choreography, playing])
 
-  if (failed) {
+  if (failedId === entry.id) {
     return <p className="animation-fallback">Não foi possível carregar a animação neste aparelho. Siga os passos abaixo.</p>
   }
 

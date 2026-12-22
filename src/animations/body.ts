@@ -102,12 +102,12 @@ export function shoulderOf(side: Side): Vec3 {
   return vec(side * SHOULDER.x, SHOULDER.y, SHOULDER.z)
 }
 
-export function solveArm(side: Side, tip: Vec3): ArmPose {
+export function solveArm(side: Side, tip: Vec3, foreLength = REACH): ArmPose {
   const shoulder = shoulderOf(side)
   const toTip = sub(tip, shoulder)
-  const reach = clamp(Math.abs(UPPER_ARM - REACH) + 1e-4, UPPER_ARM + REACH - 1e-4, length(toTip))
+  const reach = clamp(Math.abs(UPPER_ARM - foreLength) + 1e-4, UPPER_ARM + foreLength - 1e-4, length(toTip))
   const axis = unit(toTip)
-  const along = (UPPER_ARM * UPPER_ARM + reach * reach - REACH * REACH) / (2 * reach)
+  const along = (UPPER_ARM * UPPER_ARM + reach * reach - foreLength * foreLength) / (2 * reach)
   const height = Math.sqrt(Math.max(0, UPPER_ARM * UPPER_ARM - along * along))
   const hint = vec(side * 0.5, -1, 0.35)
   const pole = unit(sub(hint, scale(axis, dot(hint, axis))))

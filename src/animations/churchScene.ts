@@ -25,7 +25,8 @@ import {
 import { buildChurch } from './churchModel'
 import { buildConfessional } from './confessionalModel'
 import type { Choreography } from './choreography'
-import { applyPose, buildFigure, setVestment } from './figureModel'
+import { applyPose, buildFigure, createFigureMaterials, setVestment } from './figureModel'
+import type { FigureSet } from './figures/figureFile'
 import { merge, paint, radial } from './geometryKit'
 import { LAMP_POSITION } from './sanctuaryModel'
 
@@ -67,7 +68,7 @@ function shadowBlobs(count: number): InstancedMesh {
   return new InstancedMesh(geometry, new MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }), count)
 }
 
-export function createChurchScene(canvas: HTMLCanvasElement, choreography: Choreography): SceneHandle {
+export function createChurchScene(canvas: HTMLCanvasElement, choreography: Choreography, bodies: FigureSet): SceneHandle {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO))
   const scene = new Scene()
@@ -90,8 +91,8 @@ export function createChurchScene(canvas: HTMLCanvasElement, choreography: Chore
   const { flames, halos } = flameMeshes(church.flames)
   scene.add(flames, halos)
 
-  const hostMaterial = new MeshBasicMaterial({ vertexColors: true })
-  const figures = choreography.cast.map((style) => buildFigure(style, solidMaterial, hostMaterial))
+  const figureMaterials = createFigureMaterials()
+  const figures = choreography.cast.map((style) => buildFigure(style, bodies, figureMaterials))
   figures.forEach((f) => scene.add(f.mesh))
   const blobs = shadowBlobs(figures.length)
   scene.add(blobs)
@@ -179,6 +180,7 @@ export function createChurchScene(canvas: HTMLCanvasElement, choreography: Chore
         }
         if (object instanceof InstancedMesh) object.dispose()
       })
+      Object.values(figureMaterials).forEach((material: Material) => materials.add(material))
       materials.forEach((m) => m.dispose())
       figures.forEach((f) => f.mesh.skeleton.dispose())
       renderer.dispose()

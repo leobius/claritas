@@ -28,7 +28,7 @@ O app ensina sem infantilizar e sem pressa. Quem abre deve sentir que entrou num
 2. **Missal.** Acompanhar a Missa: as partes, as respostas, as leituras do dia.
 3. **Orações.** Ensinar as orações, do sinal da cruz ao rosário, com o texto e a explicação de cada uma.
 4. **Liturgia explicada.** O que acontece em cada parte da Missa e por quê; os gestos e as posturas.
-5. **Animações em Three.js, low poly e simples,** para ensinar o que se aprende vendo: quando e como fazer a genuflexão, como rezar o terço e o rosário, o sinal da cruz, as posturas na Missa.
+5. **Animações em Three.js, leves e simples,** para ensinar o que se aprende vendo: quando e como fazer a genuflexão, como rezar o terço e o rosário, o sinal da cruz, as posturas na Missa.
 6. **Biblioteca católica.** Bíblia, escritos de santos e clássicos de espiritualidade.
 
 Fora da primeira versão: a busca de paróquia e de Missa mais próximas (ver "Adiado").
@@ -102,7 +102,7 @@ A decidir quando o trabalho começar. Pontos de partida, vindos do que já funci
 - **Tudo funciona sem internet.** Calendário, orações, missal e biblioteca ficam no aparelho.
 - **Sem conta, sem anúncios e sem rastreadores,** com os dados só no aparelho.
 - **Calendário gerado por regra, não digitado à mão.** As datas móveis (Páscoa, Cinzas, Pentecostes, Advento) saem de cálculo, com testes para 2027 e para os anos seguintes.
-- **Animações leves.** Low poly, poucos polígonos e sem texturas pesadas, para rodar em celular simples. Cada animação precisa de uma versão parada, em imagens, para quem desliga movimento ou tem aparelho fraco.
+- **Animações leves.** Sem texturas pesadas, para rodar em celular simples. Os corpos são desenhados por fórmulas (campos de distância) em `src/animations/figures/forge` e gravados prontos em `corpos.bin`: depois de mudar uma fórmula, rode `npm run corpos`. Cada animação precisa de uma versão parada, em imagens, para quem desliga movimento ou tem aparelho fraco.
 - **Som opcional e desligado por padrão em lugares públicos:** a pessoa pode abrir o app dentro da igreja.
 - **Acessibilidade desde o início:** letra ajustável, contraste suficiente mesmo com as luzes baixas, leitor de tela.
 

@@ -108,7 +108,7 @@ export const confession: Choreography = {
   id: 'confissao',
   duration: DURATION,
   staticTime: TIMES.absolution + 1.5,
-  cast: ['faithful', 'celebrant'],
+  cast: ['faithful', 'confessor'],
   frame: frameAt,
   caption: (seconds) => captionAt(CAPTIONS, wrap(seconds, DURATION)),
   props: ['confessional'],
