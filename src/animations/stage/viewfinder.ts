@@ -1,4 +1,4 @@
-import { AdditiveBlending, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, type Quaternion, type Texture } from 'three'
+import { Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Vector3, type Quaternion, type Texture } from 'three'
 import type { Glow, Shot } from '../choreography'
 
 const NEAR = 0.12
@@ -7,6 +7,8 @@ const FADE_DEPTH = 0.2
 const FADE_MARGIN = 1.6
 const PORTRAIT_LIFT = 0.1
 const NARROWEST = 0.72
+const GLOW_COLOR = '#ffc65c'
+const GLOW_BEHIND = 0.16
 
 export interface Viewfinder {
   readonly camera: PerspectiveCamera
@@ -32,10 +34,11 @@ function overlay(material: MeshBasicMaterial, order: number): Mesh<PlaneGeometry
 
 export function buildViewfinder(glowMap: Texture, haze: string): Viewfinder {
   const camera = new PerspectiveCamera(50, 4 / 3, NEAR, FAR)
-  const glow = overlay(new MeshBasicMaterial({ map: glowMap, color: '#ffe2a0', transparent: true, blending: AdditiveBlending, depthWrite: false }), 2)
+  const glow = overlay(new MeshBasicMaterial({ map: glowMap, color: GLOW_COLOR, transparent: true, depthWrite: false }), 2)
   const fade = overlay(new MeshBasicMaterial({ color: haze, transparent: true, depthTest: false, depthWrite: false }), 10)
   fade.position.z = -FADE_DEPTH
   camera.add(fade)
+  const away = new Vector3()
   let shotFov = 0
 
   const frame = () => {
@@ -63,7 +66,8 @@ export function buildViewfinder(glowMap: Texture, haze: string): Viewfinder {
     shine(light) {
       glow.visible = (light?.amount ?? 0) > 0.01
       if (!light) return
-      glow.position.set(light.at.x, light.at.y, light.at.z)
+      camera.getWorldDirection(away)
+      glow.position.set(light.at.x, light.at.y, light.at.z).addScaledVector(away, GLOW_BEHIND)
       glow.quaternion.copy(camera.quaternion)
       glow.scale.setScalar(0.5 + 0.9 * light.amount)
       glow.material.opacity = 0.85 * light.amount

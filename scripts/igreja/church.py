@@ -24,7 +24,7 @@ def build_church(with_confessional=False):
     materials = palette()
     build_nave(materials, stained)
     nave = {obj.name for obj in scene.objects}
-    build_sanctuary(materials, stained, picture)
+    build_sanctuary(materials, picture)
     build_light()
     for obj in meshes(scene):
         obj["set"] = "nave" if obj.name in nave else "santuario"

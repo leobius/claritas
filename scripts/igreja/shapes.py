@@ -29,12 +29,6 @@ def arch_height(distance, half, rise):
     return math.sqrt(max(0.0, radius**2 - (min(abs(distance), half) + offset) ** 2))
 
 
-def arch_distance(height, half, rise):
-    radius = (half * half + rise * rise) / (2 * half)
-    offset = radius - half
-    return max(0.0, math.sqrt(max(0.0, radius**2 - height * height)) - offset)
-
-
 def lancet(half, bottom, spring, apex, center=0.0, segments=8):
     return [(center - half, bottom), *pointed_arch(half, spring, apex, segments, center), (center + half, bottom)]
 
@@ -53,11 +47,12 @@ def link(mesh, name, material, smooth=True):
 def from_faces(name, points, faces, material, smooth=True, merge=1e-5):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata([place(*p) for p in points], [], faces)
-    bm = bmesh.new()
-    bm.from_mesh(mesh)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=merge)
-    bm.to_mesh(mesh)
-    bm.free()
+    if merge:
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=merge)
+        bm.to_mesh(mesh)
+        bm.free()
     return link(mesh, name, material, smooth)
 
 
@@ -85,16 +80,6 @@ def box(name, material, x0, x1, y0, y1, z0, z1, bevel=0.012, segments=1):
     bm.to_mesh(mesh)
     bm.free()
     return link(mesh, name, material)
-
-
-def subdivided(obj, cuts):
-    bm = bmesh.new()
-    bm.from_mesh(obj.data)
-    long = [e for e in bm.edges if e.calc_length() > 0.2]
-    bmesh.ops.subdivide_edges(bm, edges=long, cuts=cuts, use_grid_fill=True)
-    bm.to_mesh(obj.data)
-    bm.free()
-    return obj
 
 
 def unwrap(obj, project):

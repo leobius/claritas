@@ -1,5 +1,5 @@
 import { BoxGeometry, DirectionalLight, Group, HemisphereLight, Mesh, Object3D, PlaneGeometry, ShadowMaterial, Vector3, type BufferGeometry } from 'three'
-import { ALTAR_TOP, NAVE, PEW_ROWS, PLATFORM, SANCTUARY_END, SANCTUARY_HALF, STEP_FRONTS, STEP_RISE } from '../church/measures'
+import { ALTAR, ALTAR_TOP, NAVE, PEW, PEW_ROWS, PLATFORM, SANCTUARY_END, SANCTUARY_HALF, STEP_FRONTS, STEP_RISE } from '../church/measures'
 
 const SHADOW_SIZE = 1024
 const SHADOW_REACH = 3.6
@@ -16,13 +16,13 @@ function flat(x0: number, x1: number, z0: number, z1: number, y: number): Buffer
 function catcherShapes(): BufferGeometry[] {
   const steps = STEP_FRONTS.map((front, i) => flat(-SANCTUARY_HALF, SANCTUARY_HALF, front, STEP_FRONTS[i + 1] ?? SANCTUARY_END, (i + 1) * STEP_RISE))
   const risers = STEP_FRONTS.map((front, i) => new BoxGeometry(SANCTUARY_HALF * 2, STEP_RISE, 0.001).translate(0, (i + 0.5) * STEP_RISE, front - LIFT))
-  const seats = PEW_ROWS.slice(-4).flatMap((z) => [-1, 1].map((side) => flat(side * 1.43 - 0.66, side * 1.43 + 0.66, z - 0.19, z + 0.2, 0.44)))
+  const seats = PEW_ROWS.slice(-4).flatMap((z) => [PEW.inner, -PEW.outer].map((x) => flat(x, x + PEW.outer - PEW.inner, z - 0.19, z + 0.2, 0.44)))
   return [
     flat(-NAVE.halfWidth, NAVE.halfWidth, NAVE.back, STEP_FRONTS[0], 0),
     ...steps,
     ...risers,
     ...seats,
-    flat(-1.08, 1.08, 2.87, 3.73, ALTAR_TOP - LIFT + 0.004),
+    flat(-ALTAR.half, ALTAR.half, ALTAR.front, ALTAR.back, ALTAR_TOP - LIFT + 0.004),
   ]
 }
 

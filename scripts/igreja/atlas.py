@@ -17,9 +17,10 @@ REACHES = (0.8, 0.97)
 WIDE_FACE = 0.006
 EXTRA_SAMPLES = 30
 DENSITY = {
-    "vault": 0.55, "vault-rib": 0.6, "aisle-ceiling": 0.35, "west": 0.7, "arcade": 0.8, "aisle": 0.8, "transverse": 0.6, "door": 0.7,
-    "nave-floor": 1.5, "carpet": 1.5, "carpet-edge": 1.0, "step": 2.0, "step-carpet": 2.0, "sanctuary-floor": 1.7, "column": 1.2, "column-base": 1.3,
-    "altar": 2.4, "ambo": 2.2, "chair": 2.0, "gradine": 1.6, "panel": 1.2, "crucifix": 1.2, "pew": 1.1, "kneeler": 1.2, "choir-vault": 0.7, "apse-vault": 0.7, "chancel-arch": 0.9,
+    "wall": 0.7, "west": 0.6, "ceiling": 0.45, "brace": 0.6, "wainscot": 0.75, "door": 0.7, "rose": 0.6, "window": 0.7,
+    "nave-floor": 1.4, "carpet": 1.5, "floor-line": 1.0, "step": 2.0, "step-carpet": 2.0, "sanctuary-floor": 1.6, "altar-carpet": 1.8,
+    "chancel-arch": 0.9, "arch-band": 1.0, "choir": 0.9, "east-wall": 1.4, "east": 1.4, "cross": 2.0, "console": 1.4, "tabernacle": 2.2, "canopy": 2.0,
+    "altar": 2.4, "ambo": 2.2, "chair": 2.0, "rail": 1.7, "side": 1.3, "retable": 1.3, "pulpit": 1.1, "icon": 1.8, "easel": 1.0, "pew": 1.0, "kneeler": 1.1,
 }
 
 

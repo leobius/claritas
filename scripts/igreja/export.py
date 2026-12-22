@@ -190,14 +190,17 @@ def export_vertex_lit(writer, obj, name, scale, with_normals):
     baked = np.empty(len(mesh.loops) * 4, np.float32)
     mesh.color_attributes["baked"].data.foreach_get("color", baked)
     light = smooth_corners(mesh, baked.reshape(-1, 4)[:, :3])
-    light = softened(np.maximum(light, GOLD_FLOOR) if with_normals else light)
     slots = np.empty(len(mesh.polygons), np.int32)
     mesh.polygons.foreach_get("material_index", slots)
+    floor = np.full((len(mesh.loops), 1), GOLD_FLOOR if with_normals else 0.0, np.float32)
     tint = np.ones((len(mesh.loops), 3), np.float32)
     if not with_normals:
+        glow = np.array([m.get("glow", 0.0) for m in mesh.materials], np.float32)
+        floor[loops.ravel(), 0] = np.repeat(glow[slots[faces]], 3)
         tints = np.array([srgb(m.get("tint", "#ffffff"))[:3] for m in mesh.materials])
         tint[loops.ravel()] = np.repeat(tints[slots[faces]], 3, axis=0)
-    value = np.clip(light * tint / scale, 0, 1) ** (1 / 2.2)
+    light = softened(np.maximum(light, floor))
+    value = np.clip(light * tint * worn(mesh)[:, None] / scale, 0, 1) ** (1 / 2.2)
     colors = np.concatenate([np.round(value * 255), np.full((len(value), 1), 255)], axis=1).astype(np.uint8)
     streams = [quantized(read(mesh, "position"), POSITION_REACH, STEPS, np.int16), colors]
     names = ["position", "color"]
@@ -207,6 +210,15 @@ def export_vertex_lit(writer, obj, name, scale, with_normals):
         names.append("normal")
     parts, index = pack(streams, loops)
     writer.add(name, dict(zip(names, parts)), index)
+
+
+def worn(mesh):
+    if "patina" not in mesh.attributes:
+        return np.ones(len(mesh.loops), np.float32)
+    values, corner = np.empty(len(mesh.vertices), np.float32), np.empty(len(mesh.loops), np.int32)
+    mesh.attributes["patina"].data.foreach_get("value", values)
+    mesh.loops.foreach_get("vertex_index", corner)
+    return 1 - values[corner]
 
 
 def smooth_corners(mesh, values):

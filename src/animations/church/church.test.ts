@@ -26,7 +26,7 @@ describe('a igreja das animações', () => {
 
   it('tem vitrais, dourados, toalha que muda de cor e luz para cada ambiente', () => {
     const names = church.groups.map((group) => group.name)
-    expect(names).toEqual(expect.arrayContaining(['vitrais', 'ouro', 'detalhes', 'santuario-tint', 'santuario-art', 'nave-ashlar', 'confessionario-wood']))
+    expect(names).toEqual(expect.arrayContaining(['vitrais', 'ouro', 'detalhes', 'santuario-tint', 'santuario-art', 'santuario-lace', 'nave-coffer', 'nave-granite', 'confessionario-wood']))
     expect(new Set(church.groups.flatMap((group) => group.light ?? []))).toEqual(new Set(['nave', 'santuario', 'confessionario']))
   })
 

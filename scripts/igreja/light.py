@@ -26,11 +26,11 @@ def build_light():
     holder = bpy.data.objects.new("sun", sun)
     bpy.context.scene.collection.objects.link(holder)
     holder.rotation_euler = (-place(*SUN_FROM)).to_track_quat("-Z", "Y").to_euler()
-    area("nave-fill", 0, 6.3, -4, 3.6, 10, 260, (1.0, 0.965, 0.91))
-    area("choir-fill", 0, 6.6, 4.3, 3.4, 3.6, 150, (1.0, 0.95, 0.86))
-    area("front-fill", 0, 3.4, 0.2, 3.0, 1.6, 46, (1.0, 0.96, 0.9), (0, -0.35, 1))
+    area("nave-fill", 0, 6.1, -4, 6.4, 10, 250, (1.0, 0.965, 0.91))
+    area("choir-fill", 0, 5.85, 4.5, 4.4, 3.4, 108, (1.0, 0.95, 0.86))
+    area("front-fill", 0, 3.4, 0.2, 3.0, 1.6, 34, (1.0, 0.96, 0.9), (0, -0.35, 1))
     for side in (-1, 1):
-        area("aisle-fill", side * 3.5, 4.3, -4, 1.4, 10, 58, (1.0, 0.97, 0.93))
+        area("calvary-spot", side * 1.1, 5.95, 5.0, 0.35, 0.35, 18, (1.0, 0.93, 0.82), (-side * 0.45, -1.5, 1.75))
     flames = bpy.context.scene.get("flames", [])
     for i in range(0, len(flames), 3):
         point = bpy.data.lights.new("flame", "POINT")

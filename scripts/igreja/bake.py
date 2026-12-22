@@ -17,8 +17,8 @@ from tiles import TILES
 LIGHT_SCALE = 1.25
 GAMMA = 2.2
 SETS = {"nave": 2048, "santuario": 2048, "confessionario": 1024}
-ART_SIZE = (1536, 1024)
-GLASS_SIZE = (2048, 2048)
+ART_SIZE = (512, 576)
+GLASS_SIZE = (1024, 576)
 args = sys.argv[sys.argv.index("--") + 1 :]
 OUT, SAMPLES, SHRINK = Path(args[0]), int(args[1]), float(args[2]) if len(args) > 2 else 1.0
 started = time.time()
@@ -69,7 +69,7 @@ def shelf_atlas(name, pictures, size, quality):
 
 
 def art_pictures():
-    heights = {"maria": 560, "cristo": 1000, "joao": 560, "cruz": 900}
+    heights = {"maria": 560}
     pictures = {}
     for key, height in heights.items():
         source = image_pixels(bpy.data.images.load(str(ART / f"{key}.jpg")))[..., :3]
@@ -186,7 +186,7 @@ def main():
     bake_set(joined["confessionario"], "confessionario", int(SETS["confessionario"] * SHRINK))
     for name, make in TILES.items():
         if name != "blank":
-            save_webp(f"piso-{name}" if name in ("nave", "choir") else f"tecido-{name}", make(), 84)
+            save_webp(f"tecido-{name}", make(), 84)
     art = shelf_atlas("arte", art_pictures(), ART_SIZE, 86)
     windows = shelf_atlas("vitrais", pictures, GLASS_SIZE, 86)
     writer = Writer()

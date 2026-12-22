@@ -8,31 +8,37 @@ from tiles import TILES
 ART = Path(__file__).parent / "arte"
 UV = "detail"
 
+GLOW = {"wax": 0.62, "milk": 0.95, "ruby": 0.5}
 SURFACES = {
-    "stone": ("ashlar", 2.48, "#f0e4cf", "box"),
-    "stone_light": ("plaster", 1.6, "#f4ebdc", "box"),
-    "stone_warm": ("plaster", 1.6, "#e0cca8", "box"),
-    "vault": ("plaster", 1.6, "#f6efe3", "box"),
-    "marble": ("marble", 1.5, "#fbf7ef", "box"),
-    "marble_dark": ("marble", 1.1, "#dcc7a8", "box"),
-    "rose_marble": ("marble", 0.9, "#cf9785", "box"),
-    "nave_floor": ("nave", 1.04, "#ffffff", "turned"),
-    "sanctuary_floor": ("choir", 0.72, "#ffffff", "turned"),
-    "carpet": ("damask", 0.56, "#ab3431", "box"),
-    "carpet_edge": ("plaster", 0.8, "#d3a24c", "box"),
-    "wood_x": ("wood", 0.8, "#a9764b", "grain_x"),
-    "wood_y": ("wood", 0.8, "#9a6a42", "grain_y"),
-    "wood_dark": ("wood", 0.8, "#784f31", "grain_y"),
-    "cushion": ("damask", 0.3, "#8e3433", "box"),
+    "whitewash": ("plaster", 1.9, "#f8f4ec", "box"),
+    "plaster_gray": ("plaster", 1.6, "#e3ddd2", "box"),
+    "granite": ("granite", 0.9, "#d5cabb", "box"),
+    "granite_dark": ("granite", 0.6, "#4a4340", "box"),
+    "carpet": ("plaster", 0.5, "#b23a3f", "box"),
+    "coffer": ("coffer", 1.1, "#ffffff", "box"),
+    "wood_x": ("wood", 0.8, "#7a4a30", "grain_x"),
+    "wood_y": ("wood", 0.8, "#6b3f29", "grain_y"),
+    "wood_red": ("wood", 0.8, "#743f2c", "grain_y"),
+    "wood_dark": ("wood", 0.8, "#54301f", "grain_y"),
+    "honey_x": ("wood", 0.8, "#c98a4c", "grain_x"),
+    "cushion": ("plaster", 0.3, "#8e3433", "box"),
+    "velvet": ("plaster", 0.4, "#a32c34", "box"),
     "curtain": ("plaster", 0.5, "#7a4a86", "box"),
     "linen": ("plaster", 0.5, "#fdfbf6", "box"),
+    "lace": ("lace", 0.17, "#ffffff", "box"),
     "gold_paint": ("plaster", 0.6, "#d2a24a", "box"),
-    "stars": ("heaven", 0.5, "#ffffff", "box"),
-    "fleur": ("lilies", 0.36, "#ffffff", "box"),
     "white": ("blank", 1.0, "#ffffff", "box"),
     "gilt": ("blank", 1.0, "#d9a441", "box"),
     "wax": ("blank", 1.0, "#fbf2dc", "box"),
+    "carved": ("blank", 1.0, "#603a27", "box"),
+    "robe_blue": ("blank", 1.0, "#b9d3ea", "box"),
+    "parchment": ("blank", 1.0, "#f3e8cd", "box"),
+    "iron": ("blank", 1.0, "#4b4038", "box"),
+    "milk": ("blank", 1.0, "#fff7e2", "box"),
+    "ruby": ("blank", 1.0, "#d8382f", "box"),
     "petal": ("blank", 1.0, "#fffaf0", "box"),
+    "sunny": ("blank", 1.0, "#f3c23c", "box"),
+    "crimson": ("blank", 1.0, "#a63a44", "box"),
     "pollen": ("blank", 1.0, "#e0a53a", "box"),
     "leaf": ("blank", 1.0, "#5f8b50", "box"),
 }
@@ -97,7 +103,10 @@ class Nodes:
 def surface(name, images):
     tile, size, color, projection = SURFACES[name]
     n = Nodes(name)
-    material = n.finish(n.add("ShaderNodeBsdfDiffuse", {"Color": n.multiply(n.image(images[tile]), srgb(color))}))
+    worn = n.add("ShaderNodeMath", {0: 1.0, 1: n.add("ShaderNodeAttribute", attribute_name="patina").outputs["Fac"]}, operation="SUBTRACT")
+    tone = n.multiply(n.image(images[tile]), srgb(color))
+    material = n.finish(n.add("ShaderNodeBsdfDiffuse", {"Color": n.multiply(tone, worn)}))
+    material["glow"] = GLOW.get(name, 0.0)
     material["tile"], material["size"], material["projection"], material["tint"] = tile, size, projection, color
     return material
 

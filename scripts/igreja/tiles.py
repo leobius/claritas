@@ -39,32 +39,8 @@ def axes():
     return x, y
 
 
-def ashlar(columns=4, rows=8):
-    x, y = axes()
-    row = np.floor(y * rows).astype(int)
-    u = x * columns + 0.5 * (row % 2)
-    column = np.floor(u).astype(int) % columns
-    rng = np.random.default_rng(3)
-    tone = 0.87 + 0.13 * rng.random((rows, columns))[row, column]
-    warm = 0.03 * (rng.random((rows, columns))[row, column] - 0.5)
-    fu, fv = (u % 1) / columns, (y * rows % 1) / rows
-    edge = np.minimum(np.minimum(fu, 1 / columns - fu), np.minimum(fv, 1 / rows - fv))
-    joint = np.clip(edge / 0.0042, 0, 1) ** 0.7
-    face = tone * spread(cloud((3, 3), 11), 0.9, 1.03) * spread(cloud((40, 40), 23, 3), 0.95, 1.02)
-    rgb = face[..., None] * np.stack([1 + warm, np.ones_like(warm), 1 - 1.6 * warm], axis=-1)
-    return rgb * (0.74 + 0.26 * joint)[..., None]
-
-
 def plaster():
-    return gray(spread(cloud((3, 3), 31), 0.92, 1.0) * spread(cloud((48, 48), 37, 2), 0.965, 1.0))
-
-
-def marble():
-    warp = cloud((2, 2), 41) + 0.35 * cloud((5, 5), 47)
-    veins = np.clip(1 - np.abs(spread(warp, -1, 1)) / 0.07, 0, 1)
-    fine = np.clip(1 - np.abs(spread(cloud((4, 4), 53), -1, 1)) / 0.035, 0, 1)
-    base = spread(cloud((2, 2), 59), 0.93, 1.0)
-    return gray(base * (1 - 0.2 * veins**1.4) * (1 - 0.1 * fine))
+    return gray(spread(cloud((3, 3), 31), 0.965, 1.0) * spread(cloud((48, 48), 37, 2), 0.98, 1.0))
 
 
 def wood():
@@ -74,75 +50,54 @@ def wood():
     return rgb * np.stack([np.ones_like(grain), 0.96 + 0.05 * grain, 0.9 + 0.1 * grain], axis=-1)
 
 
-def checker(light, dark, count=2):
+def granite():
+    rng = np.random.default_rng(101)
+    speck = spread(cloud((90, 90), 103, 2), 0, 1)
+    fine = rng.random((SIZE, SIZE))
+    base = spread(cloud((6, 6), 107), 0.86, 1.0)
+    rgb = base[..., None] * np.array((1.0, 0.97, 0.92))
+    rgb = np.where((speck > 0.74)[..., None], rgb * np.array((0.74, 0.7, 0.66)), rgb)
+    rgb = np.where((speck < 0.2)[..., None], rgb * np.array((1.07, 1.05, 1.02)), rgb)
     x, y = axes()
-    u, v = x * count, y * count
-    odd = ((np.floor(u) + np.floor(v)) % 2).astype(int)
-    rng = np.random.default_rng(71)
-    tone = (0.93 + 0.09 * rng.random((count, count)))[np.floor(v).astype(int), np.floor(u).astype(int)]
-    edge = np.minimum(np.minimum(u % 1, 1 - u % 1), np.minimum(v % 1, 1 - v % 1)) / count
-    joint = np.clip(edge / 0.004, 0, 1)
-    veins = np.clip(1 - np.abs(spread(cloud((3, 3), 73) + 0.3 * odd, -1, 1)) / 0.06, 0, 1)
-    rgb = np.where(odd[..., None] == 1, np.array(dark), np.array(light))
-    shade = tone * spread(cloud((4, 4), 79), 0.92, 1.03) * (1 - 0.12 * veins)
-    return rgb * shade[..., None] * (0.72 + 0.28 * joint)[..., None]
+    edge = np.minimum(np.minimum(x, 1 - x), np.minimum(y, 1 - y))
+    return rgb * (0.95 + 0.07 * fine)[..., None] * (0.8 + 0.2 * np.clip(edge / 0.004, 0, 1))[..., None]
 
 
-def damask():
+def oval(x, y, cx, cy, long, short, angle):
+    u = (x - cx) * np.cos(angle) + (y - cy) * np.sin(angle)
+    v = (y - cy) * np.cos(angle) - (x - cx) * np.sin(angle)
+    return (u / long) ** 2 + (v / short) ** 2 < 1
+
+
+def coffer():
     x, y = axes()
-    motif = np.zeros((SIZE, SIZE), dtype=bool)
-    for ox, oy in ((0.5, 0), (0.5, 1), (0, 0.5), (1, 0.5)):
-        motif |= quatrefoil(x - ox, y - oy, 0.13)
-    ogee = np.abs(np.abs(x - 0.5) - 0.25 * (1 + np.cos(2 * np.pi * y))) < 0.016
-    weave = 0.95 + 0.05 * np.sin(x * SIZE * np.pi / 2) * np.sin(y * SIZE * np.pi / 2)
-    tone = np.where(motif | ogee, 0.74, 1.0)
-    return gray(tone * weave * spread(cloud((5, 5), 83), 0.93, 1.0))
+    rgb = np.ones((SIZE, SIZE, 3)) * np.array((0.6, 0.4, 0.2)) * spread(cloud((3, 14), 109), 0.78, 1.1)[..., None]
+    frame = np.maximum(np.abs(x - 0.5), np.abs(y - 0.5))
+    rgb[(frame > 0.36) & (frame < 0.38)] = (0.72, 0.55, 0.26)
+    leaves = np.zeros((SIZE, SIZE), dtype=bool)
+    for turn in range(4):
+        lean = np.pi / 4 + turn * np.pi / 2
+        for step, (reach, side) in enumerate(((0.17, 0.5), (0.17, -0.5), (0.25, 0.42), (0.25, -0.42), (0.33, 0.0))):
+            aim = lean + side * 0.42
+            leaves |= oval(x, y, 0.5 + reach * np.cos(aim), 0.5 + reach * np.sin(aim), 0.062, 0.02, lean + side * 1.5)
+    rgb[leaves] = (0.44, 0.4, 0.2)
+    angle, reach = np.arctan2(x - 0.5, y - 0.5), np.hypot(x - 0.5, y - 0.5)
+    beams = np.abs(((angle / (2 * np.pi) * 16) % 1) - 0.5) * 2
+    rgb[reach < 0.05 + 0.075 * beams**1.6] = (0.86, 0.66, 0.28)
+    rgb[reach < 0.042] = (0.95, 0.8, 0.44)
+    return rgb * spread(cloud((40, 40), 113, 2), 0.93, 1.03)[..., None]
 
 
-def quatrefoil(x, y, size):
-    lobes = np.zeros(x.shape, dtype=bool)
-    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        reach = np.hypot(x - dx * size * 0.62, y - dy * size * 0.62)
-        lobes |= (reach < size * 0.5) & (reach > size * 0.2)
-    tips = np.minimum(np.abs(x), np.abs(y)) < size * 0.1
-    return lobes | (tips & (np.maximum(np.abs(x), np.abs(y)) < size * 1.35))
-
-
-def fleur(x, y, scale=1.0):
-    x, y = x / scale, y / scale
-    shape = (x / 0.055) ** 2 + ((y - 0.07) / 0.18) ** 2 < 1
-    for side in (-1, 1):
-        u, v = x * side - 0.115, y - 0.045
-        curl = (u + 0.5 * v) / 0.045
-        shape |= curl**2 + ((v - 0.4 * u) / 0.13) ** 2 < 1
-        shape |= (x * side - 0.165) ** 2 + (y + 0.035) ** 2 < 0.034**2
-    shape |= (np.abs(x) < 0.125) & (np.abs(y + 0.09) < 0.02)
-    shape |= (x / 0.034) ** 2 + ((y + 0.17) / 0.085) ** 2 < 1
-    return shape
-
-
-def lilies():
+def lace():
     x, y = axes()
-    rgb = np.ones((SIZE, SIZE, 3)) * np.array((0.17, 0.31, 0.44))
-    rgb[np.abs(np.abs(x - 0.5) + np.abs(y - 0.5) - 0.5) < 0.008] = (0.66, 0.55, 0.32)
-    for ox, oy in ((0.5, 0.5), (0, 0), (1, 0), (0, 1), (1, 1)):
-        rgb[fleur(x - ox, y - oy, 0.72)] = (0.9, 0.74, 0.4)
-    return rgb * spread(cloud((4, 4), 89), 0.88, 1.04)[..., None]
-
-
-def star(x, y, points, outer, inner):
-    angle = np.arctan2(x, y)
-    wave = np.abs(((angle / (2 * np.pi) * points) % 1) - 0.5) * 2
-    return np.hypot(x, y) < inner + (outer - inner) * wave**2.2
-
-
-def heaven():
-    x, y = axes()
-    rgb = np.ones((SIZE, SIZE, 3)) * np.array((0.15, 0.27, 0.5))
-    rgb = rgb * spread(cloud((3, 3), 97), 0.86, 1.08)[..., None]
-    rgb[star(x - 0.5, y - 0.5, 8, 0.17, 0.05)] = (0.98, 0.82, 0.44)
-    for ox, oy in ((0, 0), (1, 0), (0, 1), (1, 1)):
-        rgb[star(x - ox, y - oy, 6, 0.1, 0.035)] = (0.95, 0.8, 0.46)
+    rgb = np.ones((SIZE, SIZE, 3)) * 0.99
+    holes = np.zeros((SIZE, SIZE), dtype=bool)
+    for cx in (0.25, 0.75):
+        for cy in (0.25, 0.75):
+            angle, reach = np.arctan2(x - cx, y - cy), np.hypot(x - cx, y - cy)
+            holes |= (reach < 0.2) & (reach > 0.07) & (np.abs(np.sin(4 * angle)) > 0.36)
+    holes |= ((x * 16 % 1 - 0.5) ** 2 + (y * 16 % 1 - 0.5) ** 2 < 0.07) & (np.minimum(np.abs(x % 0.5 - 0.25), np.abs(y % 0.5 - 0.25)) > 0.17)
+    rgb[holes] = (0.87, 0.84, 0.8)
     return rgb
 
 
@@ -151,14 +106,10 @@ def blank():
 
 
 TILES = {
-    "ashlar": ashlar,
     "plaster": plaster,
-    "marble": marble,
     "wood": wood,
-    "nave": lambda: checker((0.95, 0.9, 0.82), (0.8, 0.69, 0.55)),
-    "choir": lambda: checker((0.96, 0.93, 0.88), (0.76, 0.56, 0.49)),
-    "damask": damask,
-    "lilies": lilies,
-    "heaven": heaven,
+    "granite": granite,
+    "coffer": coffer,
+    "lace": lace,
     "blank": blank,
 }

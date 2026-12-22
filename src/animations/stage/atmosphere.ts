@@ -16,13 +16,13 @@ import {
   Vector3,
   type Texture,
 } from 'three'
-import { BAYS, SUN_FROM } from '../church/measures'
+import { BAYS, SUN_FROM, WINDOW } from '../church/measures'
 
-const BEAM_COLORS = ['#ffe1a8', '#ffd9b0', '#ffe9bd', '#ffd7a1', '#ffe4b4'] as const
-const BEAM_OPACITY = 0.17
+const BEAM_COLORS = ['#ffe1a8', '#ffd9b0', '#ffe9bd', '#ffd7a1'] as const
+const BAYS_BEFORE_CALVARY = BAYS.slice(0, -1)
+const BEAM_OPACITY = 0.1
 const BEAM_LENGTH = 6.2
-const WINDOW = { x: 4.3, y: 2.6, height: 2.5 } as const
-const BEAM_SHEETS = [-0.3, 0, 0.3] as const
+const BEAM_SHEETS = [-0.16, 0, 0.16] as const
 const DUST = 150
 const DUST_BOX = { x: 6, y: 3.4, z: 11, fromX: -2.6, fromY: 0.3, fromZ: -7.5 } as const
 
@@ -33,8 +33,8 @@ export interface Atmosphere {
 
 function beamGeometry(offset: number, z: number): BufferGeometry {
   const sun = new Vector3(-SUN_FROM.x, -SUN_FROM.y, -SUN_FROM.z).normalize()
-  const top = new Vector3(WINDOW.x, WINDOW.y + WINDOW.height / 2, z + offset)
-  const low = new Vector3(WINDOW.x, WINDOW.y - WINDOW.height / 2, z + offset)
+  const top = new Vector3(WINDOW.x, WINDOW.top, z + offset)
+  const low = new Vector3(WINDOW.x, WINDOW.bottom, z + offset)
   const corners = [top, low, top.clone().addScaledVector(sun, BEAM_LENGTH), low.clone().addScaledVector(sun, BEAM_LENGTH)]
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new BufferAttribute(Float32Array.from(corners.flatMap((c) => c.toArray())), 3))
@@ -44,7 +44,7 @@ function beamGeometry(offset: number, z: number): BufferGeometry {
 }
 
 function beams(texture: Texture): Mesh[] {
-  return BAYS.flatMap((z, i) => {
+  return BAYS_BEFORE_CALVARY.flatMap((z, i) => {
     const material = new MeshBasicMaterial({ map: texture, color: BEAM_COLORS[i], transparent: true, opacity: BEAM_OPACITY, blending: AdditiveBlending, depthWrite: false, side: DoubleSide })
     return BEAM_SHEETS.map((offset) => {
       const mesh = new Mesh(beamGeometry(offset, z), material)

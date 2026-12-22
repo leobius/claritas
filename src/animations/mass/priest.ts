@@ -7,8 +7,8 @@ import type { Gesture, Spot } from './stages'
 
 export const SPOTS: Readonly<Record<Spot, { readonly x: number; readonly z: number }>> = {
   altar: { x: 0, z: 3.95 },
-  cadeira: { x: 1.76, z: 2.5 },
-  ambao: { x: -1.76, z: 3.16 },
+  cadeira: { x: -1.8, z: 2.74 },
+  ambao: { x: 1.78, z: 3.2 },
 }
 
 export interface Arms {
@@ -110,13 +110,13 @@ export function standAt(x: number, z: number, yaw: number, arms: Arms, floor = P
 
 function seatedPriest(): BodyPose {
   return makeBody({
-    origin: { x: 1.85, z: 3.18 },
+    origin: { x: -1.85, z: 3.38 },
     yaw: Math.PI,
     along: 0,
     hipY: PLATFORM + 0.57,
     torsoPitch: -0.03,
     headPitch: ON_LAP.head,
-    headYaw: -0.35,
+    headYaw: 0.35,
     leftAnkle: { z: 0.4, y: PLATFORM + ANKLE_HEIGHT },
     rightAnkle: { z: 0.4, y: PLATFORM + ANKLE_HEIGHT },
     leftHand: ON_LAP.left,
@@ -203,7 +203,7 @@ const ALTAR_LINEN: readonly Item[] = [
 const chaliceAtRest: Item = { name: 'calice', at: REST_CHALICE }
 const patenAtRest: Item = { name: 'patena', at: REST_PATEN }
 const PRIEST = 1
-export const AMBO_BOOK: Item = { name: 'livro', at: vec(-1.78, ALTAR_TOP + 0.075, 2.77) }
+export const AMBO_BOOK: Item = { name: 'livro', at: vec(1.78, ALTAR_TOP + 0.075, 2.77) }
 export const PROCESSIONAL: Item = { name: 'cruz', actor: 3, at: vec(0, 0, 0.02) }
 
 export function glowOf(gesture: Gesture, local: number): Glow | undefined {

@@ -5,19 +5,15 @@ import churchUrl from './assets/igreja.bin?url'
 import confessionalLight from './assets/luz-confessionario.webp?url'
 import naveLight from './assets/luz-nave.webp?url'
 import sanctuaryLight from './assets/luz-santuario.webp?url'
-import choirFloor from './assets/piso-choir.webp?url'
-import naveFloor from './assets/piso-nave.webp?url'
-import ashlar from './assets/tecido-ashlar.webp?url'
-import damask from './assets/tecido-damask.webp?url'
-import heaven from './assets/tecido-heaven.webp?url'
-import lilies from './assets/tecido-lilies.webp?url'
-import marble from './assets/tecido-marble.webp?url'
+import coffer from './assets/tecido-coffer.webp?url'
+import granite from './assets/tecido-granite.webp?url'
+import lace from './assets/tecido-lace.webp?url'
 import plaster from './assets/tecido-plaster.webp?url'
 import wood from './assets/tecido-wood.webp?url'
 import glass from './assets/vitrais.webp?url'
 import { decodeChurch, type ChurchData } from './churchFile'
 
-const TILES = { ashlar, plaster, marble, wood, nave: naveFloor, choir: choirFloor, damask, lilies, heaven }
+const TILES = { plaster, wood, granite, coffer, lace }
 const PICTURES = { art, glass }
 const MAX_ANISOTROPY = 4
 
@@ -36,7 +32,7 @@ let pendingData: Promise<ChurchData> | null = null
 
 async function download(): Promise<ChurchData> {
   const response = await fetch(churchUrl)
-  if (!response.ok) throw new Error(`A igreja das animações não carregou: ${response.status}`)
+  if (!response.ok) throw new Error(`A Igreja das animações não carregou: ${response.status}`)
   return decodeChurch(await response.arrayBuffer())
 }
 

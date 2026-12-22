@@ -1,31 +1,33 @@
 WALL_X = 4.4
-COLUMN_X = 2.5
 BACK_Z = -9.5
 CHANCEL_Z = 2.0
 WALL_DEPTH = 0.36
 
-COLUMN_ZS = (-8.0, -6.0, -4.0, -2.0, 0.0)
-BAY_ZS = (-7.0, -5.0, -3.0, -1.0, 1.0)
+WINDOW_ZS = (-7.0, -5.0, -3.0, -1.0, 1.0)
+BEAM_ZS = (-8.0, -6.0, -4.0, -2.0, 0.0)
+STATION_ZS = (-7.9, -6.6, -5.3, -4.0, -2.7, -1.4, -0.1)
 PEW_ZS = (-9.0, -8.05, -7.1, -6.15, -5.2, -4.25, -3.3, -2.35)
+PEW_INNER = 0.74
+PEW_OUTER = 3.35
+LANTERN = {"x": 0.665, "z": -4.0}
 
-ARCH_SPRING = 2.76
-ARCH_APEX = 4.1
-AISLE_TOP = 4.45
-VAULT_SPRING = 5.15
-VAULT_RISE = 2.25
-NAVE_TOP = VAULT_SPRING + VAULT_RISE + 0.2
+CEILING = 6.5
+NAVE_TOP = 6.75
+WAINSCOT = 1.7
 
 PLATFORM = 0.36
-APSE_HALF = 2.7
-APSE_Z = 4.9
-APSE_SIDES = 5
-APSE_SPRING = 5.3
-APSE_RISE = 2.3
-CHANCEL_OPENING = 2.3
+CHOIR_HALF = 2.7
+CHOIR_END = 6.9
+CHOIR_CEILING = 6.25
+CHOIR_WAINSCOT = PLATFORM + 1.5
+ARCH_HALF = 2.3
+ARCH_SPRING = 3.2
 
-GRADINE_Z = 6.15
-GRADINE_TOP = PLATFORM + 1.16
-ALTAR = {"x": 1.0, "z0": 2.95, "z1": 3.65, "top": PLATFORM + 0.98}
-AMBO = {"x": -1.78, "z": 2.78}
-CHAIR = {"x": 1.85, "z": 3.12}
-LAMP = (1.25, 2.75, 5.55)
+ALTAR = {"x": 1.15, "z0": 2.95, "z1": 3.65, "top": PLATFORM + 0.98}
+AMBO = {"x": 1.78, "z": 2.78}
+CHAIR = {"x": -1.85, "z": 3.58}
+RAIL = {"z": 2.33, "inner": 0.98, "top": PLATFORM + 0.74}
+TABERNACLE_Z = 6.3
+TABERNACLE_BASE = PLATFORM + 0.95
+CROSS = {"y": 4.62, "z": 6.72}
+LAMP = (1.72, 2.62, 6.45)
