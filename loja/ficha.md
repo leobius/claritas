@@ -81,8 +81,8 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.1.0
+## Notas da versão 1.2.0
 
 ```
-Mais de 300 santos com histórias para ler em poucos minutos, e um jeito de encontrar quem viveu o que você vive. Caminhos passo a passo, como o da primeira vez na Missa. Igreja das animações com vitrais e a cor litúrgica do dia.
+Minha paróquia: procure a sua Igreja pelo nome, pela cidade ou perto de você, guarde fotos e anotações e receba um lembrete da Missa. Canto ao fundo nas animações, no terço e nas orações guiadas, com botão de som. O player do canto agora se recolhe. E mais: histórias de mais de 300 santos, caminhos passo a passo e a Igreja das animações com vitrais e a cor litúrgica do dia.
 ```
