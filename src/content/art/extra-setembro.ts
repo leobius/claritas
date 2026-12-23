@@ -15,11 +15,11 @@ export const ART_EXTRA_SETEMBRO: Readonly<Record<string, ArtImage>> = {
   'sao-pedro-claver': {
     arquivo: '/imagens/sao-pedro-claver.jpg',
     titulo: 'São Pedro Claver',
-    autor: 'Autor desconhecido',
-    data: 'século XVIII',
-    fonte: `${COMMONS}StPeterClaver.jpg`,
+    autor: 'Bartolomé Maura',
+    data: '1887',
+    fonte: 'https://commons.wikimedia.org/wiki/File:San_Pedro_Claver%2C_PA00624.jpg',
     licenca: DOMINIO_PUBLICO,
-    posicao: '50% 15%',
+    posicao: '51% 38%',
   },
   'santa-vicenta-maria-poloni': {
     arquivo: '/imagens/santa-vicenta-maria-poloni.jpg',
@@ -31,11 +31,12 @@ export const ART_EXTRA_SETEMBRO: Readonly<Record<string, ArtImage>> = {
   },
   'sao-joao-crisostomo': {
     arquivo: '/imagens/sao-joao-crisostomo.jpg',
-    titulo: 'São João Crisóstomo (ícone do mosteiro de Ferapontov)',
-    autor: 'Dionísio',
-    data: '1502',
-    fonte: `${COMMONS}John_Chrysostom_(Dionisius).jpg`,
+    titulo: 'São João Crisóstomo, mosaico de Santa Sofia, em Constantinopla',
+    autor: 'Autor desconhecido',
+    data: 'séculos IX a X',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Johnchrysostom.jpg',
     licenca: DOMINIO_PUBLICO,
+    posicao: '50% 19%',
   },
   'sao-roberto-belarmino': {
     arquivo: '/imagens/sao-roberto-belarmino.jpg',

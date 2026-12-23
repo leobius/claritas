@@ -5,12 +5,12 @@ const DOMINIO_PUBLICO = 'Domínio público'
 export const ART_EXTRA_FEVEREIRO: Readonly<Record<string, ArtImage>> = {
   'santo-oscar': {
     arquivo: '/imagens/santo-oscar.jpg',
-    titulo: 'Santo Oscar (Anscário)',
-    autor: 'Siegfried Detlev Bendixen, segundo Hans Bornemann',
-    data: '1826',
-    fonte: 'https://commons.wikimedia.org/wiki/File:Bendixen_Ansgar.jpg',
+    titulo: 'Santo Oscar (Anscário) com a Igreja de Hamburgo nas mãos',
+    autor: 'Hans Bornemann',
+    data: '1457',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Bornemann%2C_Hans_-_Ansgar.jpg',
     licenca: DOMINIO_PUBLICO,
-    posicao: '50% 15%',
+    posicao: '49% 29%',
   },
   'sao-jeronimo-emiliani': {
     arquivo: '/imagens/sao-jeronimo-emiliani.jpg',
@@ -26,9 +26,9 @@ export const ART_EXTRA_FEVEREIRO: Readonly<Record<string, ArtImage>> = {
     titulo: 'São Cirilo e São Metódio',
     autor: 'Jan Matejko',
     data: '1885',
-    fonte: 'https://commons.wikimedia.org/wiki/File:Cyril_and_Methodius.jpg',
-    licenca: DOMINIO_PUBLICO,
-    posicao: '50% 30%',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Jan_Matejko_Cyryl_Metody.jpg',
+    licenca: 'CC BY-SA 4.0, foto de Markéta Ondrušková',
+    posicao: '55% 30%',
   },
   'sao-pedro-damiao': {
     arquivo: '/imagens/sao-pedro-damiao.jpg',

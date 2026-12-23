@@ -78,12 +78,12 @@ export const ART_DEVOCAO_JAN_ABR: Readonly<Record<string, ArtImage>> = {
   },
   'sao-oscar-romero': {
     arquivo: '/imagens/sao-oscar-romero.jpg',
-    titulo: 'Dom Óscar Arnulfo Romero, arcebispo de San Salvador',
-    autor: 'Arquivo da Arquidiocese de San Salvador',
+    titulo: 'Dom Óscar Romero em Roma',
+    autor: 'Arquidiocese de San Salvador',
     data: '1978',
-    fonte: `${COMMONS}%C3%93scar_Arnulfo_Romero.jpg`,
+    fonte: 'https://commons.wikimedia.org/wiki/File:Monse%C3%B1or_Romero_(colour).jpg',
     licenca: DOMINIO_PUBLICO,
-    posicao: '50% 18%',
+    posicao: '55% 26%',
   },
   'santa-gema-galgani': {
     arquivo: '/imagens/santa-gema-galgani.jpg',

@@ -6,12 +6,12 @@ const DOMINIO_PUBLICO = 'Domínio público'
 export const ART_OUTUBRO: Readonly<Record<string, ArtImage>> = {
   'santa-teresinha': {
     arquivo: '/imagens/santa-teresinha.jpg',
-    titulo: 'Santa Teresinha no claustro do Carmelo de Lisieux',
-    autor: 'Céline Martin (Irmã Genoveva da Santa Face)',
-    data: '1896',
-    fonte: `${COMMONS}Th%C3%A9r%C3%A8se_of_Lisieux_holding_La_Mission_du_Su-tchuen.jpg`,
+    titulo: 'Santa Teresinha do Menino Jesus, detalhe de fotografia no Carmelo de Lisieux',
+    autor: 'Céline Martin',
+    data: '15 de abril de 1895',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Teresa-de-Lisieux.jpg',
     licenca: DOMINIO_PUBLICO,
-    posicao: '50% 18%',
+    posicao: '49% 48%',
   },
   'anjos-da-guarda': {
     arquivo: '/imagens/anjos-da-guarda.jpg',
@@ -60,12 +60,12 @@ export const ART_OUTUBRO: Readonly<Record<string, ArtImage>> = {
   },
   'santa-teresa-de-jesus': {
     arquivo: '/imagens/santa-teresa-de-jesus.jpg',
-    titulo: 'Santa Teresa de Ávila e a visão da pomba',
-    autor: 'Peter Paul Rubens',
-    data: 'c. 1614',
-    fonte: `${COMMONS}Peter_Paul_Rubens_(1577-1640)_-_Teresa_of_Avila%27s_Vision_of_the_Dove_-_PD.43-1999_-_Fitzwilliam_Museum.jpg`,
+    titulo: 'Santa Teresa de Jesus',
+    autor: 'Frei Juan de la Miseria',
+    data: '1576',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Teresa_de_Jes%C3%BAs_(cropped).jpg',
     licenca: DOMINIO_PUBLICO,
-    posicao: '78% 30%',
+    posicao: '48% 31%',
   },
   'santa-edwiges': {
     arquivo: '/imagens/santa-edwiges.jpg',
@@ -78,12 +78,12 @@ export const ART_OUTUBRO: Readonly<Record<string, ArtImage>> = {
   },
   'sao-lucas': {
     arquivo: '/imagens/sao-lucas.jpg',
-    titulo: 'São Lucas mostra uma pintura da Virgem',
-    autor: 'Guercino',
-    data: '1652–1653',
-    fonte: `${COMMONS}Guercino_-_St_Luke_Displaying_a_Painting_of_the_Virgin_-_WGA10948.jpg`,
+    titulo: 'São Lucas com o retrato da Virgem (Grandes Horas de Ana da Bretanha)',
+    autor: 'Jean Bourdichon',
+    data: 'c. 1503-1508',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Grandes_Heures_Anne_de_Bretagne_Saint_Luc.jpg',
     licenca: DOMINIO_PUBLICO,
-    posicao: '65% 40%',
+    posicao: '49% 25%',
   },
   'sao-joao-paulo-ii': {
     arquivo: '/imagens/sao-joao-paulo-ii.jpg',

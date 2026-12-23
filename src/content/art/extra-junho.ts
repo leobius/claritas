@@ -72,9 +72,9 @@ export const ART_EXTRA_JUNHO: Readonly<Record<string, ArtImage>> = {
     titulo: 'Ícone de Nossa Senhora do Perpétuo Socorro',
     autor: 'Pintor cretense não identificado',
     data: 'século XV',
-    fonte: `${COMMONS}Perpetual_help_original_icon.jpg`,
+    fonte: 'https://commons.wikimedia.org/wiki/File:Desprestaur.jpg',
     licenca: DOMINIO_PUBLICO,
-    posicao: '50% 20%',
+    posicao: '51% 28%',
   },
   'protomartires-de-roma': {
     arquivo: '/imagens/protomartires-de-roma.jpg',

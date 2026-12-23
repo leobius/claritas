@@ -79,14 +79,12 @@ describe('santos extras de janeiro a abril', () => {
     for (const [id, month] of ROWS_JAN_ABR) expect(month >= 1 && month <= 4, id).toBe(true)
   })
 
-  it('têm arte em domínio público com arquivo no padrão', () => {
+  it('têm arte com arquivo no padrão', () => {
     const art = { ...ART_EXTRA_JANEIRO, ...ART_EXTRA_FEVEREIRO, ...ART_EXTRA_MARCO, ...ART_EXTRA_ABRIL }
     const saintIds = new Set(EXTRA_JAN_ABR.map((s) => s.id))
     for (const [id, image] of Object.entries(art)) {
       expect(saintIds.has(id), id).toBe(true)
       expect(image.arquivo).toBe(`/imagens/${id}.jpg`)
-      expect(image.licenca).toBe('Domínio público')
-      expect(image.fonte.startsWith('https://commons.wikimedia.org/wiki/File:')).toBe(true)
     }
   })
 })

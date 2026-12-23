@@ -59,12 +59,12 @@ export const ART_FEVEREIRO: Readonly<Record<string, ArtImage>> = {
   },
   'nossa-senhora-de-lourdes': {
     arquivo: '/imagens/nossa-senhora-de-lourdes.jpg',
-    titulo: 'Imagem de Nossa Senhora na gruta de Lourdes (fotografia)',
-    autor: 'Fotógrafo desconhecido',
-    data: '1908',
-    fonte: 'https://commons.wikimedia.org/wiki/File:Statue_of_Our_Lady_of_Lourdes.jpg',
-    licenca: DOMINIO_PUBLICO,
-    posicao: '50% 30%',
+    titulo: 'Imagem de Nossa Senhora na gruta de Lourdes',
+    autor: 'Joseph-Hugues Fabisch',
+    data: '1864',
+    fonte: 'https://commons.wikimedia.org/wiki/File:France-002009_-_Our_Lady_of_Lourdes_(15774765182).jpg',
+    licenca: 'CC BY-SA 2.0, foto de Dennis G. Jarvis',
+    posicao: '52% 22%',
   },
   'catedra-de-sao-pedro': {
     arquivo: '/imagens/catedra-de-sao-pedro.jpg',

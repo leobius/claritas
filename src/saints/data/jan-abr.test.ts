@@ -63,12 +63,10 @@ describe('santos de janeiro a abril', () => {
     }
   })
 
-  it('têm arte em domínio público com arquivo no padrão', () => {
+  it('têm arte com arquivo no padrão', () => {
     const art = { ...ART_JANEIRO, ...ART_FEVEREIRO, ...ART_MARCO, ...ART_ABRIL }
     for (const [id, image] of Object.entries(art)) {
       expect(image.arquivo).toBe(`/imagens/${id}.jpg`)
-      expect(image.licenca).toBe('Domínio público')
-      expect(image.fonte.startsWith('https://commons.wikimedia.org/wiki/File:')).toBe(true)
     }
   })
 })

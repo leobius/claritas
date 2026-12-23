@@ -24,11 +24,11 @@ export const ART_ABRIL: Readonly<Record<string, ArtImage>> = {
   'sao-expedito': {
     arquivo: '/imagens/sao-expedito.jpg',
     titulo: 'Santo Expedito',
-    autor: 'Pintor anônimo',
-    data: 'fim do século XVIII',
-    fonte: 'https://commons.wikimedia.org/wiki/File:S._Expeditus.jpg',
-    licenca: DOMINIO_PUBLICO,
-    posicao: '50% 25%',
+    autor: 'Pintor de Palermo não identificado',
+    data: 'século XIX',
+    fonte: 'https://commons.wikimedia.org/wiki/File:San_Expedito_siglo_XIX.jpg',
+    licenca: 'CC BY 4.0, Wellcome Collection',
+    posicao: '45% 16%',
   },
   'sao-jorge': {
     arquivo: '/imagens/sao-jorge.jpg',

@@ -43,11 +43,11 @@ export const ART_JULHO: Readonly<Record<string, ArtImage>> = {
   'sao-tiago': {
     arquivo: '/imagens/sao-tiago.jpg',
     titulo: 'São Tiago Maior',
-    autor: 'Alonso Cano',
-    data: 'c. 1625–1650',
-    fonte: `${COMMONS}Alonso_Cano_-_St_James_the_Greater_-_WGA4002.jpg`,
+    autor: 'Jusepe de Ribera',
+    data: '1646',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Saint_James_the_Greater_Ribera.jpg',
     licenca: DOMINIO_PUBLICO,
-    posicao: '50% 18%',
+    posicao: '49% 31%',
   },
   'joaquim-e-ana': {
     arquivo: '/imagens/joaquim-e-ana.jpg',

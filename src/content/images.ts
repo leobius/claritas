@@ -26,6 +26,7 @@ import { ART_OUTUBRO } from './art/outubro'
 import { ART_NOVEMBRO } from './art/novembro'
 import { ART_DEZEMBRO } from './art/dezembro'
 import { ART_GRANDES_FESTAS } from './art/grandes-festas'
+import { ART_NOVAS } from './art/novas'
 
 export interface ArtImage {
   readonly arquivo: string
@@ -98,11 +99,11 @@ const CURATED: Readonly<Record<string, ArtImage>> = {
   'sao-francisco-xavier': {
     arquivo: '/imagens/sao-francisco-xavier.jpg',
     titulo: 'São Francisco Xavier',
-    autor: 'Bartolomé Esteban Murillo',
-    data: '1670',
-    fonte: `${COMMONS}FranciscusXavier.jpg`,
+    autor: 'Miguel Cabrera',
+    data: 'século XVIII',
+    fonte: 'https://commons.wikimedia.org/wiki/File:Miguel_Cabrera_-_Saint_Francis_Xavier_-_Google_Art_Project.jpg',
     licenca: DOMINIO_PUBLICO,
-    posicao: '50% 25%',
+    posicao: '55% 30%',
   },
   natal: {
     arquivo: '/imagens/natal.jpg',
@@ -312,6 +313,7 @@ export const IMAGES: Readonly<Record<string, ArtImage>> = {
   ...ART_EXTRA_NOVEMBRO,
   ...ART_EXTRA_DEZEMBRO,
   ...ART_DEVOCAO_JAN_ABR,
+  ...ART_NOVAS,
   ...ART_DEVOCAO_MAI_AGO,
   ...ART_DEVOCAO_SET_DEZ,
   ...ART_GRANDES_FESTAS,
