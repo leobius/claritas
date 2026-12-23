@@ -146,10 +146,13 @@
 .flourish.bl { bottom: -17px; left: -17px; transform: scaleY(-1); }
 .flourish.br { bottom: -17px; right: -17px; transform: scale(-1, -1); }
 
+.liturgical-line .color-dot {
+  display: inline-block;
+  margin-right: 8px;
+}
+
 .liturgical-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  text-wrap: balance;
   margin: 16px 0 4px;
   font-family: var(--font-caps);
   font-size: 0.66rem;

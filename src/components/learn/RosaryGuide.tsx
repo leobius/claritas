@@ -5,6 +5,7 @@ import { fromIsoKey } from '../../liturgy/dates'
 import { ROSARY_MYSTERIES, mysteriesForWeekday, prayerById } from '../../prayers'
 import type { RosaryMysterySet } from '../../prayers/types'
 import { PrayerText } from '../prayers/PrayerText'
+import { ChipRow } from '../ui/ChipRow'
 
 const LOOP_PATH = BEADS.filter((b) => b.id >= 6)
   .map((b, i) => `${i === 0 ? 'M' : 'L'} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`)
@@ -66,14 +67,14 @@ export function RosaryGuide() {
       <p className="reading">
         Se tiver um terço, reze com ele nas mãos e use a tela só como guia. Hoje a Igreja sugere os {todaySet.nome.toLowerCase()}.
       </p>
-      <div className="gesture-picker" role="group" aria-label="Mistérios">
+      <ChipRow label="Mistérios" selected={set.id}>
         {ROSARY_MYSTERIES.map((m) => (
           <button key={m.id} type="button" aria-pressed={m.id === set.id} className="gesture-chip" onClick={() => choose(m)}>
             {m.nome.replace('Mistérios ', '')}
             {m.id === todaySet.id ? ' · hoje' : ''}
           </button>
         ))}
-      </div>
+      </ChipRow>
       <div ref={stepRef} className="rosary-step" aria-live="polite">
         <p className="mass-guide-meta">
           <span>

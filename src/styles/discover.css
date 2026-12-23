@@ -794,9 +794,47 @@
 }
 
 .routine-moments li {
-  border-radius: 18px;
+  overflow: hidden;
+  border-radius: 22px;
   background: #fff;
-  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lift);
+}
+
+.routine-sky {
+  position: relative;
+}
+
+.routine-sky .setting-row {
+  position: relative;
+  min-height: 92px;
+}
+
+.routine-sky .setting-text {
+  max-width: 12rem;
+}
+
+.routine-sky .setting-text strong {
+  font-family: var(--font-title);
+  font-size: 1.32rem;
+  font-weight: 560;
+  line-height: 1.15;
+}
+
+.routine-sky .setting-text small {
+  margin-top: 3px;
+  color: inherit;
+}
+
+.routine-sky .switch {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.routine-sky [aria-checked='false'] .switch {
+  background: rgba(60, 60, 80, 0.38);
+}
+
+.routine-sky [aria-checked='true'] .switch {
+  background: var(--marian);
 }
 
 .routine-moments .setting-row {
@@ -808,7 +846,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 4px 14px 16px;
+  padding: 16px 14px;
 }
 
 .name-field.moment-hour {

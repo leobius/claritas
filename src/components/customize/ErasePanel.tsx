@@ -18,12 +18,14 @@ export function ErasePanel() {
     window.location.reload()
   }
   return (
-    <section className="panel center">
+    <section className="panel">
       <h2 className="panel-title">Apagar tudo</h2>
-      <p className="panel-intro">Tira deste aparelho o nome, o caderno, os salvos, as novenas, as pessoas por quem você reza, a sua paróquia com as fotos e as preferências. Não dá para desfazer.</p>
-      <button type="button" className="button secondary danger" onClick={() => setAsking(true)}>
-        Apagar meus dados
-      </button>
+      <p className="panel-intro">Tira deste aparelho o nome, o caderno, os salvos, as novenas, as pessoas por quem você reza, a sua paróquia com as fotos, os lembretes e as preferências. Não dá para desfazer.</p>
+      <div className="panel-actions">
+        <button type="button" className="button secondary small danger" onClick={() => setAsking(true)}>
+          Apagar meus dados
+        </button>
+      </div>
       <p className="summary-note" role="status">
         {failed && 'Este aparelho não deixou apagar. Você pode limpar os dados nas configurações do celular.'}
       </p>

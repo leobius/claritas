@@ -1,3 +1,5 @@
+import { useSelectedInView } from '../../app/useSelectedInView'
+
 interface Props<T extends string> {
   readonly label: string
   readonly options: readonly { readonly id: T; readonly label: string }[]
@@ -6,8 +8,9 @@ interface Props<T extends string> {
 }
 
 export function Segmented<T extends string>({ label, options, value, onChange }: Props<T>) {
+  const row = useSelectedInView<HTMLDivElement>(value)
   return (
-    <div className="segmented" role="group" aria-label={label}>
+    <div ref={row} className="segmented" role="group" aria-label={label}>
       {options.map((option) => (
         <button
           key={option.id}

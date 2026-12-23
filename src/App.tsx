@@ -4,6 +4,7 @@ import { AppContext, type AppApi } from './app/context'
 import { useClockValue } from './app/useClockValue'
 import { Calendar } from './components/calendar/Calendar'
 import { SettingsScreen } from './components/customize/SettingsScreen'
+import { DevotionScreen } from './components/customize/DevotionScreen'
 import { DayCardDialog } from './components/DayCardDialog'
 import { HomeScreen } from './components/home/HomeScreen'
 import { GospelScreen } from './components/gospel/GospelScreen'
@@ -90,6 +91,7 @@ function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'pais') return <ParentsScreen />
   if (page.kind === 'salvos') return <SavedScreen />
   if (page.kind === 'ajustes') return <SettingsScreen />
+  if (page.kind === 'devocao') return <DevotionScreen />
   if (page.kind === 'terco') return <RosaryScreen />
   if (page.kind === 'rezar-terco') return <RosaryPrayer />
   if (page.kind === 'guiada') return <GuidedPrayerScreen key={page.id} id={page.id} />

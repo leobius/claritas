@@ -42,7 +42,7 @@ export function DevotionWidget({ day }: { readonly day: LiturgicalDay }) {
         <p className="card-overline">Seu santo de devoção</p>
         <p className="card-strong">{devotion ? devotion.nome : 'Escolha um intercessor'}</p>
         <p className="card-text">
-          {devotion ? warmLine(feast?.days, feast?.date, feast?.displaced ?? false) : 'Todo católico tem santos de quem se sente perto. Escolha o seu com calma, em Ajustes.'}
+          {devotion ? warmLine(feast?.days, feast?.date, feast?.displaced ?? false) : 'Todo católico tem santos de quem se sente perto. Escolha o seu com calma.'}
         </p>
         <div className="button-row">
           {saintId && (
@@ -51,8 +51,8 @@ export function DevotionWidget({ day }: { readonly day: LiturgicalDay }) {
             </button>
           )}
           {!devotion && (
-            <button type="button" className="button secondary small" onClick={() => open({ kind: 'ajustes' })}>
-              Escolher em Ajustes
+            <button type="button" className="button secondary small" onClick={() => open({ kind: 'devocao' })}>
+              Escolher
             </button>
           )}
         </div>

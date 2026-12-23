@@ -1,8 +1,9 @@
 import { useApp } from '../../app/context'
 import { WEEKDAY_SHORT } from '../../liturgy/format'
 import { WEEKDAY_NAMES } from '../../liturgy/titles'
-import { momentDetail, MOMENT_LABELS } from '../../routine/labels'
+import { momentDetail, MOMENT_LABELS, momentSky } from '../../routine/labels'
 import { ROSARY_HOURS, setMomentHour, switchMoment, toggleMomentDay, type MomentId } from '../../storage/routine'
+import { Horizon } from '../prayers/Horizon'
 import { Segmented } from '../ui/Segmented'
 import { SwitchRow } from '../ui/SwitchRow'
 
@@ -56,9 +57,13 @@ export function MomentSettings({ id, onSwitch }: Props) {
   const setting = routine.momentos[id]
   const { ligado } = setting
   const toggle = () => void onSwitch(!ligado, (isOn) => updateRoutine((current) => switchMoment(current, id, isOn)))
+  const sky = momentSky(setting)
   return (
     <li>
-      <SwitchRow checked={ligado} title={MOMENT_LABELS[id].titulo} detail={momentDetail(id, setting)} onToggle={toggle} />
+      <div className={`routine-sky sky-${sky}`}>
+        <Horizon sky={sky} />
+        <SwitchRow checked={ligado} title={MOMENT_LABELS[id].titulo} detail={momentDetail(id, setting)} onToggle={toggle} />
+      </div>
       {ligado && <MomentDetails id={id} />}
     </li>
   )

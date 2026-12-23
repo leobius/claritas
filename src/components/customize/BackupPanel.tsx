@@ -53,19 +53,19 @@ export function BackupPanel() {
   }
 
   return (
-    <section className="panel center">
+    <section className="panel">
       <h2 className="panel-title">Cópia das suas anotações</h2>
       <p className="panel-intro">
-        O caderno, os salvos, as novenas e a sua paróquia ficam só neste aparelho. As fotos não entram na cópia. Guarde uma cópia de vez em quando, ou antes de trocar de celular. Ao trazer uma cópia de volta,
-        nada do que está aqui se perde: as anotações se juntam. A cópia também leva o seu nome, as preferências e os santos que você conheceu. As pessoas por quem você reza
-        não entram nela.
+        Tudo fica só neste aparelho. Guarde uma cópia antes de trocar de celular: ela leva o caderno, os salvos, as novenas, a paróquia, os horários de oração e as preferências. As fotos e os nomes das pessoas por quem você reza não entram. Ao trazer de volta, nada do que está aqui se perde.
       </p>
-      <button type="button" className="button secondary" onClick={() => void save()}>
-        Guardar uma cópia
-      </button>
-      <button type="button" className="button secondary" onClick={() => input.current?.click()}>
-        Trazer uma cópia de volta
-      </button>
+      <div className="panel-actions">
+        <button type="button" className="button secondary small" onClick={() => void save()}>
+          Guardar uma cópia
+        </button>
+        <button type="button" className="button secondary small" onClick={() => input.current?.click()}>
+          Trazer uma cópia de volta
+        </button>
+      </div>
       <input ref={input} type="file" accept="application/json,.json" hidden onChange={(event) => void restore(event)} />
       <p className="summary-note" role="status">
         {message}

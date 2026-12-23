@@ -29,6 +29,7 @@ export type Page =
   | { readonly kind: 'calendario' }
   | { readonly kind: 'salvos' }
   | { readonly kind: 'ajustes' }
+  | { readonly kind: 'devocao' }
   | { readonly kind: 'oracao'; readonly id: string }
   | { readonly kind: 'terco' }
   | { readonly kind: 'rezar-terco' }

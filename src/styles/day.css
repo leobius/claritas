@@ -171,20 +171,7 @@
   color: var(--ink-faint);
 }
 
-.devotion-change summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-.devotion-change summary::-webkit-details-marker {
-  display: none;
-}
-
-.devotion-change[open] summary {
-  margin-bottom: 14px;
-}
-
-.about-links {
+.panel-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

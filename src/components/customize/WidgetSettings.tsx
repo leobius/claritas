@@ -21,14 +21,16 @@ function Row({ setting, index, total }: { readonly setting: WidgetSetting; reado
           <small>{info.description}</small>
         </span>
       </button>
-      <span className="order-buttons">
-        <button type="button" className="icon-button small" aria-label={`Subir ${info.label}`} disabled={index === 0} onClick={() => updatePrefs((prefs) => moveWidget(prefs, setting.id, -1))}>
-          <Icon name="cima" />
-        </button>
-        <button type="button" className="icon-button small" aria-label={`Descer ${info.label}`} disabled={index === total - 1} onClick={() => updatePrefs((prefs) => moveWidget(prefs, setting.id, 1))}>
-          <Icon name="baixo" />
-        </button>
-      </span>
+      {setting.enabled && (
+        <span className="order-buttons">
+          <button type="button" className="icon-button small" aria-label={`Subir ${info.label}`} disabled={index === 0} onClick={() => updatePrefs((prefs) => moveWidget(prefs, setting.id, -1))}>
+            <Icon name="cima" />
+          </button>
+          <button type="button" className="icon-button small" aria-label={`Descer ${info.label}`} disabled={index === total - 1} onClick={() => updatePrefs((prefs) => moveWidget(prefs, setting.id, 1))}>
+            <Icon name="baixo" />
+          </button>
+        </span>
+      )}
     </li>
   )
 }

@@ -1,30 +1,12 @@
 import { useApp } from '../../app/context'
-import { devotionById } from '../../content/devotions'
 import { ABOUT_TEXT, PLAY_STORE_URL, PRIVACY_URL } from '../../share/appLinks'
-import { Icon } from '../ui/Icon'
 import { PageHeader } from '../ui/PageHeader'
+import { CurrentDevotion } from './CurrentDevotion'
 import { BackupPanel } from './BackupPanel'
 import { ErasePanel } from './ErasePanel'
-import { DevotionPicker } from './DevotionPicker'
 import { NameField } from './NameField'
 import { TextSizeField } from './TextSizeField'
 import { WidgetSettings } from './WidgetSettings'
-
-function CurrentDevotion() {
-  const { prefs } = useApp()
-  const devotion = devotionById(prefs.devotionId)
-  return (
-    <div className="current-devotion">
-      <span className="devotion-thumb">
-        {devotion?.arte ? <img src={devotion.arte.arquivo} alt="" style={{ objectPosition: devotion.arte.posicao }} /> : <Icon name="santos" />}
-      </span>
-      <span>
-        <strong>{devotion ? devotion.nome : 'Nenhum escolhido'}</strong>
-        <small>{devotion ? `Festa em ${devotion.dataFesta}` : 'Escolha com calma. É um amigo para a vida.'}</small>
-      </span>
-    </div>
-  )
-}
 
 export function SettingsScreen() {
   const { prefs, open, showOnboarding, replayTours } = useApp()
@@ -42,10 +24,9 @@ export function SettingsScreen() {
       <section className="panel">
         <h2 className="panel-title">Santo de devoção</h2>
         <CurrentDevotion />
-        <details className="devotion-change" open={!prefs.devotionId}>
-          <summary className="button secondary small">{prefs.devotionId ? 'Escolher outro santo de devoção' : 'Escolher o santo de devoção'}</summary>
-          <DevotionPicker />
-        </details>
+        <button type="button" className="button secondary small" onClick={() => open({ kind: 'devocao' })}>
+          {prefs.devotionId ? 'Trocar o santo de devoção' : 'Escolher o santo de devoção'}
+        </button>
       </section>
       <section className="panel">
         <h2 className="panel-title">Página Hoje</h2>
@@ -53,14 +34,16 @@ export function SettingsScreen() {
         <WidgetSettings />
       </section>
       <BackupPanel />
-      <section className="panel center">
+      <section className="panel">
         <h2 className="panel-title">Conhecer o app</h2>
-        <button type="button" className="button secondary" onClick={showOnboarding}>
-          Ver a entrada de novo
-        </button>
-        <button type="button" className="button secondary" onClick={replayTours}>
-          Rever o tutorial das telas
-        </button>
+        <div className="panel-actions">
+          <button type="button" className="button secondary small" onClick={showOnboarding}>
+            Ver a entrada de novo
+          </button>
+          <button type="button" className="button secondary small" onClick={replayTours}>
+            Rever o tutorial das telas
+          </button>
+        </div>
       </section>
       <ErasePanel />
       <section className="panel about">
@@ -68,7 +51,7 @@ export function SettingsScreen() {
         {ABOUT_TEXT.map((paragraph) => (
           <p key={paragraph.slice(0, 30)} className="card-text">{paragraph}</p>
         ))}
-        <div className="about-links">
+        <div className="panel-actions">
           <button type="button" className="button secondary small" onClick={() => open({ kind: 'pais' })}>
             Para pais e responsáveis
           </button>

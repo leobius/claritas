@@ -1,6 +1,7 @@
 import { Suspense, useState } from 'react'
 import { ANIMATIONS, LazyAnimationPlayer } from '../../animations/registry'
 import { SceneTop } from './SceneTop'
+import { ChipRow } from '../ui/ChipRow'
 
 const STEPS = [
   'Ao entrar na Igreja, procure o sacrário: a caixa dourada, quase sempre com uma lamparina vermelha acesa ao lado. A luz acesa indica que Jesus está presente na Eucaristia.',
@@ -26,7 +27,7 @@ export function Gestures() {
           heading={<h2 className="scene-title">{entry.title}</h2>}
         />
       </Suspense>
-      <div className="gesture-picker" role="group" aria-label="Gestos e posturas">
+      <ChipRow label="Gestos e posturas" selected={index}>
         {ANIMATIONS.map((a, i) => (
           <button
             key={a.id}
@@ -38,7 +39,7 @@ export function Gestures() {
             {a.title}
           </button>
         ))}
-      </div>
+      </ChipRow>
       <p className="reading">{entry.description}</p>
       {entry.notes.length > 0 && (
         <ul className="gesture-notes">

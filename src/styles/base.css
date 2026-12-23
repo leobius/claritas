@@ -203,6 +203,7 @@ img {
 
 .icon-button {
   display: inline-grid;
+  flex: none;
   place-items: center;
   width: 48px;
   height: 48px;
@@ -232,10 +233,6 @@ img {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-}
-
-.chip-row.center {
-  justify-content: center;
 }
 
 .chip {

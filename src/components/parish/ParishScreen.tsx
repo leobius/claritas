@@ -48,15 +48,17 @@ function NameForm({ onDone }: { readonly onDone: () => void }) {
 
 function WhatIsAParish() {
   return (
-    <section className="panel parish-block">
-      <h2 className="panel-title">Ainda não tem uma?</h2>
+    <details className="accordion-item">
+      <summary>
+        <span>Ainda não tem uma?</span>
+      </summary>
       <p className="reading">
         A paróquia é a comunidade da Igreja no lugar onde você mora, com um padre que cuida dela. Mas a porta de todas está aberta: a Missa de Domingo vale em qualquer Igreja católica, e também na tarde de sábado.
       </p>
       <p className="source">
         Fonte: <SourceText source={SOURCE} />
       </p>
-    </section>
+    </details>
   )
 }
 

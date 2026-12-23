@@ -1,4 +1,5 @@
 import { hourLabel } from '../parish/reminders'
+import { skyAt, type Sky } from '../prayers/moment'
 import type { MomentId, MomentSetting } from '../storage/routine'
 
 export const MOMENT_LABELS: Readonly<Record<MomentId, { readonly titulo: string; readonly texto: string }>> = {
@@ -9,6 +10,10 @@ export const MOMENT_LABELS: Readonly<Record<MomentId, { readonly titulo: string;
 }
 
 const WEEK = 7
+
+export function momentSky({ hora }: MomentSetting): Sky {
+  return skyAt(Number(hora.slice(0, 2)))
+}
 
 export function momentDetail(id: MomentId, { ligado, hora, dias }: MomentSetting): string {
   if (!ligado) return MOMENT_LABELS[id].texto

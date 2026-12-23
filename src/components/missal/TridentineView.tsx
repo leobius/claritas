@@ -15,7 +15,7 @@ function Today1962({ dateKey }: { readonly dateKey: string }) {
       <p className="eyebrow">No calendário de 1962</p>
       <h2 id="day-1962-title" className="summary-title">{day.titulo ?? day.tempo}</h2>
       {day.titulo && <p className="summary-rank">{day.tempo}</p>}
-      <div className="chip-row center">
+      <div className="chip-row">
         <ColorChip color={day.cor} />
       </div>
       {day.notas.map((note) => (
