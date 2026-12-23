@@ -4,6 +4,8 @@ import type { Choreography } from '../animations/choreography'
 import { loadFigures } from '../animations/figures/library'
 import { disposeChurch, loadChurch } from '../animations/church/library'
 import type { AnimationEntry } from '../animations/registry'
+import { vestmentOn } from '../animations/vestments'
+import { useApp } from '../app/context'
 import { prefersStill } from '../app/prefersStill'
 import { useSwipe } from '../app/useSwipe'
 import { Icon } from './ui/Icon'
@@ -31,6 +33,8 @@ function stillTime(choreography: Choreography, elapsed: number | null): number {
 }
 
 export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad, top, heading, tag, onStep, stepLabels = ['Anterior', 'Próxima'] }: Props) {
+  const { todayKey } = useApp()
+  const dayVestment = vestmentOn(todayKey)
   const swipe = useSwipe(onStep ?? stay)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [playing, setPlaying] = useState(() => !prefersStill())
@@ -82,7 +86,7 @@ export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad, 
           return
         }
         try {
-          sceneRef.current = createChurchScene(canvas, loaded, figures, church)
+          sceneRef.current = createChurchScene(canvas, loaded, figures, church, dayVestment)
         } catch (error) {
           disposeChurch(church)
           throw error
@@ -105,7 +109,7 @@ export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad, 
       sceneRef.current = null
       setChoreography(null)
     }
-  }, [entry])
+  }, [entry, dayVestment])
 
   useEffect(() => {
     if (seekTo === undefined) return

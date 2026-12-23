@@ -1,4 +1,4 @@
-import { ring } from './parametric'
+import { ring, wire } from './parametric'
 import { around, type Piece } from './pieces'
 import { above, blend, ellipsoid, intersect, limb, subtract, union, type Point3, type Sdf } from './sdf'
 import { B, type Rig } from '../skeleton'
@@ -9,12 +9,15 @@ export interface HeadStyle {
   readonly lips: string
   readonly jaw: number
   readonly longHair?: boolean
+  readonly cropped?: boolean
   readonly veil?: string
   readonly glasses?: boolean
 }
 
 const EYE = '#2b211b'
-const FRAME = '#6f675e'
+const LENS_EDGE = '#c3c8cc'
+const TEMPLES = '#26262c'
+const LENS = { apart: 0.0325, height: 0.1185, front: 0.107, halfWidth: 0.0225, halfHeight: 0.0145, roundness: 0.62 } as const
 const HEAD_SKIN = { bones: [B.Head] } as const
 const BOTH = [1, -1] as const
 const VEIL_HEM = -0.17
@@ -50,7 +53,7 @@ export function headPieces(rig: Rig, style: HeadStyle): readonly Piece[] {
 
   const pieces: Piece[] = [
     { shape: head, ...around([s(0.43), h(0, 0.22, 0)], 0.12), step: 0.0095, color: style.skin, skin: { bones: [B.Spine, B.Head] }, keep: 0.45 },
-    { shape: hairShape(h, style), ...around([h(0, style.longHair ? -0.14 : 0.04, 0), h(0, 0.24, 0)], 0.13), step: 0.0095, color: style.hair, skin: HEAD_SKIN, keep: 0.45 },
+    { shape: style.cropped ? croppedHair(h) : hairShape(h, style), ...around([h(0, style.longHair ? -0.14 : 0.04, 0), h(0, 0.24, 0)], 0.13), step: style.cropped ? 0.0065 : 0.0095, color: style.hair, skin: HEAD_SKIN, keep: 0.45 },
     { shape: eyes, ...around([onFace(0.031, 0.12, 0), onFace(-0.031, 0.12, 0)], 0.014), step: 0.0042, color: EYE, skin: HEAD_SKIN },
     { shape: brows, ...around(browPoints.flat(), 0.009), step: 0.0036, color: style.hair, skin: HEAD_SKIN, keep: 0.5 },
     { shape: mouth, ...around(lips, 0.009), step: 0.0036, color: style.lips, skin: HEAD_SKIN, keep: 0.5 },
@@ -75,6 +78,19 @@ function hairShape(h: HeadPoint, style: HeadStyle): Sdf {
   }
   const ears = style.longHair ? [] : BOTH.map((side) => ellipsoid(h(side * 0.086, 0.104, 0.006), [0.03, 0.038, 0.026]))
   return subtract(0.008, intersect(0.012, strands, hairline), ...ears)
+}
+
+function croppedHair(h: HeadPoint): Sdf {
+  const origin = h(0, 0.14, 0)
+  const cap = ellipsoid(h(0, 0.137, -0.01), [0.0842, 0.1015, 0.0995])
+  const hairline: Sdf = (x, y, z) => {
+    const up = y - origin[1]
+    const front = z - origin[2]
+    const recession = 0.009 * Math.cos(x * 58)
+    return Math.max(-(up * 0.74 - front * 0.67) - recession, -0.115 - up)
+  }
+  const ears = BOTH.map((side) => ellipsoid(h(side * 0.086, 0.106, 0.004), [0.03, 0.036, 0.024]))
+  return subtract(0.004, intersect(0.004, cap, hairline), ...ears)
 }
 
 function veilPiece(h: HeadPoint, color: string): Piece {
@@ -102,10 +118,11 @@ function veilPiece(h: HeadPoint, color: string): Piece {
 }
 
 function glassesPieces(h: HeadPoint): readonly Piece[] {
-  const lenses = BOTH.map((side): Piece => ({ surface: ring(h(side * 0.0335, 0.121, 0.106), 0.0215, 0.0175, 0.0019), color: FRAME, skin: HEAD_SKIN }))
-  const bars = union(
-    limb(h(-0.013, 0.124, 0.107), h(0.013, 0.124, 0.107), 0.002, 0.002),
-    ...BOTH.map((side) => limb(h(side * 0.055, 0.126, 0.104), h(side * 0.087, 0.124, 0.012), 0.0021, 0.0021)),
-  )
-  return [...lenses, { shape: bars, ...around([h(-0.09, 0.12, 0.01), h(0.09, 0.13, 0.108)], 0.006), step: 0.0034, color: FRAME, skin: HEAD_SKIN, keep: 0.35 }]
+  const { apart, height, front, halfWidth, halfHeight, roundness } = LENS
+  const inner = apart - halfWidth
+  const outer = apart + halfWidth
+  const lenses = BOTH.map((side): Piece => ({ surface: ring(h(side * apart, height, front), halfWidth, halfHeight, 0.0009, roundness), color: LENS_EDGE, skin: HEAD_SKIN }))
+  const bridge = [h(-inner - 0.002, height + 0.004, front), h(-0.004, height + 0.008, front + 0.003), h(0.004, height + 0.008, front + 0.003), h(inner + 0.002, height + 0.004, front)]
+  const temples = BOTH.map((side) => [h(side * (outer - 0.005), height + 0.006, front), h(side * (outer + 0.004), height + 0.007, front - 0.004), h(side * 0.0885, 0.1245, 0.006)])
+  return [...lenses, ...[bridge, ...temples].map((points): Piece => ({ surface: wire(points, 0.0017), color: TEMPLES, skin: HEAD_SKIN }))]
 }

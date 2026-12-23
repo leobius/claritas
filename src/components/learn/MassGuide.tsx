@@ -1,6 +1,5 @@
-import { Suspense, useMemo, useRef } from 'react'
+import { Suspense, useRef } from 'react'
 import { LazyAnimationPlayer, type AnimationEntry } from '../../animations/registry'
-import { VESTMENT_HEX } from '../../animations/vestments'
 import { useApp } from '../../app/context'
 import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
@@ -25,23 +24,20 @@ const RITES: readonly Rite[] = MASS_PARTS.reduce<readonly Rite[]>((rites, part, 
 
 const RITE_SIZES = RITES.map((rite) => rite.parts.length)
 
+const ENTRY: AnimationEntry = {
+  id: 'missa',
+  title: 'A Missa parte por parte',
+  description: '',
+  label: 'Animação da Missa: o sacerdote no altar, o leitor no ambão e a assembleia nos bancos, que fica de pé, senta e ajoelha a cada parte',
+  notes: [],
+  load: () => import('../../animations/massGuidePose').then((m) => m.massGuide),
+}
+
 export function MassGuide() {
   const { todayKey } = useApp()
   const color = liturgicalDay(fromIsoKey(todayKey)).color
   const stage = useRef<HTMLElement>(null)
   const { index, seek, go, onLoad, onProgress } = useChapters(MASS_PARTS.length)
-
-  const entry = useMemo<AnimationEntry>(
-    () => ({
-      id: `missa-${color}`,
-      title: 'A Missa parte por parte',
-      description: '',
-      label: 'Animação da Missa: o sacerdote no altar, o leitor no ambão e a assembleia nos bancos, que fica de pé, senta e ajoelha a cada parte',
-      notes: [],
-      load: () => import('../../animations/massGuidePose').then((m) => m.massGuide(VESTMENT_HEX[color])),
-    }),
-    [color],
-  )
 
   const pick = (target: number) => {
     go(target)
@@ -53,7 +49,7 @@ export function MassGuide() {
     <article className="panel scene-panel mass-guide" ref={stage}>
       <Suspense fallback={<div className="scene" />}>
         <LazyAnimationPlayer
-          entry={entry}
+          entry={ENTRY}
           seekTo={seek.time}
           seekToken={seek.token}
           onProgress={onProgress}

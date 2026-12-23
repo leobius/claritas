@@ -43,7 +43,7 @@ function disposeScene(scene: Scene, extra: Iterable<Material>, textures: readonl
   textures.forEach((texture) => texture.dispose())
 }
 
-export function createChurchScene(canvas: HTMLCanvasElement, choreography: Choreography, bodies: FigureSet, church: Church): SceneHandle {
+export function createChurchScene(canvas: HTMLCanvasElement, choreography: Choreography, bodies: FigureSet, church: Church, dayVestment: string): SceneHandle {
   const ratio = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO)
   const renderer = createRenderer(canvas, ratio)
   const pace = createPace(ratio)
@@ -59,13 +59,13 @@ export function createChurchScene(canvas: HTMLCanvasElement, choreography: Chore
   const scene = new Scene()
   scene.background = new Color(HAZE)
   scene.add(view.root, lighting.root, atmosphere.root, items.root, ...trail.meshes, ...cast.meshes, finder.glow, finder.camera)
-  let vestment: string | undefined
+  let worn: string | undefined
 
-  const dress = (color: string | undefined) => {
-    if (!color || color === vestment) return
-    vestment = color
-    cast.dress(color)
-    view.tint(color)
+  const dress = (vestment: string, stole = vestment) => {
+    if (stole === worn) return
+    worn = stole
+    cast.dress(stole)
+    view.tint(vestment)
   }
 
   return {
@@ -74,7 +74,7 @@ export function createChurchScene(canvas: HTMLCanvasElement, choreography: Chore
       if (sharper !== null) renderer.setPixelRatio(sharper)
       const frame = choreography.frame(seconds)
       finder.aim(frame.shot)
-      dress(frame.vestment)
+      dress(frame.vestment ?? dayVestment, frame.stole)
       cast.pose(frame)
       cast.hold(items, frame.items ?? [])
       lighting.follow(frame.shot.target.x, frame.shot.target.z)

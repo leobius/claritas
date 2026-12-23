@@ -50,6 +50,7 @@ export interface Frame {
   readonly fade: number
   readonly hostVisible?: boolean
   readonly vestment?: string
+  readonly stole?: string
   readonly items?: readonly Item[]
   readonly trail?: Trail
   readonly glow?: Glow

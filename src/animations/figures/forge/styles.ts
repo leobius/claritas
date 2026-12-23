@@ -14,7 +14,7 @@ const CASSOCK = '#2a272d'
 const LIPS = '#a8615a'
 const MAN: TorsoFit = { shoulder: 1, chest: 1, waist: 1, hip: 1 }
 const WOMAN: TorsoFit = { shoulder: 0.86, chest: 0.9, waist: 0.82, hip: 1, bust: 1 }
-const PRIEST_HEAD = { skin: '#dcae8c', hair: '#4a3b30', lips: LIPS, jaw: 1.04, glasses: true } as const
+const PRIEST_HEAD = { skin: '#e0b092', hair: '#6d635b', lips: LIPS, jaw: 1.09, glasses: true, cropped: true } as const
 
 const hands = (rig: Rig, color: string) => SIDES.map((side) => handPiece(rig, side, color))
 

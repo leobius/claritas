@@ -2,6 +2,7 @@ import { ANKLE_HEIGHT, KNEE_RADIUS, SHIN, SIGN_OF_CROSS, THIGH, makeBody, mixVec
 import { cycleFade, drift, shotAt, type Choreography, type Frame, type Move } from './choreography'
 import { CONFESSIONAL } from './church/measures'
 import { captionAt, easeInOut, wrap } from './motion'
+import { VESTMENT_HEX } from './vestments'
 
 export const DURATION = 28
 export const TIMES = { cross: 1.2, begin: 5.6, sins: 9.0, counsel: 12.6, contrition: 16.2, absolution: 19.8, absolutionCross: 22.4, thanks: 24.6 } as const
@@ -120,7 +121,7 @@ export function frameAt(seconds: number): Frame {
     actors: [penitentAt(t), priestAt(t)],
     shot: { ...shot, position: drift(shot.position, seconds, 0.12) },
     fade: cycleFade(t, DURATION),
-    vestment: '#5b3a7e',
+    stole: VESTMENT_HEX.roxo,
   }
 }
 

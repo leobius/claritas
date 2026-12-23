@@ -124,11 +124,11 @@ function communionFrame(w: StageWindow, t: number, seconds: number): Frame {
   }
 }
 
-export function massFrameAt(seconds: number, vestment?: string): Frame {
+export function massFrameAt(seconds: number): Frame {
   const t = wrap(seconds, DURATION)
   const w = windowAt(t)
   const fade = Math.max(cycleFade(t, DURATION), cutFade(t, w.start, STAGE_FADE), cutFade(t, w.end, STAGE_FADE))
-  if (w.stage.comunhao) return { ...communionFrame(w, t, seconds), fade, vestment }
+  if (w.stage.comunhao) return { ...communionFrame(w, t, seconds), fade }
   const current = cutAt(w, t)
   const gesture = gestureOf(current)
   const local = t - current.start
@@ -142,7 +142,6 @@ export function massFrameAt(seconds: number, vestment?: string): Frame {
     shot: { ...shot, position: drift(shot.position, seconds, SWAY) },
     glow: glowOf(gesture, local),
     fade,
-    vestment,
   }
 }
 
@@ -160,17 +159,15 @@ export function stillAt(seconds: number): number {
   return start + Math.min(3.1, cut.segundos * 0.6)
 }
 
-export function massGuide(vestment?: string): Choreography {
-  return {
-    id: 'missa',
-    duration: DURATION,
-    staticTime: stillAt(0),
-    cast: ['faithful', 'celebrant', 'woman', 'server', 'faithful'],
-    looks: { 2: 'leitora', 4: 'jovem' },
-    assembly: neighborsOf(SEATS),
-    frame: (seconds) => massFrameAt(seconds, vestment),
-    caption: captionFor,
-    stillAt,
-    chapters: WINDOWS.map((w) => w.start),
-  }
+export const massGuide: Choreography = {
+  id: 'missa',
+  duration: DURATION,
+  staticTime: stillAt(0),
+  cast: ['faithful', 'celebrant', 'woman', 'server', 'faithful'],
+  looks: { 2: 'leitora', 4: 'jovem' },
+  assembly: neighborsOf(SEATS),
+  frame: massFrameAt,
+  caption: captionFor,
+  stillAt,
+  chapters: WINDOWS.map((w) => w.start),
 }

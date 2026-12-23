@@ -5,7 +5,7 @@ export interface Look {
 
 const MAN = { shirt: '#3f5476', cuffs: '#4d6388', collar: '#f4f1ea', trousers: '#3b3a40', shoes: '#3a281c', skin: '#d9a982', hair: '#3b2a1d', lips: '#a8615a' } as const
 const WOMAN = { blouse: '#9a5a55', cuffs: '#7f4642', skirt: '#4f5d78', skin: '#e3b894', hair: '#5a3a24', lips: '#b0605b', veil: '#f4efe4' } as const
-const PRIEST = { stole: '#4f7a3a', skin: '#dcae8c', hair: '#4a3b30', glasses: '#6f675e', cassock: '#2a272d' } as const
+const PRIEST = { stole: '#4f7a3a', skin: '#e0b092', hair: '#6d635b', lenses: '#c3c8cc', temples: '#26262c', cassock: '#2a272d' } as const
 
 const man = (shirt: string, cuffs: string, trousers: string, skin: string, hair: string, lips: string = MAN.lips): Look => ({
   colors: { [MAN.shirt]: shirt, [MAN.cuffs]: cuffs, [MAN.trousers]: trousers, [MAN.skin]: skin, [MAN.hair]: hair, [MAN.lips]: lips },
@@ -18,7 +18,7 @@ const woman = (blouse: string, cuffs: string, skirt: string, skin: string, hair:
 
 export const SERVER_LOOK: Look = {
   colors: { [PRIEST.skin]: '#c08a63', [PRIEST.hair]: '#231a15', [PRIEST.cassock]: '#efe8db' },
-  without: [PRIEST.stole, PRIEST.glasses],
+  without: [PRIEST.stole, PRIEST.lenses, PRIEST.temples],
 }
 
 export const PEOPLE = {
