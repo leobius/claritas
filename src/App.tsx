@@ -13,6 +13,7 @@ import { InvitesScreen } from './components/help/InvitesScreen'
 import { ParentsScreen } from './components/help/ParentsScreen'
 import { ImagesScreen } from './components/iconography/ImagesScreen'
 import { IntentionsScreen } from './components/intentions/IntentionsScreen'
+import { ParishScreen } from './components/parish/ParishScreen'
 import { LearnScreen } from './components/learn/LearnScreen'
 import { TopicScreen } from './components/learn/TopicScreen'
 import { PathScreen } from './components/paths/PathScreen'
@@ -51,6 +52,8 @@ import { activeSpecial, currentNotice } from './specials'
 import { finishOpening, loadPreferences, markNoticeSeen, markTourSeen, resetTours, savePreferences, setOnboardingSeen } from './storage/preferences'
 import { loadMet, meetSaint, persistMet } from './storage/encounters'
 import { loadIntentions, persistIntentions } from './storage/intentions'
+import { loadParish, persistParish } from './storage/parish'
+import { syncReminders } from './parish/schedule'
 import { loadNovenas, persistNovenas, startNovena, stopNovena } from './storage/novenas'
 import { loadSaved, persistSaved, toggleSaved } from './storage/saved'
 import { usePersisted } from './storage/usePersisted'
@@ -78,6 +81,7 @@ function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'jesus') return <JesusScreen key={page.id} id={page.id} />
   if (page.kind === 'imagens') return <ImagesScreen />
   if (page.kind === 'pessoas') return <IntentionsScreen />
+  if (page.kind === 'paroquia') return <ParishScreen />
   if (page.kind === 'convites') return <InvitesScreen />
   if (page.kind === 'ajuda') return <HelpScreen />
   if (page.kind === 'pais') return <ParentsScreen />
@@ -105,6 +109,7 @@ export default function App() {
   const [saved, updateSaved] = usePersisted(loadSaved, persistSaved)
   const [met, updateMet] = usePersisted(loadMet, persistMet)
   const [people, updatePeople] = usePersisted(loadIntentions, persistIntentions)
+  const [parish, updateParish] = usePersisted(loadParish, persistParish)
   const [novenas, updateNovenas] = usePersisted(loadNovenas, persistNovenas)
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
@@ -118,6 +123,10 @@ export default function App() {
   const notice = special && currentNotice(special, todayKey)
   const onHome = !page && nav.tab === 'hoje' && prefs.onboardingSeen && !tourTab && !selected && !menuOpen
   const showNotice = onHome && notice !== undefined && !prefs.noticesSeen.includes(notice.key)
+
+  useEffect(() => {
+    void syncReminders(parish)
+  }, [parish])
 
   useLayoutEffect(() => {
     document.documentElement.dataset.letra = prefs.textSize
@@ -184,6 +193,8 @@ export default function App() {
       meet: (id) => updateMet((items) => meetSaint(items, id, todayKey)),
       people,
       updatePeople,
+      parish,
+      updateParish,
       saved,
       toggleSaved: (type, id) => updateSaved((items) => toggleSaved(items, type, id)),
       prefs,
@@ -198,7 +209,7 @@ export default function App() {
       startNovena: (id) => updateNovenas((items) => startNovena(items, id, todayKey)),
       stopNovena: (id) => updateNovenas((items) => stopNovena(items, id)),
     }),
-    [todayKey, open, replace, back, met, updateMet, people, updatePeople, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas],
+    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas],
   )
 
   const enter = (next?: Page) => {

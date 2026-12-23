@@ -7,6 +7,7 @@ const config: CapacitorConfig = {
   android: { backgroundColor: '#efeee9', minWebViewVersion: 111 },
   server: { errorPath: 'atualizar.html' },
   plugins: {
+    LocalNotifications: { smallIcon: 'ic_aviso', iconColor: '#2f5687' },
     SystemBars: { insetsHandling: 'css', initialViewportFitValueHint: 'cover' },
   },
 }

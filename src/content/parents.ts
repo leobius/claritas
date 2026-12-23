@@ -15,7 +15,7 @@ export const PARENTS_SECTIONS: readonly ParentSection[] = [
   {
     titulo: 'O que ele guarda',
     paragrafos: [
-      'Tudo o que ele guarda fica só no aparelho: o nome, as anotações, as orações, os santos lidos, as pessoas por quem se reza, as preferências. Nada chega até nós. Não há conta, anúncio, compra, rastreio nem conversa com outras pessoas dentro dele.',
+      'Tudo o que ele guarda fica só no aparelho: o nome, as anotações, as orações, os santos lidos, as pessoas por quem se reza, a paróquia, as preferências. Nada chega até nós. Não há conta, anúncio, compra, rastreio nem conversa com outras pessoas dentro dele.',
       'No Android, a Claritas fica fora da cópia automática do celular. Nos Ajustes, dá para guardar uma cópia num arquivo, útil na troca de aparelho, ou apagar tudo. Os nomes das pessoas por quem se reza não entram nesse arquivo.',
       'O arquivo não tem senha: quem o abre consegue ler as anotações. Se elas são de um adolescente, converse antes de ler.',
     ],

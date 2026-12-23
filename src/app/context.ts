@@ -3,6 +3,7 @@ import type { LiturgicalDay } from '../liturgy/types'
 import type { Page, Tab, TabView } from '../navigation/routes'
 import type { MetSaint } from '../storage/encounters'
 import type { Intention } from '../storage/intentions'
+import type { Parish } from '../storage/parish'
 import type { Preferences } from '../storage/preferences'
 import type { NovenaProgress } from '../storage/novenas'
 import type { SavedItem, SavedType } from '../storage/saved'
@@ -19,6 +20,8 @@ export interface AppApi {
   readonly meet: (saintId: string) => void
   readonly people: readonly Intention[]
   readonly updatePeople: (update: (items: readonly Intention[]) => readonly Intention[]) => void
+  readonly parish: Parish
+  readonly updateParish: (update: (parish: Parish) => Parish) => void
   readonly saved: readonly SavedItem[]
   readonly toggleSaved: (type: SavedType, id: string) => void
   readonly prefs: Preferences

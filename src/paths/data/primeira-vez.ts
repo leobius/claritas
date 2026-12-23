@@ -13,6 +13,7 @@ const FIRST_TIME: GuidedPath = {
     {
       titulo: 'Posso entrar sem ser batizado?',
       texto: 'Pode. A entrada na Missa é livre e de graça para qualquer pessoa: quem nunca rezou, quem é de outra religião, quem sumiu há anos. Ninguém pede documento na porta.',
+      veja: { rotulo: 'Achar uma Igreja perto', leva: { tipo: 'pagina', page: { kind: 'paroquia' } } },
       cena: 'porta',
     },
     {

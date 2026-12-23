@@ -46,6 +46,7 @@ const path: GuidedPath = {
       texto:
         'Acontece. Você falta um Domingo, depois outro. Quando perceber, volte. Entre e sente no lugar de sempre, sem explicar nada a ninguém. Se você já comungava e não foi doença nem outro motivo sério, confesse-se antes de comungar.',
       nota: 'O papa Francisco escreveu aos jovens, falando de Jesus: "Por mais que te possas afastar, junto de ti está o Ressuscitado, que te chama e espera por ti para recomeçar."',
+      veja: { rotulo: 'Guardar minha paróquia', leva: { tipo: 'pagina', page: { kind: 'paroquia' } } },
       cena: 'porta',
     },
     {

@@ -3,7 +3,9 @@ import { useApp } from '../../app/context'
 import { CHANTS } from '../../chants/catalog'
 import { chantOfDay } from '../../chants/chantOfDay'
 import { useChantPlayer } from '../../chants/context'
+import { fromIsoKey, weekday } from '../../liturgy/dates'
 import type { LiturgicalDay } from '../../liturgy/types'
+import { hourLabel, massesOn } from '../../parish/reminders'
 import { prayerById } from '../../prayers'
 import { activeSpecial, currentNotice } from '../../specials'
 import { NOVENA_DAYS, novenaDay, visibleNovenas } from '../../storage/novenas'
@@ -47,6 +49,13 @@ function SpecialRow() {
   )
 }
 
+function MassRow() {
+  const { parish, todayKey, open } = useApp()
+  const hours = massesOn(parish, weekday(fromIsoKey(todayKey))).map(({ hora }) => hourLabel(hora))
+  if (hours.length === 0) return null
+  return <HomeRow media={<Icon name="igreja" />} label={`Sua Missa de hoje · ${hours.join(' ou ')}`} title={parish.nome} onClick={() => open({ kind: 'paroquia' })} />
+}
+
 function NovenaRows() {
   const { novenas, todayKey, open } = useApp()
   return visibleNovenas(novenas, todayKey).map((novena) => {
@@ -86,6 +95,7 @@ function ChantRow({ day }: { readonly day: LiturgicalDay }) {
 export function HomeRows({ day }: { readonly day: LiturgicalDay }) {
   return (
     <div className="home-rows">
+      <MassRow />
       <SpecialRow />
       <NovenaRows />
       <ChantRow day={day} />
