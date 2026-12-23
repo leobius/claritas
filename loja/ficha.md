@@ -5,21 +5,31 @@ Idioma padrão: **Português (Brasil) – pt-BR**.
 ## Nome do app (até 30 caracteres)
 
 ```
-Claritas: Calendário Católico
+Claritas: Iniciação Católica
 ```
 
 ## Breve descrição (até 80 caracteres)
 
 ```
-O dia da Igreja, os santos, as orações e a Missa explicada parte por parte.
+Primeiros passos na fé católica: a Missa explicada, orações, terço e santos.
 ```
 
 ## Descrição completa (até 4000 caracteres)
 
 ```
-A Claritas acompanha você no dia a dia da Igreja: o que se celebra hoje, quem é o santo do dia, o que rezar e o que acontece em cada parte da Missa.
+Você se converteu, voltou para a Igreja ou quer conhecer a fé católica e não sabe por onde começar? A Claritas ajuda nos primeiros passos.
 
-Foi feita para quem está chegando à fé católica e para quem quer conhecê-la melhor. Tudo em linguagem simples, com pinturas da tradição cristã e fontes para conferir.
+Como se comportar na Missa? O que responder? Como rezar o terço? Como se confessar? Aqui a explicação vem em linguagem simples, com animações, pinturas da tradição cristã e fontes para conferir.
+
+A MISSA EXPLICADA
+• Cada parte da Missa em animações, com o que se diz, o que se faz e por quê.
+• Os gestos, a confissão, os sacramentos e o ano litúrgico.
+• Uma apresentação da Missa tridentina.
+
+ORAÇÕES
+• Orações do cristão, orações marianas, salmos e novenas.
+• O terço, com os mistérios de cada dia.
+• Oração guiada para a manhã e para a noite.
 
 O DIA DE HOJE
 • A celebração do dia, com a cor litúrgica e uma pintura.
@@ -31,19 +41,9 @@ CALENDÁRIO LITÚRGICO
 • Solenidades, festas e memórias celebradas no Brasil.
 • Advento, Natal, Quaresma, Páscoa e Tempo Comum, com as suas cores.
 
-A MISSA EXPLICADA
-• Cada parte da Missa em animações, com o que se diz, o que se faz e por quê.
-• Os gestos, a confissão, os sacramentos e o ano litúrgico.
-• Uma apresentação da Missa tridentina.
-
 SEU MISSÁRIO
 • Prepare-se antes de ir à Missa.
 • Anote num caderno o que tocou você em cada celebração.
-
-ORAÇÕES
-• Orações do cristão, orações marianas, salmos e novenas.
-• O terço, com os mistérios de cada dia.
-• Oração guiada para a manhã e para a noite.
 
 VIDA DOS SANTOS
 • Mais de 300 santos, com a história e as fontes de cada um.
@@ -57,7 +57,7 @@ SIMPLES E GRATUITA
 • Funciona sem internet.
 • Suas anotações e preferências ficam no seu aparelho.
 
-A Claritas ajuda a viver a Missa, mas não substitui a participação nela nem a orientação de um sacerdote.
+A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdote. Se você quer receber os sacramentos, procure a paróquia mais perto de você.
 ```
 
 ## Dados da loja
@@ -73,10 +73,10 @@ A Claritas ajuda a viver a Missa, mas não substitui a participação nela nem a
 |---|---|
 | Ícone | `imagens/icone-512.png` |
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
-| Capturas de telefone | `imagens/telas/01` a `07`, nessa ordem |
+| Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
 ## Notas da versão 1.0.0
 
 ```
-Primeira versão da Claritas: calendário litúrgico, vida dos santos, orações, canto gregoriano e a Missa explicada parte por parte.
+Primeira versão da Claritas: a Missa explicada parte por parte, orações, terço, sacramentos, vida dos santos, calendário litúrgico e canto gregoriano.
 ```

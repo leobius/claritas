@@ -7,7 +7,7 @@ Tudo o que a Play Console pede, pronto para copiar e colar.
 | `teste-interno.md` | Passo a passo para padres e catequistas instalarem pela loja, e a mensagem de convite |
 | `ficha.md` | Nome, descrições, categoria, contato e notas da versão |
 | `conteudo-do-app.md` | Respostas dos formulários de política |
-| `imagens/` | Ícone 512, imagem de destaque 1024 × 500 e 7 capturas 1080 × 1920 |
+| `imagens/` | Ícone 512, imagem de destaque 1024 × 500 e 8 capturas 1080 × 1920 |
 
 ## Dados do app
 

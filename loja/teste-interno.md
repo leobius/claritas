@@ -16,7 +16,7 @@ Na primeira vez, o link pode levar algumas horas para funcionar, e o app pode ap
 ## Mensagem de convite
 
 ```
-Salve Maria! Estou terminando a Claritas, um app católico gratuito com o calendário litúrgico, a vida dos santos, orações e a Missa explicada parte por parte. Antes de abrir para todos, gostaria muito da sua revisão.
+Salve Maria! Estou terminando a Claritas, um app gratuito para quem se converteu ou está chegando à Igreja e precisa dos primeiros passos: a Missa explicada parte por parte, orações, sacramentos, vida dos santos e calendário litúrgico. Antes de abrir para todos, gostaria muito da sua revisão.
 
 1. Abra este link no celular Android, com a conta Google que você me passou: [LINK]
 2. Toque em "Aceitar convite" e depois em "Fazer o download no Google Play".
