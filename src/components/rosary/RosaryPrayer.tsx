@@ -1,9 +1,12 @@
 import { useMemo, useState } from 'react'
+import { useAmbience } from '../../ambience/context'
+import { rosaryPlan } from '../../ambience/plans'
 import { useApp } from '../../app/context'
 import { canFeelTouch, feelTouch } from '../../app/presence'
 import { focusOf, lightOf } from '../../content/artLight'
 import { mysteryArt } from '../../content/learn/mysteryArt'
 import { rosaryWalk, type RosaryStep } from '../../content/learn/rosaryWalk'
+import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
 import { mysteriesForWeekday, prayerById, ROSARY_MYSTERIES } from '../../prayers'
 import type { Prayer, RosaryMysterySet } from '../../prayers/types'
@@ -59,6 +62,7 @@ function StepText({ step, set, beads }: { readonly step: RosaryStep; readonly se
 
 export function RosaryPrayer() {
   const { back, todayKey } = useApp()
+  useAmbience(rosaryPlan(liturgicalDay(fromIsoKey(todayKey))))
   const [set] = useState(() => mysteriesForWeekday(fromIsoKey(todayKey).getUTCDay()) ?? ROSARY_MYSTERIES[0])
   const walk = useMemo(() => rosaryWalk(set), [set])
   const [index, setIndex] = useState(0)
@@ -80,6 +84,7 @@ export function RosaryPrayer() {
       total={PARTS}
       light={lightOf(art)}
       compactArt
+      hasSound
       art={<div className="immersive-zoom">{art && <img key={art.arquivo} className="scene-still" src={art.arquivo} alt="" style={{ objectPosition: focusOf(art) }} />}</div>}
       onClose={back}
       onBack={index > 0 ? () => goTo(index - 1) : undefined}

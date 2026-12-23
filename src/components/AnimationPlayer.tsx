@@ -5,10 +5,15 @@ import { loadFigures } from '../animations/figures/library'
 import { disposeChurch, loadChurch } from '../animations/church/library'
 import type { AnimationEntry } from '../animations/registry'
 import { vestmentOn } from '../animations/vestments'
+import { useAmbience } from '../ambience/context'
+import { dayPlan, type AmbiencePlan } from '../ambience/plans'
 import { useApp } from '../app/context'
+import { liturgicalDay } from '../liturgy/calendar'
+import { fromIsoKey } from '../liturgy/dates'
 import { prefersStill } from '../app/prefersStill'
 import { useSwipe } from '../app/useSwipe'
 import { Icon } from './ui/Icon'
+import { SoundButton } from './ui/SoundButton'
 
 const MAX_FRAME_STEP = 0.1
 
@@ -23,6 +28,7 @@ interface Props {
   readonly tag?: string
   readonly onStep?: (direction: -1 | 1) => void
   readonly stepLabels?: readonly [string, string]
+  readonly som?: AmbiencePlan
 }
 
 const stay = () => undefined
@@ -32,8 +38,9 @@ function stillTime(choreography: Choreography, elapsed: number | null): number {
   return choreography.stillAt ? choreography.stillAt(elapsed) : elapsed
 }
 
-export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad, top, heading, tag, onStep, stepLabels = ['Anterior', 'Próxima'] }: Props) {
+export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad, top, heading, tag, onStep, stepLabels = ['Anterior', 'Próxima'], som }: Props) {
   const { todayKey } = useApp()
+  useAmbience(som ?? dayPlan(liturgicalDay(fromIsoKey(todayKey))))
   const dayVestment = vestmentOn(todayKey)
   const swipe = useSwipe(onStep ?? stay)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -171,6 +178,7 @@ export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad, 
         </p>
         <div className="scene-controls">
           {tag && <span className="scene-chip">{tag}</span>}
+          <SoundButton />
           {onStep && (
             <button type="button" className="glass-button" aria-label={stepLabels[0]} onClick={() => onStep(-1)}>
               <Icon name="voltar" />

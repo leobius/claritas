@@ -1,5 +1,6 @@
 import { Suspense, useRef } from 'react'
 import { LazyAnimationPlayer, type AnimationEntry } from '../../animations/registry'
+import { massPlan } from '../../ambience/plans'
 import { useApp } from '../../app/context'
 import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
@@ -35,7 +36,7 @@ const ENTRY: AnimationEntry = {
 
 export function MassGuide() {
   const { todayKey } = useApp()
-  const color = liturgicalDay(fromIsoKey(todayKey)).color
+  const day = liturgicalDay(fromIsoKey(todayKey))
   const stage = useRef<HTMLElement>(null)
   const { index, seek, go, onLoad, onProgress } = useChapters(MASS_PARTS.length)
 
@@ -59,6 +60,7 @@ export function MassGuide() {
           top={<SceneTop label={part.rito} index={index} sizes={RITE_SIZES} />}
           heading={<h2 className="scene-title">{part.nome}</h2>}
           tag={part.postura}
+          som={massPlan(part.id, day)}
         />
       </Suspense>
       <p className="reading">{part.oQueAcontece}</p>
@@ -83,7 +85,9 @@ export function MassGuide() {
           </section>
         ))}
       </details>
-      <p className="gesture-notes-inline">Na animação, a casula do sacerdote é {COLOR_NAME[color]}, a cor litúrgica de hoje.</p>
+      <p className="gesture-notes-inline">
+        Na animação, a casula do sacerdote é {COLOR_NAME[day.color]}, a cor litúrgica de hoje. Com o som ligado, o Kyrie e o Glória tocam na sua hora, e a Oração Eucarística fica em silêncio.
+      </p>
     </article>
   )
 }

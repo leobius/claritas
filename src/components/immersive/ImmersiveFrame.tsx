@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import { useFocusOnOpen } from '../../app/useFocusOnOpen'
 import { Icon } from '../ui/Icon'
+import { SoundButton } from '../ui/SoundButton'
 import { useImmersive } from './useImmersive'
 
 export interface FrameAction {
@@ -15,6 +16,7 @@ interface Props {
   readonly art: ReactNode
   readonly light?: CSSProperties
   readonly compactArt?: boolean
+  readonly hasSound?: boolean
   readonly children: ReactNode
   readonly next: FrameAction
   readonly extra?: ReactNode
@@ -32,7 +34,7 @@ function Progress({ index, total }: { readonly index: number; readonly total: nu
   )
 }
 
-export function ImmersiveFrame({ label, index, total, art, light, compactArt = false, children, next, extra, onBack, onClose }: Props) {
+export function ImmersiveFrame({ label, index, total, art, light, compactArt = false, hasSound = false, children, next, extra, onBack, onClose }: Props) {
   useImmersive()
   const text = useFocusOnOpen<HTMLDivElement>()
   useEffect(() => {
@@ -48,6 +50,7 @@ export function ImmersiveFrame({ label, index, total, art, light, compactArt = f
       </div>
       <header className="immersive-bar">
         <Progress index={index} total={total} />
+        {hasSound && <SoundButton />}
         <button type="button" className="glass-button" aria-label="Fechar" onClick={onClose}>
           <Icon name="fechar" />
         </button>

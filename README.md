@@ -80,6 +80,8 @@ Decidido em dezembro de 2026, depois de pesquisa sobre curiosidade, motivação,
 - **"Alguém como você".** Portas pelo que a pessoa vive ("Perdi alguém que eu amava") e pelo jeito dela. Nas portas de dor vêm primeiro os telefones de ajuda.
 - **Todo caminho termina fora da tela:** ir à Missa, rezar, dormir, chamar alguém. Nada de rolagem sem fim, contagem, prêmio, raridade, culpa ou pressa.
 - **Som só quando a pessoa toca.** Sem som ao abrir e sem som de teclas: muita gente abre o app em silêncio, dentro da Igreja. O toque do vitral e das contas do terço é uma vibração leve, e pode ser desligado no celular.
+- **Canto ao fundo, desligado por padrão.** As animações, o terço e as orações guiadas têm um botão de som (`src/ambience`). O canto entra baixo e é do tempo litúrgico; no terço, de Nossa Senhora. Na Missa, o Kyrie e o Glória tocam na sua hora e a Oração Eucarística fica em silêncio. A escolha vale enquanto o app estiver aberto: abrir de novo é sempre em silêncio.
+- **O player do canto se recolhe** numa bolinha no canto da tela, e o canto continua, também com a tela apagada.
 - **O app não simula sacramento,** não responde como se fosse padre e não guarda pecado.
 
 ### Adiado

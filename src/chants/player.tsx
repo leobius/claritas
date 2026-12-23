@@ -77,6 +77,11 @@ export function ChantPlayerProvider({ children }: { readonly children: ReactNode
     [audio, onPlayError],
   )
 
+  const pause = useCallback(() => {
+    audioRef.current?.pause()
+    setPlaying(false)
+  }, [])
+
   const toggle = useCallback(() => {
     const element = audioRef.current
     if (!element || !current) return
@@ -97,10 +102,6 @@ export function ChantPlayerProvider({ children }: { readonly children: ReactNode
     })
   }, [stop])
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('has-player', current !== null)
-  }, [current])
-
-  const api = useMemo<ChantPlayerApi>(() => ({ current, playing, failed, play, toggle, stop }), [current, playing, failed, play, toggle, stop])
+  const api = useMemo<ChantPlayerApi>(() => ({ current, playing, failed, play, toggle, pause, stop }), [current, playing, failed, play, toggle, pause, stop])
   return <ChantPlayerContext value={api}>{children}</ChantPlayerContext>
 }

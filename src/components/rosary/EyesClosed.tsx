@@ -1,4 +1,5 @@
 import { useFocusOnOpen } from '../../app/useFocusOnOpen'
+import { SoundButton } from '../ui/SoundButton'
 import { useImmersive } from '../immersive/useImmersive'
 import type { DecadeBeads } from './rosaryView'
 
@@ -24,9 +25,12 @@ export function EyesClosed({ title, detail, beads, onNext, onLeave }: Props) {
         <span aria-hidden="true">{detail}</span>
         {!beads && <small aria-hidden="true">Toque em qualquer lugar a cada oração. O toque fica mais forte quando a dezena termina.</small>}
       </button>
-      <button type="button" className="button secondary" onClick={onLeave}>
-        Voltar às palavras
-      </button>
+      <div className="eyes-closed-actions">
+        <button type="button" className="button secondary" onClick={onLeave}>
+          Voltar às palavras
+        </button>
+        <SoundButton />
+      </div>
     </section>
   )
 }

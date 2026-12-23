@@ -543,6 +543,12 @@
   background: radial-gradient(70% 46% at 50% 40%, #33425f, #1b2438 78%);
 }
 
+.eyes-closed-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .eyes-closed-touch {
   display: flex;
   flex: 1;

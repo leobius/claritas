@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { useAmbience } from '../../ambience/context'
+import { dayPlan } from '../../ambience/plans'
 import { useApp } from '../../app/context'
+import { liturgicalDay } from '../../liturgy/calendar'
+import { fromIsoKey } from '../../liturgy/dates'
 import { prayerById } from '../../prayers'
 import { GUIDED_PRAYERS, guidedPrayerById, guidedPrayerForNow, type GuidedPrayer, type GuidedPrayerId } from '../../prayers/data/guiadas'
 import { specialGuidedPrayer } from '../../specials'
@@ -8,6 +12,7 @@ import { EmptyState } from '../ui/EmptyState'
 import { Icon } from '../ui/Icon'
 import { PageHeader } from '../ui/PageHeader'
 import { Segmented } from '../ui/Segmented'
+import { SoundButton } from '../ui/SoundButton'
 import { SourceText } from '../ui/SourceText'
 import { PrayerText } from './PrayerText'
 
@@ -80,6 +85,8 @@ function GuidedSteps({ guided }: { readonly guided: GuidedPrayer }) {
 }
 
 export function GuidedPrayerScreen({ id }: { readonly id: string }) {
+  const { todayKey } = useApp()
+  useAmbience(dayPlan(liturgicalDay(fromIsoKey(todayKey))))
   const special = specialGuidedPrayer(id)
   const [current, setCurrent] = useState<GuidedPrayerId>(guidedPrayerById(id)?.id ?? 'manha')
   const guided = special ?? guidedPrayerById(current)
@@ -93,7 +100,7 @@ export function GuidedPrayerScreen({ id }: { readonly id: string }) {
   }
   return (
     <article className="page">
-      <PageHeader showBack eyebrow="Oração guiada" title={guided.titulo} intro={guided.resumo} />
+      <PageHeader showBack eyebrow="Oração guiada" title={guided.titulo} intro={guided.resumo} action={<SoundButton />} />
       {!special && <Segmented label="Momento do dia" options={OPTIONS} value={current} onChange={setCurrent} />}
       <GuidedSteps key={guided.id} guided={guided} />
       <p className="source">

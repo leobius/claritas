@@ -7,6 +7,7 @@ export interface ChantPlayerApi {
   readonly failed: boolean
   readonly play: (chant: Chant) => void
   readonly toggle: () => void
+  readonly pause: () => void
   readonly stop: () => void
 }
 

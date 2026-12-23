@@ -37,6 +37,7 @@ import { SpecialScreen } from './components/specials/SpecialScreen'
 import { SideMenu } from './components/menu/SideMenu'
 import { TabBar } from './components/ui/TabBar'
 import { ChantScreen } from './components/chants/ChantScreen'
+import { AmbienceProvider } from './ambience/AmbienceProvider'
 import { MiniPlayer } from './components/chants/MiniPlayer'
 import { Tour } from './components/ui/Tour'
 import { TOURS, TOUR_LABEL } from './home/tours'
@@ -239,6 +240,7 @@ export default function App() {
   return (
     <AppContext value={api}>
       <ChantPlayerProvider>
+      <AmbienceProvider>
       <main className="app" inert={!prefs.onboardingSeen}>
         <Activity mode={page ? 'hidden' : 'visible'}>
           <ErrorBoundary key={`${nav.tab}:${nav.visit ?? 0}`} onLeave={nav.tab === INITIAL_NAV.tab ? undefined : leaveBrokenScreen}>{renderTab()}</ErrorBoundary>
@@ -270,6 +272,7 @@ export default function App() {
       )}
       <MiniPlayer />
       {tourTab && <Tour key={tourTab} label={TOUR_LABEL[tourTab]} steps={TOURS[tourTab]} onDone={finishTour} />}
+      </AmbienceProvider>
       </ChantPlayerProvider>
     </AppContext>
   )

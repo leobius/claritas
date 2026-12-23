@@ -1,5 +1,6 @@
 :root[data-tela='cheia'] .tab-bar,
-:root[data-tela='cheia'] .mini-player {
+:root[data-tela='cheia'] .mini-player,
+:root[data-tela='cheia'] .player-bubble {
   display: none;
 }
 
