@@ -184,16 +184,11 @@
   margin-bottom: 14px;
 }
 
-.about-link {
-  margin-top: 8px;
-  font-size: 0.85rem;
-  color: var(--ink-faint);
-}
-
-.about-link a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .about .card-text + .card-text {

@@ -1,6 +1,6 @@
 import { useApp } from '../../app/context'
 import { devotionById } from '../../content/devotions'
-import { ABOUT_TEXT, PLAY_STORE_URL } from '../../share/appLinks'
+import { ABOUT_TEXT, PLAY_STORE_URL, PRIVACY_URL } from '../../share/appLinks'
 import { Icon } from '../ui/Icon'
 import { PageHeader } from '../ui/PageHeader'
 import { BackupPanel } from './BackupPanel'
@@ -66,11 +66,14 @@ export function SettingsScreen() {
         {ABOUT_TEXT.map((paragraph) => (
           <p key={paragraph.slice(0, 30)} className="card-text">{paragraph}</p>
         ))}
-        <p className="about-link">
-          <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+        <div className="about-links">
+          <a className="button secondary small" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">
+            Política de privacidade
+          </a>
+          <a className="button secondary small" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
             Claritas na Google Play
           </a>
-        </p>
+        </div>
       </section>
     </div>
   )

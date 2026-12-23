@@ -1,5 +1,7 @@
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.leobius.claritas'
 
+export const PRIVACY_URL = 'https://leobius.com.br/claritas/privacidade'
+
 export const APP_INVITE = `Claritas, um calendário da tradição católica. Baixe na Google Play: ${PLAY_STORE_URL} (App Store em breve)`
 
 export const CARD_FOOTER = 'Claritas · disponível na Google Play'
