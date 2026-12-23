@@ -82,8 +82,8 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.3.0
+## Notas da versão 1.3.1
 
 ```
-Novo: Meu dia com Deus. Escolha a hora e os dias, e a Claritas lembra você de rezar ao acordar, no Angelus, no terço (de manhã ou antes de dormir) e à noite. Tudo começa desligado: você liga só o que quiser. Toque no aviso e a oração já abre. Se preferir, o lembrete pode ser discreto, sem mostrar que é de oração. O lembrete da Missa também está lá.
+Meu dia com Deus: escolha a hora e os dias, e a Claritas lembra você de rezar ao acordar, no Angelus, no terço e à noite. Tudo começa desligado. Nesta atualização, cada momento ganhou o céu da sua hora, as pinturas da página Hoje mostram melhor o rosto dos santos, os Ajustes ficaram mais curtos e o santo de devoção tem uma tela só dele. Também acertamos detalhes em celulares pequenos.
 ```
