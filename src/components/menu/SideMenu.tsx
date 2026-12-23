@@ -105,6 +105,7 @@ export function SideMenu({ open, onClose }: Props) {
         <Header onPatron={go(() => app.open(saintId ? { kind: 'santo', id: saintId } : { kind: 'ajustes' }))} />
         <nav aria-label="Mais lugares da Claritas">
           <Group title="Seu espaço">
+            <Item icon="hoje" label="Meu dia com Deus" onClick={go(() => app.open({ kind: 'rotina' }))} />
             <Item icon="igreja" label="Minha paróquia" onClick={go(() => app.open({ kind: 'paroquia' }))} />
             <Item icon="coracao" label="Rezar por alguém" onClick={go(() => app.open({ kind: 'pessoas' }))} />
             <Item icon="oracoes" label="Novenas" detail={novenas > 0 ? `${novenas} em andamento` : undefined} onClick={go(() => app.selectTab('oracoes', { parte: 'novenas' }))} />

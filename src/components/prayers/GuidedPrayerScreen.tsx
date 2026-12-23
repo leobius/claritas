@@ -4,9 +4,11 @@ import { dayPlan } from '../../ambience/plans'
 import { useApp } from '../../app/context'
 import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
+import { hasReminders } from '../../notifications/schedule'
 import { prayerById } from '../../prayers'
 import { GUIDED_PRAYERS, guidedPrayerById, guidedPrayerForNow, type GuidedPrayer, type GuidedPrayerId } from '../../prayers/data/guiadas'
 import { specialGuidedPrayer } from '../../specials'
+import { markInvited } from '../../storage/routine'
 import '../../styles/animations.css'
 import { EmptyState } from '../ui/EmptyState'
 import { Icon } from '../ui/Icon'
@@ -14,6 +16,7 @@ import { PageHeader } from '../ui/PageHeader'
 import { Segmented } from '../ui/Segmented'
 import { SoundButton } from '../ui/SoundButton'
 import { SourceText } from '../ui/SourceText'
+import { RoutineInvite } from '../routine/RoutineInvite'
 import { PrayerText } from './PrayerText'
 
 const OPTIONS = GUIDED_PRAYERS.map((p) => ({ id: p.id, label: p.id === 'manha' ? 'Manhã' : 'Noite' }))
@@ -40,8 +43,7 @@ function StepText({ paragraphs, label, long = false }: { readonly paragraphs: re
   )
 }
 
-function GuidedSteps({ guided }: { readonly guided: GuidedPrayer }) {
-  const { back } = useApp()
+function GuidedSteps({ guided, onAmen }: { readonly guided: GuidedPrayer; readonly onAmen: () => void }) {
   const [index, setIndex] = useState(0)
   const panel = useRef<HTMLElement>(null)
   const moved = useRef(false)
@@ -76,7 +78,7 @@ function GuidedSteps({ guided }: { readonly guided: GuidedPrayer }) {
         <button type="button" className="button secondary" onClick={() => goTo(Math.max(0, index - 1))} disabled={index === 0}>
           Anterior
         </button>
-        <button type="button" className="button primary" onClick={() => (last ? back() : goTo(index + 1))}>
+        <button type="button" className="button primary" onClick={() => (last ? onAmen() : goTo(index + 1))}>
           {last ? 'Amém' : 'Próximo passo'}
         </button>
       </div>
@@ -85,11 +87,20 @@ function GuidedSteps({ guided }: { readonly guided: GuidedPrayer }) {
 }
 
 export function GuidedPrayerScreen({ id }: { readonly id: string }) {
-  const { todayKey } = useApp()
+  const { back, todayKey, routine, updateRoutine } = useApp()
+  const [inviting, setInviting] = useState(false)
   useAmbience(dayPlan(liturgicalDay(fromIsoKey(todayKey))))
   const special = specialGuidedPrayer(id)
   const [current, setCurrent] = useState<GuidedPrayerId>(guidedPrayerById(id)?.id ?? 'manha')
   const guided = special ?? guidedPrayerById(current)
+  const invited = guidedPrayerById(guided?.id ?? '')?.id
+  const finish = async () => {
+    const canInvite = invited !== undefined && !routine.convidado && !routine.momentos[invited].ligado && (await hasReminders())
+    if (!canInvite) return void back()
+    updateRoutine(markInvited)
+    setInviting(true)
+  }
+  if (inviting && invited) return <RoutineInvite moment={invited} onDone={back} />
   if (!guided) {
     return (
       <div className="page">
@@ -102,7 +113,7 @@ export function GuidedPrayerScreen({ id }: { readonly id: string }) {
     <article className="page">
       <PageHeader showBack eyebrow="Oração guiada" title={guided.titulo} intro={guided.resumo} action={<SoundButton />} />
       {!special && <Segmented label="Momento do dia" options={OPTIONS} value={current} onChange={setCurrent} />}
-      <GuidedSteps key={guided.id} guided={guided} />
+      <GuidedSteps key={guided.id} guided={guided} onAmen={() => void finish()} />
       <p className="source">
         Fonte: <SourceText source={guided.fonte} />
       </p>

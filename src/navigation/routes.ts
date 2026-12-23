@@ -22,6 +22,7 @@ export type Page =
   | { readonly kind: 'canto'; readonly id: string }
   | { readonly kind: 'pessoas' }
   | { readonly kind: 'paroquia' }
+  | { readonly kind: 'rotina' }
   | { readonly kind: 'convites' }
   | { readonly kind: 'ajuda' }
   | { readonly kind: 'pais' }

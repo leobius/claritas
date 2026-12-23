@@ -30,6 +30,7 @@ ORAÇÕES
 • Orações do cristão, orações marianas, salmos e novenas.
 • O terço, com os mistérios de cada dia.
 • Oração guiada para a manhã e para a noite.
+• Lembretes para rezar, na hora e nos dias que você escolher.
 
 O DIA DE HOJE
 • A celebração do dia, com a cor litúrgica e uma pintura.

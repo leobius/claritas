@@ -3,6 +3,7 @@ import { loadNotes, NOTE_FIELDS, parseNotes, persistNotes, type MassNote, type N
 import { loadNovenas, parseNovenas, persistNovenas } from './novenas'
 import { loadParish, mergeParish, parseParish, persistParish } from './parish'
 import { DEFAULT_PREFERENCES, loadPreferences, parsePreferences, savePreferences, type Preferences } from './preferences'
+import { loadRoutine, mergeRoutine, parseRoutine, persistRoutine } from './routine'
 import { loadSaved, parseSaved, persistSaved } from './saved'
 import { browserStore, isRecord, type KeyValueStore } from './store'
 import { writeAtOnce } from './writeAtOnce'
@@ -26,6 +27,7 @@ export function createBackup(store: KeyValueStore | undefined = browserStore(), 
     encontros: loadMet(store),
     novenas: loadNovenas(store),
     paroquia: loadParish(store),
+    rotina: loadRoutine(store),
     preferencias: loadPreferences(store),
   }
   return JSON.stringify(content, null, 2)
@@ -90,6 +92,7 @@ export function restoreBackup(text: string, store: KeyValueStore | undefined = b
     persistMet(mergeMet(loadMet(store), parseMet(raw.encontros)), draft)
     persistNovenas(novenas, draft)
     persistParish(mergeParish(loadParish(store), parseParish(raw.paroquia)), draft)
+    persistRoutine(mergeRoutine(loadRoutine(store), parseRoutine(raw.rotina)), draft)
     if (isRecord(raw.preferencias)) savePreferences(mergePreferences(loadPreferences(store), parsePreferences(raw.preferencias)), draft)
   })
   return isWritten ? { ok: true, notes: Object.keys(incoming).length } : { ok: false, reason: 'sem-espaco' }

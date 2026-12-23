@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { DEFAULT_ROUTINE, loadRoutine, persistRoutine, setMomentHour, switchMoment } from './routine'
 import { backupFileName, createBackup, mergeNotes, mergePreferences, restoreBackup } from './backup'
 import { loadMet, meetSaint, persistMet } from './encounters'
 import { loadNotes, persistNotes, updateNote } from './notes'
@@ -69,6 +70,14 @@ describe('cópia das anotações', () => {
       { id: 'santa-rita', on: '2026-12-22' },
       { id: 'sao-bento', on: '2026-12-23' },
     ])
+  })
+
+  it('leva os horários de oração, com os lembretes desligados no aparelho novo', () => {
+    const source = memoryStore()
+    persistRoutine(setMomentHour(switchMoment(DEFAULT_ROUTINE, 'noite', true), 'noite', '22:40'), source)
+    const target = memoryStore()
+    restoreBackup(createBackup(source), target)
+    expect(loadRoutine(target).momentos.noite).toMatchObject({ ligado: false, hora: '22:40' })
   })
 
   it('recusa arquivo que não é cópia da Claritas, sem mexer em nada', () => {
