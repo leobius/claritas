@@ -15,7 +15,7 @@ function filledStore(): KeyValueStore {
   persistNotes(updateNote({}, '2027-01-03', 'antes', 'Pela minha família', EARLY), store)
   persistSaved(toggleSaved([], 'oracao', 'angelus', EARLY), store)
   savePreferences(setName(DEFAULT_PREFERENCES, 'Teresa'), store)
-  persistParish({ nome: 'São José', missas: [{ dia: 0, hora: '19:00' }], lembrar: true }, store)
+  persistParish({ nome: 'São José', missas: [{ dia: 0, hora: '19:00' }], lembrar: true, anotacoes: '' }, store)
   return store
 }
 
@@ -27,7 +27,7 @@ describe('cópia das anotações', () => {
     expect(loadNotes(target)['2027-01-03'].antes).toBe('Pela minha família')
     expect(loadSaved(target).map((item) => item.id)).toEqual(['angelus'])
     expect(loadPreferences(target)).toMatchObject({ name: 'Teresa', onboardingSeen: true })
-    expect(loadParish(target)).toEqual({ nome: 'São José', missas: [{ dia: 0, hora: '19:00' }], lembrar: false })
+    expect(loadParish(target)).toEqual({ nome: 'São José', missas: [{ dia: 0, hora: '19:00' }], lembrar: false, anotacoes: '' })
   })
 
   it('junta os dois textos quando o mesmo dia foi escrito em dois aparelhos', () => {

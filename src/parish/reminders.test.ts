@@ -4,7 +4,7 @@ import { copyProblems } from '../text/copyCheck'
 import { hourLabel, massesOn, massLabel, REMINDER_IDS, remindersFor } from './reminders'
 import { applyReminders } from './schedule'
 
-const PARISH: Parish = { nome: 'São José', missas: [{ dia: 0, hora: '07:00' }, { dia: 0, hora: '19:30' }], lembrar: true }
+const PARISH: Parish = { nome: 'São José', missas: [{ dia: 0, hora: '07:00' }, { dia: 0, hora: '19:30' }], lembrar: true, anotacoes: '' }
 
 function fakeNotifier(display: 'granted' | 'denied') {
   const calls: string[] = []

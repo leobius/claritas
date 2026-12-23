@@ -33,7 +33,7 @@ O app ensina sem infantilizar e sem pressa. Quem abre deve sentir que entrou num
 5. **Animações em Three.js, leves e simples,** para ensinar o que se aprende vendo: quando e como fazer a genuflexão, como rezar o terço e o rosário, o sinal da cruz, as posturas na Missa.
 6. **Biblioteca católica.** Bíblia, escritos de santos e clássicos de espiritualidade.
 
-Fora da primeira versão: a busca de paróquia e de Missa mais próximas (ver "Adiado").
+Fora da primeira versão: os horários de Missa de cada paróquia (ver "Adiado").
 
 ## Decisões tomadas
 
@@ -82,16 +82,22 @@ Decidido em dezembro de 2026, depois de pesquisa sobre curiosidade, motivação,
 - **Som só quando a pessoa toca.** Sem som ao abrir e sem som de teclas: muita gente abre o app em silêncio, dentro da Igreja. O toque do vitral e das contas do terço é uma vibração leve, e pode ser desligado no celular.
 - **Canto ao fundo, desligado por padrão.** As animações, o terço e as orações guiadas têm um botão de som (`src/ambience`). O canto entra baixo e é do tempo litúrgico; no terço, de Nossa Senhora. Na Missa, o Kyrie e o Glória tocam na sua hora e a Oração Eucarística fica em silêncio. A escolha vale enquanto o app estiver aberto: abrir de novo é sempre em silêncio.
 - **O player do canto se recolhe** numa bolinha no canto da tela, e o canto continua, também com a tela apagada.
+- **Minha paróquia** (`src/parish`, `src/components/parish`): a pessoa procura pelo nome ou pela cidade, ou toca em "Igrejas perto de mim", e a escolhida já vem com nome, endereço, telefone e caminho no mapa. Depois ela junta a Missa em que vai (com lembrete), fotos e anotações. Tudo fica no aparelho; a localização é aproximada, usada só no toque, e não é guardada.
+- **Só Igrejas católicas romanas na lista.** `public/dados/igrejas.json` sai do Overture Maps (licença aberta) por `scripts/paroquias/baixar.py` e `limpar.py`, que tiram as de outras confissões pelo nome, pelo site e pelas redes, e na dúvida deixam de fora. O Google Maps só é aberto por link: os termos dele não deixam guardar nome, endereço nem foto.
 - **O app não simula sacramento,** não responde como se fosse padre e não guarda pecado.
 
 ### Adiado
 
-- **Paróquia e Missa mais próximas** saiu da primeira versão. Volta quando houver uma fonte confiável de horários. Enquanto isso, **Minha paróquia** deixa a pessoa anotar a dela e os horários em que vai.
+- **Horários de Missa das paróquias.** Voltam quando houver uma fonte confiável, que deve ser a própria paróquia (ver "Comunidade"). Enquanto isso, a pessoa anota os da Missa em que vai.
 
 ### Planos para o futuro
 
 - **Login (SSO), sempre opcional.** Só quando houver algo que dependa de conta: sincronizar entre aparelhos ou participar da comunidade. O app continua abrindo e funcionando sem conta. Pede antes: servidor, exclusão de conta dentro do app e na web, consentimento e regras para menores de idade, e nova resposta em "Segurança dos dados" na Play. Prática religiosa é dado sensível na LGPD.
-- **Comunidade.** Grupos (de jovens, de crisma, de terço), uma página para cada paróquia que se registrar, com horários de Missa e confissão mantidos por ela, avisos e eventos. Pede antes: o login, verificação de quem fala em nome da paróquia, moderação e denúncia, e proteção para menores (sem mensagem privada entre adulto e adolescente). Começar pelas páginas das paróquias, que não dependem de conversa entre usuários, e resolver com elas a fonte confiável de horários.
+- **Comunidade viva e local: o objetivo final.** Procurar a paróquia de qualquer cidade, mesmo pequena, e achar tudo sobre ela: horários de Missa e confissão, avisos, grupos (de jovens, de crisma, de terço), eventos e pessoas que respondem dúvidas. O foco é levar ao encontro de verdade, na Igreja da própria cidade, e não juntar seguidores: comunidade parada é pior do que nenhuma, então cada paróquia só abre a sua quando tiver alguém cuidando dela.
+  1. Hoje: escolher a paróquia, com fotos e anotações só no aparelho.
+  2. Página de cada paróquia, mantida por ela, com horários e avisos. Os códigos de `igrejas.json` já servem de base.
+  3. Galeria compartilhada da paróquia, com moderação e autorização de quem aparece, sobretudo menores.
+  4. Pessoas para tirar dúvidas e grupos. Pede antes: o login, verificação de quem fala em nome da paróquia, denúncia, e proteção para menores (sem mensagem privada entre adulto e adolescente).
 
 ## Decisões em aberto
 
@@ -167,6 +173,7 @@ Implementado em 12 de dezembro de 2026: o calendário litúrgico e o cartão do 
 - `npm install`, depois `npm run dev` para abrir; `npm test` roda os testes; `npm run build` gera a versão final.
 - **Calendário gerado por regra** (`src/liturgy/`): Páscoa por cálculo, tempos, semanas, cores (inclusive o rosa do Gaudete e do Laetare), precedência entre domingo, solenidade, festa e memória, e transferências. Segue o calendário do Brasil, como sugerido: Epifania, Ascensão, São Pedro e São Paulo, Assunção e Todos os Santos no domingo; Aparecida como solenidade. Conferido em dezembro de 2026 com o Calendário Próprio do Brasil (3ª edição do Missal Romano), com as comunicações da CNBB e das dioceses e com o gcatholic.org; a Imaculada Conceição fica em 8 de dezembro mesmo quando cai no domingo. A cada ano, vale comparar com o Diretório Litúrgico novo.
 - **Cartão do dia** (`src/content/`): cada dia busca o texto nesta ordem: texto escrito para a data (`byDate.ts`), texto da celebração, que vale para todos os anos (`byCelebration.ts`), e por fim um texto do tempo litúrgico com uma prática do dia (`fallback.ts`). Assim nenhum dia fica vazio.
+- **Lista de Igrejas**: Overture Maps Foundation, com dados de Meta, Microsoft e Foursquare (CDLA-Permissive 2.0 e Apache 2.0), versão 2026-12-16.0, filtrada e corrigida por `scripts/paroquias/limpar.py`.
 - **Imagens**: pinturas tradicionais e fotografias do Wikimedia Commons, em domínio público, CC0 ou CC BY (estas com o crédito também na imagem compartilhada, por `src/content/artCredit.ts`), em `public/imagens/`, com título, autor, data e origem em `src/content/images.ts` e `src/content/art/`; o crédito aparece no cartão e na página do santo. Onde não há pintura, o medalhão usa os desenhos próprios em SVG (`src/components/Illustration.tsx`).
 - **Arte dentro das cenas** (domínio público, Wikimedia Commons, em `scripts/igreja/arte`): o quadro de Nossa Senhora é a Virgem Maria do Políptico de Gante, de Jan van Eyck (1432). As imagens esculpidas, o Calvário, os vitrais e a rosácea são modelados e desenhados pelos próprios scripts. As dez janelas da nave são vitrais desenhados em `scripts/igreja/windows.py`, por onde entra a luz colorida: de um lado Anunciação, Natal, Apresentação, Batismo do Senhor e São José; do outro, Bom Pastor, Eucaristia, Ressurreição, Pentecostes e Assunção.
 - **Especial da época** (`src/specials/`): espaço temporário para as grandes festas, com popup ao abrir o app, faixa na aba Hoje e tela própria. O primeiro é o de Natal e Ano Novo (de 16 de dezembro à Epifania). Ele aparece e some pela data, sem atualização, e volta no ano seguinte. Cada fase tem um aviso, mostrado uma vez só, para não insistir. Para a próxima festa: criar uma pasta ao lado de `natal/` com período, avisos e partes, montadas com os blocos de `types.ts` (perguntas, roteiro, orações guiadas, dias de Missa, leitura, canto, atalhos), e incluí-la na lista de `index.ts`.
