@@ -84,7 +84,12 @@ Decidido em dezembro de 2026, depois de pesquisa sobre curiosidade, motivação,
 
 ### Adiado
 
-- **Paróquia e Missa mais próximas** saiu da primeira versão. Volta quando houver uma fonte confiável de horários.
+- **Paróquia e Missa mais próximas** saiu da primeira versão. Volta quando houver uma fonte confiável de horários. Enquanto isso, **Minha paróquia** deixa a pessoa anotar a dela e os horários em que vai.
+
+### Planos para o futuro
+
+- **Login (SSO), sempre opcional.** Só quando houver algo que dependa de conta: sincronizar entre aparelhos ou participar da comunidade. O app continua abrindo e funcionando sem conta. Pede antes: servidor, exclusão de conta dentro do app e na web, consentimento e regras para menores de idade, e nova resposta em "Segurança dos dados" na Play. Prática religiosa é dado sensível na LGPD.
+- **Comunidade.** Grupos (de jovens, de crisma, de terço), uma página para cada paróquia que se registrar, com horários de Missa e confissão mantidos por ela, avisos e eventos. Pede antes: o login, verificação de quem fala em nome da paróquia, moderação e denúncia, e proteção para menores (sem mensagem privada entre adulto e adolescente). Começar pelas páginas das paróquias, que não dependem de conversa entre usuários, e resolver com elas a fonte confiável de horários.
 
 ## Decisões em aberto
 
@@ -130,7 +135,7 @@ A decidir quando o trabalho começar. Pontos de partida, vindos do que já funci
 - **Sem conta, sem anúncios e sem rastreadores,** com os dados só no aparelho.
 - **Calendário gerado por regra, não digitado à mão.** As datas móveis (Páscoa, Cinzas, Pentecostes, Advento) saem de cálculo, com testes para 2027 e para os anos seguintes.
 - **Animações leves.** Os corpos são desenhados por fórmulas (campos de distância) em `src/animations/figures/forge` e gravados prontos em `corpos.bin`: depois de mudar uma fórmula, rode `npm run corpos`. Cada animação precisa de uma versão parada, em imagens, para quem desliga movimento ou tem aparelho fraco.
-- **A Igreja das cenas** é modelada e iluminada no Blender pelos scripts de `scripts/igreja`, e a luz vai pronta em imagens para `src/animations/church/assets`, para o celular não ter que calcular nada. Depois de mudar o modelo, rode `BLENDER=/caminho/do/blender npm run igreja` (uns 20 minutos; `npm run igreja 8` faz um rascunho rápido). O Blender só é preciso para isso, não para compilar o app. As 30 partes da Missa, com planos de câmera, gestos e legendas, ficam em `src/animations/mass`.
+- **A Igreja das cenas** é modelada e iluminada no Blender pelos scripts de `scripts/igreja`, e a luz vai pronta em imagens para `src/animations/church/assets`, para o celular não ter que calcular nada. As imagens paradas dos caminhos (`public/imagens/cenas`) saem dessas mesmas cenas, uma para cada cor litúrgica onde a cor aparece (`src/paths/sceneFile.ts`): refaça-as quando a Igreja ou o padre mudarem. Depois de mudar o modelo, rode `BLENDER=/caminho/do/blender npm run igreja` (uns 20 minutos; `npm run igreja 8` faz um rascunho rápido). O Blender só é preciso para isso, não para compilar o app. As 30 partes da Missa, com planos de câmera, gestos e legendas, ficam em `src/animations/mass`.
 - **Som opcional e desligado por padrão em lugares públicos:** a pessoa pode abrir o app dentro da igreja.
 - **Acessibilidade desde o início:** letra ajustável, contraste suficiente mesmo com as luzes baixas, leitor de tela.
 

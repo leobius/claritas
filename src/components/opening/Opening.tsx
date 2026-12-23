@@ -19,7 +19,6 @@ interface Props {
 
 type Step = 'porta' | 'luz' | 'vidas'
 
-const DOOR = sceneFile('porta')
 const DOOR_FOCUS: Point = { x: 0.5, y: 0.42 }
 
 function touchOf(event: MouseEvent<HTMLElement>): Point {
@@ -44,11 +43,13 @@ interface DoorProps {
 }
 
 function Door({ touch, onLight, onContinue, onParents }: DoorProps) {
+  const { todayKey } = useApp()
+  const door = sceneFile('porta', todayKey)
   return (
     <>
       <button type="button" className="opening-window" tabIndex={-1} aria-hidden="true" disabled={touch !== null} onClick={(event) => onLight(touchOf(event))}>
-        <img src={DOOR} alt="" />
-        <StainedGlass src={DOOR} seed="porta" focus={DOOR_FOCUS} touch={touch} />
+        <img src={door} alt="" />
+        <StainedGlass src={door} seed="porta" focus={DOOR_FOCUS} touch={touch} />
       </button>
       <div className="opening-body">
         {touch ? (

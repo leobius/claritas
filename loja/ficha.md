@@ -81,8 +81,8 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.0.0
+## Notas da versão 1.1.0
 
 ```
-Primeira versão da Claritas: a Missa explicada parte por parte, orações, terço, sacramentos, vida dos santos, calendário litúrgico e canto gregoriano.
+Mais de 300 santos com histórias para ler em poucos minutos, e um jeito de encontrar quem viveu o que você vive. Caminhos passo a passo, como o da primeira vez na Missa. Igreja das animações com vitrais e a cor litúrgica do dia.
 ```

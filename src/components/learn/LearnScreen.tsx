@@ -22,10 +22,10 @@ const SHELF: readonly { readonly id: PathId; readonly scene: PathScene }[] = [
 ]
 
 function FirstTime({ path }: { readonly path: GuidedPath }) {
-  const { open } = useApp()
+  const { open, todayKey } = useApp()
   return (
     <button type="button" className="first-path" onClick={() => open({ kind: 'caminho', id: path.id })}>
-      <img src={sceneFile(path.abertura.cena)} alt="" />
+      <img src={sceneFile(path.abertura.cena, todayKey)} alt="" />
       <span className="first-path-text">
         <strong>{path.titulo}</strong>
         <span>{path.chamada}</span>
@@ -35,7 +35,7 @@ function FirstTime({ path }: { readonly path: GuidedPath }) {
 }
 
 function PathShelf() {
-  const { open } = useApp()
+  const { open, todayKey } = useApp()
   return (
     <section className="saints-block">
       <h2>Um passo de cada vez</h2>
@@ -43,7 +43,7 @@ function PathShelf() {
         {SHELF.map(({ id, scene }) => (
           <li key={id}>
             <button type="button" className="path-card" onClick={() => open({ kind: 'caminho', id })}>
-              <img src={sceneFile(scene)} alt="" loading="lazy" />
+              <img src={sceneFile(scene, todayKey)} alt="" loading="lazy" />
               <strong>{pathById(id)?.titulo}</strong>
             </button>
           </li>
