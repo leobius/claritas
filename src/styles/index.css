@@ -7,9 +7,12 @@
 @import './calendar.css';
 @import './card.css';
 @import './saint.css';
+@import './saints.css';
+@import './immersive.css';
+@import './discover.css';
 @import './missal.css';
 @import './prayers.css';
-@import './onboarding.css';
+@import './profile.css';
 @import './learn.css';
 @import './forms.css';
 @import './day.css';

@@ -14,9 +14,9 @@ export function SacramentsGuide() {
       {groups.map(([group, list]) => (
         <div key={group} className="sacrament-group">
           <p className="sacrament-group-label">{GROUP_LABEL[group]}</p>
-          <div className="sacrament-row" role="tablist" aria-label={GROUP_LABEL[group]}>
+          <div className="sacrament-row" role="group" aria-label={GROUP_LABEL[group]}>
             {list.map((s) => (
-              <button key={s.id} type="button" role="tab" aria-selected={s.id === selected} className="sacrament-tile" onClick={() => setSelected(s.id)}>
+              <button key={s.id} type="button" aria-pressed={s.id === selected} className="sacrament-tile" onClick={() => setSelected(s.id)}>
                 <SacramentIcon id={s.id} />
                 <span>{s.nome}</span>
               </button>

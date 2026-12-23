@@ -12,7 +12,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     historia: [
       'Genoveva nasceu por volta de 420, em Nanterre, na Gália romana, hoje nos arredores de Paris. A fonte principal sobre a sua vida é uma biografia anônima em latim, escrita algumas décadas depois da sua morte, que mistura fatos e relatos de milagres. Por isso os historiadores distinguem o que é bem atestado do que é tradição.',
       'Segundo essa biografia, por volta de 429 o bispo Germano de Auxerre passou por Nanterre, a caminho da Grã-Bretanha, notou a menina no meio da multidão e a abençoou, incentivando-a a viver inteiramente para Deus. Ela fez depois o voto de virgindade e foi viver em Paris, onde se dedicou à oração, ao jejum e ao cuidado dos pobres.',
-      'Em 451, quando se anunciou a chegada de Átila e dos hunos, os parisienses pensaram em fugir levando os seus bens. Genoveva os exortou a ficar, rezar e jejuar, com a certeza de que a cidade seria poupada. Os hunos acabaram por tomar outro caminho, e a memória dessa confiança deu a ela a fama de protetora da cidade. Mais tarde, durante um cerco dos francos, organizou barcos pelo Sena para trazer trigo à população faminta.',
+      'Em 451, quando se anunciou a chegada de Átila e dos hunos, os parisienses pensaram em fugir levando os seus bens. Genoveva os exortou a ficar, rezar e jejuar, com a certeza de que a cidade seria poupada. Conta a biografia que alguns se irritaram e a chamaram de falsa profetisa, até que um homem da Igreja de Auxerre chegou e lembrou o bem que o bispo Germano dizia dela. Os hunos acabaram por tomar outro caminho, e a memória dessa confiança deu a ela a fama de protetora da cidade. Mais tarde, conta a mesma biografia, durante um cerco dos francos, organizou barcos pelo Sena para trazer trigo à população faminta. Conta também que as moças que viviam com ela davam falta de pão no forno, porque Genoveva o dava às escondidas, ainda quente, aos pobres, e que o rei Quilderico, que não era cristão, mas a respeitava muito, mandou fechar a porta da cidade para que ela não salvasse uns presos condenados. Genoveva foi atrás, a porta se abriu sem chave, e o rei lhes poupou a vida.',
       'Morreu em Paris por volta de 502 e foi sepultada na Igreja dos Santos Apóstolos, mandada construir por Clóvis, que depois passou a levar o nome dela. A sua devoção se espalhou pela França inteira. Durante a Revolução Francesa, em 1793, as relíquias foram queimadas, mas o culto continuou na Igreja de Saint-Étienne-du-Mont, em Paris.',
     ],
     milagres: [
@@ -37,7 +37,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Não faz parte do Calendário Romano Geral, mas o Martirológio Romano a recorda em 3 de janeiro. Na França, é muito lembrada em Paris, onde a Igreja de Saint-Étienne-du-Mont guarda o seu santuário.',
     fontes: [
       'Martirológio Romano, 3 de janeiro.',
-      'Vita sanctae Genovefae virginis Parisiensis (biografia anônima em latim, século VI).',
+      'Vita sanctae Genovefae virginis Parisiensis (biografia anônima em latim, século VI), edição de Bruno Krusch, Monumenta Germaniae Historica, 1896 (dmgh.de).',
       'Butler, Vidas dos Santos, 3 de janeiro (Santa Genoveva).',
     ],
   },
@@ -48,11 +48,11 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['santa-isabel-ana-seton'],
     dataFesta: '4 de janeiro',
     resumo:
-      'Nascida em Nova York em 1774, numa família episcopaliana, Elizabeth Ann Seton ficou viúva aos 29 anos com cinco filhos pequenos, converteu-se ao catolicismo em 1805 e fundou a primeira congregação religiosa feminina nascida nos Estados Unidos, as Irmãs da Caridade de São José. Foi a primeira pessoa nascida no país a ser canonizada.',
+      'Nascida em Nova York em 1774, numa família episcopaliana, Isabel Ana Seton ficou viúva aos 29 anos com cinco filhos pequenos, foi recebida na Igreja Católica em 1805 e fundou a primeira congregação religiosa feminina nascida nos Estados Unidos, as Irmãs da Caridade de São José. Foi a primeira pessoa nascida no país a ser canonizada.',
     historia: [
-      'Elizabeth Ann Bayley nasceu em Nova York, em 28 de agosto de 1774, numa família da alta sociedade, e foi criada na Igreja Episcopal. Em 1794 casou-se com William Magee Seton, comerciante, com quem teve cinco filhos. Desde jovem lia a Bíblia e rezava com seriedade. Depois da falência do marido e do agravamento da tuberculose dele, o casal viajou para a Itália, em 1803, na esperança de que o clima o ajudasse.',
-      'William morreu em Pisa, em dezembro de 1803. Elizabeth ficou hospedada, durante meses, em casa dos Filicchi, amigos católicos do marido. Ali conheceu a fé católica, a Eucaristia e a devoção a Maria, e voltou a Nova York decidida a se tornar católica. Foi recebida na Igreja em 14 de março de 1805. A decisão custou a ela o afastamento de parentes e amigos e dificuldades econômicas.',
-      'Para sustentar os filhos, abriu uma escola. Em 1808 mudou-se para Baltimore, a convite do padre sulpiciano William Dubourg, com o apoio do bispo John Carroll, e no ano seguinte foi para Emmitsburg, em Maryland, onde fundou a comunidade das Irmãs da Caridade de São José, inspirada nas Filhas da Caridade de São Vicente de Paulo. Ali nasceu um dos primeiros modelos de escola paroquial católica do país.',
+      'Elizabeth Ann Bayley, em português Isabel Ana, nasceu em Nova York, em 28 de agosto de 1774, numa família da alta sociedade, e foi criada na Igreja Episcopal. Perdeu a mãe antes dos três anos. Viva e afetuosa, gostava de dançar, de poesia e de música, sobretudo do piano, e escreveu centenas de cartas às pessoas que amava. Em 1794, aos 19 anos, casou-se com William Magee Seton, comerciante, com quem teve cinco filhos. Desde jovem lia a Bíblia e rezava com seriedade. Depois da falência do marido e do agravamento da tuberculose dele, o casal viajou para a Itália, em 1803, na esperança de que o clima o ajudasse.',
+      'William morreu em Pisa, em dezembro de 1803. Isabel ficou hospedada, durante meses, em casa dos Filicchi, amigos católicos do marido. Ali conheceu a fé católica, a Eucaristia e a devoção a Maria, e voltou a Nova York com vontade de se tornar católica. Passou meses em dúvida, com parentes e amigos contra a ideia, e rezava com os versos de um poeta inglês, Alexander Pope: "Se estou certa, dá-me a graça de continuar no caminho certo. Se estou errada, ensina o meu coração a achar o caminho melhor". Foi recebida na Igreja em 14 de março de 1805. Depois da primeira Comunhão, escreveu: "Enfim, Deus é meu, e eu sou dele". A decisão custou a ela o afastamento de parentes e amigos e dificuldades econômicas.',
+      'Para sustentar os filhos, deu aulas numa escola, que logo fechou, e abriu uma pensão para alunos, que também não foi adiante. Em 1808 mudou-se para Baltimore, para dirigir uma escola de meninas, a convite do padre sulpiciano William Dubourg, com o apoio do bispo John Carroll, e no ano seguinte foi para Emmitsburg, em Maryland, onde fundou a comunidade das Irmãs da Caridade de São José, inspirada nas Filhas da Caridade de São Vicente de Paulo. Ali nasceu um dos primeiros modelos de escola paroquial católica do país.',
       'A saúde dela foi enfraquecendo, como a de muitos próximos, em parte vítimas da tuberculose. Morreu em Emmitsburg em 4 de janeiro de 1821, com 46 anos. Foi beatificada por João XXIII em 1963 e canonizada por Paulo VI em 14 de setembro de 1975, a primeira pessoa nascida nos Estados Unidos a ser proclamada santa.',
     ],
     milagres: [
@@ -74,6 +74,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 4 de janeiro.',
       'Paulo VI, homilia da canonização de Elizabeth Ann Seton, 14 de setembro de 1975 (vatican.va).',
       'Santuário Nacional de Santa Elizabeth Ann Seton, Emmitsburg, biografia (setonshrine.org).',
+      'Catholic Encyclopedia (1912), "St. Elizabeth Ann Seton" (newadvent.org).',
     ],
   },
   {
@@ -85,9 +86,9 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     resumo:
       'Nascido na Boêmia em 1811, João Nepomuceno Neumann emigrou para os Estados Unidos, onde foi ordenado padre, tornou-se redentorista e, em 1852, bispo de Filadélfia. Organizou a rede de escolas católicas da diocese, visitou incansavelmente as paróquias e morreu subitamente na rua, aos 48 anos, em 1860.',
     historia: [
-      'João Nepomuceno Neumann nasceu em 28 de março de 1811 em Prachatice, na Boêmia, então parte do Império Austríaco. Estudou em Praga e, não sendo ordenado na sua terra por excesso de candidatos, atravessou o Atlântico em 1836. Em Nova York foi ordenado sacerdote e enviado como missionário às comunidades de imigrantes do oeste do estado, nas vizinhanças das cataratas do Niágara.',
-      'Para um padre que rodava a cavalo por povoados dispersos, a solidão pesava. Em 1840 ingressou na Congregação do Santíssimo Redentor, os redentoristas, tornando-se o primeiro redentorista a professar nos Estados Unidos. Trabalhou em Pittsburgh e em Baltimore, e chegou a ser superior da comunidade redentorista em solo americano. Falava vários idiomas, o que o ajudava a confessar imigrantes de línguas variadas.',
-      'Em 1852 foi nomeado bispo de Filadélfia, contra a vontade dele. Diante do rápido crescimento de imigrantes católicos, concentrou-se em duas frentes. Organizou o primeiro sistema diocesano de escolas paroquiais do país, multiplicando-as em poucos anos, e promoveu a devoção das Quarenta Horas de adoração eucarística. Fundou também comunidades religiosas e visitou paróquias pobres e distantes.',
+      'João Nepomuceno Neumann nasceu em 28 de março de 1811 em Prachatice, na Boêmia, então parte do Império Austríaco. Baixinho, calado e tímido, herdou do pai o gosto pela leitura. Aos 12 anos foi estudar em Budweis, e chegou à universidade sem saber ainda o que seria. A mãe o animou: "Se Deus te chama, vai te ajudar". Terminou a teologia em Praga, mas as ordenações foram adiadas, porque já havia padres demais. Em fevereiro de 1836 saiu de casa e atravessou o Atlântico em 41 dias, numa passagem barata, sem cabine nem comida. Foi ordenado em Nova York em 25 de junho daquele ano, aos 25 anos. A diocese tinha 36 padres para duzentos mil católicos. Foi enviado como missionário às comunidades de imigrantes do oeste do estado, nas vizinhanças das cataratas do Niágara.',
+      'Para um padre que rodava a cavalo por povoados dispersos e celebrava a Missa em mesas de cozinha, a solidão pesava. O irmão Venceslau atravessou o mar para ajudá-lo e, em 1840, foi com ele para os redentoristas. João ingressou na Congregação do Santíssimo Redentor, os redentoristas, tornando-se o primeiro redentorista a professar nos Estados Unidos. Trabalhou em Pittsburgh e em Baltimore, e chegou a ser superior da comunidade redentorista em solo americano. Falava sete línguas modernas, entre elas o gaélico dos irlandeses, o que o ajudava a confessar imigrantes de toda parte.',
+      'Em 1852 foi nomeado bispo de Filadélfia, contra a vontade dele. Diante do rápido crescimento de imigrantes católicos, concentrou-se em duas frentes. Organizou o primeiro sistema diocesano de escolas paroquiais do país, multiplicando-as em poucos anos, e promoveu a devoção das Quarenta Horas de adoração eucarística. Fundou também comunidades religiosas e visitou paróquias pobres e distantes. Mesmo bispo, todo mês voltava à casa dos redentoristas para rezar com eles e ajudava a arrumar a cozinha. O seu lema era um pedido da oração Alma de Cristo: "Paixão de Cristo, confortai-me".',
       'Morreu em Filadélfia, em 5 de janeiro de 1860, aos 48 anos, de um mal súbito, quando caminhava pela rua. Foi beatificado por Paulo VI em 1963 e canonizado pelo mesmo papa em 19 de junho de 1977.',
     ],
     milagres: [
@@ -109,6 +110,8 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 5 de janeiro.',
       'Paulo VI, homilia da canonização de João Nepomuceno Neumann, 19 de junho de 1977 (vatican.va).',
       'Santuário Nacional de São João Neumann, Filadélfia (stjohnneumann.org), biografia.',
+      'Missionários Redentoristas do Brasil, "Conheça a história do santo redentorista São João Neumann" (a12.com).',
+      'Dicastério das Causas dos Santos, biografia de João Nepomuceno Neumann (causesanti.va).',
     ],
   },
   {
@@ -118,11 +121,11 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['santo-andre-bessette'],
     dataFesta: '6 de janeiro',
     resumo:
-      'Alfred Bessette, nascido em Quebec em 1845, órfão e de saúde frágil, foi irmão da Congregação de Santa Cruz e trabalhou quarenta anos como porteiro de um colégio em Montreal. Devoto de São José, atendia os doentes que chegavam à portaria, e foi o impulsor do Oratório de São José, hoje um grande santuário. Morreu em 1937 e foi canonizado em 2010.',
+      'Órfão, de saúde frágil e quase sem estudo, Alfred Bessette entrou na Congregação de Santa Cruz e foi, por cerca de quarenta anos, o porteiro de um colégio em Montreal, no Canadá. Devoto de São José, atendia os doentes que chegavam à portaria, e foi o impulsor do Oratório de São José, hoje um grande santuário. Morreu em 1937 e foi canonizado em 2010.',
     historia: [
-      'Alfred Bessette nasceu em 9 de agosto de 1845, em Saint-Grégoire-d’Iberville, perto de Montreal, o oitavo de doze filhos. Ficou órfão aos doze anos, trabalhou como aprendiz e como operário, no Canadá e nos Estados Unidos, e tinha saúde muito frágil. Era analfabeto na juventude e aprendeu a escrever já adulto.',
-      'Em 1870 foi acolhido pela Congregação de Santa Cruz e fez-se irmão André. Recebeu a função de porteiro do colégio de Notre-Dame, em Montreal, e a manteve por cerca de quarenta anos. Além de abrir a porta, recebia visitantes, cuidava dos alunos e rezava muito, particularmente a São José, de quem era grande devoto.',
-      'Os doentes que passavam pela portaria o procuravam para pedir orações. Ele os encorajava a confiar em São José e lhes recomendava o óleo da lâmpada da capela. Muitos diziam ter sido curados, e ele insistia: a cura vem de Deus, por intercessão de São José. A fama de santo crescia. Em 1904 construiu uma pequena capela no monte Royal, que foi crescendo até se tornar o Oratório de São José, consagrado como basílica.',
+      'Alfred Bessette nasceu em 9 de agosto de 1845, em Saint-Grégoire-d’Iberville, perto de Montreal, o oitavo de doze filhos. Ficou órfão aos doze anos, trabalhou como aprendiz e como operário, no Canadá e nos Estados Unidos, e tinha saúde muito frágil. Teve de deixar os estudos cedo: sabia assinar o nome e ler letra impressa, e pouco mais.',
+      'Em 1870 foi acolhido pela Congregação de Santa Cruz, recomendado pelo pároco, o padre André Provençal, de quem tomou o nome: irmão André. Recebeu a função de porteiro do colégio de Notre-Dame, em Montreal, e a manteve por cerca de quarenta anos. Além de abrir a porta, recebia visitantes, cuidava dos alunos e rezava muito, particularmente a São José, de quem era grande devoto. Gostava de rir, e brincava com o próprio ofício: "Meus superiores me mostraram a porta, e ali fiquei quarenta anos."',
+      'Os doentes que passavam pela portaria o procuravam para pedir orações. Ele os encorajava a confiar em São José e lhes recomendava o óleo da lâmpada da capela. Muitos diziam ter sido curados, e ele insistia: a cura vem de Deus, por intercessão de São José. Quando lhe davam o crédito, perdia a paciência, e chegava a dizer em lágrimas: "Não sou eu que curo, é São José." A fama de santo crescia, mas houve quem o chamasse de charlatão e quem reclamasse de tantos doentes perto dos alunos. Queria uma capela para São José no monte Royal e, para juntar dinheiro, cortava cabelo, a cinco centavos cada corte. A primeira, de 1904, feita também com doações, era pouco mais que uma cabana, mas foi crescendo até se tornar o Oratório de São José, consagrado como basílica.',
       'Morreu em Montreal, em 6 de janeiro de 1937, com 91 anos. Calcula-se que cerca de um milhão de pessoas passaram diante do seu corpo. João Paulo II o beatificou em 1982, e Bento XVI o canonizou em 17 de outubro de 2010.',
     ],
     milagres: [
@@ -144,6 +147,8 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 6 de janeiro.',
       'Bento XVI, homilia da canonização de André Bessette e outros, 17 de outubro de 2010 (vatican.va).',
       'Oratório de São José do Monte Royal, Montreal (saint-joseph.org), biografia do irmão André.',
+      'Dictionary of Canadian Biography, vol. XVI, verbete "Bessette, Alfred, dito irmão André" (biographi.ca).',
+      'Vatican News, Santo André Bessette, 6 de janeiro (vaticannews.va).',
     ],
   },
   {
@@ -153,10 +158,10 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['sao-goncalo-do-amarante'],
     dataFesta: '10 de janeiro',
     resumo:
-      'Gonçalo de Amarante foi um padre e depois frade dominicano português do século XIII, que viveu como pregador e eremita junto ao rio Tâmega e ficou ligado à ponte de Amarante. É beato, com culto confirmado em 1561, mas o povo o chama de São Gonçalo, e no Brasil dá nome a cidades e a uma dança devocional.',
+      'No Brasil, há quem lhe agradeça dançando ao som de violas, e o povo o chama de São Gonçalo. Português do século XIII, foi padre e depois frade dominicano, viveu como pregador e eremita junto ao rio Tâmega e ficou ligado à ponte de Amarante. É beato, com culto confirmado em 1561, e dá nome a cidades brasileiras.',
     historia: [
       'Gonçalo nasceu por volta de 1187, em Tagilde, perto de Guimarães, no norte de Portugal. Foi ordenado padre e nomeado pároco da região. Segundo a tradição, partiu em peregrinação e deixou a paróquia aos cuidados de um sobrinho, que o supôs morto e se instalou no cargo. Gonçalo voltou, e a tradição diz que o sobrinho o recebeu mal, mas que ele o perdoou e seguiu o seu caminho.',
-      'Ingressou na Ordem dos Pregadores, os dominicanos, e viveu como frade e eremita às margens do Tâmega, perto de Amarante. Dedicou-se à oração, à pregação e ao cuidado dos pobres. Segundo a tradição, incentivou a construção de uma ponte sobre o rio, o que facilitava a travessia de viajantes e peregrinos, e é por isso que a ponte de Amarante está tão ligada ao seu nome.',
+      'Uma biografia do século XVI conta que Nossa Senhora o mandou procurar uma ordem cuja oração começasse e terminasse com a Ave-Maria, e que ele a encontrou em Guimarães. Ingressou na Ordem dos Pregadores, os dominicanos, e viveu como frade e eremita às margens do Tâmega, perto de Amarante. Dedicou-se à oração, à pregação e ao cuidado dos pobres. Segundo a tradição, incentivou a construção de uma ponte sobre o rio, o que facilitava a travessia de viajantes e peregrinos, e é por isso que a ponte de Amarante está tão ligada ao seu nome. A mesma biografia conta que um rico, por zombaria, o mandou à própria casa com um bilhete fechado: a esposa devia dar para a ponte uma esmola do peso daquele papel. Ela sorriu e não quis dar nada. Gonçalo confiou em Deus e pediu que pesassem o bilhete numa balança, e ele pesou tanto que a ajuda foi grande.',
       'Morreu por volta de 1259 e foi sepultado na Igreja do convento de Amarante, onde ainda hoje repousam as suas relíquias. O culto se espalhou depressa na região e foi confirmado oficialmente em 1561 pelo papa Pio IV, que o declarou beato. Ele nunca foi canonizado, mas o povo português e brasileiro o trata como santo.',
       'No Brasil, a devoção chegou com os portugueses. Pagam-se promessas com a Dança de São Gonçalo, em que os devotos dançam diante de um altar, ao som de violas, em agradecimento por graças recebidas. Há localidades chamadas São Gonçalo do Amarante no Ceará e no Rio Grande do Norte, além de São Gonçalo, no Rio de Janeiro.',
     ],
@@ -184,6 +189,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 10 de janeiro (Beato Gonçalo de Amarante, presbítero).',
       'Ordem dos Pregadores (Dominicanos de Portugal), biografia do Beato Gonçalo de Amarante.',
       'Butler, Vidas dos Santos, 10 de janeiro.',
+      'Frei Diogo do Rosário, Vida de São Gonçalo de Amarante (século XVI), versão latina nas Acta Sanctorum, 10 de janeiro.',
     ],
   },
   {
@@ -193,9 +199,9 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['sao-vicente-pallotti'],
     dataFesta: '22 de janeiro',
     resumo:
-      'Padre romano do século XIX, Vicente Pallotti dedicou a vida à confissão, aos pobres e à ideia de que todos os batizados, clérigos e leigos, são chamados ao apostolado. Fundou a Sociedade do Apostolado Católico, os palotinos, hoje presentes em muitos países, entre eles o Brasil. Morreu em 1850 e foi canonizado em 1963.',
+      'Para Vicente Pallotti, padre romano do século XIX que viveu para a confissão e para os pobres, todos os batizados, clérigos e leigos, são chamados ao apostolado. Fundou a Sociedade do Apostolado Católico, os palotinos, hoje presentes em muitos países, entre eles o Brasil. Morreu em 1850 e foi canonizado em 1963.',
     historia: [
-      'Vicente Pallotti nasceu em Roma, em 21 de abril de 1795, filho de comerciantes. Foi ordenado padre em 1818 e logo se tornou conhecido pela dedicação ao confessionário, ao ensino do catecismo aos pobres e ao cuidado dos doentes. Passava longas horas ouvindo pessoas de todas as classes, de camponeses a cardeais.',
+      'Vicente Pallotti nasceu em Roma, em 21 de abril de 1795, filho de comerciantes. Foi ordenado padre em 1818 e logo se tornou conhecido pela dedicação ao confessionário, ao ensino do catecismo aos pobres e ao cuidado dos doentes. Passava longas horas ouvindo pessoas de todas as classes, de camponeses a cardeais. Contam os palotinos que, antes de dar uma moeda a um pobre, ele ia lavá-la na fonte: dizia que a dava a Cristo e queria que estivesse bonita. Certa vez, vestiu-se de velhinha para chegar à cabeceira de um rapaz à morte, que ameaçava qualquer padre que aparecesse. Conta-se que o rapaz se confessou com ele e morreu em paz com Deus.',
       'Tinha uma convicção que, na época, era pouco comum: o apostolado não é exclusivo dos padres e religiosos, mas cabe a todos os batizados. Em 1835 fundou a Sociedade do Apostolado Católico, em que padres, religiosos e leigos colaboravam, e mais tarde um ramo feminino. Hoje os palotinos são uma sociedade de vida apostólica, com presença missionária em diversos continentes.',
       'Em 1836 iniciou em Roma a Oitava da Epifania, uma celebração em que a Missa é celebrada em várias línguas e ritos, como sinal da universalidade da Igreja. A primeira foi na Igreja do Espírito Santo dos Napolitanos, e anos depois a celebração se fixou em Sant’Andrea della Valle.',
       'Morreu em Roma em 22 de janeiro de 1850, aos 54 anos, depois de uma doença rápida. Foi beatificado por Pio XII em 1950 e canonizado por João XXIII em 20 de janeiro de 1963, durante o Concílio Vaticano II, que também insistiu no papel dos leigos no apostolado. No Brasil, os palotinos estão sobretudo no Sul, onde mantêm paróquias, escolas e obras sociais.',
@@ -219,6 +225,8 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 22 de janeiro.',
       'João XXIII, decreto e homilia da canonização de Vicente Pallotti, 20 de janeiro de 1963 (Acta Apostolicae Sedis).',
       'Sociedade do Apostolado Católico (palotinos), biografia de São Vicente Pallotti (palottine.org).',
+      'Padres e Irmãos Palotinos, "Our Founder" (pallottines.org).',
+      'Catholic Encyclopedia, verbete "Venerable Vincent Mary Pallotti" (newadvent.org).',
     ],
   },
   {
@@ -228,12 +236,12 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['sao-joao-de-brito'],
     dataFesta: '4 de fevereiro',
     resumo:
-      'Jesuíta nascido em Lisboa em 1647, João de Brito foi missionário no sul da Índia, onde adotou o modo de vida dos ascetas hindus para anunciar o Evangelho aos tâmeis. Preso e decapitado em 1693, por ter convertido um príncipe, foi canonizado em 1947.',
+      'Companheiro de infância do futuro rei de Portugal, João de Brito trocou o palácio pelas missões no sul da Índia. Jesuíta nascido em Lisboa em 1647, adotou o modo de vida dos ascetas hindus para anunciar o Evangelho aos tâmeis. Morreu mártir em 1693, depois de converter um príncipe, e foi canonizado em 1947.',
     historia: [
-      'João de Brito nasceu em Lisboa, em 1º de março de 1647, de uma família nobre. Foi pajem na corte do infante Pedro, futuro Pedro II. Em dezembro de 1662, com quinze anos, ingressou na Companhia de Jesus. Desde cedo sonhava com as missões, e em 1673 partiu para a Índia, onde se dedicou à região do Maduré, no sul do país.',
+      'João de Brito nasceu em Lisboa, em 1º de março de 1647, de uma família nobre. Aos nove anos foi para a corte, como companheiro do infante Pedro, futuro Dom Pedro II de Portugal. Aos onze, ficou gravemente doente, e a mãe prometeu a São Francisco Xavier que, se ele sarasse, usaria por um ano a batina dos jesuítas. Ele sarou e andou um ano inteiro assim vestido pelo palácio. Em dezembro de 1662, com quinze anos, ingressou na Companhia de Jesus. Desde cedo sonhava com as missões, e explicou assim o seu pedido: "São Francisco Xavier me curou, e me chama para a Índia." Em 1673, apesar da oposição da mãe, partiu para lá, onde se dedicou à região do Maduré, no sul do país.',
       'Seguindo o método de adaptação cultural dos jesuítas, vestiu-se como os sannyasis, ascetas locais, de túnica ocre, e passou a viver de modo simples, com alimentação vegetariana, aprendendo a língua tâmil. Para ele, era preciso mostrar que o cristianismo não era a religião dos estrangeiros, mas uma boa notícia para todo povo. Assim se aproximou de pessoas de todas as classes.',
-      'Foi preso e torturado mais de uma vez. Em 1687 voltou a Portugal como procurador da missão e recusou ficar na corte, apesar dos pedidos do rei. Regressou à Índia em 1690. Em 1692, converteu um príncipe local, que, ao receber o Batismo, teve de deixar as várias esposas, ficando com uma. A medida provocou a ira de parentes e de autoridades.',
-      'Foi preso e condenado à morte por ordem do rei local. Decapitado em Oriyur, em 4 de fevereiro de 1693. Foi beatificado em 1853 por Pio IX e canonizado por Pio XII em 22 de junho de 1947. A sua memória é muito viva no Maduré, entre os cristãos tâmeis, e em Portugal.',
+      'Foi preso e torturado mais de uma vez. Em 1687 voltou a Portugal como procurador da missão e recusou ficar na corte. O rei era Dom Pedro II, o mesmo companheiro de infância, e lhe pedia que ficasse para educar os seus filhos. Regressou à Índia em 1690. Numa região em guerra, teve de se esconder na mata, e contou numa carta a um bispo que fazia quatro meses que vivia entre tigres e cobras e que a sua casa era uma árvore. Em 1692, converteu um príncipe local, que, ao receber o Batismo, teve de deixar as várias esposas, ficando com uma. A medida provocou a ira de parentes e de autoridades.',
+      'Foi preso e condenado à morte por ordem do rei local, e morreu mártir em Oriyur, em 4 de fevereiro de 1693. Foi beatificado em 1853 por Pio IX e canonizado por Pio XII em 22 de junho de 1947. A sua memória é muito viva no Maduré, entre os cristãos tâmeis, e em Portugal.',
     ],
     milagres: [
       {
@@ -254,6 +262,8 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 4 de fevereiro.',
       'Pio XII, decreto de canonização de João de Brito, 22 de junho de 1947 (Acta Apostolicae Sedis).',
       'Companhia de Jesus em Portugal, biografia de São João de Brito (jesuitas.pt).',
+      'Companhia de Jesus, Cúria Geral, "Saint John de Brito" (jesuits.global).',
+      'Abadia Saint-Joseph de Clairval, carta sobre São João de Brito, 11 de julho de 2018 (clairval.com).',
     ],
   },
   {
@@ -263,11 +273,11 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['santa-apolonia'],
     dataFesta: '9 de fevereiro',
     resumo:
-      'Apolônia foi uma cristã idosa de Alexandria, no Egito, que morreu como mártir por volta do ano 249, numa revolta popular contra os cristãos. Segundo a carta de um bispo da época, a multidão lhe quebrou os dentes a pancadas e a ameaçou lançar à fogueira, e ela entrou nas chamas por conta própria. Por isso é invocada contra a dor de dente.',
+      'Já idosa, Apolônia não aceitou falar contra Cristo diante de uma multidão enfurecida, em Alexandria, no Egito, e morreu como mártir por volta do ano 249. Quem conta é um bispo da época, numa carta. Como foi ferida nos dentes, é invocada contra a dor de dente.',
     historia: [
       'A principal fonte sobre Santa Apolônia é uma carta do bispo Dionísio de Alexandria a Fábio, bispo de Antioquia, transcrita pelo historiador Eusébio de Cesareia na História Eclesiástica. Ela descreve a perseguição que, em Alexandria, aconteceu antes mesmo do decreto imperial de Décio, pela fúria de um grupo que incitava a multidão contra os cristãos.',
-      'Segundo essa carta, Apolônia era uma virgem de idade avançada, a quem o bispo chama de admirável. Os perseguidores a prenderam e a espancaram no rosto até lhe quebrar todos os dentes. Depois acenderam uma fogueira fora da cidade e a ameaçaram queimar viva se ela não pronunciasse blasfêmias contra Cristo.',
-      'Apolônia pediu um breve momento, como se fosse refletir, e, solta, lançou-se por vontade própria ao fogo, para não negar a sua fé. A carta resume o episódio com sobriedade e sem os relatos extraordinários que aparecem em versões posteriores.',
+      'Segundo essa carta, Apolônia era uma virgem de idade avançada, a quem o bispo chama de admirável. Os perseguidores a prenderam, e as agressões lhe feriram os dentes. Depois acenderam uma fogueira fora da cidade e a ameaçaram com o fogo se ela não falasse contra Cristo.',
+      'Apolônia não negou a sua fé e morreu ali, no fogo. O que a Igreja honra nela é a fidelidade a Cristo, e não o modo da morte: a vida é um dom de Deus, confiado aos nossos cuidados, e a fé nunca pede que alguém procure morrer. A carta resume o episódio com sobriedade e sem os relatos extraordinários que aparecem em versões posteriores.',
       'A devoção a Santa Apolônia se difundiu cedo, no Oriente e no Ocidente. Por causa do tormento dos dentes, passou a ser invocada contra a dor de dente e adotada como padroeira dos dentistas. Na Idade Média, a pintura e a escultura a representaram com uma tenaz segurando um dente.',
     ],
     milagres: [
@@ -283,17 +293,18 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       },
     ],
     comoReconhecer:
-      'Aparece como mulher jovem ou idosa, com a palma do martírio, segurando uma tenaz com um dente, às vezes com o dente dourado, ou ainda ao lado da fogueira.',
+      'Os pintores a mostram ora jovem, ora idosa, embora a carta do bispo fale de uma mulher de idade avançada. Aparece com a palma do martírio, segurando uma tenaz com um dente, às vezes com o dente dourado, ou ainda ao lado da fogueira.',
     padroeiro:
       'Padroeira dos dentistas e dos que sofrem de dor de dente.',
     oracao:
-      'Santa Apolônia, que preferistes as chamas a negar o Senhor, alcançai-nos a coragem na fé, a paciência nas dores do corpo e o alívio dos que sofrem. Amém.',
+      'Santa Apolônia, que não negastes o Senhor diante da ameaça, alcançai-nos a coragem na fé, a paciência nas dores do corpo e o alívio dos que sofrem. Amém.',
     nota:
       'A memória foi retirada do calendário geral na reforma de 1969, mas o Martirológio Romano continua a registrá-la em 9 de fevereiro. É lembrada sobretudo pelos dentistas.',
     fontes: [
       'Martirológio Romano, 9 de fevereiro.',
       'Eusébio de Cesareia, História Eclesiástica, VI, 41 (carta de Dionísio de Alexandria a Fábio de Antioquia).',
       'Butler, Vidas dos Santos, 9 de fevereiro.',
+      'Catecismo da Igreja Católica, n. 2280 (vatican.va).',
     ],
   },
   {
@@ -303,12 +314,12 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['sao-jose-sanchez-del-rio'],
     dataFesta: '10 de fevereiro',
     resumo:
-      'Garoto mexicano de Sahuayo, José Sánchez del Río foi preso aos 14 anos durante a Guerra Cristera, torturado e morto em 10 de fevereiro de 1928 por não renegar a fé, gritando "Viva Cristo Rei e Santa Maria de Guadalupe". Foi canonizado pelo Papa Francisco em 2016.',
+      'Garoto mexicano de Sahuayo, José Sánchez del Río foi preso aos 14 anos durante a Guerra Cristera e morto em 10 de fevereiro de 1928 por não renegar a fé, gritando "Viva Cristo Rei e Santa Maria de Guadalupe". Foi canonizado pelo papa Francisco em 2016.',
     historia: [
-      'José nasceu em Sahuayo, no estado de Michoacán, em 28 de março de 1913, numa família católica. Nessa época, o governo mexicano aplicava leis duras contra a Igreja: proibia o culto público, fechava Igrejas e perseguia padres. Em 1926 começou a Guerra Cristera, em que católicos pegaram em armas contra o governo.',
-      'Com pouco mais de treze anos, ele pediu à mãe permissão para entrar no exército cristero. Ela, receosa, não queria deixá-lo ir. José teria respondido que nunca foi tão fácil ganhar o céu. Acabou aceito como porta-bandeira e cuidava dos cavalos e das armas dos soldados. Em fevereiro de 1928, foi capturado em combate, em Cotija, depois de ceder o seu cavalo ao general.',
-      'Foi encerrado na Igreja de Sahuayo, transformada em prisão, onde viu a profanação do altar. Escreveu à mãe e a uma tia, dizendo-se pronto para morrer por Cristo. Em 10 de fevereiro de 1928, os captores o torturaram e o obrigaram a caminhar até o cemitério, entre ferimentos. Ele continuou a gritar vivas a Cristo Rei, foi apunhalado e morto com um tiro, em Sahuayo, aos catorze anos.',
-      'Foi beatificado em 20 de novembro de 2005, em Guadalajara, junto com outros mártires da perseguição mexicana, e canonizado pelo Papa Francisco em 16 de outubro de 2016. A sua figura é lembrada como exemplo de coragem de um adolescente diante da perseguição religiosa.',
+      'José nasceu em Sahuayo, no estado de Michoacán, em 28 de março de 1913, numa família católica. Quem o conheceu lembrava um menino comum, alegre e saudável, que ia ao catecismo, ajudava na paróquia e rezava o terço todos os dias com a família. Nessa época, o governo mexicano aplicava leis duras contra a Igreja: proibia o culto público, fechava Igrejas e perseguia padres. Em 1926 começou a Guerra Cristera, em que católicos pegaram em armas contra o governo.',
+      'Com pouco mais de treze anos, ele pediu à mãe permissão para entrar no exército cristero. Ela, receosa, não queria deixá-lo ir. José insistiu muito, e os pais acabaram consentindo. Foi aceito para tarefas simples, sem tomar parte na luta: levava a bandeira e cuidava dos cavalos e das armas dos soldados. Em fevereiro de 1928, foi capturado em combate, em Cotija, depois de ceder o seu cavalo a um dos chefes, para que ele pudesse escapar.',
+      'Foi encerrado na Igreja de Sahuayo, transformada em prisão, onde viu a profanação do altar. Mais de uma vez lhe propuseram passar para o outro lado, e ele não quis. Já tinha escrito à mãe, preso em Cotija, no dia da captura. Depois escreveu a uma tia e pediu a outra que lhe levasse a Comunhão. Em 10 de fevereiro de 1928, ferido, foi obrigado a caminhar até o cemitério. Continuou a dar vivas a Cristo Rei e morreu ali, em Sahuayo, aos catorze anos.',
+      'Foi beatificado em 20 de novembro de 2005, em Guadalajara, junto com outros mártires da perseguição mexicana, e canonizado pelo papa Francisco em 16 de outubro de 2016. A sua figura é lembrada como exemplo de coragem de um adolescente diante da perseguição religiosa.',
     ],
     milagres: [
       {
@@ -329,6 +340,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 10 de fevereiro.',
       'Francisco, homilia da canonização de José Sánchez del Río e outros, 16 de outubro de 2016 (vatican.va).',
       'Arquidiocese de Guadalajara e Diocese de Zamora, biografia de José Sánchez del Río.',
+      'Dicastério das Causas dos Santos, José Sánchez del Río (causesanti.va).',
     ],
   },
   {
@@ -338,12 +350,12 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['sao-valentim'],
     dataFesta: '14 de fevereiro',
     resumo:
-      'São Valentim foi um mártir de Roma, sepultado na Via Flamínia, venerado desde a Antiguidade. Quase nada se sabe com certeza sobre a vida dele. A ligação com os namorados nasceu séculos depois, na literatura medieval, e não vem da história do mártir.',
+      'Quase nada se sabe com certeza sobre a vida de São Valentim, mártir de Roma, sepultado na Via Flamínia e venerado desde a Antiguidade. A ligação com os namorados nasceu séculos depois, na literatura medieval, e não vem da história do mártir.',
     historia: [
-      'Desde os primeiros séculos os cristãos de Roma veneravam um mártir chamado Valentim, sepultado na Via Flamínia, ao norte da cidade. Sobre o túmulo dele foi erguida uma basílica, e a memória no dia 14 de fevereiro já aparece nos calendários antigos.',
+      'Desde os primeiros séculos os cristãos de Roma veneravam um mártir chamado Valentim, sepultado na Via Flamínia, ao norte da cidade. Sobre o túmulo dele foi erguida uma basílica, e a memória no dia 14 de fevereiro já aparece nos calendários antigos. Na Idade Média, a porta da cidade que dava para essa estrada chegou a ser chamada Porta de São Valentim. Hoje é a Porta del Popolo.',
       'Os relatos da vida dele, escritos séculos depois, são lendários. Dizem que foi presbítero em Roma e que foi preso e decapitado, por volta do ano 269, no tempo do imperador Cláudio II. Alguns textos o confundem com outro Valentim, bispo de Terni, também mártir. Os historiadores consideram que podem ser dois santos distintos, ou a mesma tradição contada de formas diferentes.',
       'A ligação com o amor veio depois. O primeiro texto a associar o 14 de fevereiro aos namorados foi um poema de Geoffrey Chaucer, no século XIV, que fala de aves que escolhem o seu par no dia de São Valentim. A partir daí, a ideia de trocar cartões e presentes se espalhou pelo mundo de língua inglesa.',
-      'As histórias populares, como a de que ele casava soldados escondido ou escrevia cartas de amor na prisão, não têm apoio nas fontes antigas e devem ser lidas como lendas. No Brasil, o Dia dos Namorados é celebrado em 12 de junho, na véspera da festa de Santo Antônio, e não tem relação com o 14 de fevereiro.',
+      'As histórias populares, como a de que ele casava soldados escondido ou escrevia cartas de amor na prisão, não têm apoio nas fontes antigas e devem ser lidas como lendas. No Brasil, o Dia dos Namorados é celebrado em 12 de junho, na véspera da festa de Santo Antônio, e não tem relação com o 14 de fevereiro. Em 14 de fevereiro de 2014, o papa Francisco reuniu noivos na Praça de São Pedro e lhes recomendou três palavras para a vida em casa: "com licença", "obrigado" e "desculpa".',
     ],
     milagres: [
       {
@@ -364,6 +376,8 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 14 de fevereiro.',
       'Butler, Vidas dos Santos, 14 de fevereiro (São Valentim).',
       'Geoffrey Chaucer, O Parlamento das Aves (século XIV).',
+      'Catholic Encyclopedia, verbete "St. Valentine" (newadvent.org).',
+      'Francisco, discurso aos noivos, 14 de fevereiro de 2014 (vatican.va).',
     ],
   },
   {
@@ -373,11 +387,11 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     celebrationIds: ['sao-teotonio'],
     dataFesta: '18 de fevereiro',
     resumo:
-      'Teotônio foi um sacerdote do século XII, conselheiro de Dom Afonso Henriques e primeiro prior do mosteiro de Santa Cruz de Coimbra. É tradicionalmente considerado o primeiro santo português canonizado. Morreu em 1162.',
+      'Amigo e conselheiro de Dom Afonso Henriques, o primeiro rei de Portugal, Teotônio falava com franqueza até aos reis. Sacerdote do século XII, foi o primeiro prior do mosteiro de Santa Cruz de Coimbra. Morreu em 1162 e é tradicionalmente considerado o primeiro santo português canonizado.',
     historia: [
-      'Teotônio nasceu por volta de 1082, em Ganfei, no norte de Portugal. Estudou em Coimbra e foi sacerdote ligado à sé de Viseu. Fez peregrinações a Jerusalém, nas quais, segundo a tradição, conheceu a vida dos cônegos regulares de Santo Agostinho, o que o inspirou a viver de modo comunitário, em oração e pobreza.',
-      'De volta a Portugal, esteve entre os fundadores do mosteiro de Santa Cruz de Coimbra, em 1131, e foi o seu primeiro prior. Santa Cruz seguia a regra de Santo Agostinho e tornou-se importante centro de cultura, de caridade e de espiritualidade.',
-      'Teotônio foi amigo e conselheiro de Dom Afonso Henriques, o primeiro rei de Portugal. O rei o admirava e lhe dava importância nos assuntos do reino e da Igreja. O mosteiro recebeu doações e se tornou panteão dos primeiros reis portugueses, incluindo o próprio Dom Afonso Henriques.',
+      'Teotônio nasceu por volta de 1082, em Ganfei, no norte de Portugal. Estudou em Coimbra e foi sacerdote ligado à sé de Viseu. Fez peregrinações a Jerusalém, nas quais, segundo a tradição, conheceu a vida dos cônegos regulares de Santo Agostinho, o que o inspirou a viver de modo comunitário, em oração e pobreza. A Vida escrita por um religioso que o conheceu conta que, num sábado, quando ele ia celebrar em honra de Nossa Senhora, a rainha Dona Teresa mandou pedir uma Missa breve. Teotônio respondeu que no Céu havia outra Rainha, muito mais nobre, e que para ela queria celebrar com toda a reverência: a rainha podia ficar ou sair. Ela ficou e, depois da Missa, pediu perdão em lágrimas.',
+      'De volta a Portugal, aceitou o convite de Telo, seu antigo mestre, e esteve entre os fundadores do mosteiro de Santa Cruz de Coimbra, em 1131, e foi o seu primeiro prior. Santa Cruz seguia a regra de Santo Agostinho e tornou-se importante centro de cultura, de caridade e de espiritualidade.',
+      'Teotônio foi amigo e conselheiro de Dom Afonso Henriques, o primeiro rei de Portugal. O rei o admirava e lhe dava importância nos assuntos do reino e da Igreja. Depois de uma guerra, o exército trouxe como cativos mais de mil cristãos moçárabes, que viviam em terras governadas por muçulmanos. Teotônio, que nunca passava do portão do mosteiro, saiu ao encontro do rei e perguntou como podiam fazer de irmãos seus escravos. O rei libertou todos, e o mosteiro sustentou por muitos anos os que ficaram por perto. O mosteiro recebeu doações e se tornou panteão dos primeiros reis portugueses, incluindo o próprio Dom Afonso Henriques.',
       'Morreu em 18 de fevereiro de 1162. Segundo a tradição, foi canonizado pouco depois, em 1163, pelo papa Alexandre III, o que faria dele o primeiro santo português canonizado. O túmulo dele está na Igreja do mosteiro de Santa Cruz, em Coimbra.',
     ],
     milagres: [
@@ -399,6 +413,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 18 de fevereiro.',
       'Vida de São Teotônio (Vita Theotonii), escrita no mosteiro de Santa Cruz de Coimbra, século XII.',
       'Aires A. Nascimento (ed.), Hagiografia de Santa Cruz de Coimbra (Lisboa, Colibri, 1998).',
+      'Vita Theotonii, texto latino nas Acta Sanctorum, 18 de fevereiro.',
     ],
   },
   {
@@ -410,10 +425,10 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     resumo:
       'Irmãos de Aljustrel, aldeia de Fátima, em Portugal, Francisco e Jacinta Marto, de 8 e 7 anos, viram Nossa Senhora, com a prima Lúcia, em 1917. Morreram de gripe espanhola, Francisco em 1919 e Jacinta em 1920. São os santos não mártires mais jovens da Igreja. Foram canonizados em 2017.',
     historia: [
-      'Francisco nasceu em 11 de junho de 1908 e Jacinta em 5 de março de 1910, em Aljustrel, perto de Fátima. Eram filhos de pais camponeses, Manuel Pedro Marto e Olímpia de Jesus. Ajudavam a cuidar do rebanho, junto com a prima Lúcia dos Santos.',
+      'Francisco nasceu em 11 de junho de 1908 e Jacinta em 5 de março de 1910, em Aljustrel, perto de Fátima. Eram filhos de pais camponeses, Manuel Pedro Marto e Olímpia de Jesus. Ajudavam a cuidar do rebanho, junto com a prima Lúcia dos Santos. Lúcia conta, nas suas Memórias, que Francisco gostava de se sentar na pedra mais alta para tocar a sua flautinha e que um dia pagou dois vinténs a um menino para que ele soltasse um passarinho. Jacinta começava a dançar assim que ouvia música.',
       'Em 1916, segundo o testemunho de Lúcia, um anjo apareceu aos três e os ensinou a rezar e a oferecer sacrifícios. Em 13 de maio de 1917, na Cova da Iria, apareceu-lhes uma Senhora "mais brilhante que o sol". Houve aparições mensais, até 13 de outubro. Francisco via, mas não ouvia a Senhora, e Jacinta ouvia tudo. A mensagem pedia oração, o terço, penitência e reparação pelos pecadores.',
-      'Os três foram interrogados, pressionados e até presos, mas se mantiveram firmes. Em 13 de outubro, milhares de pessoas disseram ter visto o "milagre do sol". Francisco, silencioso e contemplativo, dizia que queria "consolar Jesus". Jacinta, mais viva, se preocupava com a conversão dos pecadores.',
-      'Os dois adoeceram na epidemia de gripe espanhola. Francisco morreu em casa, em 4 de abril de 1919, depois de comungar. Jacinta foi internada em Lisboa e morreu sozinha, num hospital, em 20 de fevereiro de 1920. Foram beatificados por João Paulo II, em Fátima, em 13 de maio de 2000, e canonizados pelo Papa Francisco, no mesmo lugar, em 13 de maio de 2017.',
+      'Os três foram interrogados, pressionados e até presos, mas se mantiveram firmes. Em agosto, na cadeia de Ourém, Jacinta chorava de saudade da mãe e achava que os pais não se importavam mais com eles; Francisco procurava animá-la. Ela pediu a um preso que pendurasse a sua medalha num prego da parede, e as crianças rezaram o terço diante dela, com os presos de joelhos. Depois um deles começou a tocar, e Jacinta acabou dançando com um ladrão. Em 13 de outubro, milhares de pessoas disseram ter visto o "milagre do sol". Francisco, silencioso e contemplativo, dizia que queria "consolar Jesus". Jacinta, mais viva, se preocupava com a conversão dos pecadores.',
+      'Os dois adoeceram na epidemia de gripe espanhola. Francisco morreu em casa, em 4 de abril de 1919, depois de comungar. Jacinta foi internada em Lisboa e morreu sozinha, num hospital, em 20 de fevereiro de 1920. Foram beatificados por João Paulo II, em Fátima, em 13 de maio de 2000, e canonizados pelo papa Francisco, no mesmo lugar, em 13 de maio de 2017.',
     ],
     milagres: [
       {
@@ -439,6 +454,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 20 de fevereiro.',
       'Francisco, homilia da canonização dos beatos Francisco e Jacinta Marto, Fátima, 13 de maio de 2017 (vatican.va).',
       'Santuário de Fátima, biografias de Francisco e Jacinta Marto (fatima.pt).',
+      'Irmã Lúcia, Memórias da Irmã Lúcia I, Primeira e Quarta Memórias (Secretariado dos Pastorinhos).',
     ],
   },
   {
@@ -450,10 +466,10 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
     resumo:
       'Francisco Possenti, nascido em Assis em 1838, deixou uma vida alegre e promissora para entrar na Congregação da Paixão, onde recebeu o nome de Gabriel da Virgem Dolorosa. Morreu de tuberculose aos 23 anos, em 1862. É padroeiro dos estudantes e da juventude.',
     historia: [
-      'Francisco Possenti nasceu em Assis em 1º de março de 1838, o décimo primeiro de treze filhos. O pai era advogado e governador. A família se mudou para Spoleto, onde Francisco estudou com os jesuítas. Era vivo, elegante, gostava de teatro, caça e festas e tinha muitos amigos.',
-      'Adoeceu algumas vezes, e prometeu mudar de vida, mas adiou. Em 1856, durante uma procissão com um ícone de Nossa Senhora, em Spoleto, sentiu-se interpelado a deixar o mundo. Entrou na Congregação da Paixão, os passionistas, e recebeu o nome de Gabriel da Virgem Dolorosa, em referência à devoção à Mãe de Jesus ao pé da cruz.',
-      'No noviciado e no estudantado, viveu os deveres de cada dia com fidelidade, sem fazer coisas extraordinárias. O que o marcou foi a regularidade, a bondade com os colegas e o amor à Paixão de Cristo. Adoeceu de tuberculose e foi levado para o convento de Isola del Gran Sasso, em Abruzzo.',
-      'Morreu em 27 de fevereiro de 1862, dois dias antes de completar 24 anos, sem chegar a ser ordenado padre. Foi beatificado por Pio X em 1908 e canonizado por Bento XV em 13 de maio de 1920. O túmulo dele, no santuário de Isola del Gran Sasso, recebe milhares de peregrinos por ano.',
+      'Francisco Possenti nasceu em Assis em 1º de março de 1838, o décimo primeiro de treze filhos. O pai era advogado e governador. A família se mudou para Spoleto, onde Francisco estudou com os jesuítas. A mãe morreu quando ele tinha quatro anos, e quem mais cuidou dele foi a irmã Maria Luísa. Era vivo, elegante, gostava de teatro, caça e festas, devorava romances, tinha fama de bom dançarino e muitos amigos.',
+      'Adoeceu algumas vezes, e prometeu mudar de vida, mas adiou. Em 1855, a irmã Maria Luísa morreu de cólera, e ele ficou muito abalado. Em 22 de agosto de 1856, aos 18 anos, durante uma procissão com um ícone de Nossa Senhora, em Spoleto, sentiu no coração que ela o chamava a seguir a sua vocação. Duas semanas depois, partiu. Entrou na Congregação da Paixão, os passionistas, e recebeu o nome de Gabriel da Virgem Dolorosa, em referência à devoção à Mãe de Jesus ao pé da cruz.',
+      'No noviciado e no estudantado, viveu os deveres de cada dia com fidelidade, sem fazer coisas extraordinárias. O que o marcou foi a regularidade, a bondade com os colegas e o amor à Paixão de Cristo. Escreveu à família que não trocaria quinze minutos de oração diante de Nossa Senhora por um ano inteiro de espetáculos e passatempos em Spoleto, e que a sua vida era cheia de alegria. Adoeceu de tuberculose e foi levado para o convento de Isola del Gran Sasso, em Abruzzo.',
+      'Morreu em 27 de fevereiro de 1862, dois dias antes de completar 24 anos, sem chegar a ser ordenado padre. Foi beatificado por Pio X em 1908 e canonizado por Bento XV em 13 de maio de 1920. O túmulo dele, no santuário de Isola del Gran Sasso, recebe milhares de peregrinos por ano. Ali, em 1985, São João Paulo II o chamou, diante dos jovens, de "santo do sorriso".',
     ],
     milagres: [
       {
@@ -474,6 +490,9 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 27 de fevereiro.',
       'Bento XV, decreto de canonização de Gabriel da Virgem Dolorosa, 13 de maio de 1920 (Acta Apostolicae Sedis).',
       'Congregação da Paixão de Jesus Cristo (passionistas), biografia de São Gabriel (passionisti.org).',
+      'Dicastério das Causas dos Santos, biografia de São Gabriel da Virgem Dolorosa (causesanti.va).',
+      'Santuário de São Gabriel, Isola del Gran Sasso, guia do santuário (sangabriele.org).',
+      'João Paulo II, discurso aos jovens no santuário de São Gabriel, 30 de junho de 1985 (vatican.va).',
     ],
   },
 ]

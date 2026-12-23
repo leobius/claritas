@@ -4,6 +4,7 @@ import { ABOUT_TEXT, PLAY_STORE_URL, PRIVACY_URL } from '../../share/appLinks'
 import { Icon } from '../ui/Icon'
 import { PageHeader } from '../ui/PageHeader'
 import { BackupPanel } from './BackupPanel'
+import { ErasePanel } from './ErasePanel'
 import { DevotionPicker } from './DevotionPicker'
 import { NameField } from './NameField'
 import { TextSizeField } from './TextSizeField'
@@ -26,7 +27,7 @@ function CurrentDevotion() {
 }
 
 export function SettingsScreen() {
-  const { prefs, showOnboarding, replayTours } = useApp()
+  const { prefs, open, showOnboarding, replayTours } = useApp()
   return (
     <div className="page">
       <PageHeader showBack eyebrow="Perfil e preferências" title="Ajustes" />
@@ -53,20 +54,24 @@ export function SettingsScreen() {
       </section>
       <BackupPanel />
       <section className="panel center">
-        <h2 className="panel-title">Apresentação</h2>
+        <h2 className="panel-title">Conhecer o app</h2>
         <button type="button" className="button secondary" onClick={showOnboarding}>
-          Ver apresentação de novo
+          Ver a entrada de novo
         </button>
         <button type="button" className="button secondary" onClick={replayTours}>
           Rever o tutorial das telas
         </button>
       </section>
+      <ErasePanel />
       <section className="panel about">
         <h2 className="panel-title">Sobre</h2>
         {ABOUT_TEXT.map((paragraph) => (
           <p key={paragraph.slice(0, 30)} className="card-text">{paragraph}</p>
         ))}
         <div className="about-links">
+          <button type="button" className="button secondary small" onClick={() => open({ kind: 'pais' })}>
+            Para pais e responsáveis
+          </button>
           <a className="button secondary small" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">
             Política de privacidade
           </a>

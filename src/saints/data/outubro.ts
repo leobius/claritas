@@ -9,9 +9,9 @@ const SANTA_TERESINHA: Saint = {
   resumo:
     'Teresa Martin entrou no Carmelo de Lisieux aos quinze anos e morreu aos vinte e quatro, sem nunca ter saído do convento. Escreveu a história da sua alma por obediência, e esse livro ensinou a milhões de pessoas a "pequena via": a santidade feita de confiança e amor nas coisas pequenas de cada dia.',
   historia: [
-    'Teresa nasceu em Alençon, na França, em 2 de janeiro de 1873, a caçula dos nove filhos de Luís Martin e Zélia Guérin, um relojoeiro e uma rendeira, ambos canonizados em 2015. Perdeu a mãe aos quatro anos, e a família mudou-se para Lisieux. Era uma menina sensível e doente: em 1883, durante uma doença grave, viu sorrir a imagem de Nossa Senhora que estava no seu quarto e ficou curada.',
+    'Teresa nasceu em Alençon, na França, em 2 de janeiro de 1873, a caçula dos nove filhos de Luís Martin e Zélia Guérin, um relojoeiro e uma rendeira, ambos canonizados em 2015. Perdeu a mãe aos quatro anos, e a família mudou-se para Lisieux. Antes disso, quando ela ainda era bem pequena, a irmã Leônia tinha oferecido às menores um cesto de retalhos e enfeites para que escolhessem. Teresa estendeu a mão, disse "Escolho tudo" e levou o cesto inteiro. Mais tarde, viu nessa cena um resumo da sua vida: queria tudo o que Deus quisesse. Era uma menina sensível e doente: em 1883, durante uma doença grave, viu sorrir a imagem de Nossa Senhora que estava no seu quarto e ficou curada.',
     'Na noite de Natal de 1886 recebeu o que chamou de a sua "conversão": de repente deixou de ser escrava das próprias lágrimas e ganhou força interior. Queria entrar no Carmelo, onde já estavam duas irmãs, mas era jovem demais. Em novembro de 1887, numa peregrinação a Roma, ajoelhou-se diante do papa Leão XIII e pediu licença. Entrou no Carmelo de Lisieux em 9 de abril de 1888, aos quinze anos.',
-    'A vida dela no convento não teve nada de extraordinário por fora: oração, trabalho, convivência com irmãs difíceis, secura espiritual. Por dentro, descobriu o que chamou de "pequena via": ir a Deus como uma criança vai ao pai, com confiança total, oferecendo por amor cada pequeno sacrifício. Desejava ser missionária e rezava pelos sacerdotes; adotou espiritualmente dois missionários com quem trocava cartas.',
+    'A vida dela no convento não teve nada de extraordinário por fora: oração, trabalho, convivência com irmãs difíceis, secura espiritual. Muitas vezes pegava no sono durante a oração, e não se afligia: pensava que os filhos pequenos são queridos pelos pais tanto dormindo como acordados. Por dentro, descobriu o que chamou de "pequena via": ir a Deus como uma criança vai ao pai, com confiança total, oferecendo por amor cada pequeno sacrifício. Desejava ser missionária e rezava pelos sacerdotes; adotou espiritualmente dois missionários com quem trocava cartas.',
     'Em 1896 apareceram os primeiros sinais da tuberculose, e ao mesmo tempo entrou numa noite escura da fé, que durou até o fim. Morreu em 30 de setembro de 1897, aos vinte e quatro anos. As últimas palavras, olhando o crucifixo, foram: "Meu Deus, eu vos amo".',
     'Os seus cadernos, escritos por obediência às superioras, foram publicados em 1898 com o título História de uma Alma e se espalharam pelo mundo. Pio XI a canonizou em 17 de maio de 1925 e em 1927 a declarou padroeira das missões, junto com São Francisco Xavier. Em 19 de outubro de 1997, São João Paulo II a proclamou doutora da Igreja.',
   ],
@@ -64,7 +64,7 @@ const ANJOS_DA_GUARDA: Saint = {
     {
       titulo: 'Rafael e Tobias',
       texto:
-        'O livro de Tobias conta que o arcanjo Rafael, sem se dar a conhecer, acompanhou o jovem Tobias numa longa viagem, livrou-o de perigos e ensinou-lhe como curar a cegueira do pai. Só no fim revelou quem era. A Igreja vê nesse relato a imagem do que o anjo da guarda faz por cada um.',
+        'O livro de Tobias conta que o arcanjo Rafael, sem se dar a conhecer, acompanhou o jovem Tobias numa longa viagem, em que ia também o cachorro do rapaz (Tb 6,1), livrou-o de perigos e ensinou-lhe como curar a cegueira do pai. Só no fim revelou quem era. A Igreja vê nesse relato a imagem do que o anjo da guarda faz por cada um.',
     },
     {
       titulo: 'A libertação de Pedro',
@@ -98,12 +98,12 @@ const MARTIRES_DE_CUNHAU_E_URUACU: Saint = {
   celebrationIds: ['martires-de-cunhau-e-uruacu'],
   dataFesta: '3 de outubro',
   resumo:
-    'Em 1645, no atual Rio Grande do Norte, dois padres e dezenas de leigos católicos, entre eles crianças, foram mortos em dois massacres por causa da fé. São os protomártires do Brasil, canonizados pelo papa Francisco em 2017.',
+    'Em 1645, no atual Rio Grande do Norte, dois padres e dezenas de leigos católicos, entre eles crianças, foram mortos em dois massacres por causa da fé. São os protomártires do Brasil, isto é, os seus primeiros mártires, canonizados pelo papa Francisco em 2017.',
   historia: [
     'No século XVII, boa parte do Nordeste estava ocupada pela Companhia das Índias Ocidentais, dos Países Baixos. Entre os colonos católicos portugueses e os ocupantes havia guerra e também conflito religioso, e o culto católico era vigiado e restringido.',
     'No domingo, 16 de julho de 1645, os fiéis estavam reunidos para a Missa na capela de Nossa Senhora das Candeias, no engenho Cunhaú, hoje município de Canguaretama. Celebrava o padre André de Soveral, nascido em São Vicente e antigo jesuíta. Depois da consagração, soldados a serviço dos holandeses e indígenas aliados, comandados por Jacob Rabbi, fecharam as portas e mataram os presentes. O padre morreu rezando pelos que morriam com ele.',
-    'Em 3 de outubro do mesmo ano, em Uruaçu, hoje São Gonçalo do Amarante, outro grupo de católicos, levado da fortificação de Natal, foi morto com crueldade. Estava com eles o padre Ambrósio Francisco Ferro, vigário de Natal, natural dos Açores. Morreram também famílias inteiras, homens, mulheres e crianças.',
-    'Os relatos contam que o leigo Mateus Moreira, enquanto lhe arrancavam o coração pelas costas, gritou: "Louvado seja o Santíssimo Sacramento". Por isso a Eucaristia ficou como marca desses mártires, mortos numa Missa e na defesa da fé no Sacramento.',
+    'Em 3 de outubro do mesmo ano, em Uruaçu, hoje São Gonçalo do Amarante, outro grupo de católicos, levado da fortificação de Natal, foi morto. Estava com eles o padre Ambrósio Francisco Ferro, vigário de Natal, natural dos Açores. Morreram também famílias inteiras, homens, mulheres e crianças.',
+    'Os relatos contam que, em Uruaçu, o leigo Mateus Moreira gritou, ao morrer: "Louvado seja o Santíssimo Sacramento". Por isso a Eucaristia ficou como marca desses mártires: os de Cunhaú morreram durante a Missa, e Mateus Moreira, louvando Jesus presente no Sacramento.',
     'O processo foi aberto em Natal em 1989, e o martírio foi reconhecido em dezembro de 1998. São João Paulo II beatificou trinta deles, cujos nomes se conhecem, em 5 de março de 2000, e o papa Francisco os canonizou em Roma em 15 de outubro de 2017. Muitos outros mortos naqueles dias ficaram sem nome. A Igreja no Brasil os celebra em 3 de outubro.',
   ],
   milagres: [
@@ -144,8 +144,8 @@ const SAO_FRANCISCO_DE_ASSIS: Saint = {
     'Filho de um rico comerciante, Francisco deixou tudo para viver o Evangelho ao pé da letra, na pobreza, na pregação e na paz. Fundou os frades menores, recebeu no corpo os estigmas de Cristo e é um dos santos mais amados de todos os tempos.',
   historia: [
     'Francisco nasceu em Assis, na Itália, por volta de 1181, filho do mercador de tecidos Pedro Bernardone. Jovem alegre e gastador, sonhava ser cavaleiro. Caiu prisioneiro numa guerra contra Perúgia e voltou doente. Aos poucos começou a mudar: beijou um leproso de quem antes tinha nojo e passou a procurar a solidão para rezar.',
-    'Na igrejinha arruinada de São Damião, ouviu o crucifixo lhe dizer: "Francisco, vai e repara a minha casa, que, como vês, está em ruínas". Começou consertando pedras. Quando o pai o levou ao bispo para exigir o dinheiro de volta, Francisco devolveu tudo, até a roupa do corpo, e disse que dali em diante só chamaria de pai o Pai que está nos céus.',
-    'Logo vieram companheiros. Em 1209 ou 1210, o papa Inocêncio III aprovou de viva voz a forma de vida deles, e em 1223 Honório III aprovou a Regra definitiva dos Frades Menores. Com Santa Clara, Francisco deu início às irmãs pobres, e depois a uma ordem para os leigos. Em 1219 foi ao Egito, atravessou as linhas de guerra e pregou diante do sultão al-Kamil.',
+    'Na igrejinha arruinada de São Damião, ouviu o crucifixo lhe dizer: "Francisco, vai e repara a minha casa, que, como vês, está em ruínas". Começou consertando pedras. Quando o pai o levou ao bispo para exigir o dinheiro de volta, Francisco devolveu tudo, até a roupa do corpo, e disse que dali em diante só chamaria de pai o Pai que está nos céus. Pouco depois, andava por um bosque cantando em francês quando ladrões lhe perguntaram quem era. Respondeu que era o arauto do grande Rei. Jogaram-no numa vala cheia de neve, e ele saiu de lá cantando ainda mais alto, conta São Boaventura.',
+    'Logo vieram companheiros. Em 1209 ou 1210, o papa Inocêncio III aprovou de viva voz a forma de vida deles, e em 1223 Honório III aprovou a Regra definitiva dos Frades Menores. Com Santa Clara, Francisco deu início às irmãs pobres, e depois a uma ordem para os leigos. Em 1219 foi ao Egito, atravessou as linhas de guerra e pregou diante do sultão al-Kamil. Tomás de Celano conta que, quando a alegria era muita, ele apanhava um graveto do chão, apoiava-o no braço como se fosse uma viola e cantava ao Senhor em francês. Muitas vezes o canto terminava em lágrimas, quando pensava na Paixão de Cristo.',
     'No Natal de 1223, em Greccio, montou um presépio vivo com boi e burro para que o povo visse com os olhos a pobreza do Menino. Em setembro de 1224, no monte Alverne, recebeu nas mãos, nos pés e no lado as chagas de Cristo, os estigmas. Doente e quase cego, compôs o Cântico das Criaturas.',
     'Morreu na Porciúncula, perto de Assis, ao anoitecer de 3 de outubro de 1226, deitado no chão nu, como tinha pedido. Gregório IX o canonizou menos de dois anos depois, em 16 de julho de 1228.',
   ],
@@ -192,11 +192,11 @@ const NOSSA_SENHORA_DO_ROSARIO: Saint = {
   resumo:
     'A festa lembra a vitória cristã de Lepanto, em 7 de outubro de 1571, que o papa São Pio V atribuiu à oração do Rosário. Mais do que uma batalha, celebra a oração simples que medita a vida de Jesus com os olhos de Maria.',
   historia: [
-    'O Rosário nasceu aos poucos na Idade Média: os fiéis que não sabiam ler os 150 salmos rezavam 150 Ave-Marias, divididas em dezenas, meditando os mistérios de Jesus e de Maria. Os dominicanos, sobretudo a partir do século XV, foram os grandes pregadores dessa oração e fundaram as confrarias do Rosário.',
-    'Em 1571, a frota turca ameaçava a cristandade no Mediterrâneo. O papa São Pio V, dominicano, pediu aos fiéis que rezassem o Rosário pela vitória da Liga Santa. Em 7 de outubro, a frota cristã venceu no golfo de Lepanto, na Grécia. O papa instituiu a festa de Nossa Senhora da Vitória, que Gregório XIII, em 1573, chamou de festa do Santo Rosário.',
-    'Em 1716, depois de outra vitória contra os turcos, em Petrovaradin, Clemente XI estendeu a festa a toda a Igreja. No fim do século XIX, o papa Leão XIII escreveu muitas encíclicas sobre o Rosário e dedicou a ele o mês de outubro.',
+    'O Rosário nasceu aos poucos na Idade Média: os fiéis que não sabiam ler os 150 salmos rezavam 150 Ave-Marias, divididas em dezenas, meditando os mistérios de Jesus e de Maria. Para contar as orações, usavam-se cordões de contas: em 1268, Paris tinha quatro corporações de artesãos que as faziam. Os dominicanos, sobretudo a partir do século XV, foram os grandes pregadores dessa oração e fundaram as confrarias do Rosário.',
+    'Em 1571, havia guerra no Mediterrâneo entre o Império Otomano e vários Estados cristãos. O papa São Pio V, dominicano, pediu aos fiéis que rezassem o Rosário pela vitória da Liga Santa. Em 7 de outubro, a frota cristã venceu no golfo de Lepanto, na Grécia. O papa instituiu a festa de Nossa Senhora da Vitória, que Gregório XIII, em 1573, chamou de festa do Santo Rosário.',
+    'Em 1716, depois de outra batalha vencida, em Petrovaradin, Clemente XI estendeu a festa a toda a Igreja. No fim do século XIX, o papa Leão XIII escreveu muitas encíclicas sobre o Rosário e dedicou a ele o mês de outubro.',
     'No Brasil, o Rosário chegou com os primeiros missionários. As irmandades de Nossa Senhora do Rosário dos Homens Pretos, formadas por escravizados e libertos, construíram Igrejas em todo o país, e delas vêm as congadas e as festas do Rosário que existem até hoje.',
-    'Em 2002, São João Paulo II acrescentou os mistérios luminosos, sobre a vida pública de Jesus. O Rosário completo tem hoje vinte mistérios; o terço é uma das suas quatro partes.',
+    'Em 2002, São João Paulo II escreveu que o Rosário era a sua oração predileta e que o tinha acompanhado nas alegrias e nas provações. Acrescentou então os mistérios luminosos, sobre a vida pública de Jesus. O Rosário completo tem hoje vinte mistérios; o terço é uma das suas quatro partes.',
   ],
   milagres: [
     {
@@ -226,6 +226,7 @@ const NOSSA_SENHORA_DO_ROSARIO: Saint = {
     'Leão XIII, encíclica Supremi Apostolatus Officio, 1883 (vatican.va).',
     'São João Paulo II, carta apostólica Rosarium Virginis Mariae, 2002 (vatican.va).',
     'Irmã Lúcia, Memórias, sobre a aparição de 13 de outubro de 1917.',
+    'Catholic Encyclopedia, verbete "The Rosary" (newadvent.org).',
   ],
 }
 
@@ -257,7 +258,7 @@ const NOSSA_SENHORA_APARECIDA: Saint = {
         'Os relatos antigos contam que, numa noite de oração diante da imagem, as velas se apagaram sem vento e logo depois se acenderam sozinhas, o que espantou os devotos e ajudou a espalhar a fama da imagem.',
     },
     {
-      titulo: 'As correntes do escravo Zacarias',
+      titulo: 'As correntes de Zacarias',
       texto:
         'A tradição da devoção conta que um escravizado chamado Zacarias, preso por correntes, pediu licença para rezar diante da imagem, e as correntes se soltaram. A história não está nos relatos do século XVIII; foi registrada mais tarde pela tradição do santuário.',
     },
@@ -293,8 +294,8 @@ const SANTA_TERESA_DE_JESUS: Saint = {
   resumo:
     'Monja carmelita espanhola do século XVI, Teresa reformou o Carmelo, fundou dezessete mosteiros e escreveu algumas das obras mais importantes sobre a oração. Foi a primeira mulher proclamada doutora da Igreja.',
   historia: [
-    'Teresa de Cepeda y Ahumada nasceu em Ávila, na Espanha, em 28 de março de 1515. Menina, fugiu de casa com o irmão para morrer mártir entre os mouros, e o tio os trouxe de volta. Em 1535 entrou no mosteiro carmelita da Encarnação, em Ávila.',
-    'Durante quase vinte anos viveu uma vida religiosa sem fervor, dividida entre Deus e as conversas no locutório. Em 1554, diante de uma imagem de Cristo muito chagado, sentiu-se profundamente comovida e mudou de vida. A partir de então recebeu graças místicas que descreveu com grande precisão, como a transverberação: um anjo lhe atravessou o coração com uma flecha de fogo.',
+    'Teresa de Cepeda y Ahumada nasceu em Ávila, na Espanha, em 28 de março de 1515. Menina, fugiu de casa com o irmão para dar a vida por Cristo em terras distantes, e o tio os trouxe de volta. Já mais crescida, como ela mesma contou, lia romances de cavalaria escondida do pai, de dia e de noite, e só ficava contente com um livro novo. Era vaidosa, e cuidava muito das mãos, do cabelo e dos perfumes. Em 1535 entrou no mosteiro carmelita da Encarnação, em Ávila.',
+    'Durante quase vinte anos viveu uma vida religiosa sem fervor, dividida entre Deus e as conversas no locutório. Em 1554, diante de uma imagem de Cristo muito chagado, sentiu-se profundamente comovida e mudou de vida. A partir de então recebeu graças místicas que descreveu com grande precisão, como a transverberação: um anjo lhe atravessou o coração com um dardo de ouro que tinha fogo na ponta.',
     'Em 24 de agosto de 1562 fundou em Ávila o mosteiro de São José, com poucas monjas, clausura estrita e pobreza, voltando à regra primitiva do Carmelo. Seguiram-se outras dezesseis fundações pela Espanha, feitas em carroças, por estradas difíceis, com muita oposição. Com São João da Cruz, estendeu a reforma aos frades.',
     'Por ordem dos confessores escreveu o Livro da Vida, o Caminho de Perfeição, as Fundações e o Castelo Interior, onde descreve a alma como um castelo com sete moradas, no centro do qual habita Deus. Escrevia com simplicidade, humor e realismo.',
     'Morreu em Alba de Tormes na noite de 4 de outubro de 1582, dizendo que morria filha da Igreja. Naquela noite entrou em vigor a reforma do calendário, e o dia seguinte passou a ser 15 de outubro, data da sua festa. Foi canonizada em 1622 e proclamada doutora da Igreja por São Paulo VI em 27 de setembro de 1970.',
@@ -303,7 +304,7 @@ const SANTA_TERESA_DE_JESUS: Saint = {
     {
       titulo: 'A transverberação',
       texto:
-        'No Livro da Vida, capítulo 29, Teresa conta que viu um anjo com uma lança de ouro com ponta de fogo, que lhe atravessou o coração e a deixou abrasada no amor de Deus. A Ordem do Carmo celebra essa graça com uma festa própria.',
+        'No Livro da Vida, capítulo 29, Teresa conta que viu um anjo com um dardo de ouro que tinha fogo na ponta, que lhe atravessou o coração e a deixou abrasada no amor de Deus. A Ordem do Carmo celebra essa graça com uma festa própria.',
     },
     {
       titulo: 'O corpo incorrupto',
@@ -335,9 +336,9 @@ const SAO_LUCAS: Saint = {
   celebrationIds: ['sao-lucas'],
   dataFesta: '18 de outubro',
   resumo:
-    'Companheiro de São Paulo, Lucas escreveu o terceiro Evangelho e os Atos dos Apóstolos. É o evangelista da misericórdia e da infância de Jesus, e é dele que conhecemos a Anunciação, o Magnificat e as parábolas do filho pródigo e do bom samaritano.',
+    'A Lucas, companheiro de São Paulo, a tradição antiga atribui o terceiro Evangelho e os Atos dos Apóstolos. É o evangelista da misericórdia e da infância de Jesus, e é dele que conhecemos a Anunciação, o Magnificat e as parábolas do filho pródigo e do bom samaritano.',
   historia: [
-    'São Paulo o chama de "Lucas, o médico amado" (Cl 4,14) e de seu colaborador (Fm 24). Numa das últimas cartas, escrita da prisão, diz: "Só Lucas está comigo" (2Tm 4,11). Nos Atos dos Apóstolos, alguns trechos passam a ser contados na primeira pessoa do plural, "nós", o que mostra que o autor acompanhou Paulo em algumas viagens.',
+    'São Paulo o chama de "Lucas, o médico amado" (Cl 4,14) e de seu colaborador (Fm 24). Numa das últimas cartas, escrita da prisão, diz: "Só Lucas está comigo" (2Tm 4,11). Nos Atos dos Apóstolos, alguns trechos passam a ser contados na primeira pessoa do plural, "nós", o que indica que o autor acompanhou Paulo em algumas viagens.',
     'A tradição antiga, já com Santo Ireneu no século II, atribui a Lucas o terceiro Evangelho e os Atos, dedicados a um certo Teófilo. Ele diz ter investigado tudo com cuidado desde o princípio (Lc 1,3). Não conheceu Jesus pessoalmente e escreveu para cristãos vindos do paganismo.',
     'O seu Evangelho mostra a misericórdia de Deus com os pecadores, os pobres e as mulheres, e dá lugar especial a Maria. Só por Lucas conhecemos a Anunciação, a Visitação, o Magnificat, o nascimento em Belém com os pastores, a apresentação no Templo e o menino Jesus entre os doutores.',
     'Um prólogo antigo diz que era sírio de Antioquia, que não se casou e que morreu aos oitenta e quatro anos na Beócia, na Grécia. Não se sabe ao certo se morreu mártir. No século IV, as suas relíquias foram levadas para Constantinopla; hoje uma grande parte está em Pádua, na basílica de Santa Justina.',
@@ -372,9 +373,9 @@ const FREI_GALVAO: Saint = {
   resumo:
     'Frade franciscano nascido em Guaratinguetá, Frei Galvão passou a vida em São Paulo, onde fundou e construiu o Mosteiro da Luz. Conhecido pela caridade e pelas "pílulas" de papel com uma oração a Nossa Senhora, foi o primeiro santo nascido no Brasil.',
   historia: [
-    'Antônio Galvão de França nasceu em Guaratinguetá, no vale do Paraíba, em 1739, numa família rica e muito religiosa. Estudou com os jesuítas na Bahia e, em 1760, entrou no noviciado franciscano no Rio de Janeiro, recebendo o nome de Antônio de Sant’Ana. Foi ordenado sacerdote em 1762 e mandado para o convento de São Francisco, em São Paulo.',
-    'Em 1766 fez uma consagração a Nossa Senhora, assinada com o próprio sangue, como "filho e escravo perpétuo" de Maria. Era pregador, confessor muito procurado e andava a pé por longas distâncias para atender o povo.',
-    'Com a irmã Helena Maria do Espírito Santo, fundou em 2 de fevereiro de 1774 o Recolhimento de Nossa Senhora da Conceição da Divina Providência, hoje Mosteiro da Luz, em São Paulo. Ele mesmo traçou a planta e acompanhou a construção da Igreja e do convento por muitos anos. O edifício é hoje patrimônio histórico e abriga também o Museu de Arte Sacra.',
+    'Antônio Galvão de França nasceu em Guaratinguetá, no vale do Paraíba, em 1739, numa família rica e muito religiosa. Aos treze anos foi estudar com os jesuítas na Bahia. Quis ser um deles, mas o pai se opôs, por causa da perseguição do marquês de Pombal à Companhia de Jesus. Em 1760, entrou no noviciado franciscano no Rio de Janeiro, recebendo o nome de Antônio de Sant’Ana. Foi ordenado sacerdote em 1762 e mandado para o convento de São Francisco, em São Paulo.',
+    'Em 1766 consagrou-se por escrito a Nossa Senhora, para pertencer a ela por toda a vida, como filho. Era pregador, confessor muito procurado e andava a pé por longas distâncias para atender o povo. Em 1780 protestou contra a morte cruel de um soldado e foi condenado ao exílio. Partiu a pé para o Rio de Janeiro, mas o povo se revoltou, a sentença foi revogada, e ele voltou ao convento. Em 1798, uma carta da Câmara de São Paulo o chamou de "homem da paz e da caridade".',
+    'Com a irmã Helena Maria do Espírito Santo, fundou em 2 de fevereiro de 1774 o Recolhimento de Nossa Senhora da Conceição da Divina Providência, hoje Mosteiro da Luz, em São Paulo. No ano seguinte, por pressão do governo da capitania, a casa foi fechada em junho e reaberta em agosto. Ele mesmo traçou a planta e acompanhou a construção da Igreja e do convento por muitos anos. O edifício é hoje patrimônio histórico e abriga também o Museu de Arte Sacra.',
     'Morreu no Mosteiro da Luz em 23 de dezembro de 1822 e foi sepultado na Igreja, onde o túmulo é visitado até hoje. São João Paulo II o beatificou em 25 de outubro de 1998, e Bento XVI o canonizou em São Paulo, em 11 de maio de 2007.',
   ],
   milagres: [
@@ -405,6 +406,7 @@ const FREI_GALVAO: Saint = {
     'São João Paulo II, homilia da beatificação, 25 de outubro de 1998 (vatican.va).',
     'Mosteiro da Luz, São Paulo, história de Frei Galvão e das pílulas.',
     'Lei nº 13.359, de 17 de novembro de 2016 (planalto.gov.br).',
+    'Santa Sé, biografia de Frei Galvão para a canonização, 11 de maio de 2007 (vatican.va).',
   ],
 }
 
@@ -417,9 +419,9 @@ const SIMAO_E_JUDAS: Saint = {
   resumo:
     'Dois dos Doze escolhidos por Jesus, de quem os Evangelhos falam pouco. A tradição os faz pregar juntos no Oriente e morrer mártires juntos. No Brasil, São Judas Tadeu é um dos santos mais procurados, o padroeiro das causas difíceis.',
   historia: [
-    'Os dois aparecem nas listas dos apóstolos (Mt 10,3-4; Mc 3,18; Lc 6,15-16; At 1,13). Simão é chamado de Cananeu ou Zelota, o que pode indicar que pertenceu ao movimento judaico dos zelotas, ou apenas que era zeloso pela Lei.',
-    'Judas, chamado Tadeu, é também "Judas de Tiago", e São João tem o cuidado de dizer que ele "não era o Iscariotes". Na Última Ceia, ele pergunta a Jesus: "Senhor, por que te manifestarás a nós e não ao mundo?" (Jo 14,22). A tradição lhe atribui a Carta de Judas, no Novo Testamento, que exorta a "combater pela fé que foi transmitida aos santos de uma vez por todas".',
-    'Depois de Pentecostes não há notícias seguras sobre eles. A tradição ocidental, recolhida na Paixão atribuída a Abdias e depois na Legenda Áurea, conta que pregaram juntos na Pérsia e ali foram martirizados: Simão serrado ao meio e Judas morto a golpes de clava ou machado. Por isso são celebrados no mesmo dia.',
+    'Os dois aparecem nas listas dos apóstolos (Mt 10,3-4; Mc 3,18; Lc 6,15-16; At 1,13). Simão é chamado de Cananeu ou Zelota, o que pode indicar que pertenceu ao movimento judaico dos zelotas, ou apenas que era zeloso pela Lei. No mesmo grupo estava Mateus, que tinha sido cobrador de impostos, um trabalho visto como impuro. O papa Bento XVI lembrou que Jesus chamou homens assim, tão diferentes, e que era ele quem os unia.',
+    'Judas, chamado Tadeu, é também "Judas de Tiago", e São João tem o cuidado de dizer que ele "não era o Iscariotes", isto é, não era o Judas que entregou Jesus. Na Última Ceia, ele pergunta a Jesus: "Senhor, por que te manifestarás a nós e não ao mundo?" (Jo 14,22). A tradição lhe atribui a Carta de Judas, no Novo Testamento, que exorta a "combater pela fé que foi transmitida aos santos de uma vez por todas".',
+    'Depois de Pentecostes não há notícias seguras sobre eles. A tradição ocidental, recolhida na Paixão atribuída a Abdias e depois na Legenda Áurea, conta que pregaram juntos na Pérsia e ali foram martirizados. Por isso são celebrados no mesmo dia. Os objetos que levam nas imagens, a serra de Simão e a clava ou o machado de Judas, lembram essa tradição.',
     'As relíquias que o Ocidente lhes atribui estão na Basílica de São Pedro, em Roma. A devoção a São Judas como santo das causas desesperadas cresceu muito no século XX. Em São Paulo, o Santuário de São Judas Tadeu reúne multidões no dia 28 de cada mês.',
   ],
   milagres: [
@@ -459,9 +461,9 @@ const SAO_BENEDITO: Saint = {
   resumo:
     'Benedito, filho de africanos escravizados na Sicília, foi eremita e depois frade franciscano em Palermo. Trabalhou como cozinheiro, foi eleito superior do convento mesmo sem saber ler e ficou famoso pela sabedoria e caridade. No Brasil é um dos santos mais amados do povo.',
   historia: [
-    'Benedito Manasseri nasceu por volta de 1524 em San Fratello, na Sicília, filho de pais africanos trazidos como escravos. Os senhores prometeram ao pai que o primeiro filho seria livre, e assim Benedito nasceu livre. Trabalhou como pastor e lavrador, e era conhecido pela piedade, a ponto de o chamarem de "o santo mouro".',
+    'Benedito Manasseri nasceu por volta de 1524 em San Fratello, na Sicília, filho de pais africanos trazidos como escravos. Segundo os biógrafos, os senhores prometeram ao pai que o primeiro filho seria livre, e assim Benedito nasceu livre. Trabalhou como pastor e lavrador, e era conhecido pela piedade, a ponto de o chamarem de "o santo mouro". Ainda assim, os trabalhadores da colheita zombavam dele. Segundo um testemunho do processo de 1626, o eremita Jerônimo Lanza viu a cena e os repreendeu: "Daqui a poucos anos vocês vão ouvir a fama dele". Depois disse ao rapaz que vendesse os bois de que cuidava e fosse viver com ele no eremitério.',
     'Aos vinte e um anos juntou-se a um grupo de eremitas que seguiam a regra de São Francisco e viveu com eles cerca de dezessete anos. Quando o papa dissolveu esses grupos, por volta de 1562, entrou como irmão leigo no convento franciscano de Santa Maria de Jesus, em Palermo, onde trabalhou muitos anos na cozinha.',
-    'Embora não soubesse ler, os frades o elegeram guardião, isto é, superior, do convento em 1578, e depois mestre dos noviços. Teólogos, nobres e pobres o procuravam para pedir conselho. Terminado o cargo, voltou feliz para a cozinha.',
+    'Embora não soubesse ler, os frades o elegeram guardião, isto é, superior, do convento em 1578, e depois mestre dos noviços. Teólogos, nobres e pobres o procuravam para pedir conselho. Mesmo já frade, houve quem o insultasse como se insultavam os escravos. Terminado o cargo, voltou feliz para a cozinha.',
     'Morreu em Palermo em 4 de abril de 1589. Foi beatificado em 1743 e canonizado por Pio VII em 24 de maio de 1807. A devoção chegou cedo ao Brasil e se espalhou pelas irmandades de homens negros, escravizados e libertos, que viram nele um irmão.',
   ],
   milagres: [
@@ -491,10 +493,11 @@ const SAO_BENEDITO: Saint = {
     'A memória de São Benedito no Martirológio Romano é em 4 de abril, dia da sua morte. No calendário próprio do Brasil, é em 5 de outubro, com o nome de São Benedito, o Negro. Muitas festas populares acontecem ainda em outras datas.',
   fontes: [
     'Martirológio Romano, 4 de abril.',
-    'Processos de beatificação de Palermo (1594-1620), resumidos nas biografias franciscanas.',
+    'Processos de beatificação de Palermo (1594-1626), resumidos nas biografias franciscanas.',
     'Alban Butler, Vidas dos Santos, 4 de abril.',
     'CNBB, Calendário Próprio do Brasil na terceira edição do Missal Romano, 2023 (cnbb.org.br).',
     'Avvenire, reportagem sobre a Igreja de Santa Maria di Gesù, em Palermo, depois do incêndio, 4 de agosto de 2023 (avvenire.it).',
+    'Giovanna Fiume, Benedetto il Moro, il santo schiavo, Roma TrE-Press (romatrepress.uniroma3.it).',
   ],
 }
 
@@ -507,8 +510,8 @@ const SANTA_FAUSTINA: Saint = {
   resumo:
     'Irmã polonesa de origem simples, Faustina recebeu de Jesus a missão de lembrar ao mundo a misericórdia de Deus. Do seu Diário vieram a imagem de Jesus Misericordioso, o terço da Misericórdia, a Hora da Misericórdia e a festa da Divina Misericórdia.',
   historia: [
-    'Helena Kowalska nasceu em 25 de agosto de 1905 em Głogowiec, na Polônia, a terceira de dez filhos de uma família pobre de camponeses. Estudou menos de três anos e trabalhou como empregada doméstica. Em 1 de agosto de 1925 entrou na Congregação das Irmãs de Nossa Senhora da Misericórdia, em Varsóvia, e recebeu o nome de Maria Faustina do Santíssimo Sacramento.',
-    'No convento trabalhou como cozinheira, jardineira e porteira. Em 22 de fevereiro de 1931, em Płock, Jesus apareceu-lhe vestido de branco, com dois raios, um pálido e um vermelho, saindo do peito, e pediu que se pintasse uma imagem assim, com a inscrição "Jesus, eu confio em vós".',
+    'Helena Kowalska nasceu em 25 de agosto de 1905 em Głogowiec, na Polônia, a terceira de dez filhos de uma família pobre de camponeses. Estudou apenas três anos e trabalhou como empregada doméstica. Aos dezoito anos pediu aos pais para entrar num convento, e eles não deixaram. Tentou então abafar o chamado com divertimentos. Contou no Diário que, num baile, num parque de Łódź, mal começou a dançar, viu Jesus ao seu lado, muito ferido, que lhe perguntou até quando o faria esperar. Saiu da festa, foi rezar na catedral e ouviu que devia ir a Varsóvia e entrar num convento.',
+    'Em Varsóvia bateu à porta de vários conventos e foi recusada. Numa casa das Irmãs de Nossa Senhora da Misericórdia, a superiora mandou que perguntasse ao Dono da casa se a aceitava. Helena entendeu, foi à capela e ouviu que sim. Trabalhou mais um ano para juntar um pequeno enxoval e entrou em 1 de agosto de 1925. No ano seguinte, recebeu o nome de Maria Faustina. No convento trabalhou como cozinheira, jardineira e porteira. Em 22 de fevereiro de 1931, em Płock, Jesus apareceu-lhe vestido de branco, com dois raios, um pálido e um vermelho, saindo do peito, e pediu que se pintasse uma imagem assim, com a inscrição "Jesus, eu confio em vós".',
     'O seu confessor em Vilna, o padre Miguel Sopoćko, hoje beato, pediu-lhe que escrevesse o que vivia. Assim nasceu o Diário, onde ela registra os pedidos de Jesus: a festa da Misericórdia no domingo depois da Páscoa, o terço da Misericórdia e a oração às três horas da tarde, hora da morte de Cristo. Em 1934, o pintor Eugênio Kazimirowski fez a primeira imagem sob a orientação dela.',
     'Sofrendo de tuberculose, morreu em Cracóvia, no convento de Łagiewniki, em 5 de outubro de 1938, aos trinta e três anos. São João Paulo II a beatificou em 1993 e a canonizou em 30 de abril de 2000, quando instituiu para toda a Igreja o Domingo da Divina Misericórdia.',
   ],
@@ -535,7 +538,7 @@ const SANTA_FAUSTINA: Saint = {
   fontes: [
     'Santa Faustina Kowalska, Diário: A Misericórdia Divina na minha alma.',
     'São João Paulo II, homilia da canonização, 30 de abril de 2000 (vatican.va).',
-    'Congregação das Irmãs de Nossa Senhora da Misericórdia, santuário de Cracóvia-Łagiewniki (faustyna.pl).',
+    'Congregação das Irmãs de Nossa Senhora da Misericórdia, santuário de Cracóvia-Łagiewniki (faustyna.pl) e biografia da santa (saint-faustina.org).',
     'CNBB, Calendário Próprio do Brasil na terceira edição do Missal Romano, 2023 (cnbb.org.br).',
   ],
 }
@@ -549,8 +552,8 @@ const SANTA_EDWIGES: Saint = {
   resumo:
     'Duquesa da Silésia, esposa e mãe de sete filhos, Edwiges usou a riqueza para servir os pobres, os doentes e os presos. Viúva, retirou-se para o mosteiro que tinha fundado. No Brasil, é a padroeira dos pobres e dos endividados.',
   historia: [
-    'Edwiges nasceu por volta de 1174 no castelo de Andechs, na Baviera, filha do conde Bertoldo IV de Andechs-Meran. Foi educada no mosteiro beneditino de Kitzingen e, aos doze anos, casou-se com Henrique, o Barbudo, que depois se tornou duque da Silésia, na atual Polônia. Tiveram sete filhos.',
-    'Com o marido, fundou mosteiros e hospitais, entre eles o mosteiro cisterciense de Trzebnica, em 1202, onde a filha Gertrudes foi abadessa. Visitava os presos, pagava as dívidas dos pobres e servia ela mesma à mesa dos necessitados. Vivia com grande austeridade e muita oração.',
+    'Edwiges nasceu por volta de 1174 no castelo de Andechs, na Baviera, filha do conde Bertoldo IV de Andechs-Meran. Foi educada no mosteiro beneditino de Kitzingen e casou-se com Henrique, que depois se tornou duque da Silésia, na atual Polônia. Uma biografia antiga diz que ela tinha doze anos: as famílias nobres da época combinavam casamentos assim, um costume que hoje não aceitamos. Tiveram sete filhos. O apelido do marido, o Barbudo, veio mais tarde, quando ele deixou crescer a barba como os irmãos leigos dos mosteiros cistercienses.',
+    'Com o marido, fundou mosteiros e hospitais, entre eles o mosteiro cisterciense de Trzebnica, em 1202, onde a filha Gertrudes foi abadessa. Visitava os presos, pagava as dívidas dos pobres e servia ela mesma à mesa dos necessitados. Cuidou também de mulheres com lepra. Em 1229, o duque Conrado da Mazóvia prendeu Henrique, e Edwiges foi pessoalmente ao encontro dele: a presença dela o comoveu tanto que o marido foi solto. Vivia com grande austeridade e muita oração. Era tia de Santa Isabel da Hungria, filha da sua irmã Gertrudes.',
     'Sofreu muito na família: perdeu vários filhos, o marido morreu em 1238, e o filho Henrique II morreu em 1241 na batalha de Legnica contra os mongóis. Edwiges recebeu a notícia com fé e consolou a nora.',
     'Viúva, viveu no mosteiro de Trzebnica, sem fazer votos, para conservar os bens e continuar a socorrer os pobres. Morreu ali em 15 de outubro de 1243. O papa Clemente IV a canonizou em 1267.',
   ],
@@ -576,6 +579,7 @@ const SANTA_EDWIGES: Saint = {
     'Vita Sanctae Hedwigis, legenda do século XIII ligada ao processo de canonização.',
     'Martirológio Romano, 16 de outubro.',
     'Alban Butler, Vidas dos Santos, 16 de outubro.',
+    'Catholic Encyclopedia, verbete "St. Hedwig" (newadvent.org).',
   ],
 }
 
@@ -588,8 +592,8 @@ const SAO_JOAO_PAULO_II: Saint = {
   resumo:
     'Karol Wojtyła, polonês, foi papa por quase vinte e sete anos. Viajou o mundo inteiro, visitou o Brasil três vezes, deu à Igreja o Catecismo e ensinou a não ter medo de abrir as portas a Cristo. Morreu em 2005 e foi canonizado em 2014.',
   historia: [
-    'Karol Józef Wojtyła nasceu em Wadowice, na Polônia, em 18 de maio de 1920. Perdeu a mãe aos oito anos, o irmão aos doze e o pai aos vinte. Durante a ocupação nazista trabalhou numa pedreira e numa fábrica química, fez teatro clandestino e estudou num seminário secreto em Cracóvia. Foi ordenado sacerdote em 1 de novembro de 1946.',
-    'Professor de ética, muito próximo dos jovens, foi nomeado bispo auxiliar de Cracóvia em 1958, arcebispo em 1964 e cardeal em 1967. Participou do Concílio Vaticano II. Em 16 de outubro de 1978 foi eleito papa, o primeiro não italiano em mais de quatro séculos.',
+    'Karol Józef Wojtyła nasceu em Wadowice, na Polônia, em 18 de maio de 1920. Perdeu a mãe aos oito anos, o irmão aos doze e o pai aos vinte. Durante a ocupação nazista trabalhou numa pedreira e numa fábrica química, fez teatro clandestino e estudou num seminário secreto em Cracóvia. Nesses anos, um alfaiate de Cracóvia, Jan Tyranowski, que acompanhava os jovens da paróquia, apresentou-lhe os escritos de São João da Cruz e de Santa Teresa de Ávila. Foi ordenado sacerdote em 1 de novembro de 1946.',
+    'A partir de 1952, levava grupos de jovens às montanhas e aos lagos, a pé e de caiaque, e rezava a Missa com eles. Na primeira dessas viagens, para não chamar a atenção do regime comunista, foi vestido como leigo, e no trem ninguém o chamou de padre. Quando chegaram, uma jovem perguntou se podiam chamá-lo de Wujek, que quer dizer "tio" em polonês. Ele aceitou, e o apelido ficou. Professor de ética, muito próximo dos jovens, foi nomeado bispo auxiliar de Cracóvia em 1958, arcebispo em 1964 e cardeal em 1967. Participou do Concílio Vaticano II. Em 16 de outubro de 1978 foi eleito papa, o primeiro não italiano em mais de quatro séculos.',
     'Na Missa de início do pontificado, em 22 de outubro de 1978, disse: "Não tenhais medo! Abri, ou melhor, escancarai as portas a Cristo!" Fez mais de cem viagens fora da Itália, criou as Jornadas Mundiais da Juventude e publicou o Catecismo da Igreja Católica em 1992. Fez três viagens apostólicas ao Brasil, em 1980, 1991 e 1997, além de uma breve escala no Rio de Janeiro em 1982.',
     'Em 13 de maio de 1981, dia de Nossa Senhora de Fátima, foi baleado na Praça de São Pedro. Sobreviveu e atribuiu a vida à proteção de Maria; depois visitou e perdoou o agressor na prisão. Nos últimos anos, doente de Parkinson, continuou a governar a Igreja e mostrou ao mundo o valor do sofrimento.',
     'Morreu em 2 de abril de 2005, véspera do Domingo da Divina Misericórdia, festa que ele mesmo instituiu. Bento XVI o beatificou em 1 de maio de 2011, e o papa Francisco o canonizou em 27 de abril de 2014, junto com São João XXIII. A memória é em 22 de outubro, dia do início do pontificado.',
@@ -622,6 +626,8 @@ const SAO_JOAO_PAULO_II: Saint = {
     'São João Paulo II, Dom e Mistério (1996) e Memória e Identidade (2005).',
     'Papa Francisco, homilia da canonização, 27 de abril de 2014 (vatican.va).',
     'Bento XVI, homilia da beatificação, 1 de maio de 2011 (vatican.va).',
+    'Dicastério para os Leigos, a Família e a Vida, nota sobre Jan Tyranowski, 2017 (laityfamilylife.va).',
+    'Dzieje.pl, portal de história da agência polonesa PAP, artigo sobre Karol Wojtyła e o grupo de jovens chamado Środowisko.',
   ],
 }
 

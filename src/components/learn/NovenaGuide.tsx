@@ -1,3 +1,4 @@
+import { prefersStill } from '../../app/prefersStill'
 import { useEffect, useState } from 'react'
 import { useApp } from '../../app/context'
 import { PRAYERS, PRAYER_GUIDE } from '../../prayers'
@@ -7,9 +8,9 @@ const STEP_MS = 900
 const HOLD_STEPS = 4
 
 function useLitCount(): number {
-  const [tick, setTick] = useState(() => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? DAYS : 0))
+  const [tick, setTick] = useState(() => (prefersStill() ? DAYS : 0))
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (prefersStill()) return
     const id = window.setInterval(() => setTick((t) => (t + 1) % (DAYS + HOLD_STEPS + 1)), STEP_MS)
     return () => window.clearInterval(id)
   }, [])

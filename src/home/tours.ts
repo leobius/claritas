@@ -7,7 +7,7 @@ export interface TourStep {
 
 export const TOUR_LABEL: Readonly<Record<Tab, string>> = {
   hoje: 'Conhecendo a tela Hoje',
-  calendario: 'Conhecendo o calendário',
+  santos: 'Conhecendo a aba Santos',
   missario: 'Conhecendo o Missário',
   oracoes: 'Conhecendo as orações',
   aprender: 'Conhecendo o Aprender',
@@ -18,12 +18,12 @@ export const TOURS: Readonly<Record<Tab, readonly TourStep[]>> = {
     { focus: '.day-hero-text', text: 'O que a Igreja celebra hoje. Em "Mensagem do dia" você lê a história e a tradição, e pode compartilhar.' },
     { focus: '.week-strip', text: 'Toque num dia da semana e a tela muda para ele. O ponto dourado marca uma festa.' },
     { focus: '.home-tiles', text: 'O Evangelho da Missa e uma oração para este momento do dia.' },
-    { focus: '.menu-button', text: 'O resto mora neste menu: santos, novenas, caderno da Missa, salvos e ajustes.' },
-    { focus: '.tab-bar', text: 'E aqui embaixo: o Calendário, o Missário, as Orações e o Aprender, com a Missa explicada parte por parte. Vamos lá?' },
+    { focus: '.menu-button', text: 'O resto mora neste menu: calendário, novenas, caderno da Missa, salvos e ajustes.' },
+    { focus: '.tab-bar', text: 'E aqui embaixo: os Santos, o Missário, as Orações e o Aprender, com a Missa explicada parte por parte. Vamos lá?' },
   ],
-  calendario: [
-    { focus: '.calendar-header', text: 'Nas setas, ou deslizando o dedo, você troca o mês. Em outro mês, aparece o botão "Hoje".' },
-    { focus: '.days-grid', text: 'O pontinho mostra a cor litúrgica, e os dias pintados são festas. Toque num dia para ver o que a Igreja celebra.' },
+  santos: [
+    { focus: '.featured-window', text: 'Um santo para conhecer hoje. Toque no vitral e ele acende.' },
+    { focus: '.door-grid', text: 'Aqui você encontra santos que viveram algo parecido com o que você vive, ou que tinham o seu jeito.' },
   ],
   missario: [
     { focus: '.page .segmented', text: '"O dia" ajuda a preparar a Missa, "A Missa" mostra cada parte da celebração, "Tridentina" apresenta a Missa do Missal de 1962, e no "Caderno" você anota o que tocou o seu coração.' },
@@ -37,8 +37,7 @@ export const TOURS: Readonly<Record<Tab, readonly TourStep[]>> = {
     { focus: '.prayer-group', text: 'Toque numa oração para abri-la. Ela vem em português com o latim ao lado, e com o porquê, o como e o quando rezar.' },
   ],
   aprender: [
-    { focus: '.topic-picker', text: 'Escolha um tema: a Missa, o ano litúrgico e as cores, o terço, a confissão, os sacramentos, a novena, o canto e os gestos.' },
-    { focus: '.animation-stage', text: 'As animações mostram como se faz. Elas rodam sozinhas, e você pode pausar quando quiser.' },
-    { focus: '.mass-guide-nav', text: 'Com estes botões você vai de uma parte da Missa para a outra, no seu ritmo.' },
+    { focus: '.first-path', text: 'Nunca foi à Missa, ou faz tempo? Comece por aqui. São poucas telas, uma de cada vez.' },
+    { focus: '.topic-picker', text: 'A Missa, o terço, a confissão e os outros temas. Muitos têm animações que mostram como se faz.' },
   ],
 }

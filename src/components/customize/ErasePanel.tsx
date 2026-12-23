@@ -1,0 +1,31 @@
+import { useState } from 'react'
+import { clearSharedFiles } from '../../share/sharedFiles'
+import { eraseEverything } from '../../storage/erase'
+import { ConfirmDialog } from '../ui/ConfirmDialog'
+
+export function ErasePanel() {
+  const [asking, setAsking] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const erase = async () => {
+    setAsking(false)
+    const isCleared = await clearSharedFiles()
+    if (!eraseEverything() || !isCleared) {
+      setFailed(true)
+      return
+    }
+    window.location.reload()
+  }
+  return (
+    <section className="panel center">
+      <h2 className="panel-title">Apagar tudo</h2>
+      <p className="panel-intro">Tira deste aparelho o nome, o caderno, os salvos, as novenas, as pessoas por quem você reza e as preferências. Não dá para desfazer.</p>
+      <button type="button" className="button secondary danger" onClick={() => setAsking(true)}>
+        Apagar meus dados
+      </button>
+      <p className="summary-note" role="status">
+        {failed && 'Este aparelho não deixou apagar. Você pode limpar os dados nas configurações do celular.'}
+      </p>
+      <ConfirmDialog open={asking} title="Apagar tudo o que é seu na Claritas?" confirmLabel="Apagar" onConfirm={() => void erase()} onCancel={() => setAsking(false)} />
+    </section>
+  )
+}

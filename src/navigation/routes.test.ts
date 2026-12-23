@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { currentPage, goBack, INITIAL_NAV, openPage, selectTab } from './routes'
+import { currentPage, goBack, INITIAL_NAV, openPage, replacePage, selectTab } from './routes'
 
 describe('navegação', () => {
   it('abre páginas por cima da aba e volta uma de cada vez', () => {
@@ -14,6 +14,12 @@ describe('navegação', () => {
     const a = openPage(INITIAL_NAV, { kind: 'santo', id: 'x' })
     expect(openPage(a, { kind: 'santo', id: 'x' })).toBe(a)
     expect(openPage(a, { kind: 'santo', id: 'y' }).stack).toHaveLength(2)
+  })
+
+  it('troca a página de cima sem crescer a pilha', () => {
+    const story = openPage(openPage(INITIAL_NAV, { kind: 'santo', id: 'x' }), { kind: 'encontro', id: 'x' })
+    expect(replacePage(story, { kind: 'santo', id: 'y' }).stack).toEqual([{ kind: 'santo', id: 'x' }, { kind: 'santo', id: 'y' }])
+    expect(replacePage(story, { kind: 'santo', id: 'x' }).stack).toEqual([{ kind: 'santo', id: 'x' }])
   })
 
   it('trocar de aba limpa as páginas abertas', () => {

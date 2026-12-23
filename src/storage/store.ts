@@ -1,9 +1,10 @@
 export interface KeyValueStore {
   getItem(key: string): string | null
   setItem(key: string, value: string): void
+  removeItem(key: string): void
 }
 
-const PREFIX = 'missario:'
+export const PREFIX = 'missario:'
 
 export function browserStore(): KeyValueStore | undefined {
   try {
@@ -39,6 +40,9 @@ export function memoryStore(initial: Readonly<Record<string, string>> = {}): Key
     getItem: (key) => data.get(key) ?? null,
     setItem: (key, value) => {
       data.set(key, value)
+    },
+    removeItem: (key) => {
+      data.delete(key)
     },
   }
 }

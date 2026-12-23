@@ -1,8 +1,12 @@
 import { Capacitor } from '@capacitor/core'
-import { Directory, Filesystem } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
+import { paintingOf } from '../content/artLight'
+import type { EncounterCover } from '../saints/encontros/types'
+import type { Saint } from '../saints/types'
 import { renderCardImage, type CardImageInput } from './cardImage'
-import { shareMessage } from './shareMessage'
+import { writeSharedFile } from './sharedFiles'
+import { saintMessage, shareMessage } from './shareMessage'
+import { renderStoryImage } from './storyImage'
 
 export type ShareResult = 'compartilhado' | 'copiado' | 'cancelado' | 'falhou'
 
@@ -15,20 +19,27 @@ function toBase64(blob: Blob): Promise<string> {
   })
 }
 
-async function shareNative(blob: Blob | undefined, title: string, text: string): Promise<ShareResult> {
+interface ImageMessage {
+  readonly title: string
+  readonly text: string
+  readonly file: string
+  readonly heading: string
+}
+
+async function shareNative(blob: Blob | undefined, { title, text, file, heading }: ImageMessage): Promise<ShareResult> {
   if (!blob) {
-    await Share.share({ title, text, dialogTitle: 'Compartilhar a mensagem do dia' })
+    await Share.share({ title, text, dialogTitle: heading })
     return 'compartilhado'
   }
-  const file = await Filesystem.writeFile({ path: 'mensagem-do-dia.png', data: await toBase64(blob), directory: Directory.Cache })
-  await Share.share({ title, text, files: [file.uri], dialogTitle: 'Compartilhar a mensagem do dia' })
+  const uri = await writeSharedFile(file, await toBase64(blob))
+  await Share.share({ title, text, files: [uri], dialogTitle: heading })
   return 'compartilhado'
 }
 
-async function shareWeb(blob: Blob | undefined, title: string, text: string): Promise<ShareResult> {
-  const file = blob ? new File([blob], 'mensagem-do-dia.png', { type: 'image/png' }) : undefined
-  if (file && navigator.canShare?.({ files: [file] })) {
-    await navigator.share({ title, text, files: [file] })
+async function shareWeb(blob: Blob | undefined, { title, text, file }: ImageMessage): Promise<ShareResult> {
+  const image = blob ? new File([blob], file, { type: blob.type }) : undefined
+  if (image && navigator.canShare?.({ files: [image] })) {
+    await navigator.share({ title, text, files: [image] })
     return 'compartilhado'
   }
   if (typeof navigator.share === 'function') {
@@ -44,15 +55,31 @@ export function isAbort(error: unknown): boolean {
   return /abort|cancel/i.test(message)
 }
 
-export async function shareDayCard(input: CardImageInput): Promise<ShareResult> {
-  const { card } = input
-  const text = shareMessage()
+async function shareImage(render: () => Promise<Blob | undefined>, message: ImageMessage): Promise<ShareResult> {
   try {
-    const blob = await renderCardImage(input)
-    return Capacitor.isNativePlatform() ? await shareNative(blob, card.titulo, text) : await shareWeb(blob, card.titulo, text)
+    const blob = await render()
+    return Capacitor.isNativePlatform() ? await shareNative(blob, message) : await shareWeb(blob, message)
   } catch (error) {
     if (isAbort(error)) return 'cancelado'
-    console.error('Falha ao compartilhar a mensagem do dia', error)
+    console.error('Falha ao compartilhar a imagem', error)
     return 'falhou'
   }
+}
+
+export function shareDayCard(input: CardImageInput): Promise<ShareResult> {
+  return shareImage(() => renderCardImage(input), {
+    title: input.card.titulo,
+    text: shareMessage(),
+    file: 'mensagem-do-dia.png',
+    heading: 'Compartilhar a mensagem do dia',
+  })
+}
+
+export function shareSaint(saint: Saint, cover: EncounterCover): Promise<ShareResult> {
+  return shareImage(() => renderStoryImage({ gancho: cover.gancho, onde: cover.onde, nome: saint.nome, arte: paintingOf(saint) }), {
+    title: saint.nome,
+    text: saintMessage(saint, cover),
+    file: `${saint.id}.jpg`,
+    heading: `Mandar ${saint.nome} para alguém`,
+  })
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   DEFAULT_PREFERENCES,
   enabledWidgets,
+  finishOpening,
   loadPreferences,
   markNoticeSeen,
   moveWidget,
@@ -90,6 +91,13 @@ describe('preferências', () => {
     expect(markNoticeSeen(seen, 'natal:2026:ceia')).toBe(seen)
     expect(parsePreferences({ noticesSeen: ['a', 'a', 4] }).noticesSeen).toEqual(['a'])
     expect(parsePreferences({ noticesSeen: 'lixo' }).noticesSeen).toEqual([])
+  })
+
+  it('quem entra pela primeira vez não recebe guias nem aviso por cima da tela', () => {
+    const entered = finishOpening(DEFAULT_PREFERENCES, { tours: ['hoje', 'santos'], notice: 'natal:2026:ceia' })
+    expect(entered).toMatchObject({ onboardingSeen: true, toursSeen: ['hoje', 'santos'], noticesSeen: ['natal:2026:ceia'] })
+    expect(finishOpening(entered, { tours: ['hoje'] })).toMatchObject({ toursSeen: ['hoje', 'santos'], noticesSeen: ['natal:2026:ceia'] })
+    expect(DEFAULT_PREFERENCES.onboardingSeen).toBe(false)
   })
 
   it('salva e carrega do armazenamento', () => {

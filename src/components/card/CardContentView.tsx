@@ -5,6 +5,7 @@ import { Costumes, LiveToday } from '../day/Costumes'
 import { PrayToday } from '../day/PrayToday'
 import { Illustration } from '../Illustration'
 import { Ribbon, TitleFrame, WaxSeal } from '../Ornaments'
+import { ArtCredit } from '../ui/ArtCredit'
 
 export function CardContentView({ day, card }: { readonly day: LiturgicalDay; readonly card: DayCard }) {
   return (
@@ -34,11 +35,7 @@ export function CardContentView({ day, card }: { readonly day: LiturgicalDay; re
         {card.oracao && <p className="card-prayer">“{card.oracao}”</p>}
       </div>
       <WaxSeal />
-      {card.arte && (
-        <p className="art-credit">
-          {card.arte.titulo}, {card.arte.autor} ({card.arte.data}). {card.arte.licenca}.
-        </p>
-      )}
+      {card.arte && <ArtCredit art={card.arte} className="art-credit" />}
     </div>
   )
 }

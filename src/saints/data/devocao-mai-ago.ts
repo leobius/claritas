@@ -5,22 +5,22 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
   {
     id: 'luis-e-zelia-martin',
     nome: 'São Luís e Santa Zélia Martin',
-    subtitulo: 'Louis Martin e Marie-Azélie Guérin, pais de Santa Teresinha, o primeiro casal canonizado junto',
+    subtitulo: 'Luís Martin e Marie-Azélie Guérin, pais de Santa Teresinha, o primeiro casal canonizado junto',
     celebrationIds: ['luis-e-zelia-martin'],
     dataFesta: '12 de julho',
     resumo:
-      'Louis Martin, relojoeiro, e Marie-Azélie Guérin, a Zélia, rendeira, casaram-se em Alençon, na França, em 1858 e criaram nove filhos, dos quais cinco meninas chegaram à vida adulta, entre elas Santa Teresinha do Menino Jesus. Foram canonizados juntos pelo papa Francisco em 18 de outubro de 2015, o primeiro casal a receber esse reconhecimento em uma só cerimônia.',
+      'Luís Martin, relojoeiro, e Marie-Azélie Guérin, a Zélia, rendeira, casaram-se em Alençon, na França, em 1858 e tiveram nove filhos, dos quais cinco meninas chegaram à vida adulta, entre elas Santa Teresinha do Menino Jesus. Foram canonizados juntos pelo papa Francisco em 18 de outubro de 2015, o primeiro casal a receber esse reconhecimento em uma só cerimônia.',
     historia: [
-      'Louis Martin nasceu em Bordeaux, em 22 de agosto de 1823, filho de um oficial do exército. Quis ser monge no hospício do Grande São Bernardo, nos Alpes, mas foi recusado por não saber latim, e aprendeu o ofício de relojoeiro. Marie-Azélie Guérin, chamada Zélia, nasceu em Gandelain, na Normandia, em 23 de dezembro de 1831. Também pensou na vida religiosa e foi recusada pelas Filhas da Caridade; aprendeu então a fazer a famosa renda de Alençon e abriu o próprio negócio. Conheceram-se em 1858 e, cerca de três meses depois, casaram-se na basílica de Notre-Dame de Alençon, à meia-noite, já no dia 13 de julho de 1858. O casamento civil tinha sido horas antes, na noite do dia 12, a data escolhida para a memória dos dois.',
-      'Depois de dez meses de casamento vivido como irmão e irmã, por escolha de Louis, tiveram nove filhos entre 1860 e 1873: Marie, Pauline, Léonie, Hélène, dois meninos chamados Joseph, Céline, Mélanie-Thérèse e Thérèse. Quatro morreram ainda crianças, e Zélia sofreu muito com cada perda. As cinco filhas que sobreviveram entraram todas para a vida religiosa. Louis vendeu a relojoaria para cuidar da administração da renda, e o casal sustentava a casa com o trabalho, frequentava a Missa cedo, guardava o domingo e acolhia os pobres. As cerca de duzentas cartas de Zélia que se conservaram, escritas à família, mostram uma mulher trabalhadora, bem-humorada e de fé firme.',
-      'Zélia descobriu um tumor no seio em 1865 e o câncer a levou em 28 de agosto de 1877, em Alençon, aos 45 anos, quando Teresinha tinha quatro. Louis mudou-se com as filhas para Lisieux, perto da família Guérin, e ali viveu até que Teresinha, aos quinze anos, entrou no Carmelo, em 1888. Em 1889, uma série de derrames e a arteriosclerose cerebral o levaram a passar três anos num hospital em Caen. Voltou a Lisieux em 1892, cuidado pelas filhas, e morreu em 29 de julho de 1894, no castelo de La Musse, perto de Évreux.',
+      'Luís Martin nasceu em Bordeaux, em 22 de agosto de 1823, filho de um oficial do exército. Quis ser monge no hospício do Grande São Bernardo, nos Alpes, mas não pôde entrar por não saber latim. O prior o animou a estudar e voltar. Luís estudou por mais de um ano, parou depois de um tempo doente e retomou o ofício de relojoeiro. Marie-Azélie Guérin, chamada Zélia, nasceu em Gandelain, na Normandia, em 23 de dezembro de 1831. Também pensou na vida religiosa e foi recusada pelas Filhas da Caridade; aprendeu então a fazer a famosa renda de Alençon e abriu o próprio negócio. Na primavera de 1858, os dois se cruzaram na ponte Saint-Léonard, em Alençon, e Zélia contou depois que uma voz interior, que ela atribuiu a Nossa Senhora, lhe disse: "É este que preparei para você". Cerca de três meses depois, casaram-se na basílica de Notre-Dame de Alençon, à meia-noite, já no dia 13 de julho de 1858. O casamento civil tinha sido horas antes, na noite do dia 12, a data escolhida para a memória dos dois.',
+      'Depois de dez meses de casamento vivido como irmão e irmã, por escolha de Luís, tiveram nove filhos entre 1860 e 1873: Marie, Pauline, Léonie, Hélène, dois meninos chamados Joseph, Céline, Mélanie-Thérèse e Thérèse. Quatro morreram ainda crianças, e Zélia sofreu muito com cada perda. As cinco filhas que sobreviveram entraram todas para a vida religiosa. Luís vendeu a relojoaria para cuidar da administração da renda, e o casal sustentava a casa com o trabalho, frequentava a Missa cedo, guardava o domingo e acolhia os pobres. Nas noites em família havia castanhas assadas, canções e poemas, e Luís era conhecido pelas imitações que fazia. As cerca de duzentas cartas de Zélia que se conservaram, escritas à família, mostram uma mulher trabalhadora, bem-humorada e de fé firme.',
+      'Zélia descobriu um tumor no seio em 1865 e o câncer a levou em 28 de agosto de 1877, em Alençon, aos 45 anos, quando Teresinha tinha quatro. Luís mudou-se com as filhas para Lisieux, perto da família Guérin, e ali viveu até que Teresinha, aos quinze anos, entrou no Carmelo, em 1888. Em 1889, uma série de derrames e a arteriosclerose cerebral o levaram a passar três anos num hospital em Caen. Voltou a Lisieux em 1892, cuidado pelas filhas, e morreu em 29 de julho de 1894, no castelo de La Musse, perto de Évreux.',
       'Teresinha escreveu em 1897, numa carta ao padre Maurice Bellière, que Deus lhe dera pais mais dignos do Céu que da terra. A causa deles foi aberta no século XX. Foram beatificados em 19 de outubro de 2008, em Lisieux, e canonizados em 18 de outubro de 2015, na Praça de São Pedro, durante o Sínodo sobre a família. A Igreja os propõe como exemplo de santidade vivida no casamento, no trabalho, na educação dos filhos e na aceitação do sofrimento.',
     ],
     milagres: [
       {
         titulo: 'A cura de Pietro Schilirò, em Monza (beatificação)',
         texto:
-          'Em 2002, em Monza, na Itália, o recém-nascido Pietro Schilirò nasceu com uma grave malformação pulmonar, e os médicos lhe davam poucas esperanças de sobreviver. A família rezou uma novena a Louis e Zélia Martin, por sugestão de um frade carmelita, e o menino se recuperou. Depois de exame médico e teológico, a cura foi reconhecida como milagrosa, e o papa Bento XVI aprovou o decreto em 2008, abrindo o caminho para a beatificação do casal, celebrada em Lisieux em 19 de outubro daquele ano.',
+          'Em 2002, em Monza, na Itália, o recém-nascido Pietro Schilirò nasceu com uma grave malformação pulmonar, e os médicos lhe davam poucas esperanças de sobreviver. A família rezou uma novena a Luís e Zélia Martin, por sugestão de um frade carmelita, e o menino se recuperou. Depois de exame médico e teológico, a cura foi reconhecida como milagrosa, e o papa Bento XVI aprovou o decreto em 2008, abrindo o caminho para a beatificação do casal, celebrada em Lisieux em 19 de outubro daquele ano.',
       },
       {
         titulo: 'A cura de Carmen, em Valência (canonização)',
@@ -29,7 +29,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       },
     ],
     comoReconhecer:
-      'Costumam ser representados lado a lado, vestidos à moda do século XIX: Louis de barba, em traje escuro, e Zélia de vestido longo e touca, muitas vezes com a pequena Teresinha ou com um rosário nas mãos.',
+      'Costumam ser representados lado a lado, vestidos à moda do século XIX: Luís de barba, em traje escuro, e Zélia de vestido longo e touca, muitas vezes com a pequena Teresinha ou com um rosário nas mãos.',
     padroeiro:
       'Invocados por casais e famílias, por pais que enfrentam a doença ou a perda de um filho e por quem procura viver a santidade no casamento e no trabalho.',
     oracao:
@@ -37,11 +37,12 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     nota:
       'A memória é celebrada em 12 de julho, dia do casamento civil. Eles são os primeiros esposos canonizados juntos; antes deles havia casais santos, mas reconhecidos em separado. Os restos mortais dos dois são venerados em Lisieux.',
     fontes: [
-      'Papa Francisco, homilia da Missa de canonização de Louis Martin e Marie-Azélie Guérin, Praça de São Pedro, 18 de outubro de 2015.',
-      'Dicastério para as Causas dos Santos, decretos de 2008 e de 18 de março de 2015 sobre os milagres atribuídos a Louis e Zélie Martin.',
+      'Papa Francisco, homilia da Missa de canonização de Luís Martin e Marie-Azélie Guérin, Praça de São Pedro, 18 de outubro de 2015.',
+      'Dicastério para as Causas dos Santos, decretos de 2008 e de 18 de março de 2015 sobre os milagres atribuídos a Luís e Zélia Martin.',
       'Église catholique en France, dossiê de imprensa da canonização dos esposos Martin, 2015.',
-      'Santuário de Lisieux, biografia de Louis e Zélie Martin.',
+      'Santuário de Lisieux, biografia de Luís e Zélia Martin.',
       'Santa Teresinha do Menino Jesus, carta 261, ao padre Bellière, 26 de julho de 1897 (archives.carmeldelisieux.fr).',
+      'Arquivos do Carmelo de Lisieux, "Le couple Martin" (archives.carmeldelisieux.fr).',
     ],
   },
   {
@@ -53,7 +54,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Peregrino Laziosi nasceu em Forlì, na Itália, por volta de 1265, entrou na Ordem dos Servos de Maria e passou a vida em oração, penitência e serviço aos doentes. Morreu em 1345 e é invocado pelos que sofrem de câncer, por uma cura tradicionalmente atribuída a ele.',
     historia: [
-      'Peregrino nasceu em Forlì, na região da Romanha, por volta de 1265, de família abastada. Na juventude, num tempo de lutas entre partidos políticos, militava entre os adversários do papa. Segundo a tradição servita, em 1283 o frei Filipe Benício, superior da Ordem dos Servos de Maria, foi enviado a Forlì para pacificar a cidade, e Peregrino, numa multidão hostil, deu-lhe uma bofetada. A mansidão do frade o tocou e mudou sua vida (tradição).',
+      'Peregrino nasceu em Forlì, na região da Romanha, por volta de 1265, de família abastada. Na juventude, num tempo de lutas entre partidos políticos, militava entre os adversários do papa. Segundo a tradição servita, em 1283 o frei Filipe Benício, superior da Ordem dos Servos de Maria, foi enviado a Forlì para pacificar a cidade, e Peregrino, numa multidão hostil, deu-lhe uma bofetada. A mansidão do frade o tocou. Arrependido, conta a mesma tradição, Peregrino foi procurá-lo para pedir perdão, e Filipe o acolheu com bondade.',
       'Por volta dos trinta anos, Peregrino entrou na Ordem dos Servos de Maria, e a tradição diz que fez a formação em Siena. Voltou a Forlì e ali viveu como frade humilde: era conhecido pelo silêncio, pelo jejum e pelo cuidado com os enfermos e os pobres da cidade. Antigas biografias dizem que durante trinta anos evitou sentar-se, para fazer penitência, mas esse detalhe pertence à tradição piedosa.',
       'Morreu em Forlì em 1º de maio de 1345, com cerca de oitenta anos, e o povo logo o venerou. Foi beatificado por Paulo V, em 1609, e canonizado por Bento XIII, em 1726. Seu corpo é venerado na Igreja dos servitas de Forlì.',
     ],
@@ -75,19 +76,20 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Martirológio Romano, 1º de maio.',
       'Ordem dos Servos de Maria, biografia de São Peregrino Laziosi, com as bulas de beatificação (1609) e de canonização (1726).',
       'Santi e Beati, "San Pellegrino Laziosi" (santiebeati.it).',
+      'Cúria Geral da Ordem dos Servos de Maria, "São Peregrino Laziosi" (servidimaria.net).',
     ],
   },
   {
     id: 'santa-luisa-de-marillac',
     nome: 'Santa Luísa de Marillac',
-    subtitulo: 'Fundadora, com são Vicente de Paulo, das Filhas da Caridade',
+    subtitulo: 'Fundadora, com São Vicente de Paulo, das Filhas da Caridade',
     celebrationIds: ['santa-luisa-de-marillac'],
     dataFesta: '9 de maio',
     resumo:
-      'Parisiense nascida em 1591, filha ilegítima de um nobre, casou-se, ficou viúva cedo e, orientada por são Vicente de Paulo, fundou as Filhas da Caridade, mulheres que serviam os pobres nas ruas, nas casas e nos hospitais sem viver em clausura. Morreu em 1660 e foi canonizada em 1934.',
+      'Parisiense nascida em 1591, filha de um nobre que não era casado com a mãe dela, casou-se, ficou viúva cedo e, orientada por São Vicente de Paulo, fundou as Filhas da Caridade, mulheres que serviam os pobres nas ruas, nas casas e nos hospitais sem viver em clausura. Morreu em 1660 e foi canonizada em 1934.',
     historia: [
-      'Luísa nasceu em Paris em 12 de agosto de 1591, filha de Louis de Marillac, que não era casado com a mãe dela, e viveu uma infância sem mãe e sem lar fixo. Estudou num convento dominicano e teve a vida religiosa em vista, mas a saúde frágil e a opinião de um confessor a desviaram. Em 1613 casou-se com Antoine Le Gras, secretário da rainha Maria de Médici, e teve um filho, Michel. O marido adoeceu, e ela o assistiu até a morte, em 1625.',
-      'Viúva, passou por uma grande crise espiritual, da qual saiu com a ajuda de Vicente de Paulo, que se tornou seu diretor espiritual. Ele a convidou a coordenar as Confrarias da Caridade, formadas por damas que visitavam os pobres, mas que precisavam de moças do povo, sem o conforto das ricas, para o serviço diário. Em 29 de novembro de 1633, Luísa recebeu em sua casa as primeiras jovens, e nasceu a Companhia das Filhas da Caridade. O caminho tinha sido aberto por Marguerite Naseau, uma camponesa que servia os doentes e morrera da peste em fevereiro daquele ano.',
+      'Luísa nasceu em Paris em 12 de agosto de 1591, filha de Louis de Marillac, que não era casado com a mãe dela, e viveu uma infância sem mãe e sem lar fixo. Estudou num convento dominicano, aprendeu a pintar, gosto que guardou a vida toda, e teve a vida religiosa em vista, mas a saúde frágil e a opinião de um confessor a desviaram. Em 1613 casou-se com Antoine Le Gras, secretário da rainha Maria de Médici, e teve um filho, Michel. O marido adoeceu, e naquele tempo ela chegou a duvidar da imortalidade da alma e até da existência de Deus. Em 4 de junho de 1623, dia de Pentecostes, rezava numa Igreja de Paris quando tudo se esclareceu. "Num instante, meu espírito ficou livre de toda dúvida", escreveu depois. Entendeu também que um dia viveria numa pequena comunidade a serviço do próximo. Guardava essa lembrança num papel dobrado muitas vezes, que levava no bolso para reler. Cuidou do marido até a morte dele, em 1625.',
+      'Viúva, foi ajudada por Vicente de Paulo, que se tornou seu diretor espiritual e seu amigo. Luísa se preocupava com tudo, em especial com o filho, e ele a acalmava por carta, com bom humor: numa delas, falou de um temporal e perguntou se o tempo ficava menos bonito por isso. Ele a convidou a coordenar as Confrarias da Caridade, formadas por damas que visitavam os pobres, mas que precisavam de moças do povo, sem o conforto das ricas, para o serviço diário. Em 29 de novembro de 1633, Luísa recebeu em sua casa as primeiras jovens, e nasceu a Companhia das Filhas da Caridade. O caminho tinha sido aberto por Marguerite Naseau, uma camponesa que servia os doentes e morrera da peste em fevereiro daquele ano.',
       'A novidade era grande: mulheres consagradas que não viviam em clausura e tinham por convento as casas dos doentes, por claustro as ruas da cidade. Luísa redigiu as regras, formou as irmãs, abriu escolas, cuidou de órfãos, de crianças abandonadas, de soldados feridos e de presos. Sofria de saúde frágil, mas viajou por toda a França para visitar as casas. Morreu em Paris em 15 de março de 1660, poucos meses antes de Vicente de Paulo.',
       'Foi beatificada em 1920 por Bento XV e canonizada em 11 de março de 1934 por Pio XI. Em 1960, João XXIII a declarou padroeira dos que se dedicam às obras sociais cristãs.',
     ],
@@ -99,7 +101,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       },
     ],
     comoReconhecer:
-      'Aparece vestida de preto, como viúva, com a cabeça coberta por um véu ou uma touca, junto de crianças e de doentes ou ao lado de são Vicente de Paulo. A grande touca branca de abas é das Filhas da Caridade, que a adotaram em 1685, depois da morte dela.',
+      'Aparece vestida de preto, como viúva, com a cabeça coberta por um véu ou uma touca, junto de crianças e de doentes ou ao lado de São Vicente de Paulo. A grande touca branca de abas é das Filhas da Caridade, que a adotaram em 1685, depois da morte dela.',
     padroeiro:
       'Padroeira dos assistentes sociais e das obras de caridade, invocada também por viúvas e por pessoas que sofrem rejeição na família.',
     oracao:
@@ -110,6 +112,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Vatican News, Santo do dia 9 de maio: Santa Luísa de Marillac.',
       'Pio XI, canonização de Luísa de Marillac, 11 de março de 1934.',
       'Família Vicentina, biografia de Santa Luísa de Marillac e história das Filhas da Caridade.',
+      'Família Vicentina (wiki.famvin.org): Élisabeth Charpy, "The Life of Louise de Marillac"; Thomas Davitt, "Vincent and Louise"; e "The Human and Christian Formation of Louise de Marillac".',
     ],
   },
   {
@@ -121,9 +124,9 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Jozef De Veuster, belga, tornou-se o padre Damião, missionário dos Sagrados Corações, e em 1873 foi viver entre os doentes de hanseníase da ilha havaiana de Molokai. Adoeceu da mesma doença e morreu entre eles em 1889; foi canonizado em 2009.',
     historia: [
-      'Jozef De Veuster nasceu em Tremelo, na Bélgica, em 3 de janeiro de 1840, numa família de camponeses. Entrou na congregação dos Sagrados Corações (Picpus), em Lovaina, em 1859, tomando o nome de Damião. Em 1864 foi enviado ao Havaí, no lugar do irmão, que adoecera, e foi ordenado padre em Honolulu naquele ano.',
-      'Naquele tempo, o governo havaiano isolava na península de Kalaupapa, na ilha de Molokai, as pessoas com hanseníase, então chamada lepra, deixando-as quase sem cuidados. Em 10 de maio de 1873, Damião chegou ali, de início para uma estadia curta, mas pediu para ficar. Construiu casas e Igreja, cavou sepulturas, tratou feridas, organizou a comunidade, ensinou o catecismo e levou os doentes à Missa e aos sacramentos.',
-      'Em 1885, sentiu que tinha contraído a doença. Continuou o trabalho com a ajuda de outros colaboradores, entre os quais se destaca a irmã franciscana Marianne Cope, hoje também santa, que assumiu o cuidado das mulheres e das crianças. Morreu em 15 de abril de 1889, aos 49 anos, e foi sepultado em Kalawao. Em 1936 os restos foram levados à Bélgica, e em 1995 uma relíquia voltou a Molokai. Foi beatificado por João Paulo II em 4 de junho de 1995 e canonizado por Bento XVI em 11 de outubro de 2009.',
+      'Jozef De Veuster nasceu em Tremelo, na Bélgica, em 3 de janeiro de 1840, numa família de camponeses. Entrou na congregação dos Sagrados Corações (Picpus), em Lovaina, em 1859, tomando o nome de Damião. Em 1863, aos 23 anos, partiu para o Havaí no lugar do irmão, que adoecera, e em 1864 foi ordenado padre em Honolulu.',
+      'Naquele tempo, o governo havaiano isolava na península de Kalaupapa, na ilha de Molokai, as pessoas com hanseníase, então chamada lepra, deixando-as quase sem cuidados. Em 10 de maio de 1873, Damião chegou ali, de início para uma estadia curta, mas pediu para ficar. Construiu casas e Igreja, cavou sepulturas, tratou feridas, organizou a comunidade, ensinou o catecismo e levou os doentes à Missa e aos sacramentos. Em 25 de novembro de 1873, escreveu ao irmão: "Eu me faço leproso com os leprosos, para ganhar todos para Jesus Cristo." Por isso, explicava, dizia "nós, os leprosos" quando pregava. Fundou uma banda com os doentes, que tocava nas procissões e nos enterros. Na Missa de domingo, contou anos depois, dois deles tocavam juntos o harmônio, porque a cada um faltavam alguns dedos.',
+      'O escritor Charles Warren Stoddard, que o visitou em 1884, contou que, quando Damião chamava as galinhas, elas vinham de todos os lados e pousavam nos braços, nos ombros e até na cabeça dele. Lembrou-se também do riso sonoro e das mãos endurecidas pelo trabalho. Em 1885, Damião sentiu que tinha contraído a doença. Continuou o trabalho com a ajuda de outros colaboradores, entre os quais se destaca a irmã franciscana Marianne Cope, hoje também santa, que assumiu o cuidado das mulheres e das crianças. Morreu em 15 de abril de 1889, aos 49 anos, e foi sepultado em Kalawao. Em 1936 os restos foram levados à Bélgica, e em 1995 uma relíquia voltou a Molokai. Foi beatificado por João Paulo II em 4 de junho de 1995 e canonizado por Bento XVI em 11 de outubro de 2009.',
     ],
     milagres: [
       {
@@ -149,6 +152,8 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Bento XVI, homilia da Missa de canonização de Damião de Veuster, Roma, 11 de outubro de 2009.',
       'Martirológio Romano, 15 de abril.',
       'Congregação dos Sagrados Corações (Padres de Picpus), biografia de São Damião de Molokai.',
+      'São Damião de Molokai, cartas ao irmão Pamphile, de 25 de novembro de 1873 e 26 de novembro de 1885, citadas em Honolulu Star-Bulletin (2009) e Hawaii Catholic Herald (2014).',
+      'Charles Warren Stoddard, The Lepers of Molokai, 1885.',
     ],
   },
   {
@@ -160,8 +165,8 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Camponesa do Piemonte, filha de agricultores pobres, tornou-se, com são João Bosco, a primeira superiora das Filhas de Maria Auxiliadora, congregação dedicada a educar moças pobres. Viveu de 1837 a 1881 e foi canonizada em 1951.',
     historia: [
-      'Maria Domingas Mazzarello nasceu em 9 de maio de 1837 em Mornese, no Piemonte, numa família de lavradores. Cresceu trabalhando na vinha, sabia pouco de letras e tinha uma vida de oração forte. Em 1860, depois de cuidar de parentes doentes de tifo, contraiu a doença e quase morreu. Saiu dela muito enfraquecida e já não pôde fazer o trabalho de roça, e então aprendeu a costurar e passou a ensinar as meninas do povoado.',
-      'Com uma amiga, organizou um grupo de jovens que se dedicava à oração e ao ensino de meninas. Em 1864, o jovem padre João Bosco passou por Mornese com seus meninos, e ela reconheceu nele o homem que daria forma àquela obra. Em 5 de agosto de 1872, nasceu o Instituto das Filhas de Maria Auxiliadora, em Mornese, com Maria Domingas como superiora.',
+      'Maria Domingas Mazzarello nasceu em 9 de maio de 1837 em Mornese, no Piemonte, numa família de lavradores. Cresceu trabalhando na vinha, num ritmo que os homens contratados pelo pai custavam a acompanhar: "Essa moça tem um braço de ferro", diziam. Sabia pouco de letras e tinha uma vida de oração forte. De madrugada, ia a pé à Missa com a irmã Felicina; como não tinham relógio, uma vez souberam por um homem no caminho que eram duas da manhã, e Maria respondeu que teriam mais tempo para rezar. Em 1860, depois de cuidar de parentes doentes de tifo, contraiu a doença e quase morreu. Saiu dela muito enfraquecida e já não pôde fazer o trabalho de roça, e então aprendeu a costurar e passou a ensinar as meninas do povoado.',
+      'Com uma amiga, organizou um grupo de jovens que se dedicava à oração e ao ensino de meninas. Num Carnaval, alugou um realejo e encheu a oficina de costura de moças que dançavam, cantavam, comiam frituras feitas na hora e terminavam a noite rezando. Em outubro de 1864, o padre João Bosco passou por Mornese com seus meninos, e ela reconheceu nele o homem que daria forma àquela obra. "Dom Bosco é um santo, e eu sinto isso", dizia às companheiras. Em 5 de agosto de 1872, nasceu o Instituto das Filhas de Maria Auxiliadora, em Mornese, com Maria Domingas como superiora.',
       'Governou o instituto com bom senso e alegria, formou as primeiras irmãs na simplicidade de uma vida de trabalho e oração e, em 1879, transferiu a casa-mãe para Nizza Monferrato. As primeiras missionárias partiram para a América do Sul em 1877. Morreu em Nizza Monferrato em 14 de maio de 1881. Foi beatificada em 1938 e canonizada por Pio XII em 24 de junho de 1951.',
     ],
     milagres: [
@@ -182,6 +187,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Martirológio Romano, 14 de maio.',
       'Pio XII, canonização de Maria Domingas Mazzarello, 24 de junho de 1951.',
       'Instituto das Filhas de Maria Auxiliadora, biografia de Santa Maria Domingas Mazzarello.',
+      'Instituto das Filhas de Maria Auxiliadora, Cronistoria, vol. I, organização de G. Capetti, Roma, 1974.',
     ],
   },
   {
@@ -194,9 +200,9 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Sacerdote da Boêmia e vigário-geral do arcebispo de Praga, foi lançado ao rio Moldava por ordem do rei Venceslau IV em 20 de março de 1393. A tradição diz que morreu por não revelar a confissão da rainha, e por isso é venerado como mártir do sigilo sacramental.',
     historia: [
       'João nasceu por volta de 1345 em Pomuk, a atual Nepomuk, na Boêmia. Estudou em Praga e em Pádua, onde seguiu o direito canônico, e serviu a Igreja como notário e padre. Em 1393 era vigário-geral do arcebispo de Praga, Jan de Jenštejn, na catedral de São Vito.',
-      'Naquele tempo, o rei Venceslau IV disputava com o arcebispo o controle das rendas da abadia de Kladruby, e os dois lados chegaram à violência. Em 20 de março de 1393, João foi preso, torturado e lançado ao rio Moldava, a partir da ponte de Praga, que hoje se chama Ponte Carlos. O corpo foi encontrado depois e sepultado na catedral.',
+      'Naquele tempo, o rei Venceslau IV disputava com o arcebispo o controle das rendas da abadia de Kladruby. João confirmou a eleição do novo abade sem o consentimento do rei, que reagiu com violência. Em 20 de março de 1393, João foi preso, torturado e lançado ao rio Moldava, a partir da ponte de Praga, que hoje se chama Ponte Carlos. O corpo foi encontrado depois e sepultado na catedral.',
       'A lenda mais conhecida diz que o rei matou João porque ele se recusara a revelar o que a rainha lhe dissera em confissão. Esse relato só aparece na segunda metade do século XV, e os historiadores o consideram uma tradição piedosa, não um fato comprovado. O que é certo é que João morreu por causa da disputa entre o rei e o arcebispo, e que a Igreja o venerou como mártir.',
-      'Foi beatificado em 1721 e canonizado por Bento XIII em 1729. Uma estátua dele, de 1683, na Ponte Carlos, serviu de modelo para milhares de outras, em geral em pontes, com uma auréola de cinco estrelas.',
+      'Foi beatificado em 1721 e canonizado por Bento XIII em 1729. Uma estátua dele, de 1683, na Ponte Carlos, serviu de modelo para milhares de outras, em geral em pontes, com uma auréola de cinco estrelas. Em Praga, a festa dele se chama Navalis: todo ano, em maio, há Missa na catedral, procissão pela Ponte Carlos, barcos enfeitados e concerto no rio. A primeira foi em 1715, e a tradição foi retomada em 2009.',
     ],
     milagres: [
       {
@@ -217,6 +223,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Martirológio Romano, 20 de março.',
       'Bento XIII, canonização de João Nepomuceno, 1729.',
       'Catholic Encyclopedia, verbete "St. John Nepomucene".',
+      'Radio Prague International e Prague City Tourism, páginas sobre a festa Navalis.',
     ],
   },
   {
@@ -228,8 +235,8 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Ivo Hélory de Kermartin, bretão do século XIII, foi juiz da Igreja e advogado dos pobres, que defendia de graça. Padre de paróquia no fim da vida, morreu em 1303 e foi canonizado em 1347. É o padroeiro dos advogados e dos juízes.',
     historia: [
-      'Ivo nasceu por volta de 1253 em Kermartin, perto de Tréguier, na Bretanha, numa família de pequenos nobres. Estudou em Paris e em Orléans, onde se formou em direito, e voltou à Bretanha para exercer a função de juiz eclesiástico, primeiro em Rennes e depois em Tréguier.',
-      'Como juiz, procurava a justiça sem ouvir o dinheiro nem o prestígio, e muitas vezes tentava a conciliação antes do processo. Quando via que um pobre precisava de defesa, assumia a causa de graça, e por isso o povo o chamava de advogado dos pobres. Ordenado padre, foi pároco de Trédrez e, mais tarde, de Louannec. Vivia com simplicidade, e sua casa acolhia os necessitados.',
+      'Ivo nasceu por volta de 1253 em Kermartin, perto de Tréguier, na Bretanha, numa família de pequenos nobres. A mãe, conta-se, lhe repetia que vivesse de modo a se tornar santo. Estudou em Paris e em Orléans, onde se formou em direito, e voltou à Bretanha para exercer a função de juiz eclesiástico, primeiro em Rennes e depois em Tréguier.',
+      'Como juiz, procurava a justiça sem ouvir o dinheiro nem o prestígio, e muitas vezes tentava a conciliação antes do processo. Quando um oficial do rei tomou um cavalo da casa do bispo, Ivo agarrou o animal pelo freio e não soltou; pobres, cegos e gente que mal podia andar correram para ajudá-lo, e o oficial desistiu. Quando via que um pobre precisava de defesa, assumia a causa de graça, e por isso o povo o chamava de advogado dos pobres. Ordenado padre, foi pároco de Trédrez e, mais tarde, de Louannec. Uma testemunha lembrou que não queria paz com os enteados, só justiça. Ivo pediu que o esperassem, foi celebrar a Missa do Espírito Santo e voltou; a família pôs então a briga nas mãos dele. Vivia com simplicidade, e sua casa acolhia os necessitados. A um mendigo de muletas que lhe pediu pouso, disse: "Bendito seja Deus, que me enviou um mensageiro."',
       'Morreu em Kermartin em 19 de maio de 1303, com cerca de cinquenta anos. Foi canonizado em 1347 pelo papa Clemente VI. Ainda é muito venerado na Bretanha, e o túmulo, na catedral de Tréguier, recebe peregrinos. Uma frase em latim, repetida por séculos, resume a fama que deixou: "advogado, e não ladrão, coisa de espantar o povo".',
     ],
     milagres: [
@@ -248,6 +255,8 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Martirológio Romano, 19 de maio.',
       'Clemente VI, canonização de Ivo Hélory de Kermartin, 1347, e processo de canonização de 1330.',
       'Catholic Encyclopedia, verbete "St. Ives" (1910).',
+      'Jean-Paul Le Guillou, Saint Yves, ceux qui l\'ont connu témoignent (tradução do inquérito de canonização de 1330), L\'Harmattan, 2015, citado em Aleteia (2021) e Breizh-info (2019).',
+      'André Candeias, "Un Breton extraordinaire : saint Yves Hélory, juge et prêtre", Aleteia, 2017.',
     ],
   },
   {
@@ -259,8 +268,8 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Quitéria, ou Quitéria de Aire, é venerada desde a Idade Média em Aire-sur-l’Adour, no sul da França, como virgem e mártir. Quase tudo o que se conta dela vem de lendas, que variam de lugar para lugar; mas a devoção é antiga, chegou ao Brasil com os portugueses e é forte no Nordeste.',
     historia: [
-      'O que se pode afirmar com segurança é pouco: a Igreja de Aire-sur-l’Adour, na Gasconha, venerava desde a Idade Média uma santa chamada Quitéria, virgem e mártir, cujo sepulcro era visitado em peregrinação. O Martirológio Romano a registra em 22 de maio. Não se conhecem documentos da época do martírio, e os estudiosos divergem sobre o século em que teria vivido.',
-      'Em torno do nome, surgiu uma lenda que não é histórica. Ela diz que Quitéria era uma de nove irmãs nascidas de um mesmo parto, filhas de um governador romano da Galícia, que, para esconder a vergonha, as teria mandado jogar fora. Depois de criadas na fé cristã, as irmãs foram perseguidas, e cada uma teria tido um fim. A de Aire teria sido decapitada e carregado a própria cabeça. Em Portugal e na Espanha, a lenda ganhou outros detalhes, e a santa passou a ser invocada contra a raiva e a favor do gado.',
+      'O que se pode afirmar com segurança é pouco: a Igreja de Aire-sur-l’Adour, na Gasconha, venerava desde a Idade Média uma santa chamada Quitéria, virgem e mártir, cujo sepulcro era visitado em peregrinação. O Martirológio Romano a registra em 22 de maio, na edição atual só como virgem, sem falar em martírio. Não se conhecem documentos da época do martírio, e os estudiosos divergem sobre o século em que teria vivido.',
+      'Em torno do nome, surgiu uma lenda que não é histórica. Ela diz que Quitéria era uma de nove irmãs nascidas de um mesmo parto, filhas de um governador romano da Galícia. Numa das versões, a mãe viu naquilo um mau sinal e quis livrar-se das meninas, mas a criada, cristã às escondidas, salvou as nove e as levou ao bispo de Braga, que as batizou. Mais tarde, as irmãs foram perseguidas por causa da fé, e a de Aire teria morrido mártir. Em Portugal e na Espanha, a lenda ganhou outros detalhes. Um deles diz que ela perdoou o pastor que a denunciou e, quando os cães dele o feriram, mandou que lavasse as feridas numa fonte. Assim, a santa passou a ser invocada contra a raiva e a favor do gado.',
       'No Brasil, a devoção chegou com os portugueses e é viva no Nordeste. A cidade cearense de Santa Quitéria leva o nome da santa, que é padroeira local, e celebra a festa em maio.',
     ],
     milagres: [
@@ -282,6 +291,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Martirológio Romano, 22 de maio.',
       'Santi e Beati, "Santa Quiteria" (santiebeati.it).',
       'Governo do Estado do Ceará (IPECE), perfil municipal de Santa Quitéria.',
+      'Luís Alberto Casimiro, "Quitéria, uma santa da Lusitânia nas terras de Entre-Douro-e-Minho", Cultura, vol. 27, 2010, p. 143-162.',
     ],
   },
   {
@@ -293,9 +303,9 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Título de Maria ligado à aparição relatada em 26 de maio de 1432 a uma camponesa, Giannetta de’ Vacchi, em Caravaggio, na Lombardia. Pelo relato, Maria lhe pediu penitência e orações pela paz. A devoção veio ao Rio Grande do Sul com os imigrantes italianos, onde é muito viva em Farroupilha.',
     historia: [
-      'Segundo a tradição, em 26 de maio de 1432, Giannetta de’ Vacchi, jovem camponesa de Caravaggio, perto de Bérgamo, na Lombardia, foi colher erva num campo e viu uma Senhora de grande beleza. A Senhora lhe pediu que fizesse penitência e rezasse pela paz, num tempo de guerras entre as cidades, e anunciou que ali brotaria uma fonte. A Igreja não declarou o fato como aparição de fé obrigatória, mas aprovou o culto no local.',
-      'No lugar do campo, construiu-se logo uma capela, depois ampliada com o apoio do duque de Milão, Filippo Maria Visconti. Em 1575, são Carlos Borromeu mandou aumentar o santuário. A imagem foi coroada solenemente em 1710, e o santuário, elevado a basílica menor em 1906. A fonte continua, e muitos peregrinos levam sua água.',
-      'No fim do século XIX, milhares de famílias italianas, em sua maioria do Vêneto e da Lombardia, foram colonizar a serra gaúcha, e levaram a devoção a Nossa Senhora de Caravaggio. Em Farroupilha, no Rio Grande do Sul, o santuário recebe todos os anos grandes romarias, em especial em maio.',
+      'Segundo a tradição, em 26 de maio de 1432, Giannetta de’ Vacchi, camponesa de Caravaggio, perto de Bérgamo, na Lombardia, maltratada pelo marido, foi colher erva num campo e, entre lágrimas e orações, viu uma Senhora de grande beleza. A Senhora lhe pediu que fizesse penitência e rezasse pela paz, num tempo de guerras entre as cidades, e anunciou que ali brotaria uma fonte. Conta a tradição que Giannetta levou o pedido de paz ao duque de Milão e ao doge de Veneza, que governavam os dois lados da guerra, e foi até o imperador do Oriente, para pedir a união dos cristãos. A Igreja não declarou o fato como aparição de fé obrigatória, mas aprovou o culto no local.',
+      'No lugar do campo, construiu-se logo uma capela, depois ampliada com o apoio do duque de Milão, Filippo Maria Visconti. Em 1575, São Carlos Borromeu mandou aumentar o santuário. A imagem foi coroada solenemente em 1710, e o santuário, elevado a basílica menor em 1906. A fonte continua, e muitos peregrinos levam sua água.',
+      'No fim do século XIX, milhares de famílias italianas, em sua maioria do Vêneto e da Lombardia, foram colonizar a serra gaúcha, e levaram a devoção a Nossa Senhora de Caravaggio. Em Farroupilha, no Rio Grande do Sul, os moradores ergueram uma capela em 1879 e, depois de alguma discussão, escolheram Nossa Senhora de Loreto como padroeira. Como faltava a imagem, Natal Faoro emprestou um pequeno quadro de Nossa Senhora de Caravaggio, trazido da Itália, e foi essa a devoção que ficou. Hoje o santuário recebe todos os anos grandes romarias, em especial em maio.',
     ],
     milagres: [
       {
@@ -327,9 +337,9 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Bispo de Piacenza, na Itália, de 1876 até a morte, em 1905, Scalabrini viu partirem milhares de emigrantes pobres para a América e fundou os Missionários e as Missionárias de São Carlos, os escalabrinianos, para acompanhá-los. Foi canonizado em 2022.',
     historia: [
-      'João Batista Scalabrini nasceu em Fino Mornasco, perto de Como, na Itália, em 8 de julho de 1839. Foi ordenado em 1863, ensinou no seminário e foi pároco em Como. Em 1876, Pio IX o nomeou bispo de Piacenza, e ele ficou conhecido por visitar toda a diocese a pé ou a cavalo e por dar impulso à catequese, a ponto de ser chamado "apóstolo do catecismo".',
-      'Naquele tempo, a pobreza empurrava multidões de italianos para fora do país, e Scalabrini os via desamparados nas estações de trem de Milão. Em 1887 fundou os Missionários de São Carlos, para acompanhar os migrantes, e em 1895 as Missionárias de São Carlos. Pediu a leigos que os apoiassem, escreveu a Roma e trabalhou para que houvesse leis de proteção.',
-      'Em 1901 visitou os Estados Unidos e, em 1904, o Brasil, onde passou cerca de seis meses, de junho a dezembro, percorrendo colônias italianas em São Paulo e no Sul. Morreu em Piacenza em 1º de junho de 1905. Foi beatificado em 9 de novembro de 1997, por João Paulo II, e canonizado em 9 de outubro de 2022, pelo papa Francisco.',
+      'João Batista Scalabrini nasceu em Fino Mornasco, perto de Como, na Itália, em 8 de julho de 1839. Foi ordenado em 30 de maio de 1863, ensinou no seminário e foi pároco em Como. Em 1876, Pio IX o nomeou bispo de Piacenza, e ele ficou conhecido por visitar cinco vezes as 365 paróquias da diocese, a pé ou a cavalo, e por dar impulso à catequese, a ponto de ser chamado "apóstolo do catecismo".',
+      'Naquele tempo, a pobreza empurrava multidões de italianos para fora do país, e Scalabrini os via desamparados nas estações de trem. Na de Milão, encontrou centenas de pessoas pobremente vestidas. Na de Piacenza, ao pensar que ficariam sem nenhuma ajuda espiritual, sentiu o coração apertar: "Chorei pela sorte deles e resolvi tentar alguma coisa", escreveu em 1900. Em 1887 fundou os Missionários de São Carlos, para acompanhar os migrantes, e em 1895 as Missionárias de São Carlos. Contribuiu para isso o caso de um missionário que chegou ao Brasil com um bebê nos braços, cuja mãe tinha morrido na travessia. Scalabrini pediu a leigos que os apoiassem, escreveu a Roma e trabalhou para que houvesse leis de proteção.',
+      'Em 1901 visitou os Estados Unidos e, em 1904, o Brasil, numa viagem de cerca de seis meses, de junho a dezembro, percorrendo colônias italianas em São Paulo e no Sul. Morreu em Piacenza em 1º de junho de 1905. Suas últimas palavras foram: "Senhor, estou pronto, vamos!" Foi beatificado em 9 de novembro de 1997, por João Paulo II, e canonizado em 9 de outubro de 2022, pelo papa Francisco.',
     ],
     milagres: [
       {
@@ -348,6 +358,9 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Papa Francisco, homilia da Missa de canonização de Scalabrini e Zatti, 9 de outubro de 2022.',
       'Dicastério para as Causas dos Santos, biografia de Giovanni Battista Scalabrini (causesanti.va).',
       'Missionários de São Carlos (Scalabrinianos), biografia de São João Batista Scalabrini.',
+      'Santa Sé, biografia de João Batista Scalabrini para a beatificação, 9 de novembro de 1997 (vatican.va).',
+      'Fabio Baggio (org.), Bonomelli e Scalabrini, Roma, 2015, com o relatório de Scalabrini ao cardeal Ledochowski, de 12 de agosto de 1900.',
+      'Santi e Beati, "San Giovanni Battista Scalabrini" (santiebeati.it).',
     ],
   },
   {
@@ -359,9 +372,9 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Padre de Messina, na Sicília, que viveu de 1851 a 1927, dedicou a vida aos órfãos e aos pobres do bairro Avignone e a difundir a oração pelas vocações, a partir das palavras de Jesus: "Rogai ao dono da messe". Fundou os Rogacionistas e as Filhas do Divino Zelo.',
     historia: [
-      'Aníbal Maria di Francia nasceu em Messina, em 5 de julho de 1851, numa família nobre. Foi ordenado padre em 1878. Logo depois, passou a visitar o bairro Avignone, um dos mais miseráveis da cidade, e ali encontrou crianças abandonadas e famílias em necessidade extrema.',
+      'Aníbal Maria di Francia nasceu em Messina, em 5 de julho de 1851, filho de um marquês, e perdeu o pai aos quinze meses. Aos 17 anos, rezando diante da Eucaristia, compreendeu que era preciso pedir a Deus novos padres e religiosos. Foi ordenado padre em 16 de março de 1878. Poucos meses antes, um mendigo quase cego, Francisco Zancone, o levou a conhecer o bairro Avignone, um dos mais miseráveis da cidade, onde havia crianças abandonadas e famílias em necessidade extrema.',
       'Mudou-se para o bairro e começou a acolher os órfãos. Viu na palavra do Evangelho, "a messe é grande, mas poucos os operários; rogai, pois, ao dono da messe que envie operários" (Mt 9,37-38), o programa de sua vida. Daí vem o nome Rogate, "rogai". Para dar continuidade à obra, fundou duas congregações: as Filhas do Divino Zelo, e os Rogacionistas do Coração de Jesus.',
-      'A obra superou obstáculos materiais e incompreensões, mas sobreviveu e se espalhou. Morreu em Messina em 1º de junho de 1927. Foi beatificado por João Paulo II em 7 de outubro de 1990 e canonizado em 16 de maio de 2004. Os rogacionistas e as filhas do Divino Zelo trabalham em muitos países, entre eles o Brasil.',
+      'A obra enfrentou obstáculos materiais e incompreensões, mas sobreviveu e se espalhou. Quando o terremoto de 28 de dezembro de 1908 destruiu Messina, Aníbal perdeu treze dos seus religiosos e muitos órfãos, e abriu orfanatos em outras cidades para as crianças que ficaram sem família. Aos jovens, costumava dizer: "Apaixonai-vos por Jesus Cristo!" Morreu em Messina em 1º de junho de 1927, e o povo dizia: "Vamos ver o santo que dorme." Foi beatificado por João Paulo II em 7 de outubro de 1990 e canonizado em 16 de maio de 2004. Os rogacionistas e as filhas do Divino Zelo trabalham em muitos países, entre eles o Brasil.',
     ],
     milagres: [
       {
@@ -380,6 +393,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Congregação dos Rogacionistas do Coração de Jesus, biografia de Santo Aníbal Maria di Francia.',
       'João Paulo II, canonização de Aníbal Maria di Francia, 16 de maio de 2004.',
       'Martirológio Romano, 1º de junho.',
+      'Santa Sé, biografia de Aníbal Maria di Francia para a canonização, 16 de maio de 2004 (vatican.va).',
     ],
   },
   {
@@ -391,9 +405,9 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Padre francês do tempo da Revolução, preocupado com a ignorância dos meninos do campo, fundou em 1817 os Irmãozinhos de Maria, os Irmãos Maristas, para educá-los. Viveu de 1789 a 1840 e foi canonizado em 1999.',
     historia: [
-      'Marcelino José Bento Champagnat nasceu em 20 de maio de 1789, em Marlhes, na região do Loire, numa família de agricultores, em plena Revolução Francesa. Estudou pouco por causa das dificuldades da época, mas entrou no seminário e foi ordenado em Lyon em 22 de julho de 1816.',
-      'No dia seguinte à ordenação, ele e um grupo de companheiros seminaristas fizeram na colina de Fourvière uma promessa de fundar uma Sociedade de Maria. Champagnat foi para a paróquia de La Valla, onde o episódio que mudou sua vida aconteceu em outubro de 1816: foi chamado à cabeceira de um rapaz de 17 anos, Jean-Baptiste Montagne, que estava morrendo sem saber nada de Deus. Convenceu-se de que era urgente criar quem ensinasse o catecismo e as primeiras letras às crianças do campo.',
-      'Em 2 de janeiro de 1817, reuniu dois jovens numa casa de La Valla e deu início aos Irmãos. A obra cresceu e mudou-se para a casa do Hermitage, perto de Saint-Chamond. Champagnat ensinava que, para educar, é preciso amar os alunos e amar a todos do mesmo modo. Morreu em 6 de junho de 1840, de câncer, com 51 anos, deixando cerca de 280 irmãos. Foi beatificado em 1955 e canonizado por João Paulo II em 18 de abril de 1999.',
+      'Marcelino José Bento Champagnat nasceu em 20 de maio de 1789, em Marlhes, na região do Loire, numa família de agricultores, em plena Revolução Francesa. Estudou pouco por causa das dificuldades da época. No primeiro dia de aula, viu o professor bater num colega, ficou com medo e não quis mais voltar. Aos dezesseis anos, entrou no seminário menor, entre colegas bem mais novos, que zombavam dele. No fim do primeiro ano, foi julgado incapaz de continuar. Rezou, insistiu e, com o apoio de um padre e de um colega, seguiu em frente. Foi ordenado em Lyon em 22 de julho de 1816.',
+      'No dia seguinte à ordenação, ele e um grupo de companheiros seminaristas fizeram na colina de Fourvière uma promessa de fundar uma Sociedade de Maria. Champagnat foi para a paróquia de La Valla, onde, em outubro de 1816, foi chamado à cabeceira de um rapaz de 17 anos, Jean-Baptiste Montagne, que estava morrendo sem saber nada de Deus. Convenceu-se de que era urgente criar quem ensinasse o catecismo e as primeiras letras às crianças do campo.',
+      'Em 2 de janeiro de 1817, reuniu dois jovens numa casa de La Valla e deu início aos Irmãos. A obra cresceu, e foi preciso construir: todos trabalharam, com Champagnat de pedreiro e carpinteiro. Os Irmãos passaram para a casa do Hermitage, perto de Saint-Chamond. Champagnat não esqueceu o seu primeiro dia de escola e proibiu qualquer violência na educação. Ensinava que, para educar, é preciso amar os alunos e amar a todos do mesmo modo. Morreu em 6 de junho de 1840, de câncer, com 51 anos, deixando cerca de 280 irmãos. Foi beatificado em 1955 e canonizado por João Paulo II em 18 de abril de 1999.',
     ],
     milagres: [
       {
@@ -411,6 +425,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'João Paulo II, canonização de Marcelino Champagnat, 18 de abril de 1999.',
       'Instituto dos Irmãos Maristas, biografia de São Marcelino Champagnat.',
       'Martirológio Romano, 6 de junho.',
+      'Abadia de São José de Clairval, carta espiritual sobre São Marcelino Champagnat (clairval.com).',
     ],
   },
   {
@@ -422,9 +437,9 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Arcebispo armênio católico de Mardin, na atual Turquia, Inácio Maloyan foi preso e morto em 11 de junho de 1915, durante o genocídio armênio, depois de se recusar a renegar a fé em Cristo. Foi beatificado em 2001 e canonizado pelo papa Leão XIV em 19 de outubro de 2025.',
     historia: [
-      'Chukrallah Maloyan nasceu em abril de 1869, em Mardin, no Império Otomano, numa família armênia católica. Entrou no mosteiro de Bzommar, no Líbano, onde tomou o nome Inácio, e foi ordenado padre em 1896. Trabalhou como padre em comunidades armênias do Oriente Médio. Em 1911, foi nomeado arcebispo de Mardin e recebeu a ordenação episcopal em Roma.',
-      'Em 1915, durante a Primeira Guerra Mundial, o governo otomano iniciou a deportação e o massacre dos armênios. Entre 3 e 4 de junho, dom Inácio e cerca de quatrocentos cristãos importantes de Mardin foram presos. Foi pressionado a se converter ao islã e a entregar a comunidade, e recusou. Segundo as testemunhas, antes de ser levado, distribuiu a Eucaristia aos companheiros e os animou a ser fiéis.',
-      'Na noite de 10 de junho, o grupo foi levado ao deserto. Em 11 de junho de 1915, em Kara-Kenpru, perto de Diyarbakir, depois de nova recusa de renegar a fé, o arcebispo foi morto a tiros. Seus companheiros também foram mortos.',
+      'Chukrallah Maloyan nasceu em abril de 1869, em Mardin, no Império Otomano, numa família armênia católica. Entrou no mosteiro de Bzommar, no Líbano, onde tomou o nome Inácio, e foi ordenado padre em 1896. Trabalhou como padre em comunidades armênias do Oriente Médio. Além do armênio, falava árabe, inglês, francês, italiano e turco. Em 1911, foi nomeado arcebispo de Mardin e recebeu a ordenação episcopal em Roma.',
+      'Em 1915, durante a Primeira Guerra Mundial, o governo otomano iniciou a deportação e o massacre dos armênios. Entre 3 e 4 de junho, dom Inácio e cerca de quatrocentos cristãos importantes de Mardin foram presos. Foi pressionado a se converter ao islã e a entregar a comunidade, e recusou. Antes da partida, pôde despedir-se da mãe e lhe pediu sapatos maiores que os seus, para esconder que tinha os pés feridos.',
+      'Na noite de 10 de junho, o grupo foi levado ao deserto. No caminho, segundo a biografia da beatificação, todos se ajoelharam com ele. Dom Inácio os animou a ser fiéis, abençoou um pedaço de pão, disse as palavras da Eucaristia, e os padres o repartiram entre os presos. Em 11 de junho de 1915, em Kara-Kenpru, perto de Diyarbakir, depois de nova recusa de renegar a fé, o arcebispo foi morto. Seus companheiros também foram mortos.',
       'Foi beatificado por João Paulo II em 7 de outubro de 2001. O papa Francisco aprovou o decreto da canonização em 2025, e Leão XIV o proclamou santo na Praça de São Pedro em 19 de outubro de 2025, junto com outros seis novos santos.',
     ],
     milagres: [
@@ -446,6 +461,8 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Dicastério para as Causas dos Santos, "Ignazio Maloyan", biografia, beatificação e canonização (causesanti.va).',
       'Dicastério para as Causas dos Santos, decreto de 31 de março de 2025 e boletim da Sala de Imprensa da Santa Sé de 19 de outubro de 2025.',
       'João Paulo II, beatificação de Inácio Maloyan, 7 de outubro de 2001.',
+      'Santa Sé, biografia de Inácio Maloyan para a beatificação, 7 de outubro de 2001 (vatican.va).',
+      'Joseph A. Kéchichian, artigo sobre Inácio Maloyan, Vatican News, setembro de 2025.',
     ],
   },
   {
@@ -457,8 +474,8 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Eremita do deserto do alto Egito, que teria vivido sozinho por cerca de setenta anos, vestido só com os próprios cabelos e uma cinta de folhas. A vida que se conta vem de um único relato antigo, de valor mais edificante que histórico, e a devoção é muito difundida.',
     historia: [
-      'A principal fonte sobre Onofre é a narração atribuída a um monge chamado Pafnúcio, que teria atravessado o deserto da Tebaida e, depois de muitos dias de caminhada, encontrado um homem de aspecto selvagem, coberto de cabelo e de folhas. O desconhecido lhe disse que se chamava Onofre, que fora monge num grande mosteiro e que vivia ali, sozinho, havia cerca de setenta anos.',
-      'Contou que o pão e a água lhe eram trazidos todos os dias por um anjo e que recebia a comunhão aos domingos. Antes de morrer, pediu a Pafnúcio que contasse aos irmãos o que vira e se lembrasse dele nas orações. Onofre morreu depois de abençoá-lo, e Pafnúcio o enterrou numa fenda de rocha.',
+      'A principal fonte sobre Onofre é a narração atribuída a um monge chamado Pafnúcio, que teria atravessado o deserto da Tebaida e, depois de muitos dias de caminhada, encontrado um homem de aspecto selvagem, coberto de cabelo e de folhas. Conta-se que Pafnúcio se assustou e fugiu morro acima; o velho sentou-se embaixo e o chamou. O desconhecido lhe disse que se chamava Onofre, que fora monge num grande mosteiro e que vivia ali, sozinho, havia cerca de setenta anos.',
+      'Contou que o pão e a água lhe eram trazidos todos os dias por um anjo e que recebia a comunhão aos domingos. Conversaram até o anoitecer e passaram a noite em oração. Antes de morrer, pediu a Pafnúcio que contasse aos irmãos o que vira e se lembrasse dele nas orações. Onofre morreu depois de abençoá-lo, e Pafnúcio o enterrou numa fenda de rocha.',
       'Não se sabe ao certo em que século viveu: a tradição o põe no século IV, outros autores no V. O relato é um texto de edificação, e a Igreja o mantém no Martirológio, em 12 de junho, porque o culto é muito antigo, no Oriente e no Ocidente. Sua devoção se espalhou pela Itália e por Portugal.',
     ],
     milagres: [
@@ -480,6 +497,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Martirológio Romano, 12 de junho.',
       'Vida de Onofre, atribuída a Pafnúcio (texto antigo, traduções grega, latina e copta).',
       'Santi e Beati, "Sant’Onofrio" (santiebeati.it).',
+      'Orthodox Church in America, vida de Santo Onofre, o Grande, 12 de junho (oca.org).',
     ],
   },
   {
@@ -492,14 +510,15 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Jovem mártir da perseguição de Diocleciano, no início do século IV, na Sicília ou na Lucânia, no sul da Itália. A Igreja o recorda desde a Antiguidade, mas os dados históricos sobre ele são raríssimos, e o que se conta vem de relatos legendários.',
     historia: [
       'Há poucos fatos seguros sobre Vito. O culto é muito antigo: seu nome já aparece nos antigos martirológios, do século V, em 15 de junho, e o papa Gelásio I (492-496) já menciona um santuário dedicado a ele. Os estudiosos aceitam que houve um mártir com esse nome, e quase nada além disso.',
-      'A lenda, escrita séculos depois, diz que Vito era um menino de uns doze anos, de família pagã da Sicília, convertido ao cristianismo com o seu preceptor Modesto e a ama Crescência. Denunciados ao imperador Diocleciano, teriam sido torturados e escapado milagrosamente de vários suplícios, antes de morrerem pela fé.',
+      'A lenda, escrita séculos depois, diz que Vito era um menino de uns doze anos, de família pagã da Sicília, convertido ao cristianismo com o seu preceptor Modesto e a ama Crescência. Denunciados ao imperador Diocleciano, teriam sofrido pela fé e escapado várias vezes, de modo milagroso, antes de morrerem por ela.',
       'O culto passou à Alemanha na Idade Média, onde Vito foi tomado como protetor, e seu nome ficou ligado a uma doença nervosa que se acreditava curar com sua intercessão, a "dança de São Vito". Está entre os Catorze Santos Auxiliares.',
+    'No Brasil, a festa de São Vito do bairro do Brás, em São Paulo, começou em 1918, com imigrantes italianos de Polignano a Mare, cidade que o tem como padroeiro. Todos os anos há massas preparadas pelas "mammas" da comunidade, e o que se arrecada ajuda a manter uma creche e outras obras sociais.',
     ],
     milagres: [
       {
         titulo: 'Os suplícios da lenda (lenda)',
         texto:
-          'A lenda conta que Vito saiu ileso de um caldeirão de chumbo fervente e que os leões do circo se deitaram a seus pés. São relatos edificantes que não podem ser confirmados.',
+          'A lenda conta que Vito saiu ileso de um caldeirão no fogo e que os leões do circo se deitaram a seus pés. São relatos edificantes que não podem ser confirmados.',
       },
     ],
     comoReconhecer:
@@ -514,6 +533,7 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'Martirológio Romano, 15 de junho.',
       'Martirológio Jeronimiano (século V), 15 de junho.',
       'Catholic Encyclopedia (1912), verbete "Sts. Vitus, Modestus, and Crescentia".',
+      'Associação São Vito Mártir, São Paulo: história da festa e das obras sociais (associacaosaovito.com.br).',
     ],
   },
   {
@@ -525,8 +545,8 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
     resumo:
       'Sacerdote espanhol (1902-1975) que fundou o Opus Dei em 1928, ensinando que o trabalho de cada dia e as tarefas comuns são caminho de santidade para os leigos. Foi canonizado por João Paulo II em 6 de outubro de 2002.',
     historia: [
-      'Josemaria Escrivá de Balaguer nasceu em Barbastro, na Espanha, em 9 de janeiro de 1902, numa família cristã que enfrentou a falência do pai. Sentiu o chamado ao sacerdócio ainda adolescente, estudou em Saragoça e foi ordenado padre em 28 de março de 1925. Fez o doutorado em direito e, em Madri, cuidou de pobres e doentes.',
-      'Em 2 de outubro de 1928, em Madri, disse ter visto com clareza o que Deus lhe pedia: um caminho para que pessoas comuns buscassem a santidade no meio do mundo, pelo trabalho, pela vida familiar e pelas ocupações de todos os dias. Nascia o Opus Dei, que a Igreja aprovou em 1950 e erigiu como prelazia pessoal em 1982. Em 1939 publicou o livro "Caminho", de pensamentos espirituais, que alcançou enorme difusão.',
+      'Josemaria Escrivá de Balaguer nasceu em Barbastro, na Espanha, em 9 de janeiro de 1902, numa família cristã que perdeu três filhas pequenas entre 1910 e 1913 e, em seguida, enfrentou a falência do pai. Queria ser arquiteto. No Natal de 1917, em Logronho, aos quinze anos, viu na neve as pegadas de um frade carmelita que andava descalço por amor a Deus, e se perguntou se ele mesmo não podia dar nada. Passou a ir à Missa todos os dias e decidiu ser padre. Estudou em Saragoça e foi ordenado padre em 28 de março de 1925. Fez o doutorado em direito e, em Madri, cuidou de pobres e doentes.',
+      'Em 2 de outubro de 1928, em Madri, disse ter visto com clareza o que Deus lhe pedia: um caminho para que pessoas comuns buscassem a santidade no meio do mundo, pelo trabalho, pela vida familiar e pelas ocupações de todos os dias. Nascia o Opus Dei, que a Igreja aprovou em 1950 e erigiu como prelazia pessoal em 1982. Nos anos 1930, do confessionário de uma Igreja de Madri, ouvia, todas as manhãs, um barulho de latas na porta. Era um leiteiro, que passava só para dizer: "Jesus, aqui está o João, o leiteiro". O padre contou que passou o dia repetindo: "Senhor, aqui está este infeliz, que não sabe te amar como João, o leiteiro". Em 1939 publicou o livro "Caminho", de pensamentos espirituais, que alcançou enorme difusão.',
       'Em 1946 estabeleceu-se em Roma, onde fez o doutorado em teologia. Viajou por vários países para impulsionar o trabalho do Opus Dei. Morreu em Roma, em 26 de junho de 1975, e foi sepultado na Igreja prelatícia de Santa Maria da Paz. Foi beatificado em 17 de maio de 1992 e canonizado em 6 de outubro de 2002, em Roma, por João Paulo II.',
     ],
     milagres: [
@@ -552,6 +572,8 @@ const SAINTS_DEVOCAO_MAI_AGO_PARTE_1: readonly Saint[] = [
       'João Paulo II, homilia da Missa de canonização de Josemaria Escrivá, 6 de outubro de 2002.',
       'Martirológio Romano, 26 de junho.',
       'Prelazia do Opus Dei, biografia de São Josemaria Escrivá.',
+      'Santa Sé, biografia de Josemaria Escrivá para a canonização, 6 de outubro de 2002 (vatican.va).',
+      'Opus Dei, "Pegadas na neve" e "A história de João, o leiteiro" (opusdei.org).',
     ],
   },
 ]

@@ -5,10 +5,10 @@ Só é preciso antes da produção. Os nomes das perguntas podem mudar um pouco.
 1. **Política de privacidade:** `https://leobius.com.br/claritas/privacidade`. Dentro do app: Ajustes → Sobre.
 2. **Anúncios:** não.
 3. **Acesso ao app:** todas as funcionalidades estão disponíveis sem restrições. Não há login.
-4. **Classificação do conteúdo (IARC):** e-mail `contato@leobius.com.br`, categoria "Todos os outros tipos de app". Responda **não** para linguagem imprópria, substâncias, apostas, interação entre usuários, localização e compras. Se perguntar sobre violência, há pinturas e relatos históricos de martírio e a Crucifixão, sem violência realista nem interativa (**leitura minha**).
+4. **Classificação do conteúdo (IARC):** e-mail `contato@leobius.com.br`, categoria "Todos os outros tipos de app". Responda **não** para linguagem imprópria, substâncias, apostas, interação entre usuários, localização e compras. Se perguntar sobre temas sensíveis, há textos sóbrios sobre luto, vício, abuso e tristeza, sempre com telefones de ajuda (CVV 188, Disque 100). Se perguntar sobre violência, há pinturas e relatos históricos de martírio e a Crucifixão, sem violência realista nem interativa (**leitura minha**).
 5. **Público-alvo:** 13 a 15, 16 a 17 e 18 ou mais. Não marque faixas abaixo de 13: isso leva o app para a política de Famílias.
-6. **Segurança dos dados:** o app coleta ou compartilha dados? **Não.** Nome, caderno, salvos, novenas e preferências ficam só no aparelho. O app não tem servidor, conta, anúncios nem análise de uso.
-7. **Apps de saúde:** nenhum recurso de saúde.
+6. **Segurança dos dados:** o app coleta ou compartilha dados? **Não.** Nome, caderno, salvos, novenas, santos já lidos, nomes por quem a pessoa reza e preferências ficam só no aparelho, e o backup automático do Android está desligado para o app. O app não tem servidor, conta, anúncios nem análise de uso.
+7. **Apps de saúde:** nenhum recurso de saúde. Os telefones de ajuda são só indicação de serviço público.
 8. **Recursos financeiros:** nenhum.
 9. **App governamental:** não.
 10. **App de notícias:** não.

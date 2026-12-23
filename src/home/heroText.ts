@@ -11,12 +11,14 @@ export interface HeroText {
   readonly title: string
   readonly note: string
   readonly size: TitleSize
+  readonly hook?: string
 }
 
 interface HeroContext {
   readonly isToday: boolean
   readonly hour: number
   readonly name: string
+  readonly hook?: string
 }
 
 const LARGE_MAX = 20
@@ -45,12 +47,13 @@ function verbOf(day: LiturgicalDay, card: DayCard): string {
   return card.destaque.rank === 'devocao' ? 'Hoje se lembra' : 'Hoje a Igreja celebra'
 }
 
-export function heroText(day: LiturgicalDay, card: DayCard, { isToday, hour, name }: HeroContext): HeroText {
+export function heroText(day: LiturgicalDay, card: DayCard, { isToday, hour, name, hook }: HeroContext): HeroText {
   const title = titleOf(card)
   return {
     lead: isToday ? `${greeting(hour, name)}. ${verbOf(day, card)}` : longDate(day.date),
     title,
     note: noteOf(day, card),
     size: titleSize(title),
+    hook,
   }
 }

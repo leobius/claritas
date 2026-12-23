@@ -196,3 +196,7 @@ export const CHANTS: readonly Chant[] = [
     duracao: 434,
   },
 ]
+
+export function chantBySlug(slug: string): Chant | undefined {
+  return CHANTS.find((chant) => chant.slug === slug)
+}

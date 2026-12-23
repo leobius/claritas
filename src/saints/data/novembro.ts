@@ -48,17 +48,17 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     resumo:
       'Cardeal aos 21 anos, Carlos Borromeu ajudou a concluir o Concílio de Trento e passou o resto da vida pondo-o em prática como arcebispo de Milão. Criou seminários, visitou paróquias por toda a diocese e ficou na cidade durante a peste de 1576, cuidando dos doentes.',
     historia: [
-      'Carlos nasceu em 2 de outubro de 1538, no castelo de Arona, às margens do Lago Maior, numa família nobre do norte da Itália. Estudou direito em Pavia. Em 1559, seu tio materno foi eleito papa com o nome de Pio IV e chamou o sobrinho a Roma. Em 1560, aos 21 anos, Carlos foi feito cardeal e administrador da arquidiocese de Milão, e passou a cuidar de boa parte dos assuntos da Santa Sé.',
-      'Foi nessa função que ajudou a reabrir e a concluir o Concílio de Trento, entre 1562 e 1563, acompanhando de Roma o trabalho dos padres conciliares. Depois do concílio, participou da preparação do Catecismo Romano, publicado em 1566. A morte do irmão mais velho, em 1562, foi para ele um ponto de virada: em vez de casar-se para continuar a família, como muitos esperavam, foi ordenado padre em 1563 e bispo pouco depois.',
+      'Carlos nasceu em 2 de outubro de 1538, no castelo de Arona, às margens do Lago Maior, numa família nobre do norte da Itália. Estudou direito em Pavia, com pouco dinheiro: faltava roupa boa até para quem o servia, e ele sentia essa humilhação sem se queixar. Em 1559, seu tio materno foi eleito papa com o nome de Pio IV e chamou o sobrinho a Roma. Em 1560, aos 21 anos, Carlos foi feito cardeal e administrador da arquidiocese de Milão, e passou a cuidar de boa parte dos assuntos da Santa Sé. Nas horas livres, tocava alaúde e jogava bola.',
+      'Foi nessa função que ajudou a reabrir e a concluir o Concílio de Trento, entre 1562 e 1563, acompanhando de Roma o trabalho dos padres conciliares. Depois do concílio, participou da preparação do Catecismo Romano, publicado em 1566. A morte do irmão mais velho, em 1562, foi para ele um ponto de virada: decidiu entregar-se mais a Deus e, em vez de casar-se para continuar a família, como muitos esperavam, foi ordenado padre em 1563 e bispo pouco depois.',
       'Em 1566 foi morar em Milão, coisa rara num tempo em que muitos bispos viviam longe das suas dioceses. Reuniu sínodos e concílios provinciais, fundou seminários para formar o clero, criou escolas de doutrina cristã para ensinar o catecismo às crianças e visitou pessoalmente as paróquias, inclusive os vales mais pobres dos Alpes. Vivia com grande austeridade e deu aos pobres boa parte dos seus bens.',
-      'A reforma encontrou resistência. Em 26 de outubro de 1569, enquanto rezava na capela do arcebispado, um frade da ordem dos Humilhados, que ele tentava reformar, disparou contra ele um tiro de arcabuz. O cardeal ficou ferido de leve e continuou a oração. A ordem foi depois suprimida pelo papa.',
+      'A reforma encontrou resistência. Em 26 de outubro de 1569, enquanto rezava na capela do arcebispado, um frade da ordem dos Humilhados, que ele tentava reformar, disparou contra ele um tiro de arcabuz. O cardeal ficou ferido de leve e continuou a oração. Depois quis perdoar os culpados e tentou evitar que fossem processados. A ordem foi depois suprimida pelo papa.',
       'Na peste de 1576-1577, quando as autoridades civis fugiram de Milão, Carlos ficou. Organizou o socorro aos doentes, vendeu móveis e tapeçarias para alimentar os pobres e saiu descalço em procissões de penitência, com uma corda ao pescoço, levando a relíquia do Santo Cravo. Morreu em Milão, esgotado, em 3 de novembro de 1584, aos 46 anos. Foi canonizado pelo papa Paulo V em 1º de novembro de 1610, e o seu corpo repousa na cripta da catedral de Milão.',
     ],
     milagres: [
       {
         titulo: 'O tiro de 1569',
         texto:
-          'Testemunhas do processo contaram que a bala atingiu o cardeal pelas costas, enquanto ele rezava ajoelhado, e não penetrou, deixando apenas uma marca; ele pediu que continuassem a oração. Os contemporâneos viram nisso uma proteção de Deus.',
+          'Testemunhas do processo contaram que a bala atingiu o cardeal pelas costas, enquanto ele rezava ajoelhado, e não penetrou, deixando apenas uma marca e um ferimento leve; ele pediu que continuassem a oração. Os contemporâneos viram nisso uma proteção de Deus.',
       },
       {
         titulo: 'Curas reconhecidas na canonização',
@@ -77,6 +77,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'Giovanni Pietro Giussano, Vita di San Carlo Borromeo, 1610.',
       'Catecismo Romano (do Concílio de Trento), 1566.',
       'Alban Butler, Vidas dos Santos, 4 de novembro.',
+      'Catholic Encyclopedia, verbete St. Charles Borromeo, 1908.',
     ],
   },
   {
@@ -86,12 +87,12 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     celebrationIds: ['sao-leao-magno'],
     dataFesta: '10 de novembro',
     resumo:
-      'Papa de 440 a 461, Leão defendeu a fé em Cristo, verdadeiro Deus e verdadeiro homem, numa carta que o Concílio de Calcedônia aclamou. Saiu ao encontro de Átila e dos vândalos para proteger o povo de Roma. É um dos dois papas que a Igreja chama de Magno.',
+      'Papa de 440 a 461, Leão defendeu a fé em Cristo, verdadeiro Deus e verdadeiro homem, numa carta que o Concílio de Calcedônia aclamou. Saiu ao encontro de Átila e dos vândalos para proteger o povo de Roma. A Igreja o chama de Magno, que quer dizer grande.',
     historia: [
-      'Leão nasceu provavelmente em Roma ou na Toscana, no fim do século IV. Já era um diácono influente da Igreja romana quando, em 440, estando em missão na Gália, foi eleito papa. Governou a Igreja por 21 anos, num tempo em que o Império do Ocidente se desfazia.',
+      'Leão nasceu provavelmente em Roma ou na Toscana, no fim do século IV. Já era um diácono influente da Igreja romana quando, em 440, estando em missão na Gália, região da França de hoje, foi eleito papa. Governou a Igreja por 21 anos, num tempo em que o Império do Ocidente se desfazia. Numa Roma com fome, pobreza e muitos refugiados, animava o povo à caridade.',
       'O seu grande serviço foi doutrinal. Em 449 escreveu ao patriarca Flaviano de Constantinopla uma carta, conhecida como Tomo a Flaviano, explicando que em Cristo há uma só pessoa em duas naturezas, a divina e a humana, sem confusão nem separação. Em 451, quando a carta foi lida no Concílio de Calcedônia, os bispos exclamaram, segundo as atas: "Pedro falou pela boca de Leão".',
       'Em 452, Átila, rei dos hunos, invadiu o norte da Itália. Leão foi ao seu encontro perto de Mântua, junto com dois enviados do imperador, e Átila retirou-se. Em 455, quando os vândalos de Genserico chegaram a Roma, o papa não conseguiu impedir o saque, mas obteve que a cidade não fosse incendiada nem a população massacrada.',
-      'Restam de São Leão 96 sermões e 143 cartas. Os sermões de Natal estão entre os textos mais lidos da Igreja: num deles está a frase que a liturgia das horas lê todo 25 de dezembro, "Reconhece, ó cristão, a tua dignidade". Morreu em 10 de novembro de 461 e foi sepultado na basílica de São Pedro. Bento XIV o declarou doutor da Igreja em 1754.',
+      'Restam de São Leão 96 sermões e 143 cartas. Os sermões de Natal estão entre os textos mais lidos da Igreja: num deles está a frase que a liturgia das horas lê todo 25 de dezembro, "Reconhece, ó cristão, a tua dignidade". No mesmo sermão, ele diz que ninguém fica de fora da alegria do Natal, porque Cristo veio libertar a todos: o santo se alegra porque está perto da vitória, o pecador porque é convidado ao perdão, o pagão porque é chamado à vida. Leão é o primeiro papa de quem chegou até nós a pregação ao povo. Morreu em 10 de novembro de 461 e foi sepultado na basílica de São Pedro. Bento XIV o declarou doutor da Igreja em 1754.',
     ],
     milagres: [
       {
@@ -123,9 +124,9 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     resumo:
       'Martinho era um jovem soldado romano quando dividiu a sua capa com um mendigo nos portões de Amiens. Depois deixou o exército, fundou os primeiros mosteiros da Gália e foi bispo de Tours. Foi um dos primeiros santos venerados sem terem sido mártires.',
     historia: [
-      'A vida de Martinho foi escrita ainda em vida dele por Sulpício Severo, um discípulo que o conheceu pessoalmente. Martinho nasceu por volta de 316 em Sabária, na Panônia (hoje Szombathely, na Hungria), filho de um oficial do exército romano, e cresceu em Pávia, na Itália. Ainda menino, procurou a Igreja e pediu para ser catecúmeno. Aos quinze anos, por lei e contra a vontade, foi alistado no exército.',
-      'Num inverno muito rigoroso, na porta da cidade de Amiens, encontrou um pobre quase nu, a quem ninguém dava nada. Martinho não tinha mais nada além das armas e da roupa do corpo: cortou com a espada a sua capa militar ao meio e deu metade ao mendigo. Na noite seguinte, segundo Sulpício, viu em sonho Cristo vestido com aquela metade, dizendo aos anjos: "Martinho, ainda catecúmeno, cobriu-me com esta veste". Pouco depois recebeu o batismo.',
-      'Deixou o exército, dizendo ao imperador que era soldado de Cristo, e foi para Poitiers, junto do bispo Santo Hilário. Por volta de 361 fundou em Ligugé uma comunidade de monges, a primeira de que se tem notícia na Gália. Em 371, o povo de Tours o quis como bispo, quase à força. Como bispo, continuou a viver como monge, fundou o mosteiro de Marmoutier, perto da cidade, e percorreu os campos pregando aos camponeses, que ainda eram pagãos em grande parte.',
+      'A vida de Martinho foi escrita ainda em vida dele por Sulpício Severo, um discípulo que o conheceu pessoalmente. Martinho nasceu por volta de 316 em Sabária, na Panônia (hoje Szombathely, na Hungria), filho de um oficial do exército romano, e cresceu em Pávia, na Itália. Ainda menino, procurou a Igreja e pediu para ser catecúmeno. Aos quinze anos, por lei e contra a vontade, foi alistado no exército. Tinha um só criado, e trocava de lugar com ele: limpava-lhe as botas e o servia à mesa.',
+      'Num inverno muito rigoroso, na porta da cidade de Amiens, no norte da França de hoje, encontrou um pobre quase nu, a quem ninguém dava nada. Martinho não tinha mais nada além das armas e da roupa do corpo: cortou com a espada a sua capa militar ao meio e deu metade ao mendigo. Alguns que estavam ali riram, porque ele ficou com a roupa esquisita; outros lamentaram não ter feito nada, tendo mais do que ele. Na noite seguinte, segundo Sulpício, viu em sonho Cristo vestido com aquela metade, dizendo aos anjos: "Martinho, ainda catecúmeno, cobriu-me com esta veste". Pouco depois recebeu o batismo.',
+      'Deixou o exército, dizendo ao imperador que era soldado de Cristo. Chamado de covarde, conta Sulpício, ofereceu-se para ficar desarmado diante do inimigo. Depois foi para Poitiers, junto do bispo Santo Hilário. Por volta de 361 fundou em Ligugé uma comunidade de monges, a primeira de que se tem notícia na Gália. Em 371, o povo de Tours o quis como bispo, quase à força. Alguns bispos foram contra: diziam que ele se vestia mal e tinha o cabelo horrível. O povo não lhes deu ouvidos. Como bispo, continuou a viver como monge, fundou o mosteiro de Marmoutier, perto da cidade, e percorreu os campos pregando aos camponeses, que ainda eram pagãos em grande parte.',
       'Morreu em Candes, numa visita pastoral, em 8 de novembro de 397, e foi sepultado em Tours no dia 11, data da sua festa. O seu túmulo tornou-se um dos maiores lugares de peregrinação do Ocidente. A metade da capa que guardou, a cappa, era conservada pelos reis francos, e o oratório onde ficava deu origem à palavra capela.',
     ],
     milagres: [
@@ -167,8 +168,8 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     resumo:
       'Filha do rei da Hungria, Isabel casou-se aos catorze anos com o landgrave da Turíngia e foi uma esposa feliz e uma princesa generosa. Viúva aos vinte, deixou o castelo, fundou um hospital em Marburgo e lá serviu os doentes até morrer, aos 24 anos.',
     historia: [
-      'Isabel nasceu em 1207, filha do rei André II da Hungria. Aos quatro anos foi prometida em casamento ao filho do landgrave da Turíngia e levada para a corte alemã, no castelo de Wartburg, onde foi educada. Em 1221 casou-se com Luís IV, que tinha então 21 anos. Foi um casamento de amor: os contemporâneos contam a ternura entre os dois, e Luís apoiava a caridade da esposa. Tiveram três filhos.',
-      'Isabel conheceu os primeiros frades franciscanos que chegaram à Alemanha e se encantou com a pobreza de São Francisco. No castelo, vestia-se com simplicidade, recusava alimentos que vinham da exploração dos camponeses e distribuía comida aos pobres. Durante a fome de 1226, abriu os celeiros do marido e mandou construir um hospital ao pé de Wartburg.',
+      'Isabel nasceu em 1207, filha do rei André II da Hungria. Em menina, gostava de jogos, de música e de dança. Aos quatro anos, como se fazia entre as famílias nobres daquele tempo, foi prometida em casamento ao filho do landgrave da Turíngia e levada para a corte alemã, no castelo de Wartburg, onde foi educada. Em 1221 casou-se com Luís IV, que tinha então 21 anos. Foi um casamento de amor: os contemporâneos contam a ternura entre os dois, e Luís apoiava a caridade da esposa. A quem vinha reclamar da generosidade dela, respondia: "Enquanto ela não vender o meu castelo, estou feliz!" Tiveram três filhos.',
+      'Isabel conheceu os primeiros frades franciscanos que chegaram à Alemanha e se encantou com a pobreza de São Francisco. No castelo, vestia-se com simplicidade, distribuía comida aos pobres e, segundo as suas servas, só comia depois de ter certeza de que o alimento não vinha da exploração dos camponeses. Certa vez, ao entrar na Igreja, tirou a coroa e a pôs diante da cruz. A sogra a repreendeu, e ela perguntou como poderia usar uma coroa vendo Jesus coroado de espinhos. Durante a fome de 1226, abriu os celeiros do marido e mandou construir um hospital ao pé de Wartburg.',
       'Em 1227, Luís partiu para a cruzada com o imperador Frederico II e morreu de febre em Otranto, no sul da Itália. Isabel, com vinte anos, ficou viúva. Saiu de Wartburg, em circunstâncias que as fontes contam de modos diferentes, e passou um tempo na pobreza. Sob a direção do seu confessor, o severo mestre Conrado de Marburgo, fez voto de renúncia ao mundo, vestiu o hábito cinzento da penitência e, em 1228, fundou em Marburgo um hospital dedicado a São Francisco, canonizado naquele ano.',
       'Ali cuidou dos doentes com as próprias mãos, inclusive dos que tinham doenças repugnantes, até que as forças lhe faltaram. Morreu em Marburgo em 17 de novembro de 1231, aos 24 anos. O papa Gregório IX a canonizou em 1235, apenas quatro anos depois. A Igreja de Santa Isabel, em Marburgo, foi construída sobre o seu túmulo.',
     ],
@@ -243,10 +244,10 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     resumo:
       'Cecília é uma das mártires mais veneradas de Roma, lembrada no Cânon Romano da Missa. A sua história, escrita no século V, conta que converteu o noivo, Valeriano, e morreu por Cristo. É a padroeira dos músicos.',
     historia: [
-      'O que se sabe com segurança é pouco: havia em Roma, desde muito cedo, uma Igreja com o nome de Cecília no bairro do Trastevere, e o seu nome entrou no Cânon Romano, a mais antiga oração eucarística, entre as mártires. A sua vida chegou até nós por uma Paixão escrita por volta do século V, que mistura memória e lenda e por isso deve ser lida com cuidado.',
+      'O que se sabe com segurança é pouco: havia em Roma, desde muito cedo, uma Igreja com o nome de Cecília no bairro do Trastevere, e o seu nome entrou no Cânon Romano, uma antiga oração eucarística da Missa, entre as mártires. A sua vida chegou até nós por uma Paixão escrita por volta do século V, que mistura memória e lenda e por isso deve ser lida com cuidado.',
       'Segundo essa narrativa, Cecília era uma jovem nobre cristã que tinha consagrado a Deus a sua virgindade, mas foi dada em casamento a um pagão chamado Valeriano. Na noite das núpcias contou-lhe que um anjo a guardava e pediu que respeitasse o seu voto. Valeriano foi ter com o papa Urbano, que vivia escondido na Via Ápia, e foi batizado; ao voltar, viu o anjo junto de Cecília. Pouco depois converteu-se também o seu irmão Tibúrcio. Os dois foram presos e martirizados por sepultarem os corpos dos cristãos.',
-      'Cecília foi então condenada. Segundo a Paixão, tentaram matá-la sufocada no vapor da sala de banho da sua casa, mas ela sobreviveu um dia e uma noite. O carrasco a golpeou três vezes no pescoço sem conseguir decapitá-la, e a lei proibia um quarto golpe. Viveu ainda três dias, durante os quais deu os seus bens aos pobres e pediu que a sua casa fosse transformada em Igreja.',
-      'Segundo a Paixão, Cecília foi sepultada na catacumba de São Calisto. O papa Pascoal I, no século IX, encontrou o seu corpo na catacumba de Pretextato, na Via Ápia, e o levou para a Igreja de Santa Cecília no Trastevere. Em 1599, durante uma reforma, o cardeal Paulo Emílio Sfondrato abriu o sarcófago, e o escultor Stefano Maderno fez a famosa estátua da santa deitada de lado, com o pescoço ferido, dizendo que a representou como a viu.',
+      'Cecília foi então condenada. Segundo a Paixão, tentaram matá-la na sua própria casa, mas ela sobreviveu. Depois foi ferida pelo carrasco e viveu ainda três dias, durante os quais deu os seus bens aos pobres e pediu que a sua casa fosse transformada em Igreja.',
+      'Segundo a Paixão, Cecília foi sepultada na catacumba de São Calisto. O papa Pascoal I, no século IX, encontrou o seu corpo em outra catacumba próxima, a de Pretextato, também na Via Ápia, para onde talvez tivesse sido levado por segurança, e o levou para a Igreja de Santa Cecília no Trastevere. Em 1599, durante uma reforma, o cardeal Paulo Emílio Sfondrato abriu o sarcófago, e o escultor Stefano Maderno fez a famosa estátua da santa deitada de lado, dizendo que a representou como a viu.',
     ],
     milagres: [
       {
@@ -261,7 +262,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       },
     ],
     comoReconhecer:
-      'Aparece como jovem de vestes ricas, com um órgão portátil, um alaúde ou uma viola, às vezes cantando, olhando para o céu com anjos músicos. Também leva a palma dos mártires e uma coroa de rosas e lírios, que segundo a Paixão um anjo trouxe para ela e Valeriano. Na estátua de Maderno, está deitada, com o rosto voltado para o chão e a marca do golpe no pescoço.',
+      'Aparece como jovem de vestes ricas, com um órgão portátil, um alaúde ou uma viola, às vezes cantando, olhando para o céu com anjos músicos. Também leva a palma dos mártires e uma coroa de rosas e lírios, que segundo a Paixão um anjo trouxe para ela e Valeriano. Na estátua de Maderno, está deitada de lado, com o rosto voltado para o chão.',
     padroeiro:
       'Padroeira dos músicos, dos cantores, dos coros e da música sacra. Muitas escolas de música e corais levam o seu nome.',
     oracao:
@@ -274,6 +275,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'Martirológio Romano, 22 de novembro.',
       'Antonio Bosio, Historia passionis B. Caeciliae, 1600 (relato da abertura do sarcófago).',
       'Jacopo de Varazze, Legenda Áurea (tradição).',
+      'Catholic Encyclopedia, verbete St. Cecilia (newadvent.org).',
     ],
   },
   {
@@ -286,8 +288,8 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'Pescador da Galileia e irmão de Simão Pedro, André foi o primeiro dos apóstolos a seguir Jesus e levou o irmão até Ele. A tradição conta que pregou na Grécia e morreu crucificado em Patras. É o padroeiro da Igreja de Constantinopla.',
     historia: [
       'André era de Betsaida, na Galileia, e trabalhava como pescador no lago com o irmão Simão. Antes de conhecer Jesus, era discípulo de João Batista. O Evangelho de João conta que, ao ouvir João dizer "Eis o Cordeiro de Deus", André seguiu Jesus e passou com Ele o resto daquele dia. Depois foi buscar o irmão e lhe disse: "Encontramos o Messias". Por isso o Oriente o chama de Protóclito, o primeiro chamado.',
-      'Nos Evangelhos aparece poucas vezes, sempre levando pessoas a Jesus: é ele quem apresenta o menino dos cinco pães e dois peixes antes da multiplicação, e é a ele que Filipe recorre quando alguns gregos pedem para ver Jesus. Com Pedro, Tiago e João, pergunta a Jesus sobre o fim dos tempos no Monte das Oliveiras.',
-      'Depois de Pentecostes, a tradição antiga, recolhida por Eusébio de Cesareia a partir de Orígenes, diz que André pregou na Cítia, a região ao norte do Mar Negro. Outras tradições o levam à Grécia, onde teria morrido crucificado em Patras, na Acaia. Os Atos de André, um escrito apócrifo, contam que ele saudou a cruz e pregou do alto dela por dois dias antes de morrer. A cruz em forma de X, chamada hoje cruz de Santo André, aparece na arte só na Idade Média.',
+      'Nos Evangelhos aparece poucas vezes, quase sempre levando pessoas a Jesus: é ele quem apresenta o menino dos cinco pães e dois peixes antes da multiplicação, embora perguntasse o que era aquilo para tanta gente, e é a ele que Filipe recorre quando alguns gregos pedem para ver Jesus. Com Pedro, Tiago e João, pergunta a Jesus sobre o fim dos tempos no Monte das Oliveiras.',
+      'Depois de Pentecostes, a tradição antiga, recolhida por Eusébio de Cesareia a partir de Orígenes, diz que André pregou na Cítia, a região ao norte do Mar Negro. Outras tradições o levam à Grécia, onde teria morrido crucificado em Patras, na Acaia. Os Atos de André, um escrito apócrifo, contam que ele saudou a cruz e continuou a pregar até o fim. A cruz em forma de X, chamada hoje cruz de Santo André, aparece na arte só na Idade Média.',
       'No século IV, as relíquias foram levadas para a Igreja dos Santos Apóstolos, em Constantinopla. Depois da Quarta Cruzada, em 1208, chegaram a Amalfi, na Itália, onde estão até hoje. A cabeça, levada a Roma em 1462, foi devolvida por São Paulo VI a Patras em 1964, como gesto de aproximação com os ortodoxos. Todo ano, no dia 30 de novembro, o papa envia uma delegação ao Patriarca de Constantinopla para a festa do padroeiro daquela Igreja.',
     ],
     milagres: [
@@ -307,9 +309,9 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     padroeiro:
       'Padroeiro dos pescadores, da Escócia, da Rússia, da Grécia e da cidade de Patras, e da Igreja de Constantinopla. Na tradição, é invocado também pelas moças que desejam casar.',
     oracao:
-      'Do dia de Santo André até o Natal, a tradição reza quinze vezes ao dia: Ave e bendita seja a hora e o momento em que o Filho de Deus nasceu da puríssima Virgem Maria, à meia-noite, em Belém, num frio penetrante. Nessa hora, dignai-vos, ó meu Deus, ouvir a minha oração e conceder os meus pedidos, pelos méritos de Nosso Salvador Jesus Cristo e de sua Santíssima Mãe. Amém.',
+      'Santo André, que fostes buscar o vosso irmão para levá-lo a Jesus, ajudai-nos a fazer o mesmo com quem amamos. Ave e bendita seja a hora e o momento em que o Filho de Deus nasceu da puríssima Virgem Maria, à meia-noite, em Belém, num frio penetrante. Nessa hora, dignai-vos, ó meu Deus, ouvir a minha oração e conceder os meus pedidos, pelos méritos de Nosso Salvador Jesus Cristo e de sua Santíssima Mãe. Amém.',
     nota:
-      'Dos Evangelhos sabemos o chamado e alguns episódios. A missão na Grécia e o martírio em Patras são tradição antiga, e os Atos de André são um escrito apócrifo.',
+      'Dos Evangelhos sabemos o chamado e alguns episódios. A missão na Grécia e o martírio em Patras são tradição antiga, e os Atos de André são um escrito apócrifo. A oração que começa com "Ave e bendita seja a hora" é rezada por tradição quinze vezes ao dia, da festa de Santo André até o Natal.',
     fontes: [
       'Evangelho de São João 1,35-42; 6,8-9; 12,20-22; Marcos 1,16-18; 13,3.',
       'Eusébio de Cesareia, História Eclesiástica, III, 1.',
@@ -328,8 +330,8 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'Filho de um fidalgo espanhol e de uma mulher negra liberta, Martinho cresceu pobre em Lima e foi irmão leigo no convento dominicano da cidade. Enfermeiro, barbeiro e porteiro, cuidou de doentes, pobres e até animais com uma caridade que impressionou toda a cidade. Foi o primeiro santo negro das Américas.',
     historia: [
       'Martinho nasceu em Lima, no Peru, em 9 de dezembro de 1579. Era filho de Juan de Porres, um nobre espanhol, e de Ana Velázquez, uma mulher negra liberta, nascida no Panamá. Como os pais não eram casados, foi registrado como filho de pai desconhecido, e o pai só o reconheceu mais tarde. Cresceu na pobreza com a mãe e a irmã e, ainda jovem, aprendeu o ofício de barbeiro, que naquele tempo incluía pequenas cirurgias e o uso de ervas medicinais.',
-      'Por volta dos quinze anos, pediu para entrar no convento dominicano do Santo Rosário, em Lima. As leis da época dificultavam a entrada de mestiços como religiosos, e ele foi aceito como donado, um terceiro que servia a comunidade. Fez os trabalhos mais humildes, a limpeza, a lavanderia, a portaria. Anos depois, os superiores o admitiram como irmão leigo, e ele fez a profissão religiosa em 1603.',
-      'Foi enfermeiro do convento por muitos anos e atendia também os pobres da cidade, escravos, indígenas e espanhóis, sem distinção. Ajudou a fundar um abrigo para crianças abandonadas e distribuía alimento todos os dias na portaria. Rezava longas horas à noite e fazia duras penitências. Viveu em Lima no mesmo tempo que Santa Rosa e São João Macías, também dominicanos.',
+      'Por volta dos quinze anos, pediu para entrar no convento dominicano do Santo Rosário, em Lima. As leis da época dificultavam a entrada de mestiços como religiosos, e ele foi aceito como donado, um terceiro que servia a comunidade. Fez os trabalhos mais humildes, a limpeza, a lavanderia, a portaria. Anos depois, os superiores o admitiram como irmão leigo, e ele fez a profissão religiosa em 1603. Alguns frades o insultavam pela cor da pele, e um deles zombou do seu nascimento. Eram ofensas cruéis e injustas, mas não tiraram a paz de Martinho.',
+      'Foi enfermeiro do convento por muitos anos e atendia também os pobres da cidade, escravos, indígenas e espanhóis, sem distinção. Durante uma epidemia, proibiram-no de recolher doentes, por medo do contágio, e o superior o encontrou cuidando de um indígena ferido no próprio quarto. Repreendido, Martinho pediu perdão e disse que não sabia que a obediência vinha antes da caridade. O superior ficou desarmado. Ajudou a fundar um abrigo para crianças abandonadas e distribuía alimento todos os dias na portaria. Rezava longas horas à noite e fazia duras penitências. Viveu em Lima no mesmo tempo que Santa Rosa e São João Macías, também dominicanos.',
       'Morreu no convento em 3 de novembro de 1639, aos 59 anos, enquanto os frades rezavam o Credo. A cidade inteira foi ao seu enterro. Foi beatificado por Gregório XVI em 1837 e canonizado por São João XXIII em 6 de maio de 1962.',
     ],
     milagres: [
@@ -360,6 +362,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'São João XXIII, homilia na canonização de Martinho de Porres, 6 de maio de 1962 (vatican.va).',
       'Processo de beatificação de frei Martinho de Porres, Lima, 1660-1671 (testemunhos).',
       'Alban Butler, Vidas dos Santos, 3 de novembro.',
+      'Vatican News, São Martinho de Porres, dominicano, 3 de novembro (vaticannews.va).',
     ],
   },
   {
@@ -372,26 +375,26 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'Segundo a tradição, Catarina era uma jovem nobre e muito instruída de Alexandria que defendeu a fé diante do imperador e de cinquenta sábios, e morreu mártir no começo do século IV. Foi uma das santas mais populares da Idade Média. A sua história é quase toda lendária, mas a Igreja mantém viva a sua memória.',
     historia: [
       'Não há documentos antigos sobre Catarina. O seu culto aparece no Oriente por volta do século VIII e se espalhou pelo Ocidente com as cruzadas. A Paixão que conta a sua vida, escrita muitos séculos depois dos fatos que narra, foi muito lida na Idade Média, e a Legenda Áurea a divulgou em toda a Europa.',
-      'Segundo essa tradição, Catarina era filha de uma família importante de Alexandria, no Egito, e conhecia a fundo a filosofia. Convertida a Cristo, foi até o imperador, chamado Maxêncio na narrativa, para censurá-lo pelos sacrifícios aos deuses. O imperador reuniu cinquenta filósofos para refutá-la, mas ela os venceu no debate, e todos se converteram. O imperador mandou queimá-los.',
-      'Catarina foi presa e condenada a morrer numa máquina de rodas com pontas de ferro. Segundo a lenda, a roda se partiu quando a tocaram. Por fim, foi decapitada, e a tradição conta que anjos levaram o seu corpo ao Monte Sinai.',
-      'No Sinai, no mosteiro fundado pelo imperador Justiniano no século VI, monges afirmaram ter encontrado o seu corpo por volta do ano 800, e o mosteiro passou a ser chamado de Santa Catarina. Catarina foi uma das vozes que Santa Joana d’Arc disse ouvir, e está entre os Catorze Santos Auxiliadores.',
+      'Segundo essa tradição, Catarina era filha de uma família importante de Alexandria, no Egito, e conhecia a fundo a filosofia. Convertida a Cristo, foi até o imperador, chamado Maxêncio na narrativa, para censurá-lo pelos sacrifícios aos deuses. O imperador reuniu cinquenta filósofos para refutá-la, mas ela os venceu no debate, e todos se converteram e deram a vida pela nova fé.',
+      'Catarina foi presa e condenada. Segundo a lenda, a roda preparada para o seu martírio se partiu quando a tocaram. Por fim, ela foi morta por causa da fé, e a tradição conta que anjos levaram o seu corpo ao Monte Sinai.',
+      'No Sinai, no mosteiro fundado pelo imperador Justiniano no século VI, monges afirmaram ter encontrado o seu corpo por volta do ano 800, e o mosteiro passou a ser chamado de Santa Catarina. Catarina foi uma das vozes que Santa Joana d’Arc disse ouvir, e está entre os Catorze Santos Auxiliares.',
     ],
     milagres: [
       {
         titulo: 'A roda partida',
         texto:
-          'A Paixão conta que, quando Catarina foi posta na máquina de rodas, um anjo a despedaçou, e os pedaços feriram os carrascos. É lenda, e é a origem da roda que aparece nas suas imagens.',
+          'A Paixão conta que, quando Catarina foi posta na máquina de rodas, um anjo a despedaçou. É lenda, e é a origem da roda que aparece nas suas imagens.',
       },
       {
         titulo: 'O leite em vez de sangue',
         texto:
-          'Segundo a mesma tradição, ao ser decapitada saiu do seu pescoço leite em vez de sangue, sinal da sua pureza. A Legenda Áurea registra o relato, sem fundamento histórico.',
+          'Segundo a mesma tradição, na hora da sua morte correu leite em vez de sangue, sinal da sua pureza. A Legenda Áurea registra o relato, sem fundamento histórico.',
       },
     ],
     comoReconhecer:
       'Aparece como uma princesa, com coroa e vestes ricas, ao lado de uma roda com pontas, às vezes quebrada. Leva a palma dos mártires, um livro (a sua sabedoria) e às vezes uma espada (o seu martírio). Também é pintada no casamento místico com o Menino Jesus, que lhe põe um anel no dedo.',
     padroeiro:
-      'Padroeira dos filósofos, dos estudantes, dos professores, dos advogados e das moças solteiras, e dos que trabalham com rodas. O nome do estado de Santa Catarina vem da ilha assim chamada pelos navegadores no século XVI.',
+      'Padroeira dos filósofos, dos estudantes, dos professores, dos advogados e das moças solteiras, e dos que trabalham com rodas. O nome do estado de Santa Catarina vem da ilha assim chamada pelos navegadores no século XVI. Uns pensam que o nome homenageia a santa; outros, que lembra Catarina de Medrano, mulher do navegador Sebastião Caboto.',
     oracao:
       'Santa Catarina, que defendestes a fé com sabedoria e coragem, alcançai-nos a luz para conhecer a verdade e a força para confessá-la sem medo. Amém.',
     nota:
@@ -401,6 +404,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'Missal Romano, terceira edição típica, 2002, memória facultativa de 25 de novembro.',
       'Jacopo de Varazze, Legenda Áurea, capítulo sobre Santa Catarina (tradição).',
       'Alban Butler, Vidas dos Santos, 25 de novembro.',
+      'National Geographic Brasil, reportagem sobre a origem dos nomes dos estados do Sul e do Sudeste, 2018 (nome de Santa Catarina).',
     ],
   },
   {
@@ -410,10 +414,10 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
     celebrationIds: ['nossa-senhora-das-gracas'],
     dataFesta: '27 de novembro',
     resumo:
-      'Em 1830, numa capela da rue du Bac, em Paris, Nossa Senhora apareceu a uma jovem noviça, Catarina Labouré, e lhe mostrou o desenho de uma medalha. Cunhada em 1832, ela se espalhou pelo mundo com o nome que o povo lhe deu: Medalha Milagrosa.',
+      'Em 1830, numa capela da Rua do Bac, em Paris, Nossa Senhora apareceu a uma jovem noviça, Catarina Labouré, e lhe mostrou o desenho de uma medalha. Cunhada em 1832, ela se espalhou pelo mundo com o nome que o povo lhe deu: Medalha Milagrosa.',
     historia: [
-      'Catarina Labouré nasceu em 1806 na Borgonha, numa família de camponeses, e perdeu a mãe aos nove anos. Em 1830, aos 24, entrou como noviça nas Filhas da Caridade de São Vicente de Paulo, na casa da rue du Bac, em Paris. Ali, segundo os seus próprios relatos escritos, recebeu as aparições.',
-      'Na noite de 18 para 19 de julho de 1830, uma criança a acordou e a levou à capela, onde Nossa Senhora estava sentada numa poltrona junto ao altar. Catarina ajoelhou-se e apoiou as mãos no colo dela. Conversaram por cerca de duas horas: a Virgem falou de sofrimentos que viriam para a França e lhe disse que viesse ao pé do altar, onde as graças seriam derramadas sobre todos os que as pedissem.',
+      'Catarina Labouré nasceu em 1806 na Borgonha, numa família de camponeses, e perdeu a mãe aos nove anos. Em 1830, aos 24, entrou como noviça nas Filhas da Caridade de São Vicente de Paulo, na casa da Rua do Bac, em Paris. Ali, segundo os seus próprios relatos escritos, recebeu as aparições.',
+      'Na noite de 18 para 19 de julho de 1830, uma criança a acordou, disse que Nossa Senhora a esperava e a levou à capela, onde Nossa Senhora estava sentada numa poltrona junto ao altar. Catarina ajoelhou-se e apoiou as mãos no colo dela. Contou depois que aquele foi o momento mais doce da sua vida. Conversaram por cerca de duas horas: a Virgem falou de sofrimentos que viriam para a França e lhe disse que viesse ao pé do altar, onde as graças seriam derramadas sobre todos os que as pedissem.',
       'Em 27 de novembro de 1830, durante a meditação da tarde, Catarina viu Nossa Senhora de pé sobre um globo, pisando uma serpente, com anéis nos dedos de onde saíam raios de luz. A Virgem explicou que os raios eram as graças que ela derrama sobre os que lhe pedem, e as pedras que não brilhavam, as graças que ninguém pede. Formou-se em volta um quadro oval com as palavras: "Ó Maria concebida sem pecado, rogai por nós que recorremos a vós". Catarina ouviu: "Faze cunhar uma medalha segundo este modelo. As pessoas que a usarem com confiança receberão grandes graças". Depois o quadro se virou e mostrou o reverso: a letra M com uma cruz, os Corações de Jesus e de Maria e doze estrelas.',
       'Catarina contou tudo apenas ao seu confessor, o padre Jean-Marie Aladel, que depois de muita hesitação levou o caso ao arcebispo de Paris. As primeiras medalhas foram cunhadas em 1832, durante uma epidemia de cólera, e logo o povo começou a chamá-la de milagrosa. Catarina passou o resto da vida no anonimato, cuidando de idosos num asilo, e só revelou ser a vidente pouco antes de morrer, em 31 de dezembro de 1876. Foi canonizada por Pio XII em 1947.',
     ],
@@ -421,12 +425,12 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       {
         titulo: 'A conversão de Afonso Ratisbonne',
         texto:
-          'Em 20 de janeiro de 1842, Afonso Ratisbonne, um jovem judeu de Estrasburgo, hostil à Igreja, aceitou usar a medalha por insistência de um amigo. Entrou na Igreja de Sant’Andrea delle Fratte, em Roma, e lá viu Nossa Senhora como está na medalha. Converteu-se no mesmo instante, foi batizado e tornou-se padre. A Igreja reconheceu o fato num processo canônico em Roma no mesmo ano.',
+          'Em 20 de janeiro de 1842, Afonso Ratisbonne, um jovem de família judia, de Estrasburgo, que não simpatizava com a Igreja, aceitou usar a medalha por insistência de um amigo. Entrou na Igreja de Sant’Andrea delle Fratte, em Roma, e lá viu Nossa Senhora como está na medalha. Converteu-se no mesmo instante, foi batizado e tornou-se padre. A Igreja reconheceu o fato num processo canônico em Roma no mesmo ano.',
       },
       {
         titulo: 'O corpo de Santa Catarina',
         texto:
-          'Quando o corpo de Catarina Labouré foi exumado em 1933, para a beatificação, foi encontrado incorrupto, 56 anos depois da morte. Está exposto na capela da rue du Bac.',
+          'Quando o corpo de Catarina Labouré foi exumado em 1933, para a beatificação, foi encontrado incorrupto, 56 anos depois da morte. Está exposto na capela da Rua do Bac.',
       },
       {
         titulo: 'A epidemia de cólera',
@@ -446,6 +450,7 @@ export const SAINTS_NOVEMBRO: readonly Saint[] = [
       'Jean-Marie Aladel, Notice historique sur l’origine et les effets de la nouvelle médaille frappée en l’honneur de l’Immaculée Conception de la Très-Sainte-Vierge, 1834.',
       'Pio XII, canonização de Santa Catarina Labouré, 27 de julho de 1947.',
       'Santuário da Medalha Milagrosa, 140 rue du Bac, Paris (chapellenotredamedelamedaillemiraculeuse.com).',
+      'Jean-Marie Aladel, The Miraculous Medal: Its Origin, History, Circulation, Results (Project Gutenberg).',
     ],
   },
 ]

@@ -1,8 +1,10 @@
+import { loadMet, mergeMet, parseMet, persistMet } from './encounters'
 import { loadNotes, NOTE_FIELDS, parseNotes, persistNotes, type MassNote, type NoteBook } from './notes'
 import { loadNovenas, parseNovenas, persistNovenas } from './novenas'
 import { DEFAULT_PREFERENCES, loadPreferences, parsePreferences, savePreferences, type Preferences } from './preferences'
 import { loadSaved, parseSaved, persistSaved } from './saved'
 import { browserStore, isRecord, type KeyValueStore } from './store'
+import { writeAtOnce } from './writeAtOnce'
 
 const APP_ID = 'claritas'
 const VERSION = 1
@@ -20,6 +22,7 @@ export function createBackup(store: KeyValueStore | undefined = browserStore(), 
     criadaEm: now.toISOString(),
     caderno: loadNotes(store),
     salvos: loadSaved(store),
+    encontros: loadMet(store),
     novenas: loadNovenas(store),
     preferencias: loadPreferences(store),
   }
@@ -79,11 +82,12 @@ export function restoreBackup(text: string, store: KeyValueStore | undefined = b
   const incoming = parseNotes(raw.caderno)
   const saved = mergeById(loadSaved(store), parseSaved(raw.salvos), (item) => `${item.type}:${item.id}`)
   const novenas = mergeById(loadNovenas(store), parseNovenas(raw.novenas), (item) => item.prayerId)
-  const written = [
-    persistNotes(mergeNotes(loadNotes(store), incoming), store),
-    persistSaved(saved, store),
-    persistNovenas(novenas, store),
-    !isRecord(raw.preferencias) || savePreferences(mergePreferences(loadPreferences(store), parsePreferences(raw.preferencias)), store),
-  ]
-  return written.every(Boolean) ? { ok: true, notes: Object.keys(incoming).length } : { ok: false, reason: 'sem-espaco' }
+  const isWritten = writeAtOnce(store, (draft) => {
+    persistNotes(mergeNotes(loadNotes(store), incoming), draft)
+    persistSaved(saved, draft)
+    persistMet(mergeMet(loadMet(store), parseMet(raw.encontros)), draft)
+    persistNovenas(novenas, draft)
+    if (isRecord(raw.preferencias)) savePreferences(mergePreferences(loadPreferences(store), parsePreferences(raw.preferencias)), draft)
+  })
+  return isWritten ? { ok: true, notes: Object.keys(incoming).length } : { ok: false, reason: 'sem-espaco' }
 }

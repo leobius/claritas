@@ -45,9 +45,15 @@ SEU MISSÁRIO
 • Prepare-se antes de ir à Missa.
 • Anote num caderno o que tocou você em cada celebração.
 
-VIDA DOS SANTOS
-• Mais de 300 santos, com a história e as fontes de cada um.
-• Escolha o seu santo de devoção.
+SANTOS COM HISTÓRIA
+• Mais de 300 santos. Por fora, um nome. Por dentro, uma vida: gente que perdeu alguém, que caiu e recomeçou, que foi reprovada, que fez rir.
+• Encontre alguém que viveu o que você vive.
+• Cada vida traz as fontes.
+
+PRIMEIROS PASSOS
+• Ir à Missa pela primeira vez, voltar depois de muito tempo, começar a rezar: uma tela de cada vez.
+• Perguntas que todo mundo tem, com respostas honestas.
+• "Que imagem é esta?": descubra quem está no altar pelo que a imagem segura.
 
 CANTO GREGORIANO
 • Cantos para cada tempo do ano, que continuam tocando com a tela apagada.

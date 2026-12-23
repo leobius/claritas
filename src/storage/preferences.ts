@@ -130,6 +130,16 @@ export function setOnboardingSeen(prefs: Preferences, onboardingSeen: boolean): 
   return { ...prefs, onboardingSeen }
 }
 
+export interface FirstDay {
+  readonly tours: readonly string[]
+  readonly notice?: string
+}
+
+export function finishOpening(prefs: Preferences, { tours, notice }: FirstDay): Preferences {
+  const entered = tours.reduce(markTourSeen, setOnboardingSeen(prefs, true))
+  return notice ? markNoticeSeen(entered, notice) : entered
+}
+
 export function setName(prefs: Preferences, name: string): Preferences {
   return { ...prefs, name: cleanName(name) }
 }

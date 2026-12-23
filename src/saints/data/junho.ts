@@ -11,7 +11,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'Jovem jesuíta nascido nas Ilhas Canárias, Anchieta chegou ao Brasil em 1553 e aqui passou 44 anos. Ajudou a fundar São Paulo, escreveu a primeira gramática do tupi, catequizou indígenas e colonos e foi refém dos tamoios para negociar a paz. Morreu no Espírito Santo em 1597.',
     historia: [
       'José de Anchieta nasceu em 19 de março de 1534 em San Cristóbal de La Laguna, na ilha de Tenerife. Estudou em Coimbra, onde entrou na Companhia de Jesus em 1551. Sofria de um problema na coluna, e os superiores pensaram que o clima do Brasil lhe faria bem. Chegou à Bahia em julho de 1553, com 19 anos, na armada do governador Duarte da Costa.',
-      'Foi enviado para São Vicente e subiu a serra com outros jesuítas. Em 25 de janeiro de 1554, festa da Conversão de São Paulo, foi celebrada a Missa que marca a fundação do colégio de São Paulo de Piratininga, origem da cidade de São Paulo; Anchieta estava entre os fundadores e foi ali mestre de latim. Aprendeu depressa a língua tupi e escreveu a Arte de gramática da língua mais usada na costa do Brasil, publicada em Coimbra em 1595. Compôs também catecismos, poemas e autos de teatro em tupi, português e espanhol para ensinar a fé.',
+      'Foi enviado para São Vicente e subiu a serra com outros jesuítas. Em 25 de janeiro de 1554, festa da Conversão de São Paulo, foi celebrada a Missa que marca a fundação do colégio de São Paulo de Piratininga, origem da cidade de São Paulo; Anchieta estava entre os fundadores e foi ali mestre de latim. Aprendeu depressa a língua tupi e escreveu a Arte de gramática da língua mais usada na costa do Brasil, publicada em Coimbra em 1595. Compôs também catecismos, poemas e autos de teatro em tupi, português e espanhol para ensinar a fé. Numa carta de março de 1555, aos irmãos doentes de Coimbra, contou com graça: "Aprendi cá um ofício, que me ensinou a necessidade, que é fazer alpargatas, e sou já bom mestre". Fez muitas para os companheiros, porque com sapatos de couro não se podia andar naqueles matos.',
       'Em 1563, quando os tamoios, aliados dos franceses, ameaçavam as vilas portuguesas, acompanhou o padre Manuel da Nóbrega a Iperoig, atual Ubatuba, para negociar a paz, e ficou ali como refém por cerca de cinco meses. Segundo os seus biógrafos, nesse tempo compôs de cabeça um longo poema latino à Virgem Maria, o De Beata Virgine Dei Matre Maria, que a tradição diz ter escrito na areia da praia e depois passado ao papel. A paz de Iperoig foi alcançada.',
       'Foi ordenado sacerdote em 1566, esteve na fundação do Rio de Janeiro e foi provincial dos jesuítas no Brasil de 1577 a 1587. Andava a pé por longas distâncias, cuidava de doentes e defendia os indígenas. Morreu em Reritiba, hoje a cidade de Anchieta, no Espírito Santo, em 9 de junho de 1597. Os indígenas carregaram o seu corpo por cerca de 80 quilômetros até Vitória.',
       'São João Paulo II o beatificou em 22 de junho de 1980. O papa Francisco o canonizou em 3 de abril de 2014, por canonização equipolente, que estende à Igreja inteira o culto já existente sem exigir novo milagre. A Missa de ação de graças foi celebrada por Francisco em Roma, na Igreja de Santo Inácio, em 24 de abril de 2014.',
@@ -25,7 +25,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       {
         titulo: 'O poema na areia',
         texto:
-          'O poema à Virgem tem mais de cinco mil e setecentos versos latinos. A tradição diz que Anchieta o escreveu na areia de Iperoig e o guardou de memória. O que se sabe com segurança é que foi composto durante o cativeiro e passado ao papel depois.',
+          'O poema à Virgem tem mais de cinco mil e setecentos versos latinos. A tradição diz que Anchieta o escreveu na areia de Iperoig e o guardou de memória. No fim do poema, o próprio Anchieta diz a Maria que lhe tinha prometido aqueles versos quando era refém e tratava da paz com os tamoios. Que os compôs ali, de cabeça, são os biógrafos que contam.',
       },
     ],
     comoReconhecer:
@@ -43,6 +43,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'São João Paulo II, homilia da beatificação, 22 de junho de 1980 (vatican.va).',
       'Francisco, homilia da Missa de ação de graças, 24 de abril de 2014 (vatican.va).',
       'Santuário Nacional de São José de Anchieta, história do santuário (santuariodeanchieta.com).',
+      'José de Anchieta, carta aos irmãos enfermos de Coimbra, São Vicente, 20 de março de 1555.',
     ],
   },
   {
@@ -56,7 +57,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
     historia: [
       'Antônio nasceu em Lisboa, por volta de 1195, e foi batizado com o nome de Fernando. Entrou jovem para os cônegos regrantes de Santo Agostinho, primeiro no mosteiro de São Vicente de Fora, em Lisboa, depois no de Santa Cruz, em Coimbra, onde estudou a fundo a Escritura e os Padres.',
       'Em 1220 chegaram a Coimbra os corpos de cinco frades franciscanos martirizados no Marrocos. Fernando, impressionado, pediu para entrar na Ordem de São Francisco, tomou o nome de Antônio, em honra de Santo Antão, e partiu para o Marrocos desejando o martírio. Ficou gravemente doente e, na volta, uma tempestade levou o seu navio à Sicília.',
-      'Foi para a Itália e viveu escondido num eremitério. Em 1222, em Forlì, numa ordenação, pediram-lhe de improviso que pregasse, e todos descobriram a sua ciência e o seu dom da palavra. São Francisco escreveu-lhe uma breve carta, que se conserva, autorizando-o a ensinar teologia aos frades, "contanto que não se apague o espírito da santa oração". Pregou contra os hereges no norte da Itália e no sul da França, e as multidões eram tantas que precisava pregar ao ar livre.',
+      'Foi para a Itália e viveu escondido num eremitério. Em 1222, em Forlì, numa ordenação, pediram-lhe de improviso que pregasse. A primeira biografia conta que os frades o julgavam mais hábil em lavar a louça da cozinha do que em explicar a Escritura, e que ele resistiu ao pedido enquanto pôde. Quando falou, todos descobriram a sua ciência e o seu dom da palavra. São Francisco escreveu-lhe uma breve carta, que se conserva, autorizando-o a ensinar teologia aos frades, "contanto que não se apague o espírito da santa oração". Pregou contra os hereges no norte da Itália e no sul da França, e as multidões eram tantas que precisava pregar ao ar livre.',
       'Os últimos anos passou em Pádua, onde pregou uma Quaresma inteira em 1231, defendeu os pobres endividados e pediu leis mais justas. Doente, morreu em 13 de junho de 1231, no convento de Arcela, às portas da cidade, aos 36 anos, dizendo: "Vejo o meu Senhor". O papa Gregório IX o canonizou em 30 de maio de 1232. Pio XII o proclamou Doutor da Igreja em 1946, com o título de Doutor Evangélico.',
     ],
     milagres: [
@@ -107,7 +108,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
     resumo:
       'Primogênito de um marquês italiano, Luís renunciou a títulos e herança para ser jesuíta. Morreu aos 23 anos, em 1591, depois de cuidar de doentes durante uma epidemia em Roma.',
     historia: [
-      'Luís nasceu em 9 de março de 1568, no castelo de Castiglione delle Stiviere, na Lombardia, primogênito do marquês Ferrante Gonzaga, que o destinava à carreira militar e à corte. Ainda menino, viveu nas cortes de Florença e de Mântua, e na Espanha foi pajem do infante. Desde cedo levava uma vida de oração e penitência rigorosa. Em Florença, aos 9 anos, fez voto de castidade diante de uma imagem de Nossa Senhora.',
+      'Luís nasceu em 9 de março de 1568, no castelo de Castiglione delle Stiviere, na Lombardia, primogênito do marquês Ferrante Gonzaga, que o destinava à carreira militar e à corte. Conta a sua biografia que, bem pequeno, levado pelo pai para junto das tropas, tirou pólvora de um soldado na hora da sesta e disparou sozinho um canhão pequeno, assustando todo o acampamento. Mais tarde reconhecia que podia ter morrido ali e que Deus o tinha protegido, e se arrependeu muito de ter pegado o que não era seu. Ainda menino, viveu nas cortes de Florença e de Mântua, e na Espanha foi pajem do infante. Desde cedo levava uma vida de oração e penitência rigorosa. Em Florença, aos 9 anos, fez voto de castidade diante de uma imagem de Nossa Senhora.',
       'Em 1580 recebeu a primeira comunhão das mãos de São Carlos Borromeu, que visitava a região. Decidiu entrar na Companhia de Jesus, mas o pai se opôs por anos. Só cedeu em 1585: Luís renunciou ao marquesado em favor do irmão Rodolfo e, em 25 de novembro, entrou no noviciado de Santo André, em Roma.',
       'Estudou no Colégio Romano e teve como diretor espiritual São Roberto Belarmino. Em 1591, uma epidemia atingiu Roma, e os jesuítas foram servir os doentes. Luís pedia esmolas para eles e cuidava dos doentes no hospital. Segundo as testemunhas, carregou nas costas um doente encontrado na rua, e contraiu a doença.',
       'Morreu na noite de 20 para 21 de junho de 1591, com 23 anos, olhando para o crucifixo e dizendo o nome de Jesus. Foi beatificado em 1605 e canonizado por Bento XIII em 31 de dezembro de 1726. O seu corpo repousa na Igreja de Santo Inácio, em Roma.',
@@ -131,6 +132,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'Martirológio Romano, 21 de junho.',
       'Pio XI, carta apostólica Singulare illud, 13 de junho de 1926 (vatican.va).',
       'São João Paulo II, homilia em Castiglione delle Stiviere, no IV centenário da morte, 22 de junho de 1991 (vatican.va).',
+      'The Life of St. Aloysius Gonzaga, of the Company of Jesus, Filadélfia, P. F. Cunningham & Son, capítulo I (archive.org).',
     ],
   },
   {
@@ -189,7 +191,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
     resumo:
       'No dia seguinte ao Sagrado Coração de Jesus, a Igreja contempla o coração de Maria, sem pecado, que guardava e meditava tudo o que dizia respeito ao Filho. A devoção ganhou força com São João Eudes e com as aparições de Fátima.',
     historia: [
-      'O Evangelho de Lucas diz duas vezes que Maria "guardava todas estas coisas, meditando-as no seu coração" (Lc 2,19 e 2,51), e Simeão lhe anuncia que uma espada lhe transpassaria a alma (Lc 2,35). Para a Bíblia, o coração é o centro da pessoa: onde se pensa, se ama e se decide. Honrar o coração de Maria é honrar a sua fé, o seu amor e a sua dor.',
+      'O Evangelho de Lucas diz duas vezes que Maria "guardava todas estas coisas, meditando-as no seu coração" (Lc 2,19 e 2,51), e Simeão lhe anuncia que uma espada lhe transpassaria a alma (Lc 2,35). A primeira vez foi em Belém, depois da visita dos pastores. A segunda, quando Jesus tinha doze anos: Maria e José o procuraram, só o encontraram ao fim de três dias, no Templo, e não entenderam a resposta que ele lhes deu. Para a Bíblia, o coração é o centro da pessoa: onde se pensa, se ama e se decide. Honrar o coração de Maria é honrar a sua fé, o seu amor e a sua dor.',
       'Santos medievais como São Bernardo e Santa Gertrudes falaram do coração de Maria. No século XVII, São João Eudes escreveu sobre ele e celebrou a primeira festa litúrgica em sua honra, em 1648. Em 1805, Pio VII autorizou a festa para quem a pedisse.',
       'Em Fátima, em 13 de junho de 1917, Nossa Senhora disse a Lúcia que Jesus queria "estabelecer no mundo a devoção ao meu Imaculado Coração", e em julho anunciou que viria pedir a consagração da Rússia e a comunhão reparadora nos primeiros sábados. Em 1942, no 25º aniversário das aparições, Pio XII consagrou o mundo ao Imaculado Coração de Maria e, em 1944, estendeu a festa a toda a Igreja.',
       'Na reforma de 1969, a celebração foi colocada no sábado seguinte à solenidade do Sagrado Coração de Jesus, para mostrar a união entre os dois corações. São João Paulo II a tornou memória obrigatória em 1996. Ele próprio renovou a consagração do mundo em 25 de março de 1984, e o papa Francisco consagrou a Rússia e a Ucrânia ao Imaculado Coração em 25 de março de 2022.',
@@ -208,7 +210,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
     oracao:
       'Doce Coração de Maria, sede a minha salvação. Imaculado Coração de Maria, rogai por nós. Amém.',
     fontes: [
-      'Evangelho de Lucas 2,19.35.51.',
+      'Evangelho de Lucas 2,16-19.35.41-51.',
       'São João Eudes, O Coração Admirável da Santíssima Mãe de Deus.',
       'Irmã Lúcia, Memórias da Irmã Lúcia.',
       'Pio XII, radiomensagem de 31 de outubro de 1942 (vatican.va).',
@@ -220,12 +222,12 @@ export const SAINTS_JUNHO: readonly Saint[] = [
     nome: 'São Pedro e São Paulo',
     subtitulo: 'Apóstolos, colunas da Igreja',
     celebrationIds: ['pedro-e-paulo'],
-    dataFesta: '29 de junho (no Brasil, no domingo seguinte)',
+    dataFesta: '29 de junho (no Brasil, no domingo entre 28 de junho e 4 de julho)',
     resumo:
       'Pedro, o pescador a quem Jesus entregou as chaves, e Paulo, o perseguidor que se tornou o apóstolo dos gentios, deram a vida em Roma, no tempo de Nero. A Igreja os celebra juntos desde o século III como fundamentos da Igreja de Roma.',
     historia: [
-      'Simão era pescador em Cafarnaum, no mar da Galileia, quando Jesus o chamou com o irmão André. Jesus lhe deu o nome de Cefas, Pedro, "pedra": "Tu és Pedro, e sobre esta pedra edificarei a minha Igreja. Eu te darei as chaves do Reino dos Céus" (Mt 16,18-19). Pedro negou o Mestre três vezes na noite da Paixão, chorou amargamente e, depois da Ressurreição, ouviu três vezes a pergunta "Tu me amas?" e a ordem "Apascenta as minhas ovelhas" (Jo 21,15-17). Foi ele quem pregou em Pentecostes e conduziu a primeira comunidade.',
-      'Saulo, judeu de Tarso e cidadão romano, fariseu formado em Jerusalém, perseguia os cristãos. No caminho de Damasco, uma luz o derrubou e ele ouviu: "Saulo, Saulo, por que me persegues?" (At 9,4). Batizado, tornou-se Paulo, o grande missionário dos pagãos: atravessou a Ásia Menor e a Grécia fundando comunidades, às quais escreveu cartas que estão no Novo Testamento. Preso em Jerusalém, apelou para César e foi levado a Roma.',
+      'Simão era pescador em Cafarnaum, no mar da Galileia, quando Jesus o chamou com o irmão André. Jesus lhe deu o nome de Cefas, Pedro, "pedra": "Tu és Pedro, e sobre esta pedra edificarei a minha Igreja. Eu te darei as chaves do Reino dos Céus" (Mt 16,18-19). Pedro negou o Mestre três vezes na noite da Paixão, chorou amargamente e, depois da Ressurreição, estava pescando quando soube que era Jesus quem os chamava da praia: vestiu a túnica e se lançou ao mar, enquanto os outros vinham de barco (Jo 21,7-8). Ali ouviu três vezes a pergunta "Tu me amas?" e a ordem "Apascenta as minhas ovelhas" (Jo 21,15-17). Foi ele quem pregou em Pentecostes e conduziu a primeira comunidade.',
+      'Saulo, judeu de Tarso e cidadão romano, fariseu formado em Jerusalém, perseguia os cristãos. No caminho de Damasco, uma luz o derrubou e ele ouviu: "Saulo, Saulo, por que me persegues?" (At 9,4). Foi batizado, e Saulo, também chamado Paulo (At 13,9), tornou-se o grande missionário dos pagãos: atravessou a Ásia Menor e a Grécia fundando comunidades, às quais escreveu cartas que estão no Novo Testamento. Preso em Jerusalém, apelou para César e foi levado a Roma.',
       'Os dois morreram em Roma. São Clemente de Roma, por volta do ano 96, já fala do martírio de ambos. A tradição, registrada por Orígenes e citada por Eusébio, diz que Pedro foi crucificado de cabeça para baixo, a seu próprio pedido; São Jerônimo explica que ele não se julgava digno de morrer como o Senhor. O lugar foi o circo de Nero, junto à colina do Vaticano. Paulo, como cidadão romano, foi decapitado na Via Ostiense. Por volta do ano 200, o presbítero Gaio já indicava os "troféus" dos apóstolos no Vaticano e na Via Ostiense.',
       'Sobre o túmulo de Pedro ergue-se a Basílica de São Pedro, e sobre o de Paulo, a Basílica de São Paulo Fora dos Muros. Escavações feitas sob a Basílica de São Pedro entre 1939 e 1949 encontraram o túmulo venerado desde o século II; em 1968, São Paulo VI anunciou que ossos encontrados ali tinham sido identificados de modo convincente como os de Pedro.',
     ],
@@ -248,7 +250,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       {
         titulo: 'As três fontes',
         texto:
-          'Uma lenda antiga conta que a cabeça de Paulo, ao ser cortada, saltou três vezes, e em cada lugar brotou uma fonte. Por isso o lugar do martírio se chama Tre Fontane. É tradição piedosa, não relato histórico.',
+          'Uma lenda antiga conta que três fontes brotaram no lugar em que Paulo foi morto. Por isso o lugar do martírio se chama Tre Fontane. É tradição piedosa, não relato histórico.',
       },
     ],
     comoReconhecer:
@@ -258,7 +260,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
     oracao:
       'Ó Deus, que nos concedeis a santa alegria da solenidade dos apóstolos Pedro e Paulo, dai à vossa Igreja seguir em tudo os ensinamentos daqueles que foram o princípio da sua fé. Amém.',
     nota:
-      'A cena do "Quo vadis?", em que Pedro, fugindo de Roma, encontra Jesus e volta para morrer, vem dos Atos de Pedro, um texto apócrifo do século II. É tradição, não Escritura. No Brasil, a solenidade é transferida para o domingo quando 29 de junho cai em dia de semana.',
+      'A cena do "Quo vadis?", em que Pedro, fugindo de Roma, encontra Jesus e volta para morrer, vem dos Atos de Pedro, um texto apócrifo do século II. É tradição, não Escritura. No Brasil, quando 29 de junho cai em dia de semana, a solenidade passa para o domingo que fica entre 28 de junho e 4 de julho.',
     fontes: [
       'Evangelhos; Atos dos Apóstolos; Cartas de São Paulo; Primeira Carta de Pedro.',
       'São Clemente de Roma, Carta aos Coríntios, 5.',
@@ -278,15 +280,15 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'Um leigo, chanceler da Inglaterra, e um bispo, cardeal da Igreja: os dois se recusaram a reconhecer o rei Henrique VIII como chefe da Igreja na Inglaterra e foram decapitados em 1535, com duas semanas de diferença.',
     historia: [
       'João Fisher nasceu por volta de 1469 em Beverley, no norte da Inglaterra. Estudou em Cambridge, foi chanceler da universidade e, desde 1504, bispo de Rochester, a diocese mais pobre do país, onde viveu com austeridade e pregava sempre. Foi confessor da mãe do rei Henrique VII e grande teólogo, escreveu contra as teses de Lutero.',
-      'Tomás More nasceu em Londres em 7 de fevereiro de 1478. Advogado, humanista, amigo de Erasmo, autor da Utopia (1516), casado e pai de quatro filhos, rezava as horas e usava cilício sob a roupa. Serviu ao rei Henrique VIII e chegou em 1529 a Lorde Chanceler, o mais alto cargo do reino.',
+      'Tomás More nasceu em Londres em 7 de fevereiro de 1478. Advogado, humanista, amigo de Erasmo, autor da Utopia (1516), casado e pai de quatro filhos, rezava as horas e usava cilício sob a roupa. Numa carta de 1519, Erasmo o descreve como alguém que desde menino adorava uma piada, até quando o alvo era ele, e que criava em casa muitas aves e bichos pouco comuns, como macacos, raposas e doninhas. Quem quiser um exemplo perfeito de amizade, diz a carta, vai encontrá-lo em More. Serviu ao rei Henrique VIII e chegou em 1529 a Lorde Chanceler, o mais alto cargo do reino.',
       'Henrique VIII quis anular o casamento com Catarina de Aragão para casar com Ana Bolena. Roma não concedeu a anulação, e o rei rompeu com o papa e se fez proclamar chefe supremo da Igreja na Inglaterra. More renunciou ao cargo em 1532. Em 1534, ele e Fisher se recusaram a fazer o juramento exigido pelo Ato de Sucessão, que implicava rejeitar a autoridade do papa, e foram presos na Torre de Londres.',
-      'Na prisão, o papa Paulo III nomeou Fisher cardeal. Henrique respondeu que lhe mandaria a cabeça a Roma para receber o chapéu. Fisher foi decapitado em Tower Hill em 22 de junho de 1535, aos 66 anos. More, condenado por traição num julgamento com falso testemunho, foi decapitado em 6 de julho. No cadafalso, segundo um relato da época, disse que morria "bom servidor do rei, mas de Deus primeiro". Foram canonizados por Pio XI em 19 de maio de 1935.',
+      'Na prisão, o papa Paulo III nomeou Fisher cardeal. Henrique respondeu com uma ameaça de morte. Fisher foi decapitado em Tower Hill em 22 de junho de 1535, aos 66 anos. More, condenado por traição num julgamento com falso testemunho, foi decapitado em 6 de julho. No cadafalso, segundo um relato da época, disse que morria "bom servidor do rei, mas de Deus primeiro". Foram canonizados por Pio XI em 19 de maio de 1935.',
     ],
     milagres: [
       {
-        titulo: 'A cabeça na Ponte de Londres',
+        titulo: 'O que o povo viu na Ponte de Londres',
         texto:
-          'Segundo uma biografia antiga de Fisher, a sua cabeça, exposta na Ponte de Londres, permaneceu por cerca de duas semanas com aspecto vivo, atraindo multidões, até que foi lançada no rio Tâmisa. É relato da tradição. A cabeça de More foi recolhida pela filha Margaret Roper e está sepultada em Cantuária.',
+          'Segundo uma biografia antiga de Fisher, o seu rosto, exposto na ponte depois da morte, conservou por cerca de duas semanas o aspecto de quem está vivo, e multidões iam vê-lo. É relato da tradição. A relíquia de More foi recolhida pela filha, Margaret Roper, e está sepultada em Cantuária.',
       },
       {
         titulo: 'O testemunho da consciência',
@@ -307,6 +309,7 @@ export const SAINTS_JUNHO: readonly Saint[] = [
       'William Roper, The Life of Sir Thomas More, c. 1556.',
       'Martirológio Romano, 22 de junho.',
       'São João Paulo II, carta apostólica E Sancti Thomae Mori, 31 de outubro de 2000 (vatican.va).',
+      'Erasmo de Roterdã, carta a Ulrich von Hutten, 23 de julho de 1519 (thomasmorestudies.org).',
     ],
   },
 ]

@@ -1,9 +1,14 @@
 import { useMemo } from 'react'
 import { rosePieces } from '../../design/roseWindow'
-import type { LiturgicalDay } from '../../liturgy/types'
+import type { LiturgicalColor } from '../../liturgy/types'
 
-export function RoseWindow({ day }: { readonly day: LiturgicalDay }) {
-  const pieces = useMemo(() => rosePieces(day.key, day.color), [day.key, day.color])
+interface Props {
+  readonly seed: string
+  readonly color: LiturgicalColor
+}
+
+export function RoseWindow({ seed, color }: Props) {
+  const pieces = useMemo(() => rosePieces(seed, color), [seed, color])
   return (
     <div className="rose-window" aria-hidden="true">
       <svg viewBox="-104 -104 208 208">

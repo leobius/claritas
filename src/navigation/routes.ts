@@ -1,12 +1,35 @@
-export type Tab = 'hoje' | 'calendario' | 'missario' | 'oracoes' | 'aprender'
+import type { TopicId } from '../learn/topics'
+import type { PathId } from '../paths/types'
+import type { DoorId } from '../saints/encontros'
+
+export type Tab = 'hoje' | 'santos' | 'missario' | 'oracoes' | 'aprender'
+
+export type DoorList = 'vivi' | 'sou'
 
 export type Page =
   | { readonly kind: 'santo'; readonly id: string }
+  | { readonly kind: 'encontro'; readonly id: string }
   | { readonly kind: 'santos' }
+  | { readonly kind: 'portas'; readonly id: DoorList }
+  | { readonly kind: 'porta'; readonly id: DoorId }
+  | { readonly kind: 'evangelhos' }
+  | { readonly kind: 'jesus'; readonly id: string }
+  | { readonly kind: 'imagens' }
+  | { readonly kind: 'caminho'; readonly id: PathId }
+  | { readonly kind: 'perguntas' }
+  | { readonly kind: 'pergunta'; readonly id: string }
+  | { readonly kind: 'tema'; readonly id: TopicId }
+  | { readonly kind: 'canto'; readonly id: string }
+  | { readonly kind: 'pessoas' }
+  | { readonly kind: 'convites' }
+  | { readonly kind: 'ajuda' }
+  | { readonly kind: 'pais' }
+  | { readonly kind: 'calendario' }
   | { readonly kind: 'salvos' }
   | { readonly kind: 'ajustes' }
   | { readonly kind: 'oracao'; readonly id: string }
   | { readonly kind: 'terco' }
+  | { readonly kind: 'rezar-terco' }
   | { readonly kind: 'guiada'; readonly id: string }
   | { readonly kind: 'especial'; readonly id: string; readonly parte?: string }
 
@@ -32,6 +55,11 @@ export function openPage(state: NavState, page: Page): NavState {
   const top = state.stack[state.stack.length - 1]
   if (top && samePage(top, page)) return state
   return { ...state, stack: [...state.stack, page] }
+}
+
+export function replacePage(state: NavState, page: Page): NavState {
+  const below = { ...state, stack: state.stack.slice(0, -1) }
+  return openPage(below, page)
 }
 
 export function selectTab(state: NavState, tab: Tab, view?: TabView): NavState {

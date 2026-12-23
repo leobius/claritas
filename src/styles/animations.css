@@ -23,7 +23,7 @@
   white-space: nowrap;
 }
 
-.gesture-chip[aria-selected='true'] {
+.gesture-chip[aria-pressed='true'] {
   border-color: var(--gold);
   background: var(--gold-pale);
   color: var(--gold-text);
@@ -393,7 +393,7 @@
   text-align: center;
 }
 
-.sacrament-tile[aria-selected='true'] {
+.sacrament-tile[aria-pressed='true'] {
   border-color: var(--gold);
   background: var(--gold-pale);
   color: var(--gold-text);
@@ -528,11 +528,6 @@
   color: var(--gold-text);
 }
 
-.chant-about {
-  margin-bottom: 12px;
-  color: var(--ink-soft);
-}
-
 .chant-hint {
   margin-top: 8px;
   font-size: 0.75rem;
@@ -560,8 +555,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border: 1px solid var(--gold);
   border-radius: 50%;
   background: var(--gold-pale);
@@ -573,25 +568,29 @@
   fill: var(--gold-text);
 }
 
+.chant-item > .icon {
+  align-self: center;
+  flex: none;
+  color: var(--ink-soft);
+}
+
 .chant-item-text {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  color: inherit;
+  background: transparent;
 }
 
 .chant-item-text small {
   font-size: 0.78rem;
   color: var(--ink-soft);
-}
-
-.chant-item-text p {
-  margin: 4px 0;
-  font-size: 0.9rem;
-}
-
-.chant-credit {
-  overflow-wrap: anywhere;
 }
 
 .chant-today {

@@ -4,7 +4,8 @@ const config: CapacitorConfig = {
   appId: 'com.leobius.claritas',
   appName: 'Claritas',
   webDir: 'dist',
-  android: { backgroundColor: '#efeee9' },
+  android: { backgroundColor: '#efeee9', minWebViewVersion: 111 },
+  server: { errorPath: 'atualizar.html' },
   plugins: {
     SystemBars: { insetsHandling: 'css', initialViewportFitValueHint: 'cover' },
   },

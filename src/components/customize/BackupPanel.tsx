@@ -57,7 +57,8 @@ export function BackupPanel() {
       <h2 className="panel-title">Cópia das suas anotações</h2>
       <p className="panel-intro">
         O caderno, os salvos e as novenas ficam só neste aparelho. Guarde uma cópia de vez em quando, ou antes de trocar de celular. Ao trazer uma cópia de volta,
-        nada do que está aqui se perde: as anotações se juntam.
+        nada do que está aqui se perde: as anotações se juntam. A cópia também leva o seu nome, as preferências e os santos que você conheceu. As pessoas por quem você reza
+        não entram nela.
       </p>
       <button type="button" className="button secondary" onClick={() => void save()}>
         Guardar uma cópia

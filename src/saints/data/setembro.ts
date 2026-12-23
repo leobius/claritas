@@ -10,14 +10,14 @@ const NATIVIDADE: Saint = {
     'A Igreja celebra o nascimento de apenas três pessoas: o de Jesus, o de São João Batista e o de Maria. Nesta festa ela agradece a Deus pelo dia em que nasceu aquela que seria a Mãe do Salvador, a aurora que anuncia o Sol.',
   historia: [
     'Os Evangelhos não contam o nascimento de Maria. Os nomes dos seus pais, Joaquim e Ana, e a história da sua infância chegaram até nós pelo chamado Protoevangelho de Tiago, um escrito do século II que a Igreja não recebeu entre os livros da Bíblia, mas cuja memória ficou na liturgia e na arte.',
-    'Segundo esse relato, Joaquim e Ana eram justos, mas não tinham filhos, o que naquele tempo era motivo de vergonha. Joaquim retirou-se para o deserto para jejuar e rezar, e Ana rezava em casa. Um anjo anunciou a cada um que teriam uma filha, e assim nasceu Maria. A tradição situa a casa da família em Jerusalém, perto da piscina de Betesda, onde hoje está a Igreja de Santa Ana, construída pelos cruzados.',
+    'Segundo esse relato, Joaquim e Ana eram justos, mas não tinham filhos, o que naquele tempo era motivo de vergonha. Joaquim retirou-se para o deserto para jejuar e rezar, e Ana rezava em casa. Um anjo anunciou a cada um que Ana teria uma criança, e ela correu ao encontro do marido e o abraçou. Assim nasceu Maria. Quando a menina fez um ano, conta o mesmo escrito, Joaquim deu uma grande festa e convidou o povo. A tradição situa a casa da família em Jerusalém, perto da piscina de Betesda, onde hoje está a Igreja de Santa Ana, construída pelos cruzados.',
     'A festa nasceu no Oriente, provavelmente ligada à dedicação de uma Igreja em honra de Maria em Jerusalém, no século V ou VI. Em Roma, foi celebrada no tempo do papa Sérgio I (687-701), que mandou fazer uma procissão nas quatro festas marianas então conhecidas: Anunciação, Assunção, Natividade e Purificação.',
     'A data de 8 de setembro ficou como referência para outra: a festa da Imaculada Conceição, em 8 de dezembro, nove meses antes. A Igreja celebra o nascimento de Maria porque ela foi preservada do pecado original desde a sua conceição, e, por isso, já nasceu santa.',
     'Os Padres da Igreja viram neste dia um começo. Santo André de Creta, no século VIII, pregava que a Natividade de Maria era o início das festas da salvação, o limite entre o Antigo e o Novo Testamento.',
   ],
   milagres: [
     {
-      titulo: 'O nascimento de uma mulher estéril',
+      titulo: 'A mãe que não tinha filhos',
       texto:
         'O Protoevangelho de Tiago conta que Ana, que não tinha filhos, concebeu depois de muita oração, como Sara, a mãe de Isaac, e Ana, a mãe de Samuel, no Antigo Testamento. É tradição antiga e querida, mas não faz parte da Escritura, e a Igreja nunca a definiu como fato.',
     },
@@ -31,7 +31,7 @@ const NATIVIDADE: Saint = {
   nota:
     'O que a Igreja celebra é o nascimento de Maria e o seu lugar no plano de Deus. Os detalhes da infância, os nomes dos pais e a casa de Jerusalém vêm da tradição, sobretudo do Protoevangelho de Tiago, um texto apócrifo, isto é, não incluído na Bíblia.',
   fontes: [
-    'Protoevangelho de Tiago, capítulos 1-5 (apócrifo do século II).',
+    'Protoevangelho de Tiago, capítulos 1-6 (apócrifo do século II).',
     'Santo André de Creta, Homilia I sobre a Natividade de Maria (Liturgia das Horas, Ofício das Leituras de 8 de setembro).',
     'Liber Pontificalis, vida do papa Sérgio I.',
     'Martirológio Romano, 8 de setembro.',
@@ -47,7 +47,7 @@ const DORES: Saint = {
   resumo:
     'No dia seguinte à Exaltação da Santa Cruz, a Igreja contempla Maria junto à cruz de Jesus. A devoção resume os sofrimentos dela em sete dores, que começam com a profecia de Simeão e terminam no sepulcro.',
   historia: [
-    'A base da devoção está no Evangelho. Quando Maria e José apresentaram o Menino no Templo, o velho Simeão disse a ela: "Uma espada há de traspassar a tua alma" (Lc 2,35). E São João conta que, na hora da cruz, "junto à cruz de Jesus estava de pé sua mãe" (Jo 19,25).',
+    'A base da devoção está no Evangelho. Quando Maria e José apresentaram o Menino no Templo, o velho Simeão disse a ela: "Uma espada há de traspassar a tua alma" (Lc 2,35). Quando Jesus tinha doze anos, ela e José o perderam na volta de Jerusalém e o procuraram por três dias, até o acharem no Templo (Lc 2,41-50). E São João conta que, na hora da cruz, "junto à cruz de Jesus estava de pé sua mãe" (Jo 19,25).',
     'Na Idade Média, a piedade cristã meditou muito sobre essa cena. Dessa época vem o hino Stabat Mater, "Estava a Mãe dolorosa junto à cruz, lacrimosa", tradicionalmente atribuído ao franciscano Jacopone da Todi, no século XIII, embora a autoria não seja certa.',
     'A Ordem dos Servos de Maria, os servitas, fundada em Florença no século XIII por sete comerciantes que deixaram tudo, fez das dores de Maria o centro da sua espiritualidade e difundiu a contemplação das sete dores: a profecia de Simeão, a fuga para o Egito, a perda do Menino no Templo, o encontro com Jesus a caminho do Calvário, a crucifixão, a descida da cruz e o sepultamento.',
     'Houve por muito tempo duas celebrações: uma na sexta-feira antes do Domingo de Ramos, estendida a toda a Igreja por Bento XIII em 1727, e outra em setembro. Em 1814, Pio VII, de volta a Roma depois de anos preso por Napoleão, estendeu a festa de setembro a toda a Igreja em agradecimento. São Pio X a fixou em 15 de setembro, e a reforma de 1969 manteve só esta data.',
@@ -57,7 +57,7 @@ const DORES: Saint = {
     {
       titulo: 'Kibeho, em Ruanda',
       texto:
-        'Entre 1981 e 1989, três jovens de um colégio de Kibeho, em Ruanda, relataram aparições de Maria, que se apresentou como Mãe do Verbo, pediu conversão e recomendou a reza do terço das sete dores. Elas descreveram visões de rios de sangue que muitos entenderam depois como anúncio do genocídio de 1994. Em 2001, o bispo local, D. Augustin Misago, reconheceu a autenticidade das aparições a essas três videntes.',
+        'Entre 1981 e 1989, três jovens de um colégio de Kibeho, em Ruanda, relataram aparições de Maria, que se apresentou como Mãe do Verbo, pediu conversão e recomendou a reza do terço das sete dores. Elas descreveram visões de grande violência que muitos entenderam depois como anúncio do genocídio de 1994. Em 2001, o bispo local, D. Augustin Misago, reconheceu a autenticidade das aparições a essas três videntes.',
     },
     {
       titulo: 'A graça de rezar as dores',
@@ -72,7 +72,7 @@ const DORES: Saint = {
   oracao:
     'Estava a Mãe dolorosa junto à cruz, lacrimosa, de onde o Filho pendia. Santa Mãe, imprimi as chagas do Crucificado no meu coração. Amém.',
   fontes: [
-    'Evangelho segundo São Lucas 2,34-35 e segundo São João 19,25-27.',
+    'Evangelho segundo São Lucas 2,34-35 e 2,41-50 e segundo São João 19,25-27.',
     'Sequência Stabat Mater (Missal Romano, 15 de setembro).',
     'Martirológio Romano, 15 de setembro.',
     'D. Augustin Misago, Declaração sobre as aparições de Kibeho, 29 de junho de 2001.',
@@ -86,7 +86,7 @@ const MATEUS: Saint = {
   celebrationIds: ['sao-mateus'],
   dataFesta: '21 de setembro',
   resumo:
-    'Mateus era cobrador de impostos em Cafarnaum, um ofício desprezado pelos judeus, quando Jesus passou e lhe disse: "Segue-me". Ele se levantou e o seguiu. A tradição o reconhece como autor do primeiro Evangelho.',
+    'Mateus era cobrador de impostos em Cafarnaum, um ofício desprezado pelo seu próprio povo, quando Jesus passou e lhe disse: "Segue-me". Ele se levantou e o seguiu. A tradição o reconhece como autor do primeiro Evangelho.',
   historia: [
     'O Evangelho conta a cena em poucas palavras: "Jesus viu um homem chamado Mateus, sentado na coletoria de impostos, e disse-lhe: Segue-me. Ele se levantou e o seguiu" (Mt 9,9). Marcos e Lucas o chamam de Levi, filho de Alfeu. Os cobradores de impostos trabalhavam para os romanos ou para Herodes, eram vistos como traidores e ladrões, e os fariseus os punham ao lado dos pecadores públicos.',
     'Mateus ofereceu um banquete em sua casa para Jesus, com muitos cobradores e pecadores à mesa. Quando os fariseus reclamaram, Jesus respondeu: "Não são os sãos que precisam de médico, mas os doentes. Não vim chamar os justos, mas os pecadores" (Mt 9,12-13).',
@@ -106,7 +106,7 @@ const MATEUS: Saint = {
     },
   ],
   comoReconhecer:
-    'O seu símbolo de evangelista é um homem ou um anjo com asas, porque o seu Evangelho começa com a genealogia humana de Jesus. Costuma aparecer escrevendo um livro, às vezes com um anjo que o inspira, e com um saco de moedas, lembrança do seu ofício. A espada ou a alabarda lembram o martírio. A cena mais famosa é A vocação de São Mateus, de Caravaggio, em Roma.',
+    'O seu símbolo de evangelista é um homem ou um anjo com asas, porque o seu Evangelho começa com a genealogia humana de Jesus. Costuma aparecer escrevendo um livro, às vezes com um anjo que o inspira, e com um saco de moedas, lembrança do seu ofício. A espada ou a alabarda lembram o martírio de que falam as tradições. A cena mais famosa é A vocação de São Mateus, de Caravaggio, em Roma.',
   padroeiro:
     'Padroeiro dos contadores, banqueiros, cobradores e fiscais de impostos, e da cidade de Salerno. No Brasil, é lembrado pelos profissionais da contabilidade.',
   oracao:
@@ -130,9 +130,9 @@ const PADRE_PIO: Saint = {
     'Padre Pio foi um frade capuchinho italiano que passou cinquenta anos com as chagas de Cristo nas mãos, nos pés e no lado. Passava horas no confessionário, celebrava a Missa com intensa devoção e fundou um grande hospital. Morreu em 1968 e foi canonizado em 2002.',
   historia: [
     'Francesco Forgione nasceu em 25 de maio de 1887 em Pietrelcina, uma aldeia pobre do sul da Itália, numa família de camponeses. Aos quinze anos entrou nos frades menores capuchinhos, em Morcone, e recebeu o nome de frei Pio. Foi ordenado padre em 10 de agosto de 1910, em Benevento. A saúde frágil o obrigou a passar longos períodos em casa.',
-    'Em 1916 foi para o convento de San Giovanni Rotondo, na região da Puglia, onde viveu até a morte. Em 20 de setembro de 1918, rezando diante do crucifixo do coro, recebeu os estigmas visíveis: feridas que sangravam nas mãos, nos pés e no lado, e que permaneceram por cinquenta anos. Médicos o examinaram várias vezes sem chegar a uma explicação.',
+    'Em 1916 foi para o convento de San Giovanni Rotondo, na região da Puglia, onde viveu até a morte. Em 20 de setembro de 1918, rezando diante do crucifixo do coro, recebeu os estigmas visíveis: feridas que sangravam nas mãos, nos pés e no lado, e que permaneceram por cinquenta anos. Vários médicos o examinaram e chegaram a conclusões diferentes.',
     'A fama atraiu multidões, e também desconfiança. O Santo Ofício abriu investigações e, entre 1931 e 1933, proibiu que ele celebrasse a Missa em público e atendesse confissões. Padre Pio obedeceu em silêncio. Depois as restrições foram retiradas, e ele voltou a passar até dez ou doze horas por dia no confessionário.',
-    'A sua Missa, celebrada de madrugada, podia durar mais de uma hora, tamanha a sua concentração. Ele fundou os Grupos de Oração, hoje espalhados pelo mundo, e a Casa Alívio do Sofrimento, um hospital inaugurado em 1956 em San Giovanni Rotondo, que atende doentes até hoje.',
+    'A sua Missa, celebrada de madrugada, podia durar mais de uma hora, tamanha a sua concentração. Gostava de repetir: "Sou um pobre frade que reza". Dizia também: "A oração é a melhor arma que possuímos, uma chave que abre o coração de Deus". No confessionário podia parecer severo, mas quem era tratado assim quase sempre voltava, arrependido, para receber o perdão. Ele fundou os Grupos de Oração, hoje espalhados pelo mundo, e a Casa Alívio do Sofrimento, um hospital inaugurado em 1956 em San Giovanni Rotondo, que atende doentes até hoje.',
     'Morreu na madrugada de 23 de setembro de 1968, com o terço nas mãos. Nos últimos dias os estigmas tinham desaparecido. Mais de cem mil pessoas foram ao funeral. São João Paulo II o beatificou em 2 de maio de 1999 e o canonizou em 16 de junho de 2002.',
   ],
   milagres: [
@@ -184,7 +184,7 @@ const ARCANJOS: Saint = {
   historia: [
     'A Igreja ensina que os anjos existem, que são criaturas espirituais, pessoais e imortais, e que servem a Deus e aos homens (Catecismo, 328-336). A palavra "anjo" significa mensageiro: diz o que fazem, não o que são.',
     'Miguel, cujo nome significa "Quem é como Deus?", aparece no livro de Daniel como o grande príncipe que protege o povo de Deus (Dn 12,1), na carta de Judas como o arcanjo que enfrenta o demônio (Jd 9) e no Apocalipse como quem guerreia contra o dragão e o expulsa do céu (Ap 12,7-9).',
-    'Gabriel, "Força de Deus", explica as visões a Daniel, anuncia a Zacarias o nascimento de João Batista e é enviado a Nazaré para anunciar a Maria que ela seria a Mãe do Filho de Deus (Lc 1,26-38). Rafael, "Deus cura", acompanha o jovem Tobias na viagem, livra Sara do demônio e cura a cegueira do velho Tobit. Ao fim, diz: "Eu sou Rafael, um dos sete anjos que estão diante da glória do Senhor" (Tb 12,15).',
+    'Gabriel, "Força de Deus", explica as visões a Daniel, anuncia a Zacarias o nascimento de João Batista e é enviado a Nazaré para anunciar a Maria que ela seria a Mãe do Filho de Deus (Lc 1,26-38). Rafael, "Deus cura", acompanha o jovem Tobias na viagem, com o cachorro do rapaz junto deles (Tb 6), livra Sara do demônio e cura a cegueira do velho Tobit. Ao fim, diz: "Eu sou Rafael, um dos sete anjos que estão diante da glória do Senhor" (Tb 12,15).',
     'O dia 29 de setembro era, desde o século V ou VI, a festa da dedicação de uma basílica de São Miguel na Via Salária, perto de Roma. Gabriel era celebrado em 24 de março e Rafael em 24 de outubro. A reforma do calendário de 1969 reuniu os três nesta data.',
     'Em 1886, o papa Leão XIII mandou rezar depois das Missas rezadas uma oração a São Miguel. Essas orações deixaram de ser obrigatórias depois do Concílio, mas São João Paulo II, em 1994, recomendou que os fiéis não a esquecessem.',
   ],
@@ -227,12 +227,12 @@ const JERONIMO: Saint = {
   celebrationIds: ['sao-jeronimo'],
   dataFesta: '30 de setembro',
   resumo:
-    'São Jerônimo dedicou a vida à Sagrada Escritura. Traduziu quase toda a Bíblia do hebraico e do grego para o latim, e a sua tradução, a Vulgata, foi a Bíblia da Igreja do Ocidente por mais de mil anos. Dele é a frase: "Ignorar as Escrituras é ignorar Cristo".',
+    'São Jerônimo dedicou a vida à Sagrada Escritura. Revisou os Evangelhos em latim e traduziu grande parte do Antigo Testamento. Desse trabalho veio a Vulgata, que foi a Bíblia da Igreja do Ocidente por mais de mil anos. No comentário ao profeta Isaías, deixou a frase: "Ignorar as Escrituras é ignorar Cristo".',
   historia: [
     'Jerônimo nasceu por volta de 347 em Estridão, na Dalmácia, perto da atual fronteira entre a Croácia e a Eslovênia. Estudou em Roma com o gramático Donato, apaixonou-se pelos clássicos latinos e foi batizado ali, ainda jovem.',
-    'Desejando uma vida de penitência, viveu alguns anos como eremita no deserto de Cálcis, na Síria, onde aprendeu hebraico com um judeu convertido. Ordenado padre em Antioquia, foi depois a Constantinopla, onde ouviu São Gregório Nazianzeno.',
+    'Desejando uma vida de penitência, viveu alguns anos como eremita no deserto de Cálcis, na Síria, onde aprendeu hebraico com um judeu convertido. Numa carta, ele conta que muitas vezes perdeu a esperança, largou o estudo e depois recomeçou, pela vontade de aprender, e que agradecia a Deus pelos frutos daquele esforço. Ordenado padre em Antioquia, foi depois a Constantinopla, onde ouviu São Gregório Nazianzeno.',
     'Entre 382 e 385, em Roma, foi secretário do papa São Dâmaso, que lhe pediu uma revisão do texto latino dos Evangelhos. Ao mesmo tempo, orientava um grupo de mulheres romanas que estudavam a Escritura e viviam em oração, entre elas Santa Paula e sua filha Santa Eustóquia. O seu temperamento forte e as críticas que fazia ao clero lhe criaram inimigos.',
-    'Em 386 instalou-se em Belém, perto da gruta do Nascimento, onde Paula fundou mosteiros masculino e feminino. Ali passou mais de trinta anos traduzindo o Antigo Testamento diretamente do hebraico, escrevendo comentários e cartas e defendendo a fé nas controvérsias da época.',
+    'Em 386 instalou-se em Belém, perto da gruta do Nascimento, onde Paula fundou mosteiros masculino e feminino. Ali passou mais de trinta anos traduzindo grande parte do Antigo Testamento diretamente do hebraico, escrevendo comentários e cartas e defendendo a fé nas controvérsias da época.',
     'Morreu em Belém em 30 de setembro de 419 ou 420. A tradição diz que as suas relíquias foram levadas para a basílica de Santa Maria Maior, em Roma. Em 1546, o Concílio de Trento declarou a Vulgata o texto latino autêntico para uso da Igreja.',
   ],
   milagres: [
@@ -254,7 +254,7 @@ const JERONIMO: Saint = {
   oracao:
     'Ó Deus, que destes ao presbítero São Jerônimo um amor vivo e suave pela Sagrada Escritura, concedei ao vosso povo alimentar-se cada vez mais da vossa palavra e nela encontrar a fonte da vida. Amém.',
   fontes: [
-    'São Jerônimo, Cartas, especialmente a Carta 22, a Eustóquia.',
+    'São Jerônimo, Cartas, especialmente a Carta 22, a Eustóquia, e a Carta 125, a Rústico.',
     'São Jerônimo, Comentário sobre Isaías, prólogo (Liturgia das Horas, 30 de setembro).',
     'Bento XV, encíclica Spiritus Paraclitus, 1920 (vatican.va).',
     'Bento XVI, audiências gerais de 7 e 14 de novembro de 2007 (vatican.va).',
@@ -274,7 +274,7 @@ const TERESA_CALCUTA: Saint = {
     'Agnes Gonxha Bojaxhiu nasceu em 26 de agosto de 1910 em Skopje, na atual Macedônia do Norte, numa família católica de origem albanesa. Aos dezoito anos entrou nas Irmãs de Loreto, na Irlanda, e em 1929 chegou à Índia. Ao fazer os primeiros votos, em 1931, tomou o nome de Teresa, em honra de Santa Teresinha do Menino Jesus.',
     'Durante quase vinte anos ensinou num colégio das irmãs em Calcutá, do qual chegou a ser diretora. Em 10 de setembro de 1946, numa viagem de trem para Darjeeling, recebeu o que chamou de "chamado dentro do chamado": deixar o convento e servir a Cristo nos mais pobres, vivendo entre eles.',
     'Com autorização da Igreja, saiu do convento em 1948, vestiu um sári branco simples com listras azuis e foi para as favelas. Em 7 de outubro de 1950 foi aprovada a nova congregação, as Missionárias da Caridade. Em 1952 abriu a primeira casa para moribundos, junto a um templo em Kalighat, onde os que morriam nas ruas eram recolhidos, lavados e acompanhados até a morte com dignidade.',
-    'A obra se espalhou: casas para leprosos, crianças abandonadas, doentes de aids, além de ramos de irmãos, padres e leigos. Em 1979 recebeu o Prêmio Nobel da Paz, e no discurso defendeu os pobres e as crianças por nascer. Após a sua morte, as cartas aos seus diretores revelaram que viveu quase cinquenta anos numa profunda escuridão interior, sem sentir a presença de Deus, sem deixar de servir e de sorrir.',
+    'A obra se espalhou: casas para leprosos, crianças abandonadas, doentes de aids, além de ramos de irmãos, padres e leigos. Em 1979 recebeu o Prêmio Nobel da Paz, e no discurso defendeu os pobres e as crianças por nascer. Contou também que, quando faltou açúcar em Calcutá, um menino hindu de quatro anos passou três dias sem comer açúcar e depois foi com os pais levar a sua parte para as crianças dela. Costumava dizer: "Talvez não fale a língua deles, mas posso sorrir". Após a sua morte, as cartas aos seus diretores revelaram que viveu quase cinquenta anos numa profunda escuridão interior, sem sentir a presença de Deus, sem deixar de servir e de sorrir.',
     'Morreu em Calcutá em 5 de setembro de 1997. Foi beatificada por São João Paulo II em 19 de outubro de 2003 e canonizada pelo papa Francisco em 4 de setembro de 2016.',
   ],
   milagres: [
@@ -299,7 +299,7 @@ const TERESA_CALCUTA: Saint = {
     'A sua memória foi incluída no Calendário Romano Geral, como memória facultativa em 5 de setembro, dia da sua morte, por um decreto de 24 de dezembro de 2024, publicado em 11 de fevereiro de 2025.',
   fontes: [
     'Madre Teresa, Venha, seja a minha luz: os escritos privados da santa de Calcutá, organizado por Brian Kolodiejchuk (2007).',
-    'Madre Teresa, discurso de aceitação do Prêmio Nobel da Paz, Oslo, 11 de dezembro de 1979.',
+    'Madre Teresa, conferência do Prêmio Nobel da Paz, Oslo, 11 de dezembro de 1979.',
     'Papa Francisco, homilia na canonização de Madre Teresa, 4 de setembro de 2016 (vatican.va).',
     'Biografia oficial da Santa Sé para a beatificação, 19 de outubro de 2003 (vatican.va).',
     'Depoimentos de Marcílio e Fernanda Andrino à imprensa católica (Catholic News Agency, 2016).',
@@ -314,11 +314,11 @@ const COSME_DAMIAO: Saint = {
   celebrationIds: ['cosme-e-damiao'],
   dataFesta: '26 de setembro',
   resumo:
-    'Cosme e Damião eram irmãos, médicos cristãos que tratavam os doentes sem cobrar nada, e foram martirizados no começo do século IV. São tão antigos e tão venerados que os seus nomes estão na Oração Eucarística I, o Cânon Romano, rezado na Missa há mais de mil e quinhentos anos.',
+    'A tradição lembra Cosme e Damião como dois irmãos médicos que tratavam os doentes sem cobrar nada. Cristãos, foram martirizados no começo do século IV. São tão antigos e tão venerados que os seus nomes estão na Oração Eucarística I, o Cânon Romano, rezado na Missa há mais de mil e quinhentos anos.',
   historia: [
     'Pouco se sabe com segurança da sua vida. O que é certo é que o seu culto é antiquíssimo e se concentrava em Ciro, na Síria, onde estava o seu túmulo. No século VI, o imperador Justiniano mandou embelezar a basílica deles nessa cidade, como conta o historiador Procópio, e em Roma o papa Félix IV (526-530) transformou dois edifícios do Fórum na basílica dos Santos Cosme e Damião, cujos mosaicos ainda existem.',
-    'Segundo as atas e a tradição, eram irmãos, talvez gêmeos, nascidos na Arábia, que estudaram medicina na Síria. Os gregos os chamam de "anárgiros", isto é, "sem dinheiro", porque tratavam de graça homens e animais. Aproveitavam a confiança dos pacientes para falar de Cristo, e muitos se convertiam.',
-    'Na perseguição do imperador Diocleciano, por volta de 303, foram presos e levados ao governador. A tradição conta que sobreviveram à água, ao fogo e às flechas, e foram por fim decapitados, junto com três irmãos, Antimo, Leôncio e Euprépio. Esses detalhes vêm de relatos de várias versões, que não podem ser confirmados.',
+    'Segundo as atas e a tradição, eram irmãos, talvez gêmeos, nascidos na Arábia, que estudaram medicina na Síria. Os gregos os chamam de "anárgiros", isto é, "sem dinheiro", porque tratavam de graça homens e animais, por amor a Deus. Conta a Legenda Áurea que uma mulher curada insistiu tanto que Damião aceitou dela um pequeno presente. Cosme ficou tão contrariado que pediu para não ser enterrado ao lado do irmão. Naquela noite, segundo a lenda, o Senhor lhe apareceu e desculpou Damião. Os dois irmãos aproveitavam a confiança dos pacientes para falar de Cristo, e muitos se convertiam.',
+    'Na perseguição do imperador Diocleciano, por volta de 303, foram presos e levados ao governador. A tradição conta que passaram por muitas provações sem renegar a fé e foram por fim mortos, junto com três irmãos, Antimo, Leôncio e Euprépio. Esses detalhes vêm de relatos de várias versões, que não podem ser confirmados.',
     'Ao Brasil a devoção chegou cedo. A Igreja Matriz dos Santos Cosme e Damião, em Igarassu, Pernambuco, começou a ser construída em 1535 e é considerada pelo IPHAN a Igreja mais antiga em funcionamento no país.',
     'Em muitos lugares do Brasil, sobretudo no Rio de Janeiro, na Bahia e em Pernambuco, o dia é marcado pela distribuição de doces às crianças, geralmente em pagamento de promessas por graças recebidas, quase sempre ligadas a filhos. O costume tem raízes na lembrança dos dois santos como protetores das crianças. Em alguns lugares a festa popular se encontrou com tradições de religiões afro-brasileiras. A Igreja celebra os dois médicos mártires da fé cristã, e os católicos podem viver o costume dos doces como gesto de caridade e de gratidão a Deus pela intercessão deles.',
   ],
@@ -361,10 +361,10 @@ const VICENTE_PAULO: Saint = {
   resumo:
     'Vicente de Paulo foi um padre francês do século XVII que, de jovem ambicioso, se tornou o grande organizador da caridade da Igreja. Fundou os padres da Missão e, com Santa Luísa de Marillac, as Filhas da Caridade. Leão XIII o declarou padroeiro de todas as obras de caridade.',
   historia: [
-    'Nasceu em 1581 em Pouy, aldeia da Gasconha, no sul da França, filho de camponeses. Estudou com os franciscanos e em Toulouse e foi ordenado padre muito jovem, em 1600. Nos primeiros anos, buscava sobretudo uma boa posição e um benefício que lhe garantisse renda. Ele mesmo escreveu, em cartas da época, que foi capturado por piratas e vendido como escravo em Túnis, mas os historiadores discutem se esse episódio aconteceu.',
+    'Nasceu em 1581 em Pouy, aldeia da Gasconha, no sul da França, filho de camponeses. Estudou com os franciscanos e em Toulouse e foi ordenado padre muito jovem, em 1600. Contou um dia que, quando menino, tinha vergonha de ir à cidade com o pai e de reconhecê-lo como pai, porque ele se vestia mal e mancava. Um biógrafo acrescenta que, no colégio, ele se recusou a ir falar com o pai, que o visitava, e que mais tarde chamou isso de grande pecado. Nos primeiros anos de padre, buscava sobretudo uma boa posição e um benefício que lhe garantisse renda. Ele mesmo escreveu, em cartas da época, que foi capturado por piratas e vendido como escravo em Túnis, mas os historiadores discutem se esse episódio aconteceu.',
     'Em Paris, foi capelão da rainha Margarida de Valois, pároco de Clichy e preceptor dos filhos da família Gondi. Duas experiências o converteram de vez: em 1617, a confissão de um camponês moribundo, que lhe mostrou o abandono espiritual do povo do campo, e no mesmo ano, em Châtillon-les-Dombes, uma família inteira doente e sem ajuda. Ali organizou a primeira Confraria da Caridade, com senhoras da paróquia que se revezavam no cuidado dos pobres.',
     'Em 1625 fundou a Congregação da Missão, padres dedicados a pregar missões nos campos e a formar o clero, conhecidos como lazaristas ou vicentinos. Em 1633, com Luísa de Marillac, fundou as Filhas da Caridade, a primeira congregação feminina sem clausura dedicada ao serviço dos pobres nas casas, nos hospitais e nas ruas. "O seu convento será a casa dos doentes", dizia.',
-    'Cuidou de crianças abandonadas, de galeotes, de vítimas das guerras e da fome, de idosos, e foi conselheiro da rainha regente. Morreu em Paris em 27 de setembro de 1660, quase com oitenta anos. Foi canonizado por Clemente XII em 1737. O seu corpo repousa na capela dos lazaristas, na rua de Sèvres, em Paris.',
+    'Cuidou de crianças abandonadas, de galeotes, os condenados a remar nos navios do rei, de vítimas das guerras e da fome, de idosos, e foi conselheiro da rainha regente. Era de gênio vivo e dado à raiva. Ele mesmo contou que pediu a Deus com insistência que trocasse o seu jeito seco e áspero por um jeito manso, e que, com a graça de Deus e algum esforço, se livrou do mau humor. Morreu em Paris em 27 de setembro de 1660, quase com oitenta anos. Foi canonizado por Clemente XII em 1737. O seu corpo repousa na capela dos lazaristas, na rua de Sèvres, em Paris.',
     'Em 1833, o estudante Frederico Ozanam fundou em Paris a Sociedade de São Vicente de Paulo, de leigos que visitam os pobres em suas casas. Ela chegou ao Brasil em 1872 e hoje está presente em quase todas as paróquias, com os seus vicentinos e conferências.',
   ],
   milagres: [
@@ -376,7 +376,7 @@ const VICENTE_PAULO: Saint = {
     {
       titulo: 'A Medalha Milagrosa',
       texto:
-        'Em 1830, na capela das Filhas da Caridade da rua du Bac, em Paris, a noviça Santa Catarina Labouré contou ter visto o coração de São Vicente sobre o relicário, pouco antes das aparições de Nossa Senhora que deram origem à Medalha Milagrosa. O coração do santo é conservado nessa capela.',
+        'Em 1830, na capela das Filhas da Caridade da Rua do Bac, em Paris, a noviça Santa Catarina Labouré contou ter visto o coração de São Vicente sobre o relicário, pouco antes das aparições de Nossa Senhora que deram origem à Medalha Milagrosa. O coração do santo é conservado nessa capela.',
     },
   ],
   comoReconhecer:
@@ -389,10 +389,11 @@ const VICENTE_PAULO: Saint = {
     'O episódio do cativeiro em Túnis aparece em duas cartas de juventude do próprio Vicente, que mais tarde tentou recuperá-las e destruí-las. Por isso alguns historiadores o consideram verdadeiro, e outros pensam que foi inventado para encobrir outra coisa. Fica como questão aberta.',
   fontes: [
     'São Vicente de Paulo, Correspondência, conferências e documentos, edição de Pierre Coste (1920-1925).',
-    'Louis Abelly, A vida do venerável servo de Deus Vicente de Paulo (1664).',
+    'Louis Abelly, A vida do venerável servo de Deus Vicente de Paulo (1664), em especial o livro III, capítulo 12, sobre a mansidão.',
     'Leão XIII, breve de 12 de maio de 1885.',
     'Martirológio Romano, 27 de setembro.',
     'Sociedade de São Vicente de Paulo, Conselho Nacional do Brasil, histórico (ssvpbrasil.org.br).',
+    'Antoine Redier, La vraie vie de Saint Vincent de Paul (sobre a vergonha que sentia do pai).',
   ],
 }
 

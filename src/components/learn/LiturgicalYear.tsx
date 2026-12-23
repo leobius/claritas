@@ -39,9 +39,9 @@ function Seasons() {
         com Ele. O ponto marca o dia de hoje.
       </p>
       <YearWheel map={map} selected={selected} onSelect={setSelected} centerTitle={part.nome} centerLine={compact} />
-      <div className="gesture-picker" role="tablist" aria-label="Tempos do ano litúrgico">
+      <div className="gesture-picker" role="group" aria-label="Tempos do ano litúrgico">
         {YEAR_PARTS.map((p) => (
-          <button key={p.id} type="button" role="tab" aria-selected={p.id === selected} className={`gesture-chip season-chip color-${p.cor}`} onClick={() => setSelected(p.id)}>
+          <button key={p.id} type="button" aria-pressed={p.id === selected} className={`gesture-chip season-chip color-${p.cor}`} onClick={() => setSelected(p.id)}>
             {p.id === 'comum-1' ? 'Tempo Comum I' : p.id === 'comum-2' ? 'Tempo Comum II' : p.nome}
           </button>
         ))}
@@ -98,9 +98,9 @@ function Colors() {
         />
       </Suspense>
       <p className="reading">A cor dos paramentos mostra, com um olhar, o tempo ou a festa que a Igreja está celebrando.</p>
-      <div className="gesture-picker" role="tablist" aria-label="Cores litúrgicas">
+      <div className="gesture-picker" role="group" aria-label="Cores litúrgicas">
         {COLORS.map((c, i) => (
-          <button key={c.cor} type="button" role="tab" aria-selected={i === index} className={`gesture-chip season-chip color-${c.cor}`} onClick={() => go(i)}>
+          <button key={c.cor} type="button" aria-pressed={i === index} className={`gesture-chip season-chip color-${c.cor}`} onClick={() => go(i)}>
             {c.nome}
           </button>
         ))}

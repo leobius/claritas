@@ -4,7 +4,7 @@ import { liturgicalDay } from '../liturgy/calendar'
 import { fromIsoKey } from '../liturgy/dates'
 import { heroText, titleSize } from './heroText'
 
-const TODAY = { isToday: true, hour: 9, name: '' }
+const TODAY: Parameters<typeof heroText>[2] = { isToday: true, hour: 9, name: '' }
 const OTHER = { isToday: false, hour: 9, name: '' }
 
 function textFor(key: string, context = TODAY) {
@@ -35,6 +35,11 @@ describe('texto do destaque do dia', () => {
 
   it('no Advento o título não é anunciado como Evangelho', () => {
     expect(textFor('2026-12-22').lead).toBe('Bom dia. Hoje na Igreja')
+  })
+
+  it('leva o gancho da história quando o santo do dia tem um', () => {
+    expect(textFor('2026-12-25', { ...TODAY, hook: 'Uma frase' }).hook).toBe('Uma frase')
+    expect(textFor('2026-12-25').hook).toBeUndefined()
   })
 
   it('diminui a letra conforme o nome da festa cresce', () => {

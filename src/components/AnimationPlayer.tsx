@@ -4,10 +4,10 @@ import type { Choreography } from '../animations/choreography'
 import { loadFigures } from '../animations/figures/library'
 import { disposeChurch, loadChurch } from '../animations/church/library'
 import type { AnimationEntry } from '../animations/registry'
+import { prefersStill } from '../app/prefersStill'
 import { useSwipe } from '../app/useSwipe'
 import { Icon } from './ui/Icon'
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const MAX_FRAME_STEP = 0.1
 
 interface Props {
@@ -33,7 +33,7 @@ function stillTime(choreography: Choreography, elapsed: number | null): number {
 export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad, top, heading, tag, onStep, stepLabels = ['Anterior', 'Próxima'] }: Props) {
   const swipe = useSwipe(onStep ?? stay)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [playing, setPlaying] = useState(() => !prefersReducedMotion())
+  const [playing, setPlaying] = useState(() => !prefersStill())
   const [failedId, setFailedId] = useState<string | null>(null)
   const [caption, setCaption] = useState('')
   const [choreography, setChoreography] = useState<Choreography | null>(null)

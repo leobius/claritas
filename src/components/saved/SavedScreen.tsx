@@ -1,9 +1,9 @@
 import { useApp } from '../../app/context'
-import { IMAGES } from '../../content/images'
 import { prayerById } from '../../prayers'
 import { saintById } from '../../saints'
 import type { SavedItem, SavedType } from '../../storage/saved'
 import { savedOfType } from '../../storage/saved'
+import { SaintFace } from '../saints/SaintFace'
 import { EmptyState } from '../ui/EmptyState'
 import { Icon } from '../ui/Icon'
 import { PageHeader } from '../ui/PageHeader'
@@ -21,12 +21,11 @@ function Item({ item }: { readonly item: SavedItem }) {
   const prayer = item.type === 'santo' ? undefined : prayerById(item.id)
   const title = saint?.nome ?? prayer?.titulo
   if (!title) return null
-  const art = saint ? IMAGES[saint.id] : undefined
   const page = saint ? ({ kind: 'santo', id: item.id } as const) : ({ kind: 'oracao', id: item.id } as const)
   return (
     <li className="saved-item">
       <button type="button" className="list-item with-arrow" onClick={() => open(page)}>
-        {art && <img className="list-thumb" src={art.arquivo} alt="" />}
+        {saint && <SaintFace saint={saint} />}
         <span>
           <strong>{title}</strong>
           <small>{saint?.subtitulo ?? prayer?.resumo}</small>

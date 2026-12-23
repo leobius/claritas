@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
+import { useApp } from '../../app/context'
 import { useSwipe } from '../../app/useSwipe'
 import { monthDays } from '../../liturgy/calendar'
+import { fromIsoKey } from '../../liturgy/dates'
 import { isMajorFeast } from '../../liturgy/featured'
 import { WEEKDAY_SHORT } from '../../liturgy/format'
 import { COLOR_NAME } from '../../liturgy/labels'
@@ -12,12 +14,9 @@ import { PageHeader } from '../ui/PageHeader'
 import { MonthFeasts } from './MonthFeasts'
 import { SelectedDay } from './SelectedDay'
 
-interface Props {
-  readonly month: MonthRef
-  readonly todayKey: string
-  readonly onChangeMonth: (month: MonthRef) => void
-  readonly onToday: () => void
-  readonly onOpenDay: (day: LiturgicalDay) => void
+function monthOf(key: string): MonthRef {
+  const date = fromIsoKey(key)
+  return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1 }
 }
 
 interface CellProps {
@@ -50,30 +49,33 @@ function DayCell({ day, isToday, isSelected, onSelect }: CellProps) {
   )
 }
 
-export function Calendar({ month, todayKey, onChangeMonth, onToday, onOpenDay }: Props) {
+export function Calendar() {
+  const { todayKey, openDay: onOpenDay } = useApp()
+  const [month, setMonth] = useState<MonthRef>(() => monthOf(todayKey))
   const [selectedKey, setSelectedKey] = useState(todayKey)
   const days = useMemo(() => monthDays(month.year, month.month), [month])
-  const swipe = useSwipe((direction) => onChangeMonth(shiftMonth(month, direction)))
+  const swipe = useSwipe((direction) => setMonth(shiftMonth(month, direction)))
   const leading = days[0].date.getUTCDay()
   const isCurrentMonth = days.some((day) => day.key === todayKey)
   const selected = days.find((day) => day.key === selectedKey)
   const goToToday = () => {
     setSelectedKey(todayKey)
-    onToday()
+    setMonth(monthOf(todayKey))
   }
   return (
     <div className="page">
       <PageHeader
+        showBack
         title="Calendário"
         action={!isCurrentMonth && <button type="button" className="button secondary small" onClick={goToToday}>Hoje</button>}
       />
       <section className="calendar" aria-label="Calendário litúrgico">
         <header className="calendar-header">
           <h2>{MONTH_NAMES[month.month - 1]} <span>{month.year}</span></h2>
-          <button type="button" className="icon-button" onClick={() => onChangeMonth(shiftMonth(month, -1))} aria-label="Mês anterior">
+          <button type="button" className="icon-button" onClick={() => setMonth(shiftMonth(month, -1))} aria-label="Mês anterior">
             <Icon name="voltar" />
           </button>
-          <button type="button" className="icon-button" onClick={() => onChangeMonth(shiftMonth(month, 1))} aria-label="Próximo mês">
+          <button type="button" className="icon-button" onClick={() => setMonth(shiftMonth(month, 1))} aria-label="Próximo mês">
             <Icon name="avancar" />
           </button>
         </header>

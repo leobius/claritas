@@ -11,8 +11,8 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'Atanásio, bispo de Alexandria no século IV, defendeu a fé do Concílio de Niceia: Jesus Cristo é verdadeiro Deus, da mesma substância do Pai. Por isso foi exilado cinco vezes, mas nunca cedeu.',
     historia: [
       'Atanásio nasceu em Alexandria, no Egito, por volta de 295. Ainda jovem diácono, acompanhou o seu bispo, Alexandre, ao Concílio de Niceia, em 325, que condenou a doutrina de Ário. Ário ensinava que o Filho de Deus era uma criatura, a mais alta de todas, mas não Deus como o Pai. O Concílio afirmou, no Credo que rezamos até hoje, que o Filho é "Deus de Deus, Luz da Luz, Deus verdadeiro de Deus verdadeiro, gerado, não criado, consubstancial ao Pai".',
-      'Em 328, Atanásio sucedeu a Alexandre como bispo de Alexandria. Os partidários de Ário, apoiados por imperadores, o acusaram de crimes que não cometera e conseguiram que fosse deposto e exilado cinco vezes: para Tréveris, na Gália, para Roma, onde o papa Júlio I o acolheu, e três vezes para o deserto do Egito, escondido entre os monges. Somando tudo, passou cerca de dezessete anos longe da sua Igreja. Daí nasceu a expressão "Atanásio contra o mundo".',
-      'Escreveu muito. No tratado Sobre a Encarnação do Verbo, explica que Deus se fez homem para que o homem fosse divinizado. Escreveu a Vida de Santo Antão, que conheceu pessoalmente, e que espalhou pelo Oriente e pelo Ocidente o ideal do monaquismo. Na sua Carta Festal de 367, foi o primeiro a listar exatamente os 27 livros do Novo Testamento que a Igreja reconhece.',
+      'Em 328, Atanásio sucedeu a Alexandre como bispo de Alexandria. Os partidários de Ário, apoiados por imperadores, o acusaram de crimes que não cometera e conseguiram que fosse deposto e exilado cinco vezes: para Tréveris, na Gália, para Roma, onde o papa Júlio I o acolheu, e três vezes para o deserto do Egito, escondido entre os monges. Somando tudo, passou cerca de dezessete anos longe da sua Igreja. Daí nasceu a expressão "Atanásio contra o mundo". O historiador Teodoreto, do século V, conta que, no tempo do imperador Juliano, Atanásio acalmou os amigos: "É uma nuvem que logo passa". Fugia de barco pelo Nilo quando soube que o alcançavam. Em vez de se esconder no deserto, mandou virar o barco e foi ao encontro dos perseguidores. "A que distância está Atanásio?", perguntaram. "Não está longe", respondeu ele. Eles seguiram adiante, e Atanásio voltou para Alexandria.',
+      'Escreveu muito. No tratado Sobre a Encarnação do Verbo, explica que Deus se fez homem para que o homem fosse divinizado. Foi amigo de Santo Antão, que lhe deixou de herança uma das suas duas túnicas de pele, e escreveu a Vida dele, que espalhou pelo Oriente e pelo Ocidente o ideal do monaquismo. Na sua Carta Festal de 367, foi o primeiro a listar exatamente os 27 livros do Novo Testamento que a Igreja reconhece.',
       'Voltou definitivamente a Alexandria em 366 e governou em paz os últimos anos, até morrer em 2 de maio de 373, depois de 45 anos de episcopado. Os gregos o chamam de "pai da ortodoxia". É um dos quatro grandes doutores da Igreja do Oriente, com Basílio, Gregório Nazianzeno e João Crisóstomo.',
     ],
     milagres: [
@@ -34,6 +34,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'São Gregório Nazianzeno, Oração 21, em louvor de Atanásio.',
       'Bento XVI, catequese sobre Santo Atanásio, 20 de junho de 2007 (vatican.va).',
       'Martirológio Romano, 2 de maio.',
+      'Teodoreto de Ciro, História Eclesiástica, III, 5; Sócrates Escolástico, História Eclesiástica, III, 14.',
     ],
   },
   {
@@ -46,9 +47,9 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'Padre espanhol do século XVI, João de Ávila foi pregador incansável, mestre de santos e formador de padres. Ajudou a converter São João de Deus e aconselhou Santa Teresa de Jesus. Bento XVI o proclamou doutor da Igreja em 2012.',
     historia: [
       'João de Ávila nasceu por volta de 1499 ou 1500 em Almodóvar del Campo, na Espanha, filho único de uma família rica. Estudou leis em Salamanca, mas abandonou o curso para levar vida de oração. Depois estudou artes e teologia em Alcalá e foi ordenado padre em 1526. Quando os pais morreram, distribuiu a herança aos pobres.',
-      'Quis partir como missionário para a América, mas o arcebispo de Sevilha, impressionado com a sua pregação, pediu que ficasse na Andaluzia, então muito necessitada de evangelização. Por volta de 1531 foi denunciado à Inquisição por algumas frases dos seus sermões e passou cerca de um ano na prisão. Foi absolvido, e, segundo a tradição, foi no cárcere que começou a escrever o Audi, filia, o seu livro mais conhecido sobre a vida espiritual.',
-      'Pregou por toda a Andaluzia, fundou colégios e a Universidade de Baeza, e dedicou-se sobretudo à formação e à santidade dos padres. Ao ouvi-lo pregar em Granada, por volta de 1537, o português João Cidade se converteu e veio a ser São João de Deus. Santa Teresa de Jesus lhe enviou o manuscrito da sua Vida para que o examinasse. São Francisco de Borja e São João de Ribera também o tiveram como conselheiro. Doente nos últimos anos, morreu em Montilla em 10 de maio de 1569.',
-      'Foi canonizado por São Paulo VI em 1970. Pio XII o declarou padroeiro do clero secular espanhol, e Bento XVI o proclamou doutor da Igreja em 7 de outubro de 2012. Em 2021, o Papa Francisco inscreveu a sua memória no Calendário Romano Geral.',
+      'Quis partir como missionário para a América, mas o arcebispo de Sevilha, impressionado com a sua pregação, pediu que ficasse na Andaluzia, então muito necessitada de evangelização. Por volta de 1531 foi denunciado à Inquisição por algumas frases dos seus sermões e passou cerca de um ano na prisão. Foi absolvido, e, segundo a tradição, foi no cárcere que começou a escrever o Audi, filia, o seu livro mais conhecido sobre a vida espiritual. Mais tarde, contou a frei Luís de Granada que Deus lhe dera ali um conhecimento novo do mistério de Cristo e dos motivos para esperar, amar e se alegrar. Por isso chamava de feliz aquela prisão: em poucos dias, tinha aprendido mais do que em todos os anos de estudo.',
+      'Pregou por toda a Andaluzia, fundou colégios e a Universidade de Baeza, e dedicou-se sobretudo à formação e à santidade dos padres. Era também inventor: criou engenhos para elevar água e quis patenteá-los. Ao ouvi-lo pregar em Granada, em janeiro de 1539 (algumas biografias dizem 1537), o português João Cidade se converteu e veio a ser São João de Deus. Santa Teresa de Jesus lhe enviou o manuscrito da sua Vida para que o examinasse. São Francisco de Borja e São João de Ribera também o tiveram como conselheiro. Doente nos últimos anos, morreu em Montilla em 10 de maio de 1569.',
+      'Foi canonizado por São Paulo VI em 1970. Pio XII o declarou padroeiro do clero secular espanhol, e Bento XVI o proclamou doutor da Igreja em 7 de outubro de 2012. Em 2021, o papa Francisco inscreveu a sua memória no Calendário Romano Geral.',
     ],
     milagres: [
       {
@@ -66,6 +67,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'Bento XVI, Carta apostólica que proclama São João de Ávila doutor da Igreja universal, 7 de outubro de 2012 (vatican.va).',
       'Congregação para o Culto Divino, decreto de inscrição de São Gregório de Narek, São João de Ávila e Santa Hildegarda no Calendário Romano Geral, 25 de janeiro de 2021 (vatican.va).',
       'Luis de Granada, Vida del Padre Maestro Juan de Ávila, 1588.',
+      'María Jesús Fernández Cordero, artigo sobre São João de Ávila, Razón y Fe 266 (2012), p. 417-422.',
     ],
   },
   {
@@ -77,7 +79,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     resumo:
       'Nereu e Aquiles eram soldados romanos que se converteram, largaram as armas e morreram mártires. Foram sepultados nas catacumbas de Domitila, em Roma, onde mais tarde se construiu uma basílica em sua honra.',
     historia: [
-      'Quase tudo o que se sabe com segurança sobre Nereu e Aquiles vem de uma inscrição em versos que o Papa São Dâmaso, no século IV, mandou gravar sobre o túmulo deles. Ela diz que eram soldados, que obedeciam às ordens cruéis do tirano, mas que, convertidos, de repente abandonaram o acampamento, jogaram fora os escudos e as armas e, confessando Cristo, alegraram-se por levar o seu triunfo. Não se sabe a data exata, talvez a perseguição de Diocleciano, no início do século IV.',
+      'Quase tudo o que se sabe com segurança sobre Nereu e Aquiles vem de uma inscrição em versos que o papa São Dâmaso, no século IV, mandou gravar sobre o túmulo deles. Ela diz que eram soldados, que obedeciam, por medo, às ordens cruéis do tirano, mas que, convertidos, de repente abandonaram o acampamento, jogaram fora os escudos e as armas e, confessando Cristo, alegraram-se por levar o seu triunfo. Não se sabe a data exata, talvez a perseguição de Diocleciano, no início do século IV.',
       'Foram sepultados na catacumba de Domitila, na Via Ardeatina, que pertencia a uma família ligada a Flávia Domitila, parente dos imperadores. No fim do século IV, ergueu-se ali uma basílica subterrânea dedicada a eles e a Santa Petronila. Os arqueólogos encontraram no século XIX uma coluna com a cena do martírio de Aquiles.',
       'Mais tarde surgiram as Atas de Nereu e Aquiles, um relato romanceado que os apresenta como servidores de Flávia Domitila, exilados com ela na ilha de Ponza. Esse texto é lendário. O que importa é o testemunho que Dâmaso registrou: dois homens de guerra que preferiram morrer a servir a crueldade.',
     ],
@@ -107,9 +109,9 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     resumo:
       'Pancrácio foi um jovem mártir de Roma, sepultado na Via Aurélia. Pouco se sabe com segurança da sua vida, mas o seu túmulo foi muito venerado, e o seu nome se espalhou pela Europa.',
     historia: [
-      'Segundo a tradição, Pancrácio era muito jovem, talvez de apenas catorze anos, quando foi decapitado em Roma pela fé, provavelmente na perseguição de Diocleciano, por volta de 304. Foi sepultado no cemitério da Via Aurélia, que depois tomou o seu nome. Os relatos sobre ele foram escritos bem mais tarde e misturam história e lenda: dizem que era órfão, vindo da Frígia, na atual Turquia, e que foi para Roma com um tio.',
-      'O culto é antigo e seguro. Por volta do ano 500, o Papa São Símaco construiu uma basílica sobre o seu túmulo, reconstruída depois por Honório I. São Gregório de Tours, no século VI, conta que os romanos levavam ao seu túmulo quem precisava fazer um juramento solene, porque se acreditava que o santo castigava os perjuros.',
-      'Segundo a tradição, Santo Agostinho de Cantuária, enviado à Inglaterra pelo Papa São Gregório Magno, dedicou ali uma Igreja a São Pancrácio. No século VII, conta São Beda, o Papa São Vitaliano mandou relíquias dele ao rei Oswiu, da Nortúmbria. Assim o culto do jovem mártir romano se espalhou por toda a Europa. Na Espanha e na Itália, é invocado popularmente como protetor da saúde e do trabalho.',
+      'Segundo a tradição, Pancrácio era muito jovem, talvez de apenas catorze anos, quando foi morto em Roma pela fé, provavelmente na perseguição de Diocleciano, por volta de 304. Foi sepultado no cemitério da Via Aurélia, que depois tomou o seu nome. Os relatos sobre ele foram escritos bem mais tarde e misturam história e lenda: dizem que era órfão, vindo da Frígia, na atual Turquia, e que foi para Roma com um tio.',
+      'O culto é antigo e seguro. Por volta do ano 500, o papa São Símaco construiu uma basílica sobre o seu túmulo, reconstruída depois por Honório I. São Gregório de Tours, no século VI, conta que os romanos levavam ao seu túmulo quem precisava fazer um juramento solene, porque se acreditava que o santo castigava os perjuros.',
+      'Segundo a tradição, Santo Agostinho de Cantuária, enviado à Inglaterra pelo papa São Gregório Magno, dedicou ali uma Igreja a São Pancrácio. No século VII, conta São Beda, o papa São Vitaliano mandou relíquias dele ao rei Oswiu, da Nortúmbria. Assim o culto do jovem mártir romano se espalhou por toda a Europa. Em Londres, uma Igreja muito antiga, hoje anglicana, é dedicada a ele. O nome passou ao bairro em volta e, do bairro, à estação de trem de St Pancras, aberta em 1868. Na Espanha e na Itália, é invocado popularmente como protetor da saúde e do trabalho.',
     ],
     milagres: [
       {
@@ -129,6 +131,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'São Beda, História Eclesiástica do Povo Inglês, III,29.',
       'Martirológio Romano, 12 de maio.',
       'Butler, Lives of the Saints, 12 de maio.',
+      'National Catholic Register, "St. Pancras, pray for us", sobre a Igreja antiga e a estação de Londres.',
     ],
   },
   {
@@ -138,27 +141,29 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     celebrationIds: ['sao-joao-i'],
     dataFesta: '18 de maio',
     resumo:
-      'Papa de 523 a 526, João I foi o primeiro bispo de Roma a viajar a Constantinopla. Enviado à força pelo rei ostrogodo Teodorico, voltou da missão e foi preso em Ravena, onde morreu de maus-tratos.',
+      'Papa de 523 a 526, João I foi o primeiro bispo de Roma a viajar a Constantinopla. Enviado à força pelo rei ostrogodo Teodorico, voltou da missão e foi preso em Ravena, onde morreu enfraquecido pela prisão.',
     historia: [
-      'João nasceu na Toscana e era já idoso quando foi eleito Papa em 523. A Itália era governada pelo rei ostrogodo Teodorico, que era cristão ariano, isto é, não reconhecia a plena divindade de Cristo. Em Constantinopla, o imperador Justino I havia tomado medidas contra os arianos do Oriente, fechando as suas Igrejas.',
-      'Teodorico obrigou o Papa a ir a Constantinopla para pedir ao imperador que suavizasse essas medidas, ameaçando com represálias contra os católicos da Itália. João partiu em 525, o primeiro Papa a fazer essa viagem. Foi recebido com grandes honras, e o imperador se prostrou diante dele. Segundo o Liber Pontificalis, João celebrou a Páscoa em Constantinopla. Conseguiu parte do que lhe pediram, mas não aceitou pedir que os arianos convertidos ao catolicismo voltassem ao arianismo.',
-      'Teodorico, já desconfiado dos romanos, tinha mandado executar o filósofo Boécio e o senador Símaco. Quando o Papa voltou, mandou prendê-lo em Ravena, onde João morreu em maio de 526, enfraquecido pela prisão. O seu corpo foi levado para Roma e sepultado na Basílica de São Pedro. A Igreja o venera como mártir.',
+      'João nasceu na Toscana e era já idoso quando foi eleito papa em 523. A Itália era governada pelo rei ostrogodo Teodorico, que era cristão ariano, isto é, não reconhecia a plena divindade de Cristo. Em Constantinopla, o imperador Justino I havia tomado medidas contra os arianos do Oriente, fechando as suas Igrejas.',
+      'Teodorico obrigou o papa a ir a Constantinopla para pedir ao imperador que suavizasse essas medidas, ameaçando com represálias contra os católicos da Itália. João partiu em 525, o primeiro papa a fazer essa viagem. São Gregório Magno conta que, em Corinto, um nobre lhe emprestou o cavalo manso que a esposa costumava montar. Devolvido, o animal não aceitou mais a dona, e o nobre o deu de presente ao papa. Na cidade imperial, João foi recebido com grandes honras, e o imperador se prostrou diante dele. Segundo o Liber Pontificalis, João celebrou a Páscoa em Constantinopla. Conseguiu parte do que lhe pediram, mas, segundo uma crônica do século VI, não aceitou pedir que os arianos convertidos ao catolicismo voltassem ao arianismo.',
+      'Teodorico, já desconfiado dos romanos, tinha mandado executar o filósofo Boécio e o senador Símaco. Quando o papa voltou, o rei, irritado com o resultado da viagem, mandou prendê-lo em Ravena, onde João morreu em maio de 526, enfraquecido pela viagem e pela prisão. O seu corpo foi levado para Roma e sepultado na Basílica de São Pedro. A Igreja o venera como mártir.',
     ],
     milagres: [
       {
         titulo: 'O cego da Porta Dourada',
         texto:
-          'São Gregório Magno conta, nos Diálogos, que, ao entrar em Constantinopla, o Papa curou um cego que lhe pediu ajuda junto à Porta Dourada, impondo-lhe as mãos. É um relato escrito cerca de setenta anos depois.',
+          'São Gregório Magno conta, nos Diálogos, que, ao entrar em Constantinopla, o papa curou um cego que lhe pediu ajuda junto à Porta Dourada, impondo-lhe as mãos. É um relato escrito cerca de setenta anos depois.',
       },
     ],
     comoReconhecer:
-      'É representado como Papa, com a tiara ou o pálio, às vezes atrás das grades de uma prisão, lembrando a sua morte em Ravena.',
+      'É representado como papa, com a tiara ou o pálio, às vezes atrás das grades de uma prisão, lembrando a sua morte em Ravena.',
     oracao:
       'Ó Deus, que recompensais as almas fiéis e consagrastes este dia com o martírio do Papa São João, atendei as preces do vosso povo e concedei que, venerando os seus méritos, imitemos a constância da sua fé. Por nosso Senhor Jesus Cristo. Amém.',
     fontes: [
       'Liber Pontificalis, vida de João I.',
       'São Gregório Magno, Diálogos, III,2.',
       'Martirológio Romano, 18 de maio.',
+      'Catholic Encyclopedia (1910), "Pope St. John I".',
+      'Anônimo Valesiano, segunda parte, 88-93 (crônica do século VI).',
     ],
   },
   {
@@ -170,9 +175,9 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     resumo:
       'Frade franciscano do século XV, Bernardino percorreu a Itália pregando nas praças contra a usura, as rixas e os vícios, e espalhou a devoção ao Santo Nome de Jesus, mostrando ao povo uma tábua com o monograma IHS.',
     historia: [
-      'Bernardino nasceu em 1380 em Massa Marittima, na Toscana, de família nobre, e perdeu os pais ainda criança. Foi criado por parentes em Sena. Em 1400, durante uma epidemia de peste, ele e alguns amigos assumiram o cuidado dos doentes no hospital de Santa Maria della Scala, por vários meses. Pouco depois entrou na Ordem Franciscana, no ramo da Observância, que buscava viver a pobreza com mais rigor.',
-      'Tornou-se o maior pregador do seu tempo. Pregava ao ar livre, às vezes por horas, com linguagem simples, exemplos e humor, contra a usura, a vaidade, os jogos de azar e as lutas entre facções que dividiam as cidades italianas. No fim das pregações, mostrava uma tábua com as letras IHS, as primeiras do nome de Jesus em grego, rodeadas de raios de sol, e convidava o povo a venerá-lo. Alguns o acusaram de introduzir uma novidade perigosa, mas o Papa Martinho V examinou a questão em 1427 e o aprovou.',
-      'Recusou três vezes ser bispo, de Sena, de Ferrara e de Urbino. Foi vigário geral dos franciscanos observantes e ajudou a expandir muito essa reforma. Morreu em Áquila em 20 de maio de 1444, durante uma viagem de pregação, e foi canonizado apenas seis anos depois, em 1450, pelo Papa Nicolau V.',
+      'Bernardino nasceu em 1380 em Massa Marittima, na Toscana, de família nobre, e perdeu os pais ainda criança. Foi criado por parentes em Sena. Em 1400, durante uma epidemia de peste, ele e alguns amigos assumiram o cuidado dos doentes no hospital de Santa Maria della Scala, por vários meses. Naquela época, quis também viver sozinho no mato, só de água e ervas. Contou a história num sermão de 1427, em tom de brincadeira: comprou uma Bíblia, colheu verduras amargas, sem pão, sal nem azeite, e começou a comer em nome de Jesus. A água descia, e a verdura ficava na boca. Com um só bocado, dizia, acabou a tentação. E ensinava que a boa penitência é aquela que a pessoa consegue sustentar. Pouco depois entrou na Ordem Franciscana, no ramo da Observância, que buscava viver a pobreza com mais rigor.',
+      'Tornou-se o maior pregador do seu tempo. Pregava ao ar livre, às vezes por horas, com linguagem simples, exemplos e humor, contra a usura, a vaidade, os jogos de azar e as lutas entre facções que dividiam as cidades italianas. Às vezes parava o sermão para repreender quem ficava conversando. No fim das pregações, mostrava uma tábua com as letras IHS, as primeiras do nome de Jesus em grego, rodeadas de raios de sol, e convidava o povo a venerá-lo. Alguns o acusaram de introduzir uma novidade perigosa, mas o papa Martinho V examinou a questão em 1427 e o aprovou.',
+      'Recusou três vezes ser bispo, de Sena, de Ferrara e de Urbino. Foi vigário geral dos franciscanos observantes e ajudou a expandir muito essa reforma. Morreu em Áquila em 20 de maio de 1444, durante uma viagem de pregação, e foi canonizado apenas seis anos depois, em 1450, pelo papa Nicolau V.',
     ],
     milagres: [
       {
@@ -193,6 +198,8 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'Catholic Encyclopedia (1907), "St. Bernardine of Siena".',
       'São Bernardino de Sena, Sermões (Liturgia das Horas, 20 de maio, segunda leitura).',
       'Martirológio Romano, 20 de maio.',
+      'São Bernardino de Sena, Prediche volgari, sermão XXVII, Sena, 1427.',
+      'Dizionario Biografico degli Italiani (Treccani), "Bernardino da Siena, santo".',
     ],
   },
   {
@@ -202,11 +209,11 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     celebrationIds: ['cristovao-magallanes'],
     dataFesta: '21 de maio',
     resumo:
-      'Durante a perseguição religiosa no México, nos anos 1920, o padre Cristóvão Magallanes e outros 24 companheiros, quase todos padres, foram mortos por não renunciar ao seu ministério. São João Paulo II os canonizou no ano 2000.',
+      'Durante a perseguição religiosa no México, entre 1915 e 1937, sobretudo nos anos 1920, o padre Cristóvão Magallanes e outros 24 companheiros, quase todos padres, foram mortos por não renunciar ao seu ministério. São João Paulo II os canonizou no ano 2000.',
     historia: [
-      'Cristóvão Magallanes Jara nasceu em 1869 em Totatiche, no estado de Jalisco, filho de camponeses. Foi pastor de ovelhas na juventude, entrou tarde no seminário de Guadalajara e foi ordenado padre em 1899. Voltou como pároco à sua terra, onde fundou escolas, oficinas e um pequeno seminário, e trabalhou pela evangelização dos indígenas huicholes.',
-      'A Constituição mexicana de 1917 e as leis do governo de Plutarco Elías Calles, a partir de 1926, restringiram duramente a Igreja: fecharam seminários e escolas católicas, expulsaram padres estrangeiros e limitaram o culto. Muitos católicos pegaram em armas, na chamada Guerra Cristera. O padre Cristóvão escreveu contra a rebelião armada, mas continuou a celebrar os sacramentos às escondidas.',
-      'Foi preso em 21 de maio de 1927, a caminho de uma fazenda onde ia celebrar a Missa, e fuzilado sem julgamento em Colotlán, quatro dias depois, junto com o jovem padre Agostinho Caloca. Antes de morrer, deu os seus poucos bens aos soldados e disse: "Morro inocente e peço a Deus que o meu sangue sirva para a união dos meus irmãos mexicanos."',
+      'Cristóvão Magallanes Jara nasceu em 1869 em Totatiche, no estado de Jalisco, filho de camponeses. Foi pastor de ovelhas na juventude, entrou tarde no seminário de Guadalajara e foi ordenado padre em 1899. Voltou como pároco à sua terra, onde fundou escolas e oficinas e trabalhou pela evangelização dos indígenas huicholes. Quando o seminário de Guadalajara foi fechado pelas autoridades, na década de 1910, abriu um pequeno seminário na própria paróquia, para os jovens da região que queriam ser padres.',
+      'A Constituição mexicana de 1917 e as leis do governo de Plutarco Elías Calles, a partir de 1926, restringiram duramente a Igreja: fecharam seminários e escolas católicas, expulsaram padres estrangeiros e limitaram o culto. Muitos católicos pegaram em armas, na chamada Guerra Cristera. O padre Cristóvão escreveu contra a rebelião armada, num artigo publicado pouco antes de ser preso: "A religião não se propagou nem se há de conservar por meio das armas." E continuou a celebrar os sacramentos às escondidas.',
+      'Foi preso em 21 de maio de 1927, a caminho de uma fazenda onde ia celebrar a Missa, e fuzilado sem julgamento em Colotlán, quatro dias depois, junto com o jovem padre Agostinho Caloca. Por ser moço, Agostinho recebeu a oferta de ser solto. Respondeu que só aceitaria se soltassem também o seu pároco. Antes de morrer, o padre Cristóvão deu os seus poucos bens aos soldados e disse: "Morro inocente e peço a Deus que o meu sangue sirva para a união dos meus irmãos mexicanos."',
       'Os seus companheiros são outros 24 mártires do mesmo período, 21 padres e 3 leigos, mortos entre 1915 e 1937 em vários estados do México. Entre eles está São Toribio Romo, muito venerado pelos migrantes mexicanos. Foram beatificados em 1992 e canonizados por São João Paulo II em 21 de maio de 2000.',
     ],
     milagres: [
@@ -225,6 +232,8 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'São João Paulo II, homilia na canonização dos mártires mexicanos, 21 de maio de 2000 (vatican.va).',
       'Biografia oficial de Cristóbal Magallanes Jara, canonização de 21 de maio de 2000 (vatican.va).',
       'Martirológio Romano, 21 de maio.',
+      'Biografia oficial de Agustín Caloca Cortés, canonização de 21 de maio de 2000 (vatican.va).',
+      'El Testigo Fiel, "Santos Cristóbal Magallanes Jara y Agustín Caloca Cortés".',
     ],
   },
   {
@@ -236,9 +245,9 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     resumo:
       'Monge inglês dos séculos VII e VIII, Beda passou a vida no mosteiro, entre a oração, o estudo e o ensino. Escreveu a primeira história da Igreja na Inglaterra e ajudou a espalhar o costume de contar os anos a partir do nascimento de Cristo.',
     historia: [
-      'Beda nasceu por volta de 673 na Nortúmbria, no norte da Inglaterra. Aos sete anos foi confiado ao abade São Bento Biscop, no mosteiro de Wearmouth, e depois passou ao mosteiro irmão de Jarrow, onde viveu até a morte. Foi ordenado diácono aos dezenove anos e padre aos trinta. Ele mesmo escreveu que sempre teve prazer em aprender, ensinar e escrever.',
+      'Beda nasceu por volta de 673 na Nortúmbria, no norte da Inglaterra. Aos sete anos foi confiado ao abade São Bento Biscop, no mosteiro de Wearmouth, e depois passou ao mosteiro irmão de Jarrow, onde viveu até a morte. Foi ordenado diácono aos dezenove anos e padre aos trinta. Ele mesmo escreveu que sempre teve prazer em aprender, ensinar e escrever. Alcuíno, outro mestre inglês, registrou décadas depois o que se contava de Beda e da oração com os monges: ele dizia saber que os anjos visitam aquelas horas, e perguntava o que seria se não o achassem ali entre os irmãos.',
       'A biblioteca que Bento Biscop trouxera de Roma permitiu a Beda escrever dezenas de obras: comentários à Bíblia, tratados de gramática, de ciência e de cálculo do tempo, vidas de santos e hinos. A mais famosa é a História Eclesiástica do Povo Inglês, terminada em 731, que conta a evangelização da Inglaterra e é a principal fonte sobre aquele período. No tratado sobre o cálculo do tempo e na História, usou a contagem dos anos "depois da Encarnação do Senhor", que a partir dele se espalhou pela Europa.',
-      'O discípulo Cuteberto deixou o relato da sua morte. Doente, Beda continuou a ditar a tradução do Evangelho de João para a língua inglesa. Na véspera da Ascensão de 735, o jovem escrivão lhe disse que faltava só uma frase. Beda a ditou, e o rapaz disse: "Está terminado." Beda respondeu: "Disseste bem, está terminado", pediu que o colocassem voltado para o lugar onde costumava rezar e morreu cantando o Glória ao Pai. O Papa Leão XIII o declarou doutor da Igreja em 1899.',
+      'O discípulo Cuteberto deixou o relato da sua morte. Doente, Beda dava graças a Deus com alegria, ensinava os discípulos todos os dias e passava o resto do tempo cantando salmos. Continuou também a ditar a tradução do Evangelho de João para a língua inglesa. Mandou chamar os padres do mosteiro e repartiu com eles as pequenas coisas de valor que guardava numa caixa, pimenta, lenços e incenso, pedindo que rezassem por ele. Na véspera da Ascensão de 735, o jovem escrivão lhe disse que faltava só uma frase. Beda a ditou, e o rapaz disse: "Está terminado." Beda respondeu: "Disseste bem, está terminado", pediu que o colocassem voltado para o lugar onde costumava rezar e morreu cantando o Glória ao Pai. O papa Leão XIII o declarou doutor da Igreja em 1899.',
     ],
     milagres: [
       {
@@ -256,6 +265,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'São Beda, História Eclesiástica do Povo Inglês, V,24.',
       'Cuteberto, Carta sobre a morte de Beda (Liturgia das Horas, 25 de maio, segunda leitura).',
       'Bento XVI, catequese sobre São Beda, 18 de fevereiro de 2009 (vatican.va).',
+      'Alcuíno, Carta 284, aos monges de Wearmouth (MGH, Epistolae, IV).',
     ],
   },
   {
@@ -265,11 +275,11 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     celebrationIds: ['sao-gregorio-vii'],
     dataFesta: '25 de maio',
     resumo:
-      'Gregório VII, o monge Hildebrando, foi Papa de 1073 a 1085 e liderou uma grande reforma da Igreja contra a compra de cargos eclesiásticos, a vida relaxada do clero e a interferência dos reis na nomeação dos bispos. Morreu no exílio.',
+      'Gregório VII, o monge Hildebrando, foi papa de 1073 a 1085 e liderou uma grande reforma da Igreja contra a compra de cargos eclesiásticos, a vida relaxada do clero e a interferência dos reis na nomeação dos bispos. Morreu no exílio.',
     historia: [
-      'Hildebrando nasceu na Toscana por volta de 1020 e foi educado em Roma. Trabalhou como colaborador de vários Papas, entre eles São Leão IX, num tempo em que a Igreja sofria com a simonia, a venda de cargos sagrados, com padres que viviam em concubinato e com reis e nobres que nomeavam bispos e abades como se fossem funcionários seus.',
-      'Em 1073, durante os funerais do Papa Alexandre II, o povo de Roma o aclamou Papa, e ele tomou o nome de Gregório. Continuou com firmeza a reforma: proibiu a simonia, exigiu o celibato do clero e proibiu que leigos investissem bispos com o anel e o báculo. Isso o levou a um choque com o rei Henrique IV da Germânia, que queria continuar nomeando os bispos. Henrique declarou o Papa deposto, e Gregório o excomungou em 1076.',
-      'Em janeiro de 1077, Henrique foi a Canossa, no norte da Itália, onde o Papa estava hospedado, e esperou três dias na neve, como penitente, até ser absolvido. Mas o conflito recomeçou. Em 1084, Henrique tomou Roma e pôs um antipapa. Os normandos de Roberto Guiscardo libertaram Gregório, mas saquearam a cidade, e o Papa teve de partir com eles para Salerno. Ali morreu em 25 de maio de 1085, dizendo: "Amei a justiça e odiei a iniquidade; por isso morro no exílio." Foi canonizado em 1606.',
+      'Hildebrando nasceu na Toscana por volta de 1020, ao que parece de família simples: alguns cronistas dizem que o pai era carpinteiro, outros, camponês, mas não há certeza. Foi educado em Roma. Trabalhou como colaborador de vários papas, entre eles São Leão IX, num tempo em que a Igreja sofria com a simonia, a venda de cargos sagrados, com padres que viviam em concubinato e com reis e nobres que nomeavam bispos e abades como se fossem funcionários seus.',
+      'Em 1073, durante os funerais do papa Alexandre II, o povo de Roma o aclamou papa, e ele tomou o nome de Gregório. Continuou com firmeza a reforma: proibiu a simonia, exigiu o celibato do clero e proibiu que leigos investissem bispos com o anel e o báculo. Isso o levou a um choque com o rei Henrique IV da Germânia, que queria continuar nomeando os bispos. Na noite de Natal de 1075, enquanto Gregório celebrava a Missa em Santa Maria Maior, um nobre romano, Cêncio, entrou com homens armados e o levou preso. O povo de Roma correu para libertá-lo. Segundo algumas fontes, foi o papa quem salvou a vida de Cêncio. Em 1076, Henrique declarou o papa deposto, e Gregório o excomungou. No mesmo ano, escreveu a um príncipe muçulmano do norte da África que tratava bem os cristãos. Dizia que cristãos e muçulmanos devem amor uns aos outros, porque creem em um só Deus, ainda que de modo diferente.',
+      'Em janeiro de 1077, Henrique foi a Canossa, no norte da Itália, onde o papa estava hospedado, e esperou três dias na neve, como penitente, até ser absolvido. Mas o conflito recomeçou. Em 1084, Henrique tomou Roma e pôs um antipapa. Os normandos de Roberto Guiscardo libertaram Gregório, mas saquearam a cidade, e o papa teve de partir com eles para Salerno. Ali morreu em 25 de maio de 1085, dizendo: "Amei a justiça e odiei a iniquidade; por isso morro no exílio." Foi canonizado em 1606.',
     ],
     milagres: [
       {
@@ -282,11 +292,14 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     oracao:
       'Concedei, Senhor, à vossa Igreja o espírito de fortaleza e o amor da justiça que fizestes brilhar no Papa São Gregório, para que, rejeitando o mal, pratique com liberdade e caridade tudo o que é reto. Por nosso Senhor Jesus Cristo. Amém.',
     nota:
-      'Gregório VII é uma figura que divide os historiadores: uns veem nele o defensor da liberdade da Igreja, outros um Papa que estendeu demais o poder pontifício sobre os reis. A Igreja venera a sua santidade pessoal e a sua fidelidade, não cada decisão política do seu tempo.',
+      'Gregório VII é uma figura que divide os historiadores: uns veem nele o defensor da liberdade da Igreja, outros um papa que estendeu demais o poder pontifício sobre os reis. A Igreja venera a sua santidade pessoal e a sua fidelidade, não cada decisão política do seu tempo.',
     fontes: [
       'Gregório VII, Registro das cartas.',
       'Martirológio Romano, 25 de maio.',
       'Butler, Lives of the Saints, 25 de maio.',
+      'Dizionario Biografico degli Italiani (Treccani), "Cencio".',
+      'Bento XVI, discurso em Ancara, 28 de novembro de 2006 (vatican.va); Concílio Vaticano II, Nostra aetate, 3.',
+      'Catholic Encyclopedia (1909), "Pope St. Gregory VII".',
     ],
   },
   {
@@ -298,9 +311,9 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     resumo:
       'Monja carmelita de Florença, no século XVI, Maria Madalena de Pazzi viveu intensas experiências místicas, que as irmãs anotaram, e passou anos de aridez e sofrimento interior. Pedia ardentemente a renovação da Igreja.',
     historia: [
-      'Catarina Lucrécia de Pazzi nasceu em Florença em 1566, numa das famílias mais ricas e poderosas da cidade. Desde menina gostava de rezar e de ensinar o catecismo às crianças. Aos dezesseis anos, contra a vontade inicial dos pais, entrou no mosteiro carmelita de Santa Maria dos Anjos, em Florença, e tomou o nome de Maria Madalena.',
-      'Pouco depois da profissão, gravemente doente, começou a ter longos êxtases, nos quais falava em voz alta com Deus. As irmãs, por ordem dos confessores, anotaram as suas palavras, que formam vários volumes, como Os quarenta dias, os Colóquios e as Revelações e inteligências. De 1585 a 1590 atravessou um período de profunda provação interior, com tentações e escuridão, que suportou com fidelidade.',
-      'Escreveu, ditando às irmãs, cartas ao Papa, a cardeais e bispos pedindo a reforma da Igreja e a santidade dos seus pastores. Foi mestra de noviças e é lembrada pela frase "padecer e não morrer", com que exprimia o desejo de oferecer a vida por amor. Morreu em 25 de maio de 1607, aos 41 anos, depois de longa doença. Foi canonizada em 1669, e o seu corpo é venerado em Florença.',
+      'Catarina Lucrécia de Pazzi nasceu em Florença em 1566, numa das famílias mais ricas e poderosas da cidade. Desde menina gostava de rezar e de ensinar o catecismo às crianças. Era séria, fugia das conversas e procurava os lugares mais escondidos para escutar a Deus. Aos dezesseis anos, contra a vontade inicial dos pais, entrou no mosteiro carmelita de Santa Maria dos Anjos, em Florença, e tomou o nome de Maria Madalena.',
+      'Pouco depois da profissão, gravemente doente, começou a ter longos êxtases, nos quais falava em voz alta com Deus. As irmãs, por ordem dos confessores, anotaram as suas palavras, que formam vários volumes, como Os quarenta dias, os Colóquios e as Revelações e inteligências. De 1585 a 1590 atravessou um período de profunda provação interior, com tentações e escuridão, sem sentir a graça de Deus, e suportou tudo com fidelidade. A provação terminou em Pentecostes de 1590. Bento XVI lembrou que ela se agarrava aos sinos do mosteiro e chamava as irmãs com um grito: "Vinde amar o Amor!"',
+      'Escreveu, ditando às irmãs, cartas ao papa, a cardeais e bispos pedindo a reforma da Igreja e a santidade dos seus pastores. Foi mestra de noviças e é lembrada pela frase "padecer e não morrer", com que exprimia o desejo de oferecer a vida por amor. Morreu em 25 de maio de 1607, aos 41 anos, depois de longa doença. Foi canonizada em 1669, e o seu corpo é venerado em Florença.',
     ],
     milagres: [
       {
@@ -318,6 +331,8 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'Santa Maria Madalena de Pazzi, Revelações e inteligências (Liturgia das Horas, 25 de maio, segunda leitura).',
       'Martirológio Romano, 25 de maio.',
       'Butler, Lives of the Saints, 25 de maio.',
+      'Bento XVI, carta ao arcebispo de Florença no IV centenário da morte de Santa Maria Madalena de Pazzi, 29 de abril de 2007 (vatican.va).',
+      'Dizionario Biografico degli Italiani (Treccani), "Maria Maddalena de\' Pazzi, santa".',
     ],
   },
   {
@@ -327,15 +342,15 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
     celebrationIds: ['santo-agostinho-de-cantuaria'],
     dataFesta: '27 de maio',
     resumo:
-      'Monge romano enviado pelo Papa São Gregório Magno para evangelizar os anglo-saxões, Agostinho chegou à Inglaterra em 597, batizou o rei de Kent e foi o primeiro arcebispo de Cantuária.',
+      'Monge romano enviado pelo papa São Gregório Magno para evangelizar os anglo-saxões, Agostinho chegou à Inglaterra em 597, batizou o rei de Kent e foi o primeiro arcebispo de Cantuária.',
     historia: [
-      'Agostinho era prior do mosteiro de Santo André, em Roma, fundado pelo próprio Gregório Magno. Em 596, o Papa o enviou com cerca de quarenta monges para anunciar o Evangelho aos anglos e saxões, povos pagãos que haviam ocupado a Inglaterra. No caminho, na Gália, os monges se assustaram com o que ouviram sobre aqueles povos e quiseram voltar. Agostinho foi a Roma pedir licença, mas Gregório o animou por carta a seguir adiante.',
-      'Desembarcaram em 597 na ilha de Thanet, no reino de Kent. O rei Etelberto era pagão, mas a rainha, Berta, era cristã, de origem franca. O rei os recebeu ao ar livre, por medo de magia, ouviu a pregação e lhes deu uma casa em Cantuária. Pouco depois, o rei se converteu e foi batizado. Agostinho foi sagrado bispo na Gália, e Gregório escreveu que no Natal daquele ano mais de dez mil pessoas haviam sido batizadas.',
-      'Gregório lhe mandou conselhos sábios: não destruir os templos pagãos, mas purificá-los e transformá-los em Igrejas, e aproveitar os costumes bons do povo. Agostinho fundou a sé de Cantuária e as de Londres e Rochester, mas não conseguiu entrar em acordo com os bispos dos bretões cristãos que viviam no oeste da ilha. Morreu em 26 de maio de 604 ou 605 e foi sepultado no mosteiro que fundara em Cantuária.',
+      'Agostinho era prior do mosteiro de Santo André, em Roma, fundado pelo próprio Gregório Magno. Em 596, o papa o enviou com cerca de quarenta monges para anunciar o Evangelho aos anglos e saxões, povos pagãos que haviam ocupado a Inglaterra. No caminho, na Gália, os monges se assustaram com o que ouviram sobre aqueles povos e quiseram voltar. Agostinho foi a Roma pedir licença, mas Gregório o animou por carta a seguir adiante.',
+      'Desembarcaram em 597 na ilha de Thanet, no reino de Kent. O rei Etelberto era pagão, mas a rainha, Berta, era cristã, de origem franca. O rei os recebeu ao ar livre, por medo de magia. Beda conta que os monges foram ao encontro dele cantando orações, com uma cruz de prata como estandarte e uma imagem de Cristo pintada numa tábua. O rei ouviu a pregação e respondeu que aquelas palavras eram bonitas, mas novas e incertas para ele. Mesmo assim, prometeu tratá-los bem, cuidou do sustento deles e lhes deu uma casa em Cantuária. Pouco depois, o rei se converteu e foi batizado. Agostinho foi sagrado bispo na Gália, e Gregório escreveu que no Natal daquele ano mais de dez mil pessoas haviam sido batizadas.',
+      'Numa carta ao abade Melito, que ia a caminho da Inglaterra, Gregório fez chegar a Agostinho conselhos sábios: não destruir os templos pagãos, mas purificá-los e transformá-los em Igrejas, e aproveitar os costumes bons do povo. Agostinho fundou a sé de Cantuária e as de Londres e Rochester, mas não conseguiu entrar em acordo com os bispos dos bretões cristãos que viviam no oeste da ilha. Morreu em 26 de maio de 604 ou 605 e foi sepultado no mosteiro que fundara em Cantuária.',
     ],
     milagres: [
       {
-        titulo: 'O aviso do Papa',
+        titulo: 'O aviso do papa',
         texto:
           'Beda conta que Agostinho realizou muitos sinais entre os ingleses, e conserva uma carta de Gregório Magno que o adverte para não se orgulhar dos milagres que Deus fazia por meio dele, mas alegrar-se com humildade. Os detalhes de cada prodígio não chegaram até nós.',
       },
@@ -363,9 +378,9 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'Giovanni Battista Montini foi Papa de 1963 a 1978. Concluiu o Concílio Vaticano II e guiou a Igreja num tempo de grandes mudanças, com amor a Cristo e ao homem moderno. Foi o primeiro Papa a viajar de avião pelos cinco continentes.',
     historia: [
       'Giovanni Battista Montini nasceu em 26 de setembro de 1897 em Concesio, perto de Bréscia, na Itália. De saúde frágil, estudou em casa boa parte da juventude e foi ordenado padre em 29 de maio de 1920, data em que hoje se celebra a sua memória. Trabalhou por trinta anos na Secretaria de Estado do Vaticano, foi assistente dos universitários católicos e colaborador próximo de Pio XII durante a Segunda Guerra Mundial.',
-      'Em 1954 foi nomeado arcebispo de Milão, onde se dedicou aos operários e às periferias, e em 1958 São João XXIII o fez cardeal. Eleito Papa em 21 de junho de 1963, durante o Concílio Vaticano II, conduziu-o até o encerramento, em 8 de dezembro de 1965, e começou a aplicá-lo, inclusive com a reforma da liturgia e o novo Missal Romano. No Concílio proclamou Maria Mãe da Igreja.',
-      'Foi o primeiro Papa a viajar pelo mundo: em 1964 foi à Terra Santa e abraçou o patriarca ortodoxo Atenágoras; em 1965 falou na ONU, pedindo "nunca mais a guerra"; em 1968 foi à Colômbia, a primeira viagem de um Papa à América Latina. Escreveu encíclicas como Populorum progressio, sobre o desenvolvimento dos povos, e Humanae vitae, sobre a transmissão da vida, que lhe custou muitas críticas, além da exortação Evangelii nuntiandi, sobre a evangelização.',
-      'Sofreu muito com as divisões dentro da Igreja e com o sequestro e assassinato do seu amigo Aldo Moro, em 1978. Morreu em Castel Gandolfo em 6 de agosto de 1978, festa da Transfiguração. O Papa Francisco o beatificou em 2014 e o canonizou em 14 de outubro de 2018, junto com Santo Óscar Romero.',
+      'Em 1954 foi nomeado arcebispo de Milão, onde se dedicou aos operários e às periferias, e em 1958 São João XXIII o fez cardeal. Eleito Papa em 21 de junho de 1963, durante o Concílio Vaticano II, conduziu-o até o encerramento, em 8 de dezembro de 1965, e começou a aplicá-lo, inclusive com a reforma da liturgia e o novo Missal Romano. No Concílio proclamou Maria Mãe da Igreja. Em 13 de novembro de 1964, no fim de uma Missa em rito bizantino, deixou o trono, pôs sobre o altar da Basílica de São Pedro a tiara, a coroa dos papas, que tinha ganhado do povo de Milão, e a ofereceu aos pobres do mundo. Levada aos Estados Unidos, ela foi exposta em vários lugares para arrecadar ajuda para os pobres.',
+      'Foi o primeiro Papa a viajar pelo mundo: em 1964 foi à Terra Santa e abraçou o patriarca ortodoxo Atenágoras; em 1965 falou na ONU, apresentou-se como "um homem como vós" e pediu "nunca mais a guerra"; em 1968 foi à Colômbia, a primeira viagem de um Papa à América Latina. Escreveu encíclicas como Populorum progressio, sobre o desenvolvimento dos povos, e Humanae vitae, sobre a transmissão da vida, que lhe custou muitas críticas, além da exortação Evangelii nuntiandi, sobre a evangelização.',
+      'Sofreu muito com as divisões dentro da Igreja e com o sequestro e assassinato do seu amigo Aldo Moro, em 1978. Morreu em Castel Gandolfo em 6 de agosto de 1978, festa da Transfiguração. O papa Francisco o beatificou em 2014 e o canonizou em 14 de outubro de 2018, junto com São Óscar Romero. Na homilia daquele dia, disse que ele gastou a vida pelo Evangelho de Cristo, atravessando novas fronteiras para anunciar e dialogar.',
     ],
     milagres: [
       {
@@ -385,6 +400,7 @@ export const SAINTS_EXTRA_MAIO: readonly Saint[] = [
       'Francisco, homilia na canonização de Paulo VI e Óscar Romero, 14 de outubro de 2018 (vatican.va).',
       'Congregação para o Culto Divino e a Disciplina dos Sacramentos, decreto sobre a memória de São Paulo VI, 25 de janeiro de 2019 (vatican.va).',
       'Paulo VI, discurso à Assembleia Geral das Nações Unidas, 4 de outubro de 1965 (vatican.va).',
+      'Santuário Nacional da Imaculada Conceição, Washington, A Moment in History: the Papal Tiara at the Basilica, 6 de fevereiro de 2020 (nationalshrine.org).',
     ],
   },
 ]

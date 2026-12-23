@@ -7,13 +7,12 @@ interface Props<T extends string> {
 
 export function Segmented<T extends string>({ label, options, value, onChange }: Props<T>) {
   return (
-    <div className="segmented" role="tablist" aria-label={label}>
+    <div className="segmented" role="group" aria-label={label}>
       {options.map((option) => (
         <button
           key={option.id}
           type="button"
-          role="tab"
-          aria-selected={option.id === value}
+          aria-pressed={option.id === value}
           className={option.id === value ? 'segment is-active' : 'segment'}
           onClick={() => onChange(option.id)}
         >

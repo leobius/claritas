@@ -21,6 +21,7 @@ describe('store', () => {
       getItem: () => {
         throw new Error('bloqueado')
       },
+      removeItem: () => undefined,
       setItem: () => {
         throw new Error('cheio')
       },

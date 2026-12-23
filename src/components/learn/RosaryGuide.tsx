@@ -66,9 +66,9 @@ export function RosaryGuide() {
       <p className="reading">
         Se tiver um terço, reze com ele nas mãos e use a tela só como guia. Hoje a Igreja sugere os {todaySet.nome.toLowerCase()}.
       </p>
-      <div className="gesture-picker" role="tablist" aria-label="Mistérios">
+      <div className="gesture-picker" role="group" aria-label="Mistérios">
         {ROSARY_MYSTERIES.map((m) => (
-          <button key={m.id} type="button" role="tab" aria-selected={m.id === set.id} className="gesture-chip" onClick={() => choose(m)}>
+          <button key={m.id} type="button" aria-pressed={m.id === set.id} className="gesture-chip" onClick={() => choose(m)}>
             {m.nome.replace('Mistérios ', '')}
             {m.id === todaySet.id ? ' · hoje' : ''}
           </button>

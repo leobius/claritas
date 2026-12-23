@@ -418,6 +418,24 @@ const PAINTINGS = {
     licenca: DOMINIO_PUBLICO,
     posicao: '35% 30%',
   },
+  doutores: {
+    arquivo: '/imagens/evangelho-doutores.jpg',
+    titulo: 'Jesus entre os doutores no Templo',
+    autor: 'Heinrich Hofmann',
+    data: '1881',
+    fonte: `${COMMONS}Христос_среди_учителей.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 30%',
+  },
+  flagelacao: {
+    arquivo: '/imagens/evangelho-flagelacao.jpg',
+    titulo: 'A flagelação de Cristo',
+    autor: 'Caravaggio',
+    data: '1607',
+    fonte: `${COMMONS}Caravaggio_-_La_Flagellazione_di_Cristo.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 30%',
+  },
 } satisfies Readonly<Record<string, ArtImage>>
 
 export type GospelPainting = keyof typeof PAINTINGS

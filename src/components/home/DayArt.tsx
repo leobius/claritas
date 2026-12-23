@@ -7,7 +7,7 @@ const CROSSFADE_MS = 480
 
 function Layer({ day }: { readonly day: LiturgicalDay }) {
   const { arte } = dayCard(day)
-  return arte ? <img src={arte.arquivo} alt="" style={{ objectPosition: arte.posicao }} /> : <RoseWindow day={day} />
+  return arte ? <img src={arte.arquivo} alt="" style={{ objectPosition: arte.posicao }} /> : <RoseWindow seed={day.key} color={day.color} />
 }
 
 export function DayArt({ day }: { readonly day: LiturgicalDay }) {

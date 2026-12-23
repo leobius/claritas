@@ -7,8 +7,6 @@ import { greeting } from '../../home/greeting'
 import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
 import { longDate, weekLine } from '../../liturgy/labels'
-import { APP_INVITE } from '../../share/appLinks'
-import { shareText } from '../../share/shareText'
 import { activeSpecial } from '../../specials'
 import { visibleNovenas } from '../../storage/novenas'
 import { Icon, type IconName } from '../ui/Icon'
@@ -107,20 +105,23 @@ export function SideMenu({ open, onClose }: Props) {
         <Header onPatron={go(() => app.open(saintId ? { kind: 'santo', id: saintId } : { kind: 'ajustes' }))} />
         <nav aria-label="Mais lugares da Claritas">
           <Group title="Seu espaço">
+            <Item icon="coracao" label="Rezar por alguém" onClick={go(() => app.open({ kind: 'pessoas' }))} />
             <Item icon="oracoes" label="Novenas" detail={novenas > 0 ? `${novenas} em andamento` : undefined} onClick={go(() => app.selectTab('oracoes', { parte: 'novenas' }))} />
             <Item icon="caderno" label="Caderno da Missa" onClick={go(() => app.selectTab('missario', { parte: 'caderno' }))} />
             <Item icon="salvos" label="Salvos" detail={app.saved.length > 0 ? String(app.saved.length) : undefined} onClick={go(() => app.open({ kind: 'salvos' }))} />
           </Group>
           <Group title="Descobrir">
             {special && <Item icon="estrela" label={special.titulo} onClick={go(() => app.open({ kind: 'especial', id: special.id }))} />}
-            <Item icon="santos" label="Vida dos santos" onClick={go(() => app.open({ kind: 'santos' }))} />
-            <Item icon="nota" label="Canto gregoriano" onClick={go(() => app.selectTab('aprender', { parte: 'canto' }))} />
-            <Item icon="calendario" label="Ano litúrgico e cores" onClick={go(() => app.selectTab('aprender', { parte: 'ano' }))} />
+            <Item icon="calendario" label="Calendário" onClick={go(() => app.open({ kind: 'calendario' }))} />
+            <Item icon="ajuda" label="Perguntas" onClick={go(() => app.open({ kind: 'perguntas' }))} />
+            <Item icon="nota" label="Canto gregoriano" onClick={go(() => app.open({ kind: 'tema', id: 'canto' }))} />
             <Item icon="missario" label="Missa Tridentina" onClick={go(() => app.selectTab('missario', { parte: 'tridentina' }))} />
           </Group>
           <Group title="Claritas">
+            <Item icon="porta" label="Nunca fui, ou faz tempo" onClick={go(() => app.open({ kind: 'caminho', id: 'primeira-vez' }))} />
+            <Item icon="compartilhar" label="Chamar alguém para a Missa" onClick={go(() => app.open({ kind: 'convites' }))} />
+            <Item icon="telefone" label="Preciso de ajuda" onClick={go(() => app.open({ kind: 'ajuda' }))} />
             <Item icon="engrenagem" label="Ajustes" onClick={go(() => app.open({ kind: 'ajustes' }))} />
-            <Item icon="compartilhar" label="Mostrar a um amigo" onClick={go(() => void shareText('Claritas', APP_INVITE))} />
           </Group>
         </nav>
       </div>

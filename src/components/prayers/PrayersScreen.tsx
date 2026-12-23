@@ -12,7 +12,7 @@ import { CATEGORY_INFO, CATEGORY_ORDER, groupPrayers } from './categories'
 import { GuideSheet } from './GuideSheet'
 import { GuidedPrayerTeaser } from './GuidedPrayerScreen'
 import { MomentCard } from './MomentCard'
-import { RosaryTeaser } from './RosaryTeaser'
+import { RosaryTeaser } from '../rosary/RosaryTeaser'
 
 const CATEGORY_TILES: readonly Tile<PrayerCategory>[] = CATEGORY_ORDER.filter((id) => PRAYERS.some((p) => p.categoria === id)).map((id) => ({
   id,

@@ -1,13 +1,14 @@
 import { Capacitor } from '@capacitor/core'
-import { Directory, Encoding, Filesystem } from '@capacitor/filesystem'
+import { Encoding } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
 import { isAbort, type ShareResult } from './shareCard'
+import { writeSharedFile } from './sharedFiles'
 
 const REVOKE_DELAY_MS = 10_000
 
 async function saveNative(name: string, content: string): Promise<void> {
-  const file = await Filesystem.writeFile({ path: name, data: content, directory: Directory.Cache, encoding: Encoding.UTF8 })
-  await Share.share({ title: name, files: [file.uri], dialogTitle: 'Guardar a cópia da Claritas' })
+  const uri = await writeSharedFile(name, content, Encoding.UTF8)
+  await Share.share({ title: name, files: [uri], dialogTitle: 'Guardar a cópia da Claritas' })
 }
 
 function saveWeb(name: string, content: string): void {

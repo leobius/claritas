@@ -1,5 +1,7 @@
+import { creditToCarry } from '../content/artCredit'
 import type { DayCard } from '../content/types'
 import { CARD_FOOTER } from './appLinks'
+import { loadFonts, loadImage, toBlob } from './canvas'
 import { wrapText } from './wrap'
 
 const WIDTH = 1080
@@ -20,15 +22,6 @@ interface Block {
   readonly lines: readonly string[]
   readonly lineHeight: number
   readonly gapBefore: number
-}
-
-function loadImage(src: string): Promise<HTMLImageElement | undefined> {
-  return new Promise((resolve) => {
-    const img = new Image()
-    img.onload = () => resolve(img)
-    img.onerror = () => resolve(undefined)
-    img.src = src
-  })
 }
 
 function block(ctx: CanvasRenderingContext2D, text: string, font: string, color: string, lineHeight: number, gapBefore: number): Block {
@@ -92,17 +85,9 @@ function drawArt(ctx: CanvasRenderingContext2D, img: HTMLImageElement, top: numb
 }
 
 const CARD_FONTS = ['600 26px Cinzel', '500 38px "Cormorant Garamond"', '600 70px "Cormorant Garamond"', 'italic 500 38px "Cormorant Garamond"']
-const FONT_SAMPLE = 'Aáçãõ “”'
-
-// fonts.ready não espera fontes que a tela ainda não usou; o canvas cairia na fonte padrão.
-async function loadCardFonts(): Promise<void> {
-  if (!document.fonts) return
-  await Promise.all(CARD_FONTS.map((font) => document.fonts.load(font, FONT_SAMPLE).catch(() => undefined)))
-  await document.fonts.ready
-}
 
 export async function renderCardImage(input: CardImageInput): Promise<Blob | undefined> {
-  await loadCardFonts()
+  await loadFonts(CARD_FONTS)
   const img = input.card.arte ? await loadImage(input.card.arte.arquivo) : undefined
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')
@@ -126,5 +111,10 @@ export async function renderCardImage(input: CardImageInput): Promise<Blob | und
   ctx.font = '600 24px Cinzel, serif'
   ctx.fillStyle = GOLD
   ctx.fillText(CARD_FOOTER.toUpperCase(), WIDTH / 2, end + 60)
-  return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob ?? undefined), 'image/png'))
+  const credit = creditToCarry(input.card.arte)
+  if (credit) {
+    ctx.font = '500 20px "Inter Variable", sans-serif'
+    ctx.fillText(credit, WIDTH / 2, end + 96, WIDTH - PAD * 2)
+  }
+  return toBlob(canvas, 'image/png')
 }

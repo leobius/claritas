@@ -10,6 +10,8 @@ Falar sempre em português com o autor.
 
 ## Para quem é
 
+Desde dezembro de 2026, o app quer alcançar sobretudo jovens de 13 a 25 anos, muitos deles longe da Igreja, e levá-los até ela.
+
 Para o recém-convertido que quer viver a fé com seriedade e se sente perdido: não sabe quando ajoelhar, como rezar o terço, o que é o tempo litúrgico de hoje, onde tem missa perto. O autor do app é um recém-convertido e está fazendo o app que gostaria de ter tido.
 
 O app ensina sem infantilizar e sem pressa. Quem abre deve sentir que entrou numa igreja vazia no fim da tarde.
@@ -67,6 +69,17 @@ Consequências práticas:
 - **Rosácea do dia.** Quando a celebração não tem pintura, `src/design/roseWindow.ts` desenha um vitral a partir da data e da cor: o mesmo dia dá sempre o mesmo desenho.
 - **Letras.** Fraunces nos títulos, Newsreader na leitura, Inter na interface. Cormorant e Cinzel ficam só no cartão do dia.
 - **Oração do momento.** `src/prayers/moment.ts` escolhe a oração pela hora e pelo tempo litúrgico (manhã, Angelus ou Regina Caeli, noite).
+
+### Atrair sem apelar
+
+Decidido em dezembro de 2026, depois de pesquisa sobre curiosidade, motivação, hábito e identidade de jovens. A ideia que une tudo: **por fora, um nome; por dentro, uma vida.**
+
+- **A curiosidade vem da pessoa, não do aplicativo.** Cada santo tem um gancho (uma frase honesta que abre uma pergunta), a virada (a resposta, logo em seguida), três marcas e uma história de três ou quatro telas. O gancho nunca exagera: tudo o que ele diz está escrito na vida do santo.
+- **O vitral.** O santo escolhido do dia aparece como um vitral que se acende com o toque. Só uma vez por santo, e só ali e na entrada do app. Nada se ganha, nada se coleciona.
+- **"Alguém como você".** Portas pelo que a pessoa vive ("Perdi alguém que eu amava") e pelo jeito dela. Nas portas de dor vêm primeiro os telefones de ajuda. A porta `me-machucaram` fica fora do ar até um padre e uma psicóloga lerem.
+- **Todo caminho termina fora da tela:** ir à Missa, rezar, dormir, chamar alguém. Nada de rolagem sem fim, contagem, prêmio, raridade, culpa ou pressa.
+- **Som só quando a pessoa toca.** Sem som ao abrir e sem som de teclas: muita gente abre o app em silêncio, dentro da Igreja. O toque do vitral e das contas do terço é uma vibração leve, e pode ser desligado no celular.
+- **O app não simula sacramento,** não responde como se fosse padre e não guarda pecado.
 
 ### Adiado
 
@@ -149,6 +162,12 @@ Implementado em 12 de dezembro de 2026: o calendário litúrgico e o cartão do 
 - **Imagens**: pinturas tradicionais em domínio público do Wikimedia Commons, em `public/imagens/`, com título, autor, data e origem em `src/content/images.ts` e `src/content/art/`; o crédito aparece no cartão e na página do santo. Onde não há pintura, o medalhão usa os desenhos próprios em SVG (`src/components/Illustration.tsx`).
 - **Arte dentro das cenas** (domínio público, Wikimedia Commons, em `scripts/igreja/arte`): o quadro de Nossa Senhora é a Virgem Maria do Políptico de Gante, de Jan van Eyck (1432). As imagens esculpidas, o Calvário, os vitrais e a rosácea são modelados e desenhados pelos próprios scripts.
 - **Especial da época** (`src/specials/`): espaço temporário para as grandes festas, com popup ao abrir o app, faixa na aba Hoje e tela própria. O primeiro é o de Natal e Ano Novo (de 16 de dezembro à Epifania). Ele aparece e some pela data, sem atualização, e volta no ano seguinte. Cada fase tem um aviso, mostrado uma vez só, para não insistir. Para a próxima festa: criar uma pasta ao lado de `natal/` com período, avisos e partes, montadas com os blocos de `types.ts` (perguntas, roteiro, orações guiadas, dias de Missa, leitura, canto, atalhos), e incluí-la na lista de `index.ts`.
+- **Encontros com os santos** (`src/saints/encontros/`): `capas/` (o que aparece na lista e na capa) e `historias/` (as telas, carregadas só ao abrir), um arquivo por módulo de santos; `doors.ts` tem as portas. Os testes conferem tamanho, voz e se todo santo tem capa. `provas.json` guarda, para cada frase, o trecho da vida do santo que a sustenta: ao mudar uma vida, o teste avisa se alguma frase perdeu o apoio.
+- **Rostos e luzes das pinturas** (`scripts/rostos/rostos.py`): acha o rosto em cada pintura, recorta a miniatura (`public/imagens/rostos/`) e tira dela as três cores de fundo (`src/content/art/luzes.ts`). Quando o rosto sai errado, corrija em `ajustes.json` com `[x%, y%, largura%]`. Rode de novo ao trocar uma pintura: `python scripts/rostos/rostos.py` (precisa de opencv, numpy e pillow).
+- **Caminhos** (`src/paths/`): uma ideia por tela, para a primeira Missa, voltar, ser batizado, começar a rezar, a visita ao sacrário e a véspera da prova.
+- **Perguntas** (`src/questions/`), **Jesus olhou para eles** (`src/gospel/`), **Que imagem é esta?** (`src/iconography/`), **Rezar por alguém** (`src/intentions/`) e **telefones de ajuda** (`src/help/`): textos próprios, cada um com as fontes que foram abertas.
+- **Dados da pessoa.** Os nomes por quem ela reza não entram na cópia em arquivo. "Apagar tudo" limpa também os arquivos compartilhados. O backup automático do Android fica desligado.
+- **Celular antigo.** O app precisa do WebView 111 ou mais novo; abaixo disso mostra `public/atualizar.html`.
 - **Conferência do conteúdo** (dezembro de 2026): as vidas dos santos foram relidas e quase todas comparadas com pelo menos uma fonte externa (Santa Sé, CNBB, dioceses, ordens religiosas, enciclopédias), com profundidade desigual; nem toda frase foi conferida. As citações do Lecionário dos domingos, dos dias de semana e das principais celebrações foram comparadas com os índices do catholic-resources.org. Falta a revisão por um padre ou catequista, prevista em "Revisão do conteúdo".
 
 O material do "Ordo Doméstica" em `exemplos/` é produto comprado e licenciado para uso pessoal: serve só de referência de estética. As imagens e os textos dele não entram no app, e a pasta fica fora do git.
@@ -181,4 +200,6 @@ Com o segredo `PLAY_SERVICE_ACCOUNT_JSON`, o release também envia o AAB à Play
 - `src/liturgy/`: cálculo do calendário litúrgico, com testes.
 - `src/content/`: textos dos cartões.
 - `src/specials/`: especiais temporários das festas.
-- `src/components/`: calendário, cartão e ornamentos.
+- `src/saints/`: as vidas (`data/`) e os encontros (`encontros/`).
+- `src/components/`: telas, uma pasta por assunto.
+- `loja/`: textos e roteiro da Play Store, e a lista do que precisa de leitura humana.

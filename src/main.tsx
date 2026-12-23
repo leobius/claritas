@@ -15,9 +15,12 @@ import '@fontsource/cormorant-garamond/600-italic.css'
 import './styles/index.css'
 import App from './App.tsx'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
+import { clearSharedFiles } from './share/sharedFiles'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Elemento #root não encontrado')
+
+void clearSharedFiles()
 
 createRoot(root).render(
   <StrictMode>

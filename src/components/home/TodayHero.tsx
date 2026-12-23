@@ -4,6 +4,7 @@ import { useClockValue } from '../../app/useClockValue'
 import { useSwipe } from '../../app/useSwipe'
 import { dayCard } from '../../content/dayCard'
 import { heroText } from '../../home/heroText'
+import { coverOfDay } from '../../saints/featured'
 import type { LiturgicalDay } from '../../liturgy/types'
 import { Icon } from '../ui/Icon'
 import { MenuButton } from '../ui/MenuButton'
@@ -20,12 +21,13 @@ interface Props {
 }
 
 export function TodayHero({ day, isToday, onMove, onToday }: Props) {
-  const { openDay, prefs } = useApp()
+  const { open, openDay, prefs } = useApp()
   const hour = useClockValue(readHour)
   const swipe = useSwipe(onMove)
   const [viewing, setViewing] = useState(false)
   const card = dayCard(day)
-  const text = heroText(day, card, { isToday, hour, name: prefs.name })
+  const cover = card.destaque ? coverOfDay(day.date) : undefined
+  const text = heroText(day, card, { isToday, hour, name: prefs.name, hook: cover?.gancho })
   return (
     <>
       <section className="day-hero" aria-labelledby="hero-title" {...swipe}>
@@ -51,9 +53,17 @@ export function TodayHero({ day, isToday, onMove, onToday }: Props) {
             {text.title}
           </h1>
           <p className="day-hero-note">{text.note}</p>
-          <button type="button" className="button primary" onClick={() => openDay(day)}>
-            Mensagem do dia
-          </button>
+          {text.hook && <p className="day-hero-hook">{text.hook}</p>}
+          <div className="day-hero-actions">
+            {cover && (
+              <button type="button" className="button primary" onClick={() => open({ kind: 'santo', id: cover.id })}>
+                Conhecer
+              </button>
+            )}
+            <button type="button" className={cover ? 'button secondary' : 'button primary'} onClick={() => openDay(day)}>
+              Mensagem do dia
+            </button>
+          </div>
         </div>
       </section>
       {card.arte && <PaintingViewer art={card.arte} open={viewing} onClose={() => setViewing(false)} />}

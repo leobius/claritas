@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { backupFileName, createBackup, mergeNotes, mergePreferences, restoreBackup } from './backup'
+import { loadMet, meetSaint, persistMet } from './encounters'
 import { loadNotes, persistNotes, updateNote } from './notes'
 import { loadPreferences, savePreferences, setName, DEFAULT_PREFERENCES } from './preferences'
 import { loadSaved, persistSaved, toggleSaved } from './saved'
@@ -55,6 +56,18 @@ describe('cópia das anotações', () => {
     expect(Object.keys(loadNotes(target)).toSorted()).toEqual(['2027-01-03', '2027-02-07'])
   })
 
+  it('leva os santos conhecidos e mantém o primeiro dia de cada um', () => {
+    const source = filledStore()
+    persistMet(meetSaint(meetSaint([], 'santa-rita', '2026-12-22'), 'sao-bento', '2026-12-23'), source)
+    const target = memoryStore()
+    persistMet(meetSaint([], 'santa-rita', '2027-01-10'), target)
+    restoreBackup(createBackup(source), target)
+    expect(loadMet(target)).toEqual([
+      { id: 'santa-rita', on: '2026-12-22' },
+      { id: 'sao-bento', on: '2026-12-23' },
+    ])
+  })
+
   it('recusa arquivo que não é cópia da Claritas, sem mexer em nada', () => {
     const target = filledStore()
     const before = createBackup(target, EARLY)
@@ -67,6 +80,7 @@ describe('cópia das anotações', () => {
   it('avisa quando o aparelho não aceita a gravação', () => {
     const full: KeyValueStore = {
       getItem: () => null,
+      removeItem: () => undefined,
       setItem: () => {
         throw new Error('cheio')
       },

@@ -18,7 +18,7 @@ export function TileGrid<T extends string>({ label, tiles, value, onChange, clas
   return (
     <div className={['tile-grid', className].filter(Boolean).join(' ')} role="group" aria-label={label}>
       {tiles.map((tile) => (
-        <button key={tile.id} type="button" className={tile.id === value ? 'tile is-active' : 'tile'} aria-pressed={tile.id === value} onClick={() => onChange(tile.id)}>
+        <button key={tile.id} type="button" className={tile.id === value ? 'tile is-active' : 'tile'} aria-pressed={value === null ? undefined : tile.id === value} onClick={() => onChange(tile.id)}>
           <span className="tile-icon">
             <Icon name={tile.icon} />
           </span>

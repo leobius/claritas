@@ -39,7 +39,7 @@
   border-radius: 20px;
   background: transparent;
   color: var(--ink-faint);
-  font-size: min(0.72rem, 13px);
+  font-size: min(0.72rem, 14.5px);
   font-weight: 500;
   transition: background-color 180ms ease, color 180ms ease;
 }
@@ -200,7 +200,7 @@
   border-color: var(--gold);
 }
 
-.list-item > span {
+.list-item > span:not(.saint-face) {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -228,15 +228,6 @@
 
 .list-item.is-current {
   border-color: var(--ink);
-}
-
-.list-thumb {
-  flex: none;
-  width: 46px;
-  height: 58px;
-  object-fit: cover;
-  border-radius: 23px 23px 3px 3px;
-  box-shadow: 0 0 0 1px var(--line);
 }
 
 .empty-state {
@@ -282,7 +273,7 @@
 .segment {
   flex: 1 0 auto;
   white-space: nowrap;
-  min-height: 42px;
+  min-height: 48px;
   padding: 0 14px;
   border: 0;
   border-radius: 999px;
@@ -442,8 +433,8 @@ html.has-player {
   display: grid;
   flex: none;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
 }
 

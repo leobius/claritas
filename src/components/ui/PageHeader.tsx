@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useApp } from '../../app/context'
+import { useFocusOnOpen } from '../../app/useFocusOnOpen'
 import { Icon } from './Icon'
 import { MenuButton } from './MenuButton'
 
@@ -13,6 +14,7 @@ interface Props {
 
 export function PageHeader({ eyebrow, title, intro, action, showBack = false }: Props) {
   const { back } = useApp()
+  const heading = useFocusOnOpen<HTMLHeadingElement>(showBack)
   if (!showBack) {
     return (
       <header className="tab-header">
@@ -31,7 +33,7 @@ export function PageHeader({ eyebrow, title, intro, action, showBack = false }: 
         {action}
       </div>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h1 className="page-title">{title}</h1>
+      <h1 ref={heading} tabIndex={-1} className="page-title">{title}</h1>
       {intro && <p className="page-intro">{intro}</p>}
     </header>
   )

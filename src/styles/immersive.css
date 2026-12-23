@@ -1,0 +1,182 @@
+:root[data-tela='cheia'] .tab-bar,
+:root[data-tela='cheia'] .mini-player {
+  display: none;
+}
+
+.immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 22px calc(20px + var(--safe-bottom));
+  background: var(--bg);
+  animation: immersive-in 420ms ease-out;
+}
+
+.immersive::before {
+  content: '';
+  position: absolute;
+  inset: 38% 0 0;
+  background:
+    radial-gradient(70% 40% at 8% 30%, var(--luz-a), transparent 72%),
+    radial-gradient(70% 40% at 96% 36%, var(--luz-b), transparent 72%),
+    radial-gradient(90% 40% at 50% 84%, var(--luz-c), transparent 76%);
+}
+
+@keyframes immersive-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.immersive > * {
+  position: relative;
+}
+
+.immersive-art {
+  flex: 1 1 0;
+  min-height: 24svh;
+  margin: 0 -22px -34px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 60%, rgba(0, 0, 0, 0.55) 78%, transparent calc(100% - 28px));
+  mask-image: linear-gradient(#000 60%, rgba(0, 0, 0, 0.55) 78%, transparent calc(100% - 28px));
+}
+
+.immersive-zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 34%;
+  transition: transform 1600ms cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+.immersive-tap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.immersive-tap.is-back {
+  left: 0;
+  width: 30%;
+}
+
+.immersive-tap.is-next {
+  right: 0;
+  width: 70%;
+}
+
+.immersive-tap.is-wide {
+  width: 100%;
+}
+
+.immersive-bar {
+  position: absolute;
+  top: calc(14px + var(--safe-top));
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.immersive-progress {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+}
+
+.immersive-progress span {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 4px rgba(20, 16, 12, 0.35);
+}
+
+.immersive-progress .is-past {
+  background: var(--gold);
+}
+
+.immersive-text {
+  flex: 0 1 auto;
+  min-height: min(15rem, 32svh);
+  max-height: 58svh;
+  margin: 0 -22px;
+  padding: 4px 22px 28px;
+  overflow-y: auto;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 30px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 30px), transparent);
+}
+
+.immersive.is-compact .immersive-text {
+  max-height: 68svh;
+}
+
+.immersive-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: text-in 460ms ease-out both;
+}
+
+.immersive-label {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--gold-on-light);
+}
+
+.immersive-title {
+  font-size: clamp(1.9rem, 8.4vw, 2.5rem);
+  font-weight: 540;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+
+.immersive-reading {
+  font-family: var(--font-body);
+  font-size: 1.42rem;
+  line-height: 1.42;
+}
+
+.immersive-reading.is-prayer {
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+.immersive-quote {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 6.6vw, 1.9rem);
+  font-weight: 480;
+  line-height: 1.24;
+  letter-spacing: -0.014em;
+}
+
+.immersive-source {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.immersive-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.immersive-row {
+  display: flex;
+  gap: 12px;
+}
+
+.immersive-row .button {
+  flex: 1;
+}
+
+.immersive-row .icon-button {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}

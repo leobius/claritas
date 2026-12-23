@@ -3,7 +3,7 @@ import { Icon } from './Icon'
 
 const TABS: readonly { readonly id: Tab; readonly label: string }[] = [
   { id: 'hoje', label: 'Hoje' },
-  { id: 'calendario', label: 'Calendário' },
+  { id: 'santos', label: 'Santos' },
   { id: 'missario', label: 'Missário' },
   { id: 'oracoes', label: 'Orações' },
   { id: 'aprender', label: 'Aprender' },
