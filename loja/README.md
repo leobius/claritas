@@ -12,7 +12,7 @@ Tudo o que a Play Console pede, pronto para copiar e colar.
 ## Dados do app
 
 - ID do pacote: **`com.leobius.claritas`** (não dá para mudar depois do primeiro envio)
-- Pacote para enviar: `dist-apk/Claritas-1.2.0.aab`, gerado por `bash scripts/build-release.sh 1.2.0`
+- Pacote para enviar: `dist-apk/Claritas-1.3.0.aab`, gerado por `bash scripts/build-release.sh 1.3.0`
 - Política de privacidade: `https://leobius.com.br/claritas/privacidade`
 - Contato: `contato@leobius.com.br`
 

@@ -82,8 +82,8 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.2.0
+## Notas da versão 1.3.0
 
 ```
-Minha paróquia: procure a sua Igreja pelo nome, pela cidade ou perto de você, guarde fotos e anotações e receba um lembrete da Missa. Canto ao fundo nas animações, no terço e nas orações guiadas, com botão de som. O player do canto agora se recolhe. E mais: histórias de mais de 300 santos, caminhos passo a passo e a Igreja das animações com vitrais e a cor litúrgica do dia.
+Novo: Meu dia com Deus. Escolha a hora e os dias, e a Claritas lembra você de rezar ao acordar, no Angelus, no terço (de manhã ou antes de dormir) e à noite. Tudo começa desligado: você liga só o que quiser. Toque no aviso e a oração já abre. Se preferir, o lembrete pode ser discreto, sem mostrar que é de oração. O lembrete da Missa também está lá.
 ```
