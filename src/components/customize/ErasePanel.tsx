@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { clearCameraFiles } from '../../parish/cameraFiles'
 import { clearSharedFiles } from '../../share/sharedFiles'
 import { eraseEverything } from '../../storage/erase'
 import { erasePhotos } from '../../storage/photos'
@@ -9,7 +10,7 @@ export function ErasePanel() {
   const [failed, setFailed] = useState(false)
   const erase = async () => {
     setAsking(false)
-    const cleared = await Promise.all([clearSharedFiles(), erasePhotos()])
+    const cleared = await Promise.all([clearSharedFiles(), clearCameraFiles(), erasePhotos()])
     if (!eraseEverything() || cleared.includes(false)) {
       setFailed(true)
       return

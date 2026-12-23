@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { clearCameraFiles } from '../../parish/cameraFiles'
 import { shrinkPhoto } from '../../parish/shrinkPhoto'
 import { addPhoto, listPhotos, removePhoto } from '../../storage/photos'
 
@@ -50,7 +51,11 @@ export function usePhotos(): Photos {
   const add = useCallback(
     (files: readonly File[]) =>
       attempt(async () => {
-        for (const file of files) await addPhoto(await shrinkPhoto(file))
+        try {
+          for (const file of files) await addPhoto(await shrinkPhoto(file))
+        } finally {
+          await clearCameraFiles()
+        }
       }),
     [attempt],
   )
