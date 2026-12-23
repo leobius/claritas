@@ -8,7 +8,7 @@ from tiles import TILES
 ART = Path(__file__).parent / "arte"
 UV = "detail"
 
-GLOW = {"wax": 0.62, "milk": 0.95, "ruby": 0.5}
+GLOW = {"wax": 0.62, "ruby": 0.5}
 SURFACES = {
     "whitewash": ("plaster", 1.9, "#f8f4ec", "box"),
     "plaster_gray": ("plaster", 1.6, "#e3ddd2", "box"),
@@ -33,8 +33,6 @@ SURFACES = {
     "carved": ("blank", 1.0, "#603a27", "box"),
     "robe_blue": ("blank", 1.0, "#b9d3ea", "box"),
     "parchment": ("blank", 1.0, "#f3e8cd", "box"),
-    "iron": ("blank", 1.0, "#4b4038", "box"),
-    "milk": ("blank", 1.0, "#fff7e2", "box"),
     "ruby": ("blank", 1.0, "#d8382f", "box"),
     "petal": ("blank", 1.0, "#fffaf0", "box"),
     "sunny": ("blank", 1.0, "#f3c23c", "box"),

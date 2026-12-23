@@ -88,18 +88,6 @@ class Window:
         return out
 
 
-def border(win, spring, apex, colors, width=0.055):
-    rise = apex - spring
-    radius = (win.half**2 + rise**2) / (2 * win.half)
-    offset = radius - win.half
-    dist = np.where(win.y < spring, win.half - np.abs(win.x), radius - np.hypot(np.abs(win.x) + offset, win.y - spring))
-    dist = np.minimum(dist, win.y)
-    pieces = np.floor(win.y / 0.085).astype(int) + 500 * (win.x > 0)
-    win.fill(dist < width, colors, pieces)
-    win.fill((dist >= width) & (dist < width + 0.018), PEARL)
-    return win
-
-
 def dove(win, x, y, s):
     angle = np.arctan2(win.y - y, win.x - x)
     rays = np.floor((angle + np.pi) / (2 * np.pi) * 16).astype(int)
@@ -109,13 +97,6 @@ def dove(win, x, y, s):
     win.fill(win.poly([(x - 0.2 * s, y + 0.72 * s), (x + 0.2 * s, y + 0.72 * s), (x + 0.07 * s, y + 0.2 * s), (x - 0.07 * s, y + 0.2 * s)]), PEARL)
     win.fill(win.oval(x, y, 0.14 * s, 0.34 * s), PEARL)
     win.fill(win.disc(x, y - 0.4 * s, 0.12 * s), PEARL)
-
-
-def pale_window(half, height, spring, density, seed):
-    win = Window(half, height, density, seed)
-    win.diaper(0.13, (PEARL, (1.0, 0.94, 0.78), PEARL, (0.93, 0.96, 0.98)))
-    border(win, spring, height, (AMBER, GOLD, (1.0, 0.9, 0.6), GOLD), 0.045)
-    return win.render()
 
 
 def rose_window(radius, density, seed):

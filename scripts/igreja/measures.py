@@ -9,7 +9,6 @@ STATION_ZS = (-7.9, -6.6, -5.3, -4.0, -2.7, -1.4, -0.1)
 PEW_ZS = (-9.0, -8.05, -7.1, -6.15, -5.2, -4.25, -3.3, -2.35)
 PEW_INNER = 0.74
 PEW_OUTER = 3.35
-LANTERN = {"x": 0.665, "z": -4.0}
 
 CEILING = 6.5
 NAVE_TOP = 6.75
@@ -31,3 +30,5 @@ TABERNACLE_Z = 6.3
 TABERNACLE_BASE = PLATFORM + 0.95
 CROSS = {"y": 4.62, "z": 6.72}
 LAMP = (1.72, 2.62, 6.45)
+WINDOW = {"half": 0.34, "bottom": 3.1, "spring": 5.38, "apex": 5.72}
+WINDOW_FLARE = 0.13

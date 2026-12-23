@@ -22,7 +22,7 @@ def area(name, x, y, z, width, depth, power, color, toward=(0, -1, 0)):
 
 def build_light():
     sun = bpy.data.lights.new("sun", "SUN")
-    sun.energy, sun.angle, sun.color = 7.5, math.radians(0.9), (1.0, 0.92, 0.78)
+    sun.energy, sun.angle, sun.color = 15.0, math.radians(0.4), (1.0, 0.92, 0.78)
     holder = bpy.data.objects.new("sun", sun)
     bpy.context.scene.collection.objects.link(holder)
     holder.rotation_euler = (-place(*SUN_FROM)).to_track_quat("-Z", "Y").to_euler()

@@ -18,9 +18,9 @@ import {
 } from 'three'
 import { BAYS, SUN_FROM, WINDOW } from '../church/measures'
 
-const BEAM_COLORS = ['#ffe1a8', '#ffd9b0', '#ffe9bd', '#ffd7a1'] as const
+const BEAM_COLORS = ['#ffd6c2', '#cfe0ff', '#ffe6ae', '#e6d2ff'] as const
 const BAYS_BEFORE_CALVARY = BAYS.slice(0, -1)
-const BEAM_OPACITY = 0.1
+const BEAM_OPACITY = 0.075
 const BEAM_LENGTH = 6.2
 const BEAM_SHEETS = [-0.16, 0, 0.16] as const
 const DUST = 150

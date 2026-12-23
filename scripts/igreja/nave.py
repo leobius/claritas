@@ -1,18 +1,19 @@
 import math
 
 import glass
+import windows
 from carving import aisle_statues, stations
 from measures import *
 from shapes import *
 
-GLASS_DENSITY = 280
+GLASS_DENSITY = 240
 ROSE_DENSITY = 190
-WINDOW = {"half": 0.24, "bottom": 3.75, "spring": 5.45, "apex": 5.69}
 HALF_WALL = WALL_DEPTH / 2
+GLASS_DEPTH = 0.27
+GLASS_SHINE = 3.0
 COFFER = 1.1
 PANEL = 0.97
 PULPIT = {"x": 3.62, "z": 0.62, "y": 1.35}
-LANTERN_TOP = 2.62
 
 
 def window_glass(name, spec, material, to_world):
@@ -36,13 +37,26 @@ def floor(m):
         box("floor-line", m["granite_dark"], *sorted((side * 0.63, side * 0.72)), 0, 0.004, BACK_Z, CHANCEL_Z - 0.6, 0)
 
 
+def opening(z, flare=0.0):
+    wide = WINDOW["half"] + flare
+    return lancet(wide, WINDOW["bottom"] - flare, WINDOW["spring"], WINDOW["spring"] + wide, z)
+
+
 def wall(m, side):
     x = side * (WALL_X + HALF_WALL)
-    holes = [lancet(WINDOW["half"], WINDOW["bottom"], WINDOW["spring"], WINDOW["apex"], z) for z in WINDOW_ZS]
+    holes = [opening(z, WINDOW_FLARE) for z in WINDOW_ZS]
     slab(f"wall{side}", m["whitewash"], [(BACK_Z, 0), (CHANCEL_Z + 0.2, 0), (CHANCEL_Z + 0.2, NAVE_TOP), (BACK_Z, NAVE_TOP)], holes, WALL_DEPTH, side_wall(x))
     for z in WINDOW_ZS:
-        sill = sorted((side * (WALL_X - 0.05), side * (WALL_X + 0.12)))
-        box("window-sill", m["wood_dark"], *sill, WINDOW["bottom"] - 0.05, WINDOW["bottom"], z - 0.3, z + 0.3, 0.008)
+        reveal(m, side, z)
+
+
+def reveal(m, side, z):
+    near, far = opening(z, WINDOW_FLARE), opening(z)
+    count = len(near)
+    corners = [place(side * WALL_X, v, u) for u, v in near] + [place(side * (WALL_X + GLASS_DEPTH), v, u) for u, v in far]
+    mesh = bpy.data.meshes.new("window-reveal")
+    mesh.from_pydata(corners, [], [(i, (i + 1) % count, (i + 1) % count + count, i + count) for i in range(count)])
+    link(mesh, "window-reveal", m["whitewash"])
 
 
 def panel_line(name, material, corners, radius):
@@ -140,29 +154,13 @@ def pulpit(m):
     box("pulpit-back", m["wood_dark"], x + 0.4, WALL_X, y, top + 0.05, z - 0.3, z + 0.3, 0.01)
 
 
-def lantern(m, side):
-    x, z = side * LANTERN["x"], LANTERN["z"]
-    pole = lathe("lantern-pole", m["gilt"], [(0.036, 0.0), (0.036, LANTERN_TOP), (0.03, LANTERN_TOP + 0.02), (0.001, LANTERN_TOP + 0.03)], x, 0, z, 10)
-    reach = [(x + side * d, LANTERN_TOP - 0.1 + h, z) for d, h in ((0, 0), (0.12, 0.05), (0.24, 0.04), (0.3, -0.03), (0.3, -0.09))]
-    pole["group"] = "gold"
-    dark = [tube("lantern-arm", m["iron"], reach, 0.013, 1)]
-    cx, top = x + side * 0.3, LANTERN_TOP - 0.19
-    dark.append(lathe("lantern-roof", m["iron"], [(0.13, -0.07), (0.12, -0.04), (0.05, 0.02), (0.02, 0.035)], cx, top, z, 6, False))
-    dark.append(lathe("lantern-base", m["iron"], [(0.001, -0.34), (0.05, -0.33), (0.075, -0.31), (0.075, -0.29)], cx, top, z, 6, False))
-    for i in range(6):
-        a = math.tau * i / 6
-        dark.append(tube("lantern-rib", m["iron"], [(cx + 0.075 * math.cos(a), top - 0.3, z + 0.075 * math.sin(a)), (cx + 0.115 * math.cos(a), top - 0.07, z + 0.115 * math.sin(a))], 0.006, 0))
-    dark.append(lathe("lantern-light", m["milk"], [(0.068, -0.3), (0.106, -0.07)], cx, top, z, 6, False))
-    for piece in dark:
-        piece["group"] = "detail"
-
-
 def nave_glass(stained):
     height, spring = WINDOW["apex"] - WINDOW["bottom"], WINDOW["spring"] - WINDOW["bottom"]
-    pale = stained("glass-pale", glass.pale_window(WINDOW["half"], height, spring, GLASS_DENSITY, 40))
-    for side in (-1, 1):
-        for z in WINDOW_ZS:
-            window_glass("nave-glass", {**WINDOW, "center": z}, pale, side_wall(side * (WALL_X + 0.27)))
+    for row, side in enumerate((-1, 1)):
+        for i, z in enumerate(WINDOW_ZS):
+            index = row * len(WINDOW_ZS) + i
+            pane = stained(f"glass-{index}", windows.scene_window(WINDOW["half"], height, spring, GLASS_DENSITY, index), GLASS_SHINE)
+            window_glass("nave-glass", {**WINDOW, "center": z}, pane, side_wall(side * (WALL_X + GLASS_DEPTH)))
     rose_glass(stained("glass-rose", glass.rose_window(1.05, ROSE_DENSITY, 50)))
 
 
@@ -181,7 +179,6 @@ def build_nave(m, stained):
     for side in (-1, 1):
         wall(m, side)
         wainscot(m, side)
-        lantern(m, side)
         for z in PEW_ZS:
             pew(m, side, z)
     coffered_ceiling(m, WALL_X, BACK_Z, CHANCEL_Z, CEILING, BEAM_ZS)
