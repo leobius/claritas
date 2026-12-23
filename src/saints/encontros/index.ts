@@ -13,10 +13,6 @@ const DOORS: readonly Door<DoorId>[] = [...SITUATION_DOORS, ...TRAIT_DOORS]
 
 export const COVERS: readonly EncounterCover[] = Object.values(COVER_MODULES).flatMap((module) => module.default)
 
-const UNPUBLISHED: ReadonlySet<SituationId> = new Set(['me-machucaram'])
-
-export const PUBLISHED_SITUATIONS: readonly SituationId[] = SITUATION_IDS.filter((id) => !UNPUBLISHED.has(id))
-
 const BY_ID: ReadonlyMap<string, EncounterCover> = new Map(COVERS.map((cover) => [cover.id, cover]))
 
 export function coverOf(id: string): EncounterCover | undefined {

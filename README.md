@@ -76,7 +76,7 @@ Decidido em dezembro de 2026, depois de pesquisa sobre curiosidade, motivação,
 
 - **A curiosidade vem da pessoa, não do aplicativo.** Cada santo tem um gancho (uma frase honesta que abre uma pergunta), a virada (a resposta, logo em seguida), três marcas e uma história de três ou quatro telas. O gancho nunca exagera: tudo o que ele diz está escrito na vida do santo.
 - **O vitral.** O santo escolhido do dia aparece como um vitral que se acende com o toque. Só uma vez por santo, e só ali e na entrada do app. Nada se ganha, nada se coleciona.
-- **"Alguém como você".** Portas pelo que a pessoa vive ("Perdi alguém que eu amava") e pelo jeito dela. Nas portas de dor vêm primeiro os telefones de ajuda. A porta `me-machucaram` fica fora do ar até um padre e uma psicóloga lerem.
+- **"Alguém como você".** Portas pelo que a pessoa vive ("Perdi alguém que eu amava") e pelo jeito dela. Nas portas de dor vêm primeiro os telefones de ajuda.
 - **Todo caminho termina fora da tela:** ir à Missa, rezar, dormir, chamar alguém. Nada de rolagem sem fim, contagem, prêmio, raridade, culpa ou pressa.
 - **Som só quando a pessoa toca.** Sem som ao abrir e sem som de teclas: muita gente abre o app em silêncio, dentro da Igreja. O toque do vitral e das contas do terço é uma vibração leve, e pode ser desligado no celular.
 - **O app não simula sacramento,** não responde como se fosse padre e não guarda pecado.
