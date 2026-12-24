@@ -54,7 +54,7 @@ export default function App() {
   const {
     prefs, updatePrefs, saved, updateSaved, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine,
     novenas, updateNovenas, livingRosary, updateLivingRosary, appointments, updateAppointments, journey, updateJourney,
-    notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, saveFailed,
+    notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, readingStops, updateReadingStops, saveFailed,
   } = useAppData()
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
@@ -176,8 +176,10 @@ export default function App() {
       updateRosaryStop,
       wayStop,
       updateWayStop,
+      readingStops,
+      updateReadingStops,
     }),
-    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas, livingRosary, updateLivingRosary, journey, updateJourney, appointments, updateAppointments, notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop],
+    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas, livingRosary, updateLivingRosary, journey, updateJourney, appointments, updateAppointments, notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, readingStops, updateReadingStops],
   )
 
   const enter = ({ page: next, motivo }: Arrival = {}) => {

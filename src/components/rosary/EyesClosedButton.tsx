@@ -6,8 +6,9 @@ export function EyesClosedButton({ page }: { readonly page: Page }) {
   const { open } = useApp()
   if (!canFeelTouch()) return null
   return (
-    <button type="button" className="button secondary" onClick={() => open(page)}>
+    <button type="button" className="button secondary is-double" onClick={() => open(page)}>
       Rezar de olhos fechados
+      <small>pelo toque, sem voz</small>
     </button>
   )
 }

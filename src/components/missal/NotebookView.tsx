@@ -11,9 +11,10 @@ import { PastNotes } from './PastNotes'
 interface Props {
   readonly dateKey: string
   readonly onChangeDate: (key: string) => void
+  readonly onWrite: () => void
 }
 
-export function NotebookView({ dateKey, onChangeDate }: Props) {
+export function NotebookView({ dateKey, onChangeDate, onWrite }: Props) {
   const { todayKey, notes: book, updateNotes, notesFailed } = useApp()
   const [confirming, setConfirming] = useState(false)
   const note = noteFor(book, dateKey)
@@ -27,7 +28,10 @@ export function NotebookView({ dateKey, onChangeDate }: Props) {
       <DayPicker dateKey={dateKey} todayKey={todayKey} onChange={onChangeDate} />
       <Notebook
         note={note}
-        onChange={(field, value) => updateNotes((b) => updateNote(b, dateKey, field, value))}
+        onChange={(field, value) => {
+          onWrite()
+          updateNotes((b) => updateNote(b, dateKey, field, value))
+        }}
         saveFailed={notesFailed}
         onDelete={note.updatedAt ? () => setConfirming(true) : undefined}
       />

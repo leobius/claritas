@@ -45,7 +45,7 @@ export function ReadingPrayer({ label, guide, start = 0, onStep, onAmen }: Props
   const hasVoice = isSpoken(guide)
   const voice = hasVoice ? prefs.rosaryVoice : 'sem'
   useAmbience(ambience, voice !== 'sem')
-  const { pause: hushChant } = useChantPlayer()
+  const { stop: hushChant } = useChantPlayer()
   useEffect(() => hushChant(), [hushChant])
   const { current, step, playing, ended, leaps, toggle, goToLine, goToStep } = useReader({ lines: linhas, startStep: start, pace: prefs.rosaryPace, voice, onStep: arrive })
   useImmersive(playing)

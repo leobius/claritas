@@ -30,11 +30,11 @@ describe('onde a pessoa parou', () => {
     expect(reachStep(paused, { id: 'primeira-vez', passo: 0, total: 12 }, TODAY)).toBe(paused)
   })
 
-  it('tirar a linha esquece a parada primeiro e, sem parada, as sugestões', () => {
+  it('tirar a linha esquece a parada e as sugestões num toque só', () => {
     const paused = reachStep(chooseMotive(EMPTY_JOURNEY, 'voltar'), { id: 'voltar', passo: 3, total: 9 }, TODAY)
     const cleared = dismissStep(paused)
-    expect(cleared).toMatchObject({ parado: null, dispensado: false })
-    expect(dismissStep(cleared).dispensado).toBe(true)
+    expect(cleared).toMatchObject({ parado: null, dispensado: true })
+    expect(reachStep(cleared, { id: 'voltar', passo: 4, total: 9 }, TODAY).parado).toMatchObject({ id: 'voltar', passo: 4 })
     expect(chooseMotive(dismissStep(cleared), 'rezar')).toMatchObject({ motivo: 'rezar', dispensado: false })
   })
 })

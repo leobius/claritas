@@ -152,6 +152,34 @@ describe('som ao fundo', () => {
     expect(audio.sounding).toBe(true)
   })
 
+  it('se o canto termina enquanto o app sai da tela, o próximo não começa', () => {
+    const { audio, end, engine } = setup()
+    engine.setPlan({ fundo: ['a', 'b'] })
+    engine.setEnabled(true)
+    settle()
+    engine.setHidden(true)
+    audio.sounding = false
+    end()
+    settle()
+    expect(audio.sounding).toBe(false)
+    engine.setHidden(false)
+    settle()
+    expect(audio.sounding).toBe(true)
+  })
+
+  it('se o celular recusa o som, não fica tentando sem parar', async () => {
+    const { element } = fakeAudio()
+    const play = vi.fn(async () => Promise.reject(new Error('recusado')))
+    const engine = createAmbience(() => ({ ...element, play }), (slug) => slug)
+    engine.setPlan({ fundo: ['a'] })
+    engine.setEnabled(true)
+    await vi.advanceTimersByTimeAsync(FADE_MS * 5)
+    expect(play).toHaveBeenCalledTimes(1)
+    engine.setHidden(true)
+    engine.setHidden(false)
+    expect(play).toHaveBeenCalledTimes(2)
+  })
+
   it('cala quando a pessoa sai da cena ou do app, e lembra que estava ligado', () => {
     const { audio, engine } = setup()
     engine.setPlan({ fundo: ['a'] })

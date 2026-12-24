@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { watchCalls } from '../app/presence'
 import { createReader, type VoiceMode } from './reader'
 import type { Line, Pace } from './script'
 import { VOICE_CLIPS } from './voiceClips'
@@ -75,6 +76,15 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
     document.addEventListener('visibilitychange', rest)
     return () => document.removeEventListener('visibilitychange', rest)
   }, [playing])
+
+  useEffect(() => {
+    if (!playing || voice === 'sem') return
+    return watchCalls(() => {
+      reader.release()
+      setCut(true)
+      setPlaying(false)
+    })
+  }, [reader, playing, voice])
 
   useEffect(() => {
     if (told.current === step) return

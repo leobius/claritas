@@ -16,7 +16,17 @@ describe('o que os avós contaram', () => {
     persistMemories({ angelus: 'O sino tocava às seis.' }, store)
     expect(loadMemories(store)).toEqual({ angelus: 'O sino tocava às seis.' })
     expect(parseMemories({ angelus: 3, '<b>': 'x', promessa: '' })).toEqual({})
-    expect(parseMemories({ angelus: 'a'.repeat(MEMORY_MAX + 5) }).angelus).toHaveLength(MEMORY_MAX)
+  })
+
+  it('o limite é de quem escreve, e a junção de duas histórias longas não perde nada', () => {
+    expect(writeMemory({}, 'angelus', 'a'.repeat(MEMORY_MAX + 5)).angelus).toHaveLength(MEMORY_MAX)
+    const mine = 'a'.repeat(1500)
+    const theirs = 'b'.repeat(1500)
+    const store = memoryStore()
+    persistMemories(mergeMemories({ angelus: mine }, { angelus: theirs }), store)
+    const joined = loadMemories(store)
+    expect(joined.angelus).toBe(`${mine}\n\n${theirs}`)
+    expect(writeMemory(joined, 'angelus', joined.angelus.slice(0, -1)).angelus).toHaveLength(3001)
   })
 
   it('ao trazer uma cópia, junta as histórias sem repetir', () => {

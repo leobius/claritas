@@ -49,7 +49,7 @@ export function resumeAt({ parado }: Journey, id: PathId, total: number): number
 }
 
 export function dismissStep(journey: Journey): Journey {
-  return journey.parado ? { ...journey, parado: null } : { ...journey, dispensado: true }
+  return { ...journey, parado: null, dispensado: true }
 }
 
 function pathIdOf(raw: unknown): PathId | undefined {

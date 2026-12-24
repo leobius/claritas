@@ -15,7 +15,7 @@ import { writeAtOnce } from './writeAtOnce'
 const APP_ID = 'claritas'
 const VERSION = 1
 
-export type RestoreResult = { readonly ok: true; readonly notes: number } | { readonly ok: false; readonly reason: 'invalido' | 'sem-espaco' }
+export type RestoreResult = { readonly ok: true; readonly notes: number } | { readonly ok: false; readonly reason: 'invalido' | 'versao-nova' | 'sem-espaco' }
 
 export function backupFileName(now: Date = new Date()): string {
   return `claritas-copia-${todayKey(now)}.json`
@@ -94,6 +94,7 @@ function parseJson(text: string): unknown {
 export function restoreBackup(text: string, store: KeyValueStore | undefined = browserStore()): RestoreResult {
   const raw = parseJson(text)
   if (!isRecord(raw) || raw.app !== APP_ID || !isRecord(raw.caderno)) return { ok: false, reason: 'invalido' }
+  if (typeof raw.versao === 'number' && raw.versao > VERSION) return { ok: false, reason: 'versao-nova' }
   const incoming = parseNotes(raw.caderno)
   const saved = mergeById(loadSaved(store), parseSaved(raw.salvos), (item) => `${item.type}:${item.id}`)
   const novenas = mergeById(loadNovenas(store), parseNovenas(raw.novenas), (item) => item.prayerId)

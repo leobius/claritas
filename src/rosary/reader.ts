@@ -11,6 +11,8 @@ export interface ReaderAudio {
   readonly ended: boolean
   play: () => Promise<void>
   pause: () => void
+  removeAttribute: (name: 'src') => void
+  load: () => void
 }
 
 interface Options {
@@ -27,6 +29,7 @@ export interface Reader {
   readonly play: () => void
   readonly pause: () => void
   readonly stop: () => void
+  readonly release: () => void
   readonly goTo: (index: number) => void
   readonly setPace: (pace: Pace) => void
   readonly setVoice: (voice: VoiceMode) => void
@@ -76,7 +79,10 @@ export function createReader({ lines, start = 0, clipOf, makeAudio, onLine, onEn
   const listen = (clip: VoiceClip, first: number) => {
     if (!audio) return
     const isOver = audio.ended || audio.currentTime >= clip.dura - LISTEN_MS / 1000
-    if (audio.paused && !isOver) return onInterrupted()
+    if (audio.paused && !isOver) {
+      release()
+      return onInterrupted()
+    }
     const next = index + 1
     const mark = lines[next]?.clipe === lines[index].clipe && lines[next].passo === lines[index].passo ? clip.marcas[next - first] : undefined
     if (mark !== undefined && (isOver || audio.currentTime >= mark - LIGHT_AHEAD_MS / 1000)) {
@@ -115,6 +121,13 @@ export function createReader({ lines, start = 0, clipOf, makeAudio, onLine, onEn
     later(() => enter(index + 1), lineTime(lines[index], pace))
   }
 
+  function release() {
+    audio?.pause()
+    audio?.removeAttribute('src')
+    audio?.load()
+    audio = null
+  }
+
   const hush = () => {
     playing = false
     run += 1
@@ -130,6 +143,10 @@ export function createReader({ lines, start = 0, clipOf, makeAudio, onLine, onEn
     },
     pause: hush,
     stop: hush,
+    release() {
+      hush()
+      release()
+    },
     goTo(next) {
       if (next < 0 || next >= lines.length) return
       run += 1

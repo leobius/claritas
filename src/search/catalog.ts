@@ -12,12 +12,11 @@ import type { Saint } from '../saints/types'
 import { STATIONS } from '../viaSacra/stations'
 import type { Searchable } from './match'
 
-export type SearchGroupId = 'oracoes' | 'aprender' | 'costumes' | 'santos' | 'perguntas' | 'cantos'
+export type SearchGroupId = 'ajuda' | 'oracoes' | 'aprender' | 'costumes' | 'santos' | 'perguntas' | 'cantos'
 
 export interface SearchItem extends Searchable {
   readonly id: string
   readonly leva: PathTarget
-  readonly urgente?: boolean
 }
 
 export interface SearchGroup {
@@ -37,8 +36,22 @@ const PLACES: readonly SearchItem[] = [
   { id: 'calendario', titulo: 'Calendário', detalhe: 'O ano litúrgico, dia a dia', corpo: ['festas', 'solenidades', 'cores'], leva: page({ kind: 'calendario' }) },
   { id: 'tridentina', titulo: 'Missa Tridentina', detalhe: 'O rito antigo, em latim', corpo: ['forma extraordinária', 'Missa em latim'], leva: { tipo: 'aba', tab: 'missario', parte: 'tridentina' } },
   { id: 'paroquia', titulo: 'Minha paróquia', detalhe: 'Horários da Missa, fotos e anotações', corpo: ['Igreja perto de mim'], leva: page({ kind: 'paroquia' }) },
-  { id: 'ajuda', titulo: 'Preciso de ajuda', detalhe: 'Telefones para falar com alguém agora', corpo: ['CVV', 'violência', 'abuso', 'assédio', 'suicídio', 'quero morrer', 'me matar', 'me cortar', 'depressão', 'socorro'], leva: page({ kind: 'ajuda' }), urgente: true },
+  { id: 'rotina', titulo: 'Meu dia com Deus', detalhe: 'Lembretes para rezar na hora que você escolher', corpo: ['hábito', 'notificação', 'aviso', 'despertador', 'manhã e noite'], leva: page({ kind: 'rotina' }) },
+  { id: 'junto', titulo: 'Rezar junto', detalhe: 'O terço, uma novena ou um pedido, com os amigos', corpo: ['grupo', 'convite', 'família', 'pedir oração'], leva: page({ kind: 'junto' }) },
+  { id: 'rosario-vivo', titulo: 'Rosário Vivo', detalhe: 'Um grupo reza o Rosário inteiro, uma dezena cada um', corpo: ['Paulina Jaricot', 'grupo de oração'], leva: page({ kind: 'rosario-vivo' }) },
+  { id: 'pessoas', titulo: 'Rezar por alguém', detalhe: 'Os nomes que você quer lembrar diante de Deus', corpo: ['intenção', 'doente', 'falecido', 'quem morreu', 'amigo'], leva: page({ kind: 'pessoas' }) },
+  { id: 'convites', titulo: 'Chamar alguém para a Missa', detalhe: 'O convite pronto para mandar', corpo: ['convidar', 'companhia'], leva: page({ kind: 'convites' }) },
+  { id: 'novenas', titulo: 'Novenas', detalhe: 'Nove dias de oração', corpo: ['nove dias'], leva: { tipo: 'aba', tab: 'oracoes', parte: 'novenas' } },
+  { id: 'evangelho', titulo: 'Evangelho do dia', detalhe: 'E as outras leituras da Missa', corpo: ['leituras', 'salmo do dia', 'liturgia diária', 'Bíblia'], leva: { tipo: 'aba', tab: 'missario', parte: 'dia' } },
+  { id: 'caderno', titulo: 'Caderno da Missa', detalhe: 'O que tocou você em cada celebração', corpo: ['anotações', 'diário', 'homilia', 'escrever'], leva: { tipo: 'aba', tab: 'missario', parte: 'caderno' } },
+  { id: 'salvos', titulo: 'Salvos', detalhe: 'As orações e os santos que você guardou', corpo: ['favoritos'], leva: page({ kind: 'salvos' }) },
+  { id: 'imagens', titulo: 'Que imagem é esta?', detalhe: 'Descubra quem está no altar', corpo: ['estátua', 'altar', 'reconhecer o santo'], leva: page({ kind: 'imagens' }) },
+  { id: 'devocao', titulo: 'Santo de devoção', detalhe: 'Escolher um intercessor', corpo: ['padroeiro'], leva: page({ kind: 'devocao' }) },
+  { id: 'ajustes', titulo: 'Ajustes', detalhe: 'Letra, nome, cópia das anotações', corpo: ['configurações', 'tamanho da letra', 'cópia de segurança', 'apagar dados', 'privacidade'], leva: page({ kind: 'ajustes' }) },
+  { id: 'ajuda', titulo: 'Preciso de ajuda', detalhe: 'Telefones para falar com alguém agora', corpo: ['CVV', 'socorro', 'telefone'], leva: page({ kind: 'ajuda' }) },
 ]
+
+export const HELP_GROUP: SearchGroup = { id: 'ajuda', titulo: 'Fale com alguém agora', itens: PLACES.filter(({ id }) => id === 'ajuda') }
 
 function saintWords({ id, padroeiro, resumo }: Saint): readonly string[] {
   const cover = coverOf(id)

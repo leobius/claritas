@@ -5,7 +5,7 @@
   <key>CAPACITOR_DEBUG</key>
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
+	<string>pt-BR</string>
 	<key>CFBundleDisplayName</key>
         <string>Claritas</string>
 	<key>CFBundleExecutable</key>
@@ -70,6 +70,14 @@
 	<array>
 		<string>audio</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Para você fotografar a sua paróquia. A foto fica só neste aparelho.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Para você escolher fotos da sua paróquia. Elas ficam só neste aparelho.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Para guardar na sua galeria a imagem que você quiser compartilhar.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Para mostrar as Igrejas perto de você. A localização não é guardada nem enviada.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

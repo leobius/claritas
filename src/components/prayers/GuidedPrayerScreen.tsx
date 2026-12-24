@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAmbience } from '../../ambience/context'
 import { dayPlan } from '../../ambience/plans'
 import { useApp } from '../../app/context'
+import { useReadingPlace } from '../../app/useReadingPlace'
 import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
 import { hasReminders } from '../../notifications/schedule'
@@ -44,7 +45,7 @@ function StepText({ paragraphs, label, long = false }: { readonly paragraphs: re
 }
 
 function GuidedSteps({ guided, onAmen }: { readonly guided: GuidedPrayer; readonly onAmen: () => void }) {
-  const [index, setIndex] = useState(0)
+  const { index, isResumed, goTo: moveTo, leave } = useReadingPlace('guiada', guided.id, guided.passos.length)
   const panel = useRef<HTMLElement>(null)
   const moved = useRef(false)
   const step = guided.passos[index]
@@ -52,7 +53,12 @@ function GuidedSteps({ guided, onAmen }: { readonly guided: GuidedPrayer; readon
   const last = index === guided.passos.length - 1
   const goTo = (next: number) => {
     moved.current = true
-    setIndex(next)
+    moveTo(next)
+  }
+
+  const finish = () => {
+    leave()
+    onAmen()
   }
 
   useEffect(() => {
@@ -78,10 +84,15 @@ function GuidedSteps({ guided, onAmen }: { readonly guided: GuidedPrayer; readon
         <button type="button" className="button secondary" onClick={() => goTo(Math.max(0, index - 1))} disabled={index === 0}>
           Anterior
         </button>
-        <button type="button" className="button primary" onClick={() => (last ? onAmen() : goTo(index + 1))}>
+        <button type="button" className="button primary" onClick={() => (last ? finish() : goTo(index + 1))}>
           {last ? 'Amém' : 'Próximo passo'}
         </button>
       </div>
+      {isResumed && (
+        <button type="button" className="button secondary small" onClick={() => goTo(0)}>
+          Começar de novo
+        </button>
+      )}
     </section>
   )
 }

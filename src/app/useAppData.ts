@@ -8,6 +8,7 @@ import { loadNotes, persistNotes } from '../storage/notes'
 import { loadNovenas, persistNovenas } from '../storage/novenas'
 import { loadParish, persistParish } from '../storage/parish'
 import { loadPreferences, savePreferences } from '../storage/preferences'
+import { loadReadingStops, persistReadingStops } from '../storage/readingStops'
 import { loadRosaryStop, loadWayStop, persistRosaryStop, persistWayStop } from '../storage/rosaryStop'
 import { loadRoutine, persistRoutine } from '../storage/routine'
 import { loadSaved, persistSaved } from '../storage/saved'
@@ -28,10 +29,11 @@ export function useAppData() {
   const [memories, updateMemories, memoriesFailed] = usePersisted(loadMemories, persistMemories)
   const [rosaryStop, updateRosaryStop, stopFailed] = usePersisted(loadRosaryStop, persistRosaryStop)
   const [wayStop, updateWayStop, wayFailed] = usePersisted(loadWayStop, persistWayStop)
-  const saveFailed = [prefsFailed, savedFailed, metFailed, peopleFailed, parishFailed, routineFailed, novenasFailed, rosaryFailed, appointmentsFailed, journeyFailed, memoriesFailed, stopFailed, wayFailed].some(Boolean)
+  const [readingStops, updateReadingStops, readingFailed] = usePersisted(loadReadingStops, persistReadingStops)
+  const saveFailed = [prefsFailed, savedFailed, metFailed, peopleFailed, parishFailed, routineFailed, novenasFailed, rosaryFailed, appointmentsFailed, journeyFailed, memoriesFailed, stopFailed, wayFailed, readingFailed].some(Boolean)
   return {
     prefs, updatePrefs, saved, updateSaved, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine,
     novenas, updateNovenas, livingRosary, updateLivingRosary, appointments, updateAppointments, journey, updateJourney,
-    notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, saveFailed,
+    notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, readingStops, updateReadingStops, saveFailed,
   }
 }

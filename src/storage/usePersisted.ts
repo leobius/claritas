@@ -15,6 +15,21 @@ export function usePersisted<T>(load: () => T, save: (value: T) => boolean): rea
     setSaveFailed(!isSaved)
   }, [value, save])
 
+  useEffect(() => {
+    if (!saveFailed) return
+    const retry = () => {
+      if (document.hidden || !save(value)) return
+      lastSaved.current = value
+      setSaveFailed(false)
+    }
+    document.addEventListener('visibilitychange', retry)
+    window.addEventListener('focus', retry)
+    return () => {
+      document.removeEventListener('visibilitychange', retry)
+      window.removeEventListener('focus', retry)
+    }
+  }, [saveFailed, value, save])
+
   const update = useCallback((fn: (previous: T) => T) => setValue(fn), [])
   return [value, update, saveFailed] as const
 }

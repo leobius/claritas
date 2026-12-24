@@ -33,6 +33,10 @@ function fakeAudio(works = true) {
     pause: () => {
       audio.playing = false
     },
+    removeAttribute: () => {
+      audio.src = ''
+    },
+    load: () => undefined,
   }
   return audio
 }
@@ -128,6 +132,22 @@ describe('leitura que corre sozinha', () => {
     audio.playing = false
     await pass(300)
     expect(onInterrupted).toHaveBeenCalledTimes(1)
+    expect(audio.src).toBe('')
+  })
+
+  it('se a ligação chega numa hora sem voz, solta o som e não fala por cima', async () => {
+    const { audio, seen, reader, pass } = setup()
+    reader.setVoice('puxa')
+    reader.play()
+    await pass(2900)
+    expect(audio.playing).toBe(false)
+    reader.release()
+    await pass(10_000)
+    expect(audio).toMatchObject({ playing: false, src: '' })
+    expect(seen).toEqual([1, 2])
+    reader.play()
+    await pass(1500)
+    expect(audio.src).not.toBe('')
   })
 
   it('cortada bem no fim do trecho, também fica em pausa em vez de travar', async () => {

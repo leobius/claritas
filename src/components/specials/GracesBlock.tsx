@@ -8,7 +8,7 @@ const HINTS = ['Uma pessoa', 'Algo que aprendi', 'Um dia que não quero esquecer
 const EMPTY: readonly string[] = HINTS.map(() => '')
 
 const KEPT = 'Guardado no caderno do dia, na aba Missário. Só você pode ler.'
-const FAILED = 'Não foi possível salvar neste aparelho.'
+const FAILED = 'Não coube neste aparelho. Libere espaço e volte aqui, sem fechar o app.'
 
 interface Props {
   readonly block: Extract<SpecialBlock, { tipo: 'gracas' }>
@@ -17,14 +17,15 @@ interface Props {
 
 export function GracesBlock({ block, active }: Props) {
   const { todayKey, updateNotes, notesFailed } = useApp()
-  const [graces, setGraces] = useState(EMPTY)
+  const [typed, setTyped] = useState(EMPTY)
   const [isKept, setIsKept] = useState(false)
+  const isStuck = isKept && notesFailed
+  const graces = isKept && !isStuck ? EMPTY : typed
   const written = graces.map((grace) => grace.trim()).filter(Boolean)
   const save = () => {
     const text = [`Graças de ${active.ano}:`, ...written.map((grace, index) => `${index + 1}. ${grace}`)].join('\n')
     updateNotes((book) => appendToNote(book, todayKey, 'depois', text))
     setIsKept(true)
-    setGraces(EMPTY)
   }
   return (
     <section className="panel" aria-labelledby="graces-title">
@@ -42,13 +43,13 @@ export function GracesBlock({ block, active }: Props) {
               maxLength={160}
               onChange={(event) => {
                 setIsKept(false)
-                setGraces((current) => current.map((grace, i) => (i === index ? event.target.value : grace)))
+                setTyped(graces.map((grace, i) => (i === index ? event.target.value : grace)))
               }}
             />
           </label>
         ))}
       </div>
-      <button type="button" className="button primary wide" disabled={written.length === 0} onClick={save}>
+      <button type="button" className="button primary wide" disabled={written.length === 0 || isStuck} onClick={save}>
         Guardar no meu caderno
       </button>
       <p className="special-hint" role="status">{isKept && (notesFailed ? FAILED : KEPT)}</p>

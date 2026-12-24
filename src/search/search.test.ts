@@ -7,7 +7,7 @@ const titles = (query: string) => searchAll(query).flatMap(({ itens }) => itens.
 
 describe('busca em todo o app', () => {
   it('ignora acento, maiúscula, plural e palavras de ligação', () => {
-    expect(termsOf('Velas para a Mãe')).toEqual(['vela', 'mae'])
+    expect(termsOf('Velas para a Mãe').map(([base]) => base)).toEqual(['vela', 'mae'])
     expect(titles('SAO JOSE')).toContain('São José')
   })
 
@@ -24,8 +24,30 @@ describe('busca em todo o app', () => {
     expect(titles('estações da cruz')).toContain('Via-Sacra')
   })
 
-  it('leva à ajuda quem escreve que precisa dela', () => {
-    ;['suicídio', 'abuso', 'quero morrer', 'depressão'].forEach((query) => expect(first(query), query).toBe('Preciso de ajuda'))
+  it('leva à ajuda quem escreve que precisa dela, com as palavras que tiver', () => {
+    const calls = [
+      'suicídio', 'abuso', 'quero morrer', 'depressão', 'não quero mais viver', 'vontade de morrer', 'me suicidar', 'quero sumir', 'estou sofrendo abuso',
+      'apanho em casa', 'meu pai me bate', 'tenho medo do meu padrasto', 'me cortei', 'cansei de viver', 'não aguento mais', 'quero me matar',
+    ]
+    calls.forEach((query) => expect(first(query), query).toBe('Preciso de ajuda'))
+  })
+
+  it('não confunde com pedido de ajuda quem procura outra coisa', () => {
+    ;['quero me batizar', 'viver a Quaresma', 'boa morte', 'como rezar o terço', 'medo', 'apanhar flores', 'Nossa Senhora do Perpétuo Socorro'].forEach((query) => expect(first(query), query).not.toBe('Preciso de ajuda'))
+  })
+
+  it('acha no plural e no singular', () => {
+    expect(titles('confissões')).toEqual(expect.arrayContaining(titles('confissão').slice(0, 1)))
+    expect(titles('procissões').length).toBeGreaterThan(0)
+    expect(titles('orações da manhã')).toEqual(expect.arrayContaining(titles('oração da manhã').slice(0, 2)))
+    expect(titles('animal')).toEqual(expect.arrayContaining(titles('animais').slice(0, 2)))
+  })
+
+  it('acha pergunta feita com começo, e todo lugar do app pelo nome', () => {
+    expect(titles('como rezar o terço')).toContain('Rezar o terço')
+    ;['Meu dia com Deus', 'Rezar junto', 'Rosário Vivo', 'Rezar por alguém', 'Novenas', 'Caderno da Missa', 'Salvos', 'Ajustes', 'Evangelho do dia', 'Minha paróquia', 'Santo de devoção', 'Preciso de ajuda'].forEach((place) => expect(titles(place), place).toContain(place))
+    expect(first('ajustes')).toBe('Ajustes')
+    expect(titles('caderno')).toContain('Caderno da Missa')
   })
 
   it('não traz tudo quando a busca é vazia, curta ou só de ligação', () => {

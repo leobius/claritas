@@ -104,6 +104,14 @@ describe('cópia das anotações', () => {
     expect(loadRoutine(target).momentos.noite).toMatchObject({ ligado: false, hora: '22:40' })
   })
 
+  it('recusa cópia de uma versão mais nova, sem mexer em nada', () => {
+    const target = filledStore()
+    const before = createBackup(target, EARLY)
+    const newer = JSON.stringify({ ...JSON.parse(createBackup(filledStore(), LATE)), versao: 2 })
+    expect(restoreBackup(newer, target)).toEqual({ ok: false, reason: 'versao-nova' })
+    expect(createBackup(target, EARLY)).toBe(before)
+  })
+
   it('recusa arquivo que não é cópia da Claritas, sem mexer em nada', () => {
     const target = filledStore()
     const before = createBackup(target, EARLY)

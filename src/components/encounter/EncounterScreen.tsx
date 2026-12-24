@@ -1,5 +1,6 @@
-import { use, useState } from 'react'
+import { use } from 'react'
 import { useApp } from '../../app/context'
+import { useReadingPlace } from '../../app/useReadingPlace'
 import { lightOf, paintingOf } from '../../content/artLight'
 import { saintById } from '../../saints'
 import { coverOf, loadStories } from '../../saints/encontros'
@@ -66,13 +67,14 @@ interface Props {
 function Encounter({ saint, cover }: Props) {
   const { back, meet, replace } = useApp()
   const story = use(loadStories()).get(saint.id)
-  const [index, setIndex] = useState(0)
   if (!story) throw new Error(`Sem história para ${saint.id}`)
   const steps = storySteps(saint, story)
+  const { index, goTo, leave: forget } = useReadingPlace('encontro', saint.id, steps.length)
   const step = steps[index] ?? steps[0]
   const isLast = index === steps.length - 1
   const finish = (leave: () => void) => () => {
     meet(saint.id)
+    forget()
     leave()
   }
   return (
@@ -88,7 +90,7 @@ function Encounter({ saint, cover }: Props) {
         </div>
       }
       onClose={back}
-      onBack={index > 0 ? () => setIndex(index - 1) : undefined}
+      onBack={index > 0 ? () => goTo(index - 1) : undefined}
       extra={
         isLast && (
           <button type="button" className="button secondary big" onClick={() => void shareSaint(saint, cover)}>
@@ -97,7 +99,7 @@ function Encounter({ saint, cover }: Props) {
           </button>
         )
       }
-      next={isLast ? { label: 'Ler a vida inteira', onClick: finish(() => replace({ kind: 'santo', id: saint.id })) } : { label: 'Continuar', onClick: () => setIndex(index + 1) }}
+      next={isLast ? { label: 'Ler a vida inteira', onClick: finish(() => replace({ kind: 'santo', id: saint.id })) } : { label: 'Continuar', onClick: () => goTo(index + 1) }}
     >
       <Step step={step} cover={cover} story={story} onFollow={(id) => finish(() => replace({ kind: 'santo', id }))()} />
     </ImmersiveFrame>

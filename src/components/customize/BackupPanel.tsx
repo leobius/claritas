@@ -6,6 +6,7 @@ const RELOAD_DELAY_MS = 1400
 
 const FAILURES = {
   invalido: 'Este arquivo não é uma cópia da Claritas.',
+  'versao-nova': 'Esta cópia foi feita numa versão mais nova da Claritas. Atualize o app e tente de novo.',
   'sem-espaco': 'Não foi possível gravar neste aparelho. Libere espaço e tente de novo.',
 } as const
 

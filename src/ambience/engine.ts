@@ -54,7 +54,9 @@ export function createAmbience(makeAudio: () => AmbienceAudio, fileOf: (slug: st
     audio.volume = 0
     playing = slug
     audio.play().catch(() => {
+      if (playing !== slug) return
       playing = null
+      rest()
     })
   }
 
@@ -77,7 +79,7 @@ export function createAmbience(makeAudio: () => AmbienceAudio, fileOf: (slug: st
   const listen = (): AmbienceAudio => {
     const element = makeAudio()
     element.addEventListener('ended', () => {
-      wanted = enabled ? trackAfter(plan, playing) : null
+      wanted = enabled && !hidden ? trackAfter(plan, playing) : null
       playing = null
       follow()
     })

@@ -10,12 +10,13 @@ const ID = /^[a-z0-9-]{1,60}$/
 export function parseMemories(raw: unknown): Memories {
   if (!isRecord(raw)) return {}
   const entries = Object.entries(raw).filter((entry): entry is [string, string] => ID.test(entry[0]) && typeof entry[1] === 'string' && entry[1].trim() !== '')
-  return Object.fromEntries(entries.map(([id, text]) => [id, text.slice(0, MEMORY_MAX)]))
+  return Object.fromEntries(entries)
 }
 
 export function writeMemory(memories: Memories, id: string, text: string): Memories {
+  const room = Math.max(MEMORY_MAX, memories[id]?.length ?? 0)
   const others = Object.entries(memories).filter(([key]) => key !== id)
-  return Object.fromEntries(text.trim() === '' ? others : [...others, [id, text.slice(0, MEMORY_MAX)]])
+  return Object.fromEntries(text.trim() === '' ? others : [...others, [id, text.slice(0, room)]])
 }
 
 export function mergeMemories(current: Memories, incoming: Memories): Memories {
