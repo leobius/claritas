@@ -143,6 +143,16 @@ test('os botões do terço cabem na tela com a letra no máximo', async ({ page 
   }
 })
 
+test('o Evangelho do dia abre com o texto e leva ao caderno', async ({ page }) => {
+  await enter(page)
+  await page.locator('.gospel-tile').click()
+  await expect(page.getByRole('heading', { level: 1, name: 'João' })).toBeVisible()
+  await expect(page.locator('.gospel-verse').first()).toContainText('Este foi o testemunho de João')
+  await expect(page.getByText('Glória a vós, Senhor.')).toBeVisible()
+  await page.getByRole('button', { name: 'Escrever no caderno' }).click()
+  await expect(page.getByRole('heading', { name: 'Caderno da Missa' })).toBeVisible()
+})
+
 test('com a voz, a frase acesa segue a gravação', async ({ page }) => {
   await enter(page)
   await page.locator('.tab-bar button', { hasText: 'Orações' }).click()

@@ -1,0 +1,88 @@
+.gospel-page .page-intro {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--season-ink);
+}
+
+.gospel-text {
+  display: grid;
+  gap: 2rem;
+  min-height: 40svh;
+}
+
+.gospel-group {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.gospel-verse {
+  position: relative;
+  padding-left: 2.6rem;
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.gospel-number {
+  position: absolute;
+  left: 0;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 2.2;
+  color: var(--season-ink);
+}
+
+.gospel-group:first-child .gospel-verse:first-child {
+  padding-left: 0;
+}
+
+.gospel-group:first-child .gospel-verse:first-child .gospel-number {
+  display: none;
+}
+
+.gospel-group:first-child .gospel-verse:first-child::first-letter {
+  float: left;
+  margin: 0.06em 0.09em 0 0;
+  font-family: var(--font-title);
+  font-size: 3.6em;
+  font-weight: 480;
+  line-height: 0.8;
+  color: var(--season-ink);
+}
+
+[data-texto='enorme'] .gospel-verse {
+  padding-left: 0;
+}
+
+[data-texto='enorme'] .gospel-number {
+  position: static;
+  margin-right: 0.5em;
+  line-height: 1;
+}
+
+.gospel-closing {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.gospel-closing strong {
+  display: block;
+  font-weight: 600;
+  color: var(--season-ink);
+}
+
+.gospel-after {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+}
+
+.gospel-open {
+  margin-top: 12px;
+}

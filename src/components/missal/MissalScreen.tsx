@@ -37,7 +37,7 @@ interface Props {
 }
 
 export function MissalScreen({ parte, data }: Props) {
-  const { todayKey } = useApp()
+  const { open, todayKey } = useApp()
   const [view, setView] = useState<View>(() => viewFor(parte))
   const [chosenKey, setDateKey] = useState(data)
   const dateKey = chosenKey ?? todayKey
@@ -50,7 +50,7 @@ export function MissalScreen({ parte, data }: Props) {
         <>
           <WeekStrip selectedKey={dateKey} onSelect={setDateKey} />
           <DaySummary day={day} />
-          <ReadingsCard day={day} />
+          <ReadingsCard day={day} onReadGospel={() => open({ kind: 'evangelho', data: dateKey })} />
           <WeekContextCard key={dateKey} context={weekContext(day)} />
           <TraditionBlock day={day} />
           {dayCard(day).oracoes.length > 0 && (

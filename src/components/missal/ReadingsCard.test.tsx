@@ -4,7 +4,7 @@ import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
 import { ReadingsCard } from './ReadingsCard'
 
-const render = (key: string) => renderToStaticMarkup(<ReadingsCard day={liturgicalDay(fromIsoKey(key))} />)
+const render = (key: string) => renderToStaticMarkup(<ReadingsCard day={liturgicalDay(fromIsoKey(key))} onReadGospel={() => undefined} />)
 
 describe('cartão das leituras', () => {
   it('mostra só a primeira leitura, o salmo e o Evangelho em dia de semana', () => {

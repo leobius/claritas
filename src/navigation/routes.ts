@@ -13,6 +13,7 @@ export type Page =
   | { readonly kind: 'portas'; readonly id: DoorList }
   | { readonly kind: 'porta'; readonly id: DoorId }
   | { readonly kind: 'evangelhos' }
+  | { readonly kind: 'evangelho'; readonly data: string }
   | { readonly kind: 'jesus'; readonly id: string }
   | { readonly kind: 'imagens' }
   | { readonly kind: 'caminho'; readonly id: PathId }

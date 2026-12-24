@@ -30,7 +30,7 @@ Fontes de referência, por assunto:
 
 ## O que já está de pé
 
-- **Hoje, Calendário e Missário:** ano litúrgico com cores e celebrações, referências das leituras de cada dia, a Missa parte por parte em cenas, a Missa Tridentina e o caderno.
+- **Hoje, Calendário e Missário:** ano litúrgico com cores e celebrações, o Evangelho do dia com o texto e as referências das outras leituras, a Missa parte por parte em cenas, a Missa Tridentina e o caderno.
 - **Santos:** 310 encontros, com história, provas e fontes.
 - **Orações:** orações em português e latim, guiadas, novenas e salmos. O **terço** e a **Via-Sacra** correm sozinhos, com pintura antiga, cordão e som de Igreja.
 - **Costumes e tradições:** quarenta costumes de casa e festas do povo, com pintura, fonte e a pergunta para quem viveu.
@@ -41,11 +41,10 @@ Fontes de referência, por assunto:
 ## O que vem depois
 
 1. **Voz do terço.** As vozes sintéticas servem de rascunho e trazem o aviso na tela. A meta é uma pessoa de voz calma, com autorização assinada: são cerca de onze minutos de fala. Os trechos têm nome fixo, então a troca é de arquivo (`scripts/instalar-voz.mjs`). Depois, a mesma voz na Via-Sacra.
-2. **O Evangelho do dia com o texto**, na tela Hoje e no Missário.
-3. **Revisão de padre** dos textos novos: agradecimento do terço, Via-Sacra e costumes.
-4. **Depois do primeiro mês:** para onde vai quem terminou os primeiros caminhos (confissão, grupo da paróquia, catequese de adultos).
-5. **Teste com cinco jovens** rezando o terço inteiro, em aparelho simples, com letra grande e com leitor de tela.
-6. **Widget** com o santo e a cor do dia.
+2. **Revisão de padre** dos textos novos: agradecimento do terço, Via-Sacra e costumes.
+3. **Depois do primeiro mês:** para onde vai quem terminou os primeiros caminhos (confissão, grupo da paróquia, catequese de adultos).
+4. **Teste com cinco jovens** rezando o terço inteiro, em aparelho simples, com letra grande e com leitor de tela.
+5. **Widget** com o santo e a cor do dia.
 
 ## Imagens dos cartões e dos santos
 

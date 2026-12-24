@@ -95,6 +95,10 @@ export interface CitationExample {
   readonly verses: string
 }
 
+export function bookName(abbreviation: string): string {
+  return BOOK_NAMES[abbreviation] ?? abbreviation
+}
+
 export function parseCitation(text: string): Citation | undefined {
   const match = CITATION.exec(text.trim())
   if (!match) return undefined

@@ -2,11 +2,17 @@ import type { LiturgicalDay } from '../../liturgy/types'
 import { readingsFor } from '../../missal/lectionary'
 import { citationExample, readingOptions } from '../../missal/lectionary/citation'
 
-function Reading({ label, cell, strong }: { readonly label: string; readonly cell?: string; readonly strong?: boolean }) {
+interface ReadingProps {
+  readonly label: string
+  readonly cell?: string
+  readonly onRead?: () => void
+}
+
+function Reading({ label, cell, onRead }: ReadingProps) {
   const options = cell ? readingOptions(cell) : []
   if (options.length === 0) return null
   return (
-    <li className={strong ? 'reading-row gospel' : 'reading-row'}>
+    <li className={onRead ? 'reading-row gospel' : 'reading-row'}>
       <p className="reading-label">{label}</p>
       <ul className="reading-options">
         {options.map(({ main, others }) => (
@@ -18,6 +24,11 @@ function Reading({ label, cell, strong }: { readonly label: string; readonly cel
           </li>
         ))}
       </ul>
+      {onRead && (
+        <button type="button" className="button secondary gospel-open" onClick={onRead}>
+          Ler o Evangelho
+        </button>
+      )}
     </li>
   )
 }
@@ -69,7 +80,7 @@ function HowToFind({ gospel }: { readonly gospel: string }) {
   )
 }
 
-export function ReadingsCard({ day }: { readonly day: LiturgicalDay }) {
+export function ReadingsCard({ day, onReadGospel }: { readonly day: LiturgicalDay; readonly onReadGospel: () => void }) {
   const readings = readingsFor(day)
   if (!readings) return null
   const isVigil = readings.primeira?.includes(' + ')
@@ -81,7 +92,7 @@ export function ReadingsCard({ day }: { readonly day: LiturgicalDay }) {
         <Reading label={isVigil ? 'Antigo Testamento' : 'Primeira leitura'} cell={readings.primeira} />
         <Reading label={isVigil ? 'Salmos e cânticos' : 'Salmo'} cell={readings.salmo} />
         <Reading label={isVigil ? 'Epístola' : 'Segunda leitura'} cell={readings.segunda} />
-        <Reading label="Evangelho" cell={readings.evangelho} strong />
+        <Reading label="Evangelho" cell={readings.evangelho} onRead={onReadGospel} />
       </ol>
       {readings.nota && <OtherMasses text={readings.nota} />}
       <HowToFind gospel={readings.evangelho} />

@@ -6,7 +6,7 @@ import { CustomsScreen } from './customs/CustomsScreen'
 import { DevotionScreen } from './customize/DevotionScreen'
 import { SettingsScreen } from './customize/SettingsScreen'
 import { EncounterScreen } from './encounter/EncounterScreen'
-import { GospelScreen } from './gospel/GospelScreen'
+import { EncountersScreen } from './gospel/EncountersScreen'
 import { JesusScreen } from './gospel/JesusScreen'
 import { HelpScreen } from './help/HelpScreen'
 import { InvitesScreen } from './help/InvitesScreen'
@@ -14,6 +14,7 @@ import { ParentsScreen } from './help/ParentsScreen'
 import { ImagesScreen } from './iconography/ImagesScreen'
 import { IntentionsScreen } from './intentions/IntentionsScreen'
 import { TopicScreen } from './learn/TopicScreen'
+import { GospelScreen } from './missal/GospelScreen'
 import { ParishScreen } from './parish/ParishScreen'
 import { PathScreen } from './paths/PathScreen'
 import { GuidedPrayerScreen } from './prayers/GuidedPrayerScreen'
@@ -53,7 +54,8 @@ export function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'canto') return <ChantScreen key={page.id} slug={page.id} />
   if (page.kind === 'perguntas') return <QuestionsScreen />
   if (page.kind === 'pergunta') return <QuestionScreen key={page.id} id={page.id} />
-  if (page.kind === 'evangelhos') return <GospelScreen />
+  if (page.kind === 'evangelhos') return <EncountersScreen />
+  if (page.kind === 'evangelho') return <GospelScreen key={page.data} dateKey={page.data} />
   if (page.kind === 'jesus') return <JesusScreen key={page.id} id={page.id} />
   if (page.kind === 'imagens') return <ImagesScreen />
   if (page.kind === 'pessoas') return <IntentionsScreen />

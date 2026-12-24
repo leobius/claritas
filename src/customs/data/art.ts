@@ -394,4 +394,14 @@ export const CUSTOM_ART: Readonly<Record<string, CustomArt>> = {
     foco: [36, 32],
     mostra: 'De perfil, uma mulher de touca branca segura uma vela acesa em uma mão e o Rosário na outra.',
   },
+  'malhacao-do-judas': {
+    arquivo: '/imagens/costumes/malhacao-do-judas.webp',
+    titulo: 'Queima do boneco de Judas no Sábado Santo',
+    autor: 'Jean-Baptiste Debret, litografia de Thierry Frères',
+    data: '1839',
+    fonte: `${COMMONS}Malha%C3%A7%C3%A3o_de_Judas_(cropped2).jpg`,
+    licenca: PUBLIC_DOMAIN,
+    foco: [66, 62],
+    mostra: 'Diante de uma Igreja no Rio de Janeiro, meninos correm com varas e o povo olha o boneco de pano, pendurado em uma árvore, pegar fogo.',
+  },
 }
