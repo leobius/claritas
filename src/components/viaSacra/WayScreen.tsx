@@ -1,11 +1,13 @@
 import { useApp } from '../../app/context'
 import { focusOf } from '../../content/artLight'
-import { scriptMinutes } from '../../rosary/script'
+import { VOICE_CLIPS } from '../../rosary/voiceClips'
+import { voicedMinutes } from '../../rosary/voiceMinutes'
 import { stationArt } from '../../viaSacra/art'
 import { WAY_SOURCES } from '../../viaSacra/sources'
 import { STATIONS } from '../../viaSacra/stations'
 import type { Station } from '../../viaSacra/types'
 import { wayOfTheCross } from '../../viaSacra/way'
+import { VoiceChoice } from '../rosary/VoiceChoice'
 import { ArtCredit } from '../ui/ArtCredit'
 import { PageHeader } from '../ui/PageHeader'
 import { SourceText } from '../ui/SourceText'
@@ -23,7 +25,7 @@ function StartWay() {
     updateWayStop(() => null)
     open({ kind: 'rezar-via-sacra', curta: isShort })
   }
-  const minutes = (isShort: boolean) => scriptMinutes(wayOfTheCross(isShort), prefs.rosaryPace)
+  const minutes = (isShort: boolean) => voicedMinutes(wayOfTheCross(isShort), prefs.rosaryPace, prefs.rosaryVoice, VOICE_CLIPS)
   return (
     <section className="rosary-now">
       <img src={art.arquivo} alt={art.titulo} style={{ objectPosition: focusOf(art) }} />
@@ -50,6 +52,7 @@ function StartWay() {
           <p>Na forma mais breve, o Pai-Nosso, a Ave-Maria e o Glória ficam para o fim.</p>
         </>
       )}
+      <VoiceChoice />
     </section>
   )
 }

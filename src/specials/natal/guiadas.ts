@@ -91,11 +91,13 @@ const VIRADA: GuidedPrayer = {
       titulo: 'Parar um pouco',
       instrucao: 'Afaste-se do barulho por alguns minutos. Pode ser no quarto, na varanda ou num canto da sala. Faça o sinal da cruz.',
       oracao: 'Senhor, o tempo é vosso. Obrigado por estar aqui, no fim deste ano, diante de vós.',
+      voz: 'ele',
     },
     {
       titulo: 'Agradecer o ano',
       instrucao: 'Passe pelos meses, um a um, de janeiro a dezembro. Procure uma graça em cada um, mesmo pequena, mesmo num mês difícil.',
       oracao: 'Por tudo o que me destes neste ano, pelo que entendi e pelo que ainda não entendo, eu vos dou graças, Senhor.',
+      voz: 'ele',
     },
     {
       titulo: 'Pedir perdão',

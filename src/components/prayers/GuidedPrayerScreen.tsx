@@ -8,6 +8,7 @@ import { fromIsoKey } from '../../liturgy/dates'
 import { hasReminders } from '../../notifications/schedule'
 import { prayerById } from '../../prayers'
 import { GUIDED_PRAYERS, guidedPrayerById, guidedPrayerForNow, type GuidedPrayer, type GuidedPrayerId } from '../../prayers/data/guiadas'
+import { spokenStep } from '../../prayers/spoken'
 import { specialGuidedPrayer } from '../../specials'
 import { markInvited } from '../../storage/routine'
 import '../../styles/animations.css'
@@ -19,6 +20,7 @@ import { SoundButton } from '../ui/SoundButton'
 import { SourceText } from '../ui/SourceText'
 import { RoutineInvite } from '../routine/RoutineInvite'
 import { PrayerText } from './PrayerText'
+import { SpokenPassage } from './SpokenPassage'
 
 const OPTIONS = GUIDED_PRAYERS.map((p) => ({ id: p.id, label: p.id === 'manha' ? 'Manhã' : 'Noite' }))
 
@@ -32,9 +34,9 @@ function StepCandles({ index, total }: { readonly index: number; readonly total:
   )
 }
 
-function StepText({ paragraphs, label, long = false }: { readonly paragraphs: readonly string[]; readonly label: string; readonly long?: boolean }) {
+function ReadingAloud({ paragraphs }: { readonly paragraphs: readonly string[] }) {
   return (
-    <section className={long ? 'prayer-text is-reading' : 'prayer-text'} aria-label={label}>
+    <section className="prayer-text is-reading" aria-label="Para ler em voz alta">
       {paragraphs.map((paragraph) => (
         <div key={paragraph.slice(0, 48)} className="verse">
           <p>{paragraph}</p>
@@ -71,8 +73,12 @@ function GuidedSteps({ guided, onAmen }: { readonly guided: GuidedPrayer; readon
       <div key={index} className="guided-step">
         <h2 className="panel-heading">{step.titulo}</h2>
         <p className="reading">{step.instrucao}</p>
-        {step.leitura && <StepText paragraphs={step.leitura} label="Para ler em voz alta" long />}
-        {step.oracao && <StepText paragraphs={[step.oracao]} label="Para rezar" />}
+        {step.leitura && <ReadingAloud paragraphs={step.leitura} />}
+        {step.oracao && (
+          <section className="prayer-text" aria-label="Para rezar">
+            <SpokenPassage passage={step.voz && spokenStep(guided.id, index, step.oracao, step.voz)} verses={[{ pt: step.oracao }]} />
+          </section>
+        )}
         {prayer && (
           <>
             <p className="info-label">{prayer.titulo}</p>

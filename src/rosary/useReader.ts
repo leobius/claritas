@@ -11,7 +11,8 @@ interface Options {
   readonly startStep: number
   readonly pace: Pace
   readonly voice: VoiceMode
-  readonly onStep: (step: number) => void
+  readonly onStep?: (step: number) => void
+  readonly waits?: boolean
 }
 
 export interface ReaderState {
@@ -21,6 +22,7 @@ export interface ReaderState {
   readonly ended: boolean
   readonly leaps: number
   readonly toggle: () => void
+  readonly pause: () => void
   readonly goToLine: (index: number) => void
   readonly goToStep: (step: number) => void
 }
@@ -29,9 +31,9 @@ function firstLineOf(lines: readonly Line[], step: number): number {
   return Math.max(0, lines.findIndex((line) => line.passo === step))
 }
 
-export function useReader({ lines, startStep, pace, voice, onStep }: Options): ReaderState {
+export function useReader({ lines, startStep, pace, voice, onStep, waits = false }: Options): ReaderState {
   const [current, setCurrent] = useState(() => firstLineOf(lines, startStep))
-  const [playing, setPlaying] = useState(true)
+  const [playing, setPlaying] = useState(!waits)
   const [ended, setEnded] = useState(false)
   const [cut, setCut] = useState(false)
   const [leaps, setLeaps] = useState(0)
@@ -61,12 +63,12 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
 
   useEffect(() => {
     if (!playing) return reader.pause()
-    const timer = setTimeout(reader.play, LEAD_MS)
+    const timer = setTimeout(reader.play, waits ? 0 : LEAD_MS)
     return () => {
       clearTimeout(timer)
       reader.pause()
     }
-  }, [reader, playing])
+  }, [reader, playing, waits])
 
   useEffect(() => {
     const rest = () => {
@@ -90,7 +92,7 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
   useEffect(() => {
     if (told.current === step) return
     told.current = step
-    onStep(step)
+    onStep?.(step)
   }, [step, onStep])
 
   const leap = useCallback(
@@ -117,5 +119,6 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
     isChosen.current = true
     setPlaying(!playing)
   }
-  return { current, step, playing, ended, leaps, toggle, goToLine, goToStep }
+  const pause = useCallback(() => setPlaying(false), [])
+  return { current, step, playing, ended, leaps, toggle, pause, goToLine, goToStep }
 }

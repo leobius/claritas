@@ -103,10 +103,51 @@
   text-align: center;
 }
 
+.prayer-text .verse {
+  scroll-margin-block: 28vh;
+  transition: opacity 400ms ease;
+}
+
+.prayer-text:has(.is-spoken) .verse:not(.is-spoken) {
+  opacity: 0.45;
+}
+
+.passage-voice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.passage-listen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.passage-voice .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.passage-voice small {
+  text-align: center;
+  color: var(--ink-soft);
+}
+
 .verse .latin {
   font-size: 1.12rem;
   font-style: italic;
   color: var(--gold-text);
+}
+
+.is-spoken-la .latin {
+  color: var(--ink);
+}
+
+.is-spoken-la p:not(.latin) {
+  color: var(--ink-soft);
 }
 
 .verse-head {

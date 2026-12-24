@@ -1,6 +1,7 @@
 import { useApp } from '../../app/context'
 import type { VoiceMode } from '../../rosary/reader'
 import { VOICE_CLIPS } from '../../rosary/voiceClips'
+import { SYNTHETIC_NOTE } from '../../voice/note'
 import { setRosaryVoice } from '../../storage/preferences'
 import { Segmented } from '../ui/Segmented'
 
@@ -15,8 +16,6 @@ const DETAILS: Readonly<Record<VoiceMode, string>> = {
   junto: 'A voz reza tudo com você.',
   puxa: 'A voz começa cada oração e você responde.',
 }
-
-const SYNTHETIC_NOTE = 'As vozes são sintéticas, feitas por computador.'
 
 export function VoiceChoice() {
   const { prefs, updatePrefs } = useApp()

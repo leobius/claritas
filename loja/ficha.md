@@ -89,8 +89,8 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.4.1
+## Notas da versão 1.4.2
 
 ```
-O santo, a pintura e a cor de cada dia agora podem ficar na tela inicial do celular: veja em Ajustes. Três caminhos novos para quem já vai à Missa: o que vem depois do primeiro mês, achar um grupo e o que fazer quando a vontade esfria. A imagem da mensagem do dia ficou com letra maior, boa de ler no WhatsApp. A voz do terço para quando chega uma ligação, a busca acha mais coisas e as orações continuam de onde você parou. Obrigado por testar!
+Vozes novas, mais naturais, no terço e agora também na Via-Sacra, nas orações, nos salmos e na oração da manhã e da noite: toque em Ouvir. Muitas orações também podem ser ouvidas em latim, com a pronúncia da Igreja. Um passeio rápido mostra onde fica cada coisa no app, uma vez em cada aba, e pode ser revisto nos Ajustes. O aviso das festas de Natal pode ser visto de novo na página do Natal. Obrigado por testar!
 ```

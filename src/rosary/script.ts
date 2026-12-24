@@ -16,6 +16,7 @@ export interface Line {
   readonly parte: LinePart
   readonly texto: string
   readonly clipe?: string
+  readonly verso?: number
 }
 
 export interface Script {
@@ -29,7 +30,7 @@ const HALF = 18
 const COMFORT = 36
 const LEFTOVER = 11
 const LONG = 50
-const VARIANTS = 3
+export const VARIANTS = 3
 const SILENCE = 'Um instante com esta cena.'
 const SILENCE_MS = 9000
 const LINE_MS = 380
@@ -87,9 +88,9 @@ export function prayerLines(prayerId: string, variant: number): readonly Draft[]
   const answerFrom = ANSWER_FROM[prayerId]
   const suffix = prayerId === 'ave-maria' ? `-${variant}` : ''
   return texts.slice(0, ONLY_FIRST_LINE.has(prayerId) ? 1 : undefined).flatMap((text, index) => {
-    if (answerFrom === undefined) return cut(text, { tipo: 'oracao', parte: 'juntos', clipe: prayerId })
+    if (answerFrom === undefined) return cut(text, { tipo: 'oracao', parte: 'juntos', clipe: prayerId, verso: index })
     const parte = index < answerFrom ? 'puxa' : 'responde'
-    return cut(text, { tipo: 'oracao', parte, clipe: `${prayerId}-${parte}${suffix}` })
+    return cut(text, { tipo: 'oracao', parte, clipe: `${prayerId}-${parte}${suffix}`, verso: index })
   })
 }
 

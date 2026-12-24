@@ -1,0 +1,60 @@
+import { expect, test, type Page } from '@playwright/test'
+import { enter, goBack } from './app'
+
+const spoken = (page: Page) => page.locator('.verse.is-spoken')
+
+test('uma oração pode ser ouvida, com o verso aceso enquanto é lido', async ({ page }) => {
+  await enter(page)
+  await page.locator('.tab-bar button', { hasText: 'Orações' }).click()
+  await page.getByPlaceholder('Buscar uma oração ou salmo').fill('Salmo 120')
+  await page.locator('.compact-item', { hasText: 'Salmo 120' }).first().click()
+  await expect(spoken(page)).toHaveCount(0)
+  await page.getByRole('button', { name: /^Ouvir/ }).first().click()
+  await expect(page.getByText('As vozes são sintéticas, feitas por computador.')).toBeVisible()
+  await expect(spoken(page)).toHaveCount(1)
+  const first = await spoken(page).textContent()
+  await expect(spoken(page)).not.toHaveText(first ?? '', { timeout: 12_000 })
+  await page.getByRole('button', { name: /^Pausar/ }).click()
+  await expect(spoken(page)).toHaveCount(0)
+})
+
+test('começar outra leitura cala a primeira', async ({ page }) => {
+  await enter(page)
+  await page.locator('.tab-bar button', { hasText: 'Orações' }).click()
+  await page.getByPlaceholder('Buscar uma oração ou salmo').fill('Sinal da Cruz')
+  await page.locator('.compact-item', { hasText: 'Sinal da Cruz' }).first().click()
+  const listen = page.getByRole('button', { name: /^Ouvir/ })
+  const total = await listen.count()
+  expect(total).toBeGreaterThan(1)
+  await listen.last().click()
+  await expect(page.getByRole('button', { name: /^Pausar/ })).toHaveCount(1)
+  await listen.first().click()
+  await expect(page.getByRole('button', { name: /^Pausar/ })).toHaveCount(1)
+  await goBack(page)
+  await expect(page.locator('.tab-bar')).toBeVisible()
+})
+
+test('a Via-Sacra pode ser rezada com a voz', async ({ page }) => {
+  await enter(page)
+  await page.locator('.tab-bar button', { hasText: 'Orações' }).click()
+  await page.locator('.feature-card', { hasText: 'Via-Sacra' }).click()
+  await page.getByRole('button', { name: 'Voz junto' }).click()
+  await expect(page.getByText('As vozes são sintéticas, feitas por computador.')).toBeVisible()
+  await page.getByRole('button', { name: /^Forma mais breve/ }).click()
+  await expect(page.locator('.rosary-line.is-now')).toHaveText('Em nome do Pai,')
+  await expect(page.locator('.rosary-line.is-now')).not.toHaveText(/^(Em nome do Pai,|e do Filho)/, { timeout: 15_000 })
+})
+
+test('a mesma oração pode ser ouvida em latim, e trocar de língua cala a outra', async ({ page }) => {
+  await enter(page)
+  await page.locator('.tab-bar button', { hasText: 'Orações' }).click()
+  await page.getByPlaceholder('Buscar uma oração ou salmo').fill('Salmo 120')
+  await page.locator('.compact-item', { hasText: 'Salmo 120' }).first().click()
+  await page.getByRole('button', { name: 'Ouvir em latim' }).click()
+  await expect(page.locator('.verse.is-spoken-la .latin')).toContainText('Levavi oculos meos')
+  await expect(page.locator('.verse.is-spoken-la .latin')).toContainText('Auxilium meum', { timeout: 14_000 })
+  await page.getByRole('button', { name: 'Ouvir', exact: true }).click()
+  await expect(page.locator('.verse.is-spoken-pt')).toHaveCount(1)
+  await expect(page.locator('.verse.is-spoken-la')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^Pausar/ })).toHaveCount(1)
+})
