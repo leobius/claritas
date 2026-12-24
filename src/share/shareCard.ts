@@ -3,7 +3,7 @@ import { Share } from '@capacitor/share'
 import { paintingOf } from '../content/artLight'
 import type { EncounterCover } from '../saints/encontros/types'
 import type { Saint } from '../saints/types'
-import { renderCardImage, type CardImageInput } from './cardImage'
+import { renderCardImages, type CardImageInput } from './cardImage'
 import { writeSharedFile } from './sharedFiles'
 import { saintMessage, shareMessage } from './shareMessage'
 import { renderStoryImage } from './storyImage'
@@ -26,20 +26,31 @@ interface ImageMessage {
   readonly heading: string
 }
 
-async function shareNative(blob: Blob | undefined, { title, text, file, heading }: ImageMessage): Promise<ShareResult> {
-  if (!blob) {
+function fileNames(file: string, count: number): readonly string[] {
+  if (count < 2) return [file]
+  const dot = file.lastIndexOf('.')
+  return Array.from({ length: count }, (_, index) => `${file.slice(0, dot)}-${index + 1}${file.slice(dot)}`)
+}
+
+async function shareNative(blobs: readonly Blob[], { title, text, file, heading }: ImageMessage): Promise<ShareResult> {
+  if (blobs.length === 0) {
     await Share.share({ title, text, dialogTitle: heading })
     return 'compartilhado'
   }
-  const uri = await writeSharedFile(file, await toBase64(blob))
-  await Share.share({ title, text, files: [uri], dialogTitle: heading })
+  const names = fileNames(file, blobs.length)
+  const files = await blobs.reduce<Promise<readonly string[]>>(async (done, blob, index) => {
+    const before = await done
+    return [...before, await writeSharedFile(names[index], await toBase64(blob))]
+  }, Promise.resolve([]))
+  await Share.share({ title, text, files: [...files], dialogTitle: heading })
   return 'compartilhado'
 }
 
-async function shareWeb(blob: Blob | undefined, { title, text, file }: ImageMessage): Promise<ShareResult> {
-  const image = blob ? new File([blob], file, { type: blob.type }) : undefined
-  if (image && navigator.canShare?.({ files: [image] })) {
-    await navigator.share({ title, text, files: [image] })
+async function shareWeb(blobs: readonly Blob[], { title, text, file }: ImageMessage): Promise<ShareResult> {
+  const names = fileNames(file, blobs.length)
+  const files = blobs.map((blob, index) => new File([blob], names[index], { type: blob.type }))
+  if (files.length > 0 && navigator.canShare?.({ files })) {
+    await navigator.share({ title, text, files })
     return 'compartilhado'
   }
   if (typeof navigator.share === 'function') {
@@ -55,10 +66,10 @@ export function isAbort(error: unknown): boolean {
   return /abort|cancel/i.test(message)
 }
 
-async function shareImage(render: () => Promise<Blob | undefined>, message: ImageMessage): Promise<ShareResult> {
+async function shareImages(render: () => Promise<readonly Blob[]>, message: ImageMessage): Promise<ShareResult> {
   try {
-    const blob = await render()
-    return Capacitor.isNativePlatform() ? await shareNative(blob, message) : await shareWeb(blob, message)
+    const blobs = await render()
+    return Capacitor.isNativePlatform() ? await shareNative(blobs, message) : await shareWeb(blobs, message)
   } catch (error) {
     if (isAbort(error)) return 'cancelado'
     console.error('Falha ao compartilhar a imagem', error)
@@ -67,7 +78,7 @@ async function shareImage(render: () => Promise<Blob | undefined>, message: Imag
 }
 
 export function shareDayCard(input: CardImageInput): Promise<ShareResult> {
-  return shareImage(() => renderCardImage(input), {
+  return shareImages(() => renderCardImages(input), {
     title: input.card.titulo,
     text: shareMessage(),
     file: 'mensagem-do-dia.png',
@@ -76,7 +87,11 @@ export function shareDayCard(input: CardImageInput): Promise<ShareResult> {
 }
 
 export function shareSaint(saint: Saint, cover: EncounterCover): Promise<ShareResult> {
-  return shareImage(() => renderStoryImage({ gancho: cover.gancho, onde: cover.onde, nome: saint.nome, arte: paintingOf(saint) }), {
+  const story = async () => {
+    const blob = await renderStoryImage({ gancho: cover.gancho, onde: cover.onde, nome: saint.nome, arte: paintingOf(saint) })
+    return blob ? [blob] : []
+  }
+  return shareImages(story, {
     title: saint.nome,
     text: saintMessage(saint, cover),
     file: `${saint.id}.jpg`,

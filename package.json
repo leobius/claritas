@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "percursos": "vite build --logLevel error && playwright test",
-    "postinstall": "node scripts/corrigir-lembretes.mjs",
+    "postinstall": "node scripts/corrigir-plugins.mjs",
     "corpos": "node scripts/gerar-corpos.mjs",
     "igreja": "node scripts/assar-igreja.mjs",
     "dias": "node scripts/gerar-dias.mjs",

@@ -92,5 +92,5 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 ## Notas da versão 1.4.1
 
 ```
-O santo, a pintura e a cor de cada dia agora podem ficar na tela inicial do celular: veja em Ajustes. Três caminhos novos para quem já vai à Missa: o que vem depois do primeiro mês, achar um grupo e o que fazer quando a vontade esfria. A voz do terço para quando chega uma ligação, a busca acha mais coisas e as orações continuam de onde você parou. Obrigado por testar!
+O santo, a pintura e a cor de cada dia agora podem ficar na tela inicial do celular: veja em Ajustes. Três caminhos novos para quem já vai à Missa: o que vem depois do primeiro mês, achar um grupo e o que fazer quando a vontade esfria. A imagem da mensagem do dia ficou com letra maior, boa de ler no WhatsApp. A voz do terço para quando chega uma ligação, a busca acha mais coisas e as orações continuam de onde você parou. Obrigado por testar!
 ```
