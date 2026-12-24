@@ -4,12 +4,14 @@ import type { Journey, Motive } from '../storage/journey'
 import type { PathId } from './types'
 
 const STOP_LASTS_DAYS = 30
+const SETTLE_DAYS = 21
+const FOR_LATER: ReadonlySet<PathId> = new Set(['um-mes-depois', 'meu-lugar'])
 
 export const STEPS_BY_MOTIVE: Readonly<Record<Motive, readonly PathId[]>> = {
-  'primeira-vez': ['primeira-vez', 'comecar-a-rezar', 'depois-da-primeira'],
-  voltar: ['voltar', 'comecar-a-rezar', 'diante-do-sacrario'],
-  rezar: ['comecar-a-rezar', 'diante-do-sacrario', 'primeira-vez'],
-  fundo: ['diante-do-sacrario'],
+  'primeira-vez': ['primeira-vez', 'comecar-a-rezar', 'depois-da-primeira', 'um-mes-depois', 'meu-lugar'],
+  voltar: ['voltar', 'comecar-a-rezar', 'diante-do-sacrario', 'um-mes-depois', 'meu-lugar'],
+  rezar: ['comecar-a-rezar', 'diante-do-sacrario', 'primeira-vez', 'um-mes-depois', 'meu-lugar'],
+  fundo: ['diante-do-sacrario', 'meu-lugar'],
 }
 
 export interface NextStep {
@@ -17,12 +19,17 @@ export interface NextStep {
   readonly id: PathId
 }
 
-export function nextStep({ motivo, parado, feitos, dispensado }: Journey, todayKey: string): NextStep | undefined {
-  const isFresh = parado !== null && daysBetween(fromIsoKey(parado.em), fromIsoKey(todayKey)) <= STOP_LASTS_DAYS
+function daysSince(dayKey: string, todayKey: string): number {
+  return daysBetween(fromIsoKey(dayKey), fromIsoKey(todayKey))
+}
+
+export function nextStep({ motivo, parado, feitos, ultimo, dispensado }: Journey, todayKey: string): NextStep | undefined {
+  const isFresh = parado !== null && daysSince(parado.em, todayKey) <= STOP_LASTS_DAYS
   if (isFresh) return { tipo: 'parado', id: parado.id }
   if (dispensado || motivo === null) return undefined
   const id = STEPS_BY_MOTIVE[motivo].find((step) => !feitos.includes(step))
-  return id && { tipo: 'sugestao', id }
+  if (!id || (FOR_LATER.has(id) && ultimo !== null && daysSince(ultimo, todayKey) < SETTLE_DAYS)) return undefined
+  return { tipo: 'sugestao', id }
 }
 
 export function firstPage(motive: Motive): Page | undefined {

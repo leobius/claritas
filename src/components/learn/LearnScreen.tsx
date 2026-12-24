@@ -21,6 +21,9 @@ const SHELF: readonly { readonly id: PathId; readonly scene: PathScene }[] = [
   { id: 'quero-ser-batizado', scene: 'nave' },
   { id: 'depois-da-primeira', scene: 'povo' },
   { id: 'diante-do-sacrario', scene: 'noite' },
+  { id: 'um-mes-depois', scene: 'comunhao' },
+  { id: 'meu-lugar', scene: 'leitura' },
+  { id: 'esfriou', scene: 'sacrario' },
   { id: 'antes-da-prova', scene: 'lamparina' },
 ]
 

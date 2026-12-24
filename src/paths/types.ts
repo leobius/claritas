@@ -1,7 +1,7 @@
 import type { Page, Tab } from '../navigation/routes'
 import type { InviteId } from '../share/invites'
 
-export const PATH_IDS = ['primeira-vez', 'depois-da-primeira', 'voltar', 'quero-ser-batizado', 'comecar-a-rezar', 'diante-do-sacrario', 'antes-da-prova'] as const
+export const PATH_IDS = ['primeira-vez', 'depois-da-primeira', 'voltar', 'quero-ser-batizado', 'comecar-a-rezar', 'diante-do-sacrario', 'antes-da-prova', 'um-mes-depois', 'meu-lugar', 'esfriou'] as const
 
 export type PathId = (typeof PATH_IDS)[number]
 

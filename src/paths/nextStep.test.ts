@@ -30,6 +30,15 @@ describe('a linha de Hoje', () => {
     expect(nextStep({ ...start, dispensado: true }, TODAY)).toBeUndefined()
   })
 
+  it('o que vem depois do primeiro mês espera três semanas', () => {
+    const start = { ...chooseMotive(EMPTY_JOURNEY, 'voltar'), feitos: ['comecar-a-rezar', 'diante-do-sacrario'] as const }
+    const done = reachStep(start, at('voltar', 8), TODAY)
+    expect(nextStep(done, TODAY)).toBeUndefined()
+    expect(nextStep(done, '2027-01-28')).toBeUndefined()
+    expect(nextStep(done, '2027-01-29')).toEqual({ tipo: 'sugestao', id: 'um-mes-depois' })
+    expect(nextStep({ ...done, ultimo: null }, TODAY)).toEqual({ tipo: 'sugestao', id: 'um-mes-depois' })
+  })
+
   it('toda sugestão existe, e só quem já vai à Missa entra pelo Missário', () => {
     MOTIVES.flatMap((motive) => STEPS_BY_MOTIVE[motive]).forEach((id) => expect(pathById(id)).toBeDefined())
     expect(firstPage('primeira-vez')).toEqual({ kind: 'caminho', id: 'primeira-vez' })

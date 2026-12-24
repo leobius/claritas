@@ -15,6 +15,7 @@ export interface Journey {
   readonly motivo: Motive | null
   readonly parado: Stop | null
   readonly feitos: readonly PathId[]
+  readonly ultimo: string | null
   readonly dispensado: boolean
 }
 
@@ -24,7 +25,7 @@ interface Reached {
   readonly total: number
 }
 
-export const EMPTY_JOURNEY: Journey = { motivo: null, parado: null, feitos: [], dispensado: false }
+export const EMPTY_JOURNEY: Journey = { motivo: null, parado: null, feitos: [], ultimo: null, dispensado: false }
 
 const KEY = 'jornada'
 const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/
@@ -41,6 +42,7 @@ export function reachStep(journey: Journey, { id, passo, total }: Reached, today
     ...journey,
     parado: isSamePath ? null : journey.parado,
     feitos: journey.feitos.includes(id) ? journey.feitos : [...journey.feitos, id],
+    ultimo: journey.feitos.includes(id) ? journey.ultimo : todayKey,
   }
 }
 
@@ -66,11 +68,12 @@ function parseStop(raw: unknown): Stop | null {
 
 export function parseJourney(raw: unknown): Journey {
   if (!isRecord(raw)) return EMPTY_JOURNEY
-  const { feitos } = raw
+  const { feitos, ultimo } = raw
   return {
     motivo: MOTIVES.find((motive) => motive === raw.motivo) ?? null,
     parado: parseStop(raw.parado),
     feitos: Array.isArray(feitos) ? PATH_IDS.filter((id) => feitos.includes(id)) : [],
+    ultimo: typeof ultimo === 'string' && DATE_KEY.test(ultimo) ? ultimo : null,
     dispensado: raw.dispensado === true,
   }
 }

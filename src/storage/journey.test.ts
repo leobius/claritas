@@ -21,8 +21,8 @@ describe('onde a pessoa parou', () => {
     const paused = reachStep(EMPTY_JOURNEY, { id: 'voltar', passo: 3, total: 9 }, TODAY)
     expect(reachStep(paused, { id: 'voltar', passo: 0, total: 9 }, TODAY).parado).toBeNull()
     const done = reachStep(paused, { id: 'voltar', passo: 8, total: 9 }, TODAY)
-    expect(done).toMatchObject({ parado: null, feitos: ['voltar'] })
-    expect(reachStep(done, { id: 'voltar', passo: 8, total: 9 }, TODAY).feitos).toEqual(['voltar'])
+    expect(done).toMatchObject({ parado: null, feitos: ['voltar'], ultimo: TODAY })
+    expect(reachStep(done, { id: 'voltar', passo: 8, total: 9 }, '2027-03-01')).toMatchObject({ feitos: ['voltar'], ultimo: TODAY })
   })
 
   it('só olhar a capa de outro caminho não apaga a parada', () => {

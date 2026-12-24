@@ -1,17 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import { PRAYERS } from '../prayers'
+import { QUESTIONS } from '../questions'
+import { CHAPTERS } from '../customs'
 import { INVITES } from '../share/invites'
 import { copyProblems } from '../text/copyCheck'
 import { PATHS, pathById } from '.'
-import type { PathTarget } from './types'
+import type { GuidedPath, PathTarget } from './types'
 
 const PRAYER_IDS = new Set(PRAYERS.map((prayer) => prayer.id))
+const QUESTION_IDS = new Set(QUESTIONS.map((question) => question.id))
+const CUSTOM_IDS = new Set(CHAPTERS.flatMap((chapter) => chapter.costumes.map((custom) => custom.id)))
 const INVITE_IDS = new Set(INVITES.map((invite) => invite.id))
 
 function targetExists(target: PathTarget): boolean {
   if (target.tipo === 'caminho') return pathById(target.id) !== undefined
   if (target.tipo === 'convite') return INVITE_IDS.has(target.id)
   if (target.tipo === 'pagina' && target.page.kind === 'oracao') return PRAYER_IDS.has(target.page.id)
+  if (target.tipo === 'pagina' && target.page.kind === 'pergunta') return QUESTION_IDS.has(target.page.id)
+  if (target.tipo === 'pagina' && target.page.kind === 'costume') return CUSTOM_IDS.has(target.page.id)
   return true
 }
 
@@ -47,8 +53,9 @@ describe('caminhos de uma ideia por tela', () => {
     expect(problems).toEqual([])
   })
 
-  it('todo botão do fim leva a um lugar que existe', () => {
-    const broken = PATHS.flatMap((path) => path.fim.acoes.filter((action) => !targetExists(action.leva)).map((action) => `${path.id}: ${action.rotulo}`))
+  it('todo botão leva a um lugar que existe', () => {
+    const actionsOf = (path: GuidedPath) => [...path.fim.acoes, ...path.passos.flatMap(({ veja }) => (veja ? [veja] : []))]
+    const broken = PATHS.flatMap((path) => actionsOf(path).filter((action) => !targetExists(action.leva)).map((action) => `${path.id}: ${action.rotulo}`))
     expect(broken).toEqual([])
   })
 })
