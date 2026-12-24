@@ -86,13 +86,13 @@
   gap: 18px;
   max-width: 760px;
   margin: 0 auto;
-  animation: page-in 320ms ease-out;
+  animation: page-in 220ms ease-out;
 }
 
 @keyframes page-in {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    opacity: 0.4;
+    transform: translateY(6px);
   }
 }
 

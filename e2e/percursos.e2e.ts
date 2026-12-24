@@ -143,6 +143,18 @@ test('os botões do terço cabem na tela com a letra no máximo', async ({ page 
   }
 })
 
+test('com a voz, a frase acesa segue a gravação', async ({ page }) => {
+  await enter(page)
+  await page.locator('.tab-bar button', { hasText: 'Orações' }).click()
+  await page.locator('.feature-card', { hasText: 'Rezar o terço' }).click()
+  await page.getByRole('button', { name: 'Voz junto' }).click()
+  await expect(page.getByText('As vozes são sintéticas, feitas por computador.')).toBeVisible()
+  await page.getByRole('button', { name: /^Rezar o terço/ }).click()
+  await expect(page.locator('.rosary-line.is-now')).toHaveText('Creio em Deus Pai todo-poderoso,', { timeout: 12_000 })
+  const [voice, play] = await Promise.all([page.getByRole('button', { name: 'Voz: Voz junto' }).boundingBox(), page.locator('.rosary-play').boundingBox()])
+  expect(Math.abs((voice?.y ?? 0) + (voice?.height ?? 0) / 2 - (play?.y ?? 0) - (play?.height ?? 0) / 2)).toBeLessThan(4)
+})
+
 test('um terço parado ontem não volta', async ({ page }) => {
   await enter(page, { 'terco-parado': { conjunto: 'dolorosos', passo: 24, em: Date.parse('2027-01-01T20:00:00-03:00') } })
   await expect(page.locator('.home-row').first()).toBeVisible()

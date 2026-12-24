@@ -5,6 +5,7 @@ import { drawGlass, paintGlass, type PaintedGlass } from '../../design/glassPain
 
 const OPENING_MS = 1300
 const MAX_RATIO = 2
+const PAGE_ENTRANCE_MS = 260
 const NO_TOUCH: Point = { x: 0, y: 0 }
 
 interface Props {
@@ -14,10 +15,12 @@ interface Props {
   readonly touch: Point | null
 }
 
+const pageSettled = () => new Promise((resolve) => setTimeout(resolve, PAGE_ENTRANCE_MS))
+
 async function prepare(canvas: HTMLCanvasElement, { src, seed, focus }: Omit<Props, 'touch'>): Promise<PaintedGlass | undefined> {
   const image = new Image()
   image.src = src
-  await image.decode()
+  await Promise.all([image.decode(), pageSettled()])
   const ratio = Math.min(window.devicePixelRatio, MAX_RATIO)
   const { clientWidth, clientHeight } = canvas
   if (clientWidth === 0 || clientHeight === 0) return undefined
