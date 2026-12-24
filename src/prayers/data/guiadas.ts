@@ -11,6 +11,9 @@ export interface GuidedStep {
   readonly voz?: Speaker
   /** Oração do app rezada neste passo, mostrada com o latim quando houver. */
   readonly prayerId?: string
+  /** Quem fala neste passo, quando a oração é em família. */
+  readonly quem?: string
+  readonly momento?: 'menino' | 'canto'
 }
 
 export interface GuidedPrayer<Id extends string = string> {
@@ -19,6 +22,8 @@ export interface GuidedPrayer<Id extends string = string> {
   readonly resumo: string
   readonly passos: readonly GuidedStep[]
   readonly fonte: string
+  /** Aberta em tela cheia, para deixar o celular na mesa. */
+  readonly naMesa?: true
 }
 
 export const GUIDED_PRAYERS: readonly GuidedPrayer<GuidedPrayerId>[] = [

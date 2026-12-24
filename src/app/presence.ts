@@ -1,5 +1,6 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core'
 import { useEffect } from 'react'
+import { createAwake } from './awake'
 
 export type Touch = 'conta' | 'dezena' | 'luz'
 
@@ -37,16 +38,17 @@ function setAwake(on: boolean): void {
   presence.keepAwake({ on }).catch((error: unknown) => console.error('A tela não ficou acesa', error))
 }
 
+const holdAwake = createAwake(setAwake)
+
 export function useKeepAwake(isPraying = true): void {
   useEffect(() => {
     if (!canFeelTouch()) return
-    setAwake(true)
-    if (isPraying) return
-    const timer = setTimeout(() => setAwake(false), PAUSE_AWAKE_MS)
-    return () => clearTimeout(timer)
+    const release = holdAwake()
+    if (isPraying) return release
+    const timer = setTimeout(release, PAUSE_AWAKE_MS)
+    return () => {
+      clearTimeout(timer)
+      release()
+    }
   }, [isPraying])
-  useEffect(() => {
-    if (!canFeelTouch()) return
-    return () => setAwake(false)
-  }, [])
 }

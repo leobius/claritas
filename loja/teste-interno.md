@@ -6,7 +6,7 @@ O teste interno aceita até 100 pessoas, instala pela própria Play Store e não
 
 1. **Testar e lançar → Testes → Teste interno → Criar nova versão.**
 2. Aceite a assinatura de apps do Google Play quando ela aparecer.
-3. Envie `dist-apk/Claritas-1.4.1.aab` e cole as notas da versão de `ficha.md`.
+3. Envie `dist-apk/Claritas-1.5.0.aab` e cole as notas da versão de `ficha.md`.
 4. **Próximo → Salvar e publicar.**
 5. Na aba **Testadores**, crie uma lista com os e-mails de quem vai revisar. Tem que ser o e-mail da conta Google usada no celular da pessoa.
 6. Em **Como os testadores participam**, copie o link e mande para eles.

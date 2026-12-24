@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAmbience } from '../../ambience/context'
 import { useApp } from '../../app/context'
+import { useKeepAwake } from '../../app/presence'
 import { useReadingPlace } from '../../app/useReadingPlace'
 import { hasReminders } from '../../notifications/schedule'
 import { prayerById } from '../../prayers'
@@ -18,6 +19,7 @@ import { SourceText } from '../ui/SourceText'
 import { RoutineInvite } from '../routine/RoutineInvite'
 import { PrayerText } from './PrayerText'
 import { SpokenPassage } from './SpokenPassage'
+import { TableGuide } from './TableGuide'
 
 const OPTIONS = GUIDED_PRAYERS.map((p) => ({ id: p.id, label: p.id === 'manha' ? 'Manhã' : 'Noite' }))
 
@@ -43,6 +45,11 @@ function ReadingAloud({ paragraphs }: { readonly paragraphs: readonly string[] }
   )
 }
 
+function StayAwake() {
+  useKeepAwake(false)
+  return null
+}
+
 function GuidedSteps({ guided, onAmen }: { readonly guided: GuidedPrayer; readonly onAmen: () => void }) {
   const { index, isResumed, goTo: moveTo, leave } = useReadingPlace('guiada', guided.id, guided.passos.length)
   const panel = useRef<HTMLElement>(null)
@@ -66,6 +73,7 @@ function GuidedSteps({ guided, onAmen }: { readonly guided: GuidedPrayer; readon
 
   return (
     <section ref={panel} className="panel guided-steps" aria-live="polite">
+      <StayAwake key={index} />
       <StepCandles index={index} total={guided.passos.length} />
       <div key={index} className="guided-step">
         <h2 className="panel-heading">{step.titulo}</h2>
@@ -101,6 +109,11 @@ function GuidedSteps({ guided, onAmen }: { readonly guided: GuidedPrayer; readon
 }
 
 export function GuidedPrayerScreen({ id }: { readonly id: string }) {
+  const special = specialGuidedPrayer(id)
+  return special?.naMesa ? <TableGuide guided={special} /> : <GuidedPage id={id} />
+}
+
+function GuidedPage({ id }: { readonly id: string }) {
   const { back, routine, updateRoutine } = useApp()
   const [inviting, setInviting] = useState(false)
   useAmbience()

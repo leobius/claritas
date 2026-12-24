@@ -89,11 +89,12 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.4.3
+## Notas da versão 1.5.0
 
 ```
-O terço também pode ser rezado em latim, com o sentido em português embaixo de cada frase, e a língua troca no meio sem perder a conta.
-O som de fundo é novo: um órgão suave e contínuo, que se cala na Oração Eucarística. Ligue no botão de som das animações, do terço e das orações.
-O Missário ficou mais limpo: as leituras e o Evangelho aparecem logo na primeira tela.
-Obrigado por testar!
+A oração da ceia de Natal agora abre em tela cheia, para deixar o celular na mesa: letras grandes, quem fala em cada passo e a tela sempre acesa.
+O mais novo da casa pode colocar o Menino Jesus na manjedoura com um toque.
+"Noite feliz" toca com a letra acendendo linha por linha, e chegou "Carol of the Bells".
+A leitura do nascimento de Jesus e as orações da ceia também podem ser ouvidas.
+Feliz e santo Natal!
 ```

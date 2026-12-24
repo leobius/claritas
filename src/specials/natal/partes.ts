@@ -1,6 +1,6 @@
 import { epiphanyOf } from './periodo'
 import type { SpecialPart } from '../types'
-import { LUCAS_2, LUCAS_2_CREDITO, MENSAGEM_DA_CEIA, NOITE_FELIZ, NOITE_FELIZ_CREDITO } from './textos'
+import { LUCAS_2, LUCAS_2_CREDITO, MENSAGEM_DA_CEIA, NOITE_FELIZ_CREDITO } from './textos'
 
 const DIREITO_CANONICO = 'Código de Direito Canônico, cânones 916, 917, 919, 1246 a 1248 e 1251. https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann1244-1253_en.html'
 const DIRETORIO = 'Diretório sobre a piedade popular e a liturgia (2001), n. 109 a 118. https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html'
@@ -42,6 +42,11 @@ const NATAL: SpecialPart = {
         { pergunta: 'O dia 24 é de jejum?', resposta: 'Hoje não é obrigatório. Antigamente a véspera do Natal era dia de jejum e abstinência, e a festa começava depois da Missa. Quem quiser pode guardar uma refeição mais simples até a noite.', fonte: 'cân. 1251; Código de 1917, cân. 1252' },
         { pergunta: 'Trabalho no Natal ou estou doente. É pecado faltar?', resposta: 'Não, se você realmente não pode ir. Reze em casa, leia o Evangelho do dia e, se der, acompanhe a Missa pela TV. Vá assim que puder.', fonte: 'cân. 1248; Catecismo, 2181' },
       ],
+    },
+    {
+      tipo: 'musicas',
+      titulo: 'Música para a casa',
+      texto: 'Para tocar enquanto a mesa é posta ou o presépio é montado.',
     },
     {
       tipo: 'roteiro',
@@ -106,7 +111,7 @@ const CEIA: SpecialPart = {
       credito: LUCAS_2_CREDITO,
       nota: '"A claridade de Deus os cercou de luz." Em latim, claritas Dei. É daqui que vem o nome da Claritas.',
     },
-    { tipo: 'canto', titulo: 'Noite feliz', estrofes: NOITE_FELIZ, credito: NOITE_FELIZ_CREDITO },
+    { tipo: 'canto', titulo: 'Noite feliz', credito: NOITE_FELIZ_CREDITO },
   ],
   fontes: [DIRETORIO, 'Catecismo da Igreja Católica, n. 1669.'],
 }

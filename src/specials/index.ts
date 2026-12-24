@@ -41,8 +41,25 @@ export function currentNotice(active: ActiveSpecial, todayKey: string): CurrentN
   return notice && { key: `${active.special.id}:${active.ano}:${notice.id}`, notice, chamada: countdown(notice, active.ano, todayKey) }
 }
 
+export interface SpecialNow {
+  readonly guiada: GuidedPrayer
+  readonly texto: string
+}
+
+export function specialNow(todayKey: string, hour: number): SpecialNow | undefined {
+  const active = activeSpecial(todayKey)
+  const now = `${todayKey}T${String(hour).padStart(2, '0')}`
+  const moment = active?.special.momentos.find(({ de, ate }) => now >= de(active.ano) && now < ate(active.ano))
+  const guiada = moment && specialGuidedPrayer(moment.guiadaId)
+  return moment && guiada && { guiada, texto: moment.texto }
+}
+
 export function specialById(id: string): Special | undefined {
   return SPECIALS.find((special) => special.id === id)
+}
+
+export function recordedClip(text: string): string | undefined {
+  return SPECIALS.flatMap(({ gravacoes }) => Object.entries(gravacoes)).find(([, texto]) => texto === text)?.[0]
 }
 
 export function specialGuidedPrayer(id: string): GuidedPrayer | undefined {

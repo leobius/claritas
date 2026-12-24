@@ -1,7 +1,13 @@
 import { useApp } from '../../app/context'
-import { specialGuidedPrayer, type ActiveSpecial } from '../../specials'
+import { CAROLS } from '../../chants/carols'
+import { spokenTexts } from '../../prayers/spoken'
+import { recordedClip, specialGuidedPrayer, type ActiveSpecial } from '../../specials'
 import type { SpecialBlock } from '../../specials/types'
+import { SingAlong } from '../chants/SingAlong'
+import { SongButton } from '../chants/SongButton'
+import { SongCredit } from '../chants/SongCredit'
 import { RowLink } from '../home/WidgetFrame'
+import { SpokenPassage } from '../prayers/SpokenPassage'
 import { Icon } from '../ui/Icon'
 import { CribBlock } from './CribBlock'
 import { GracesBlock } from './GracesBlock'
@@ -73,9 +79,9 @@ function ReadingBlock({ block }: { readonly block: BlockOf<'leitura'> }) {
     <section className="panel special-reading">
       <h2 className="panel-heading">{block.titulo}</h2>
       <p className="info-label">{block.referencia}</p>
-      {block.paragrafos.map((paragraph) => (
-        <p key={paragraph.slice(0, 32)} className="reading">{paragraph}</p>
-      ))}
+      <div className="prayer-text is-reading">
+        <SpokenPassage passage={spokenTexts(block.paragrafos, recordedClip)} verses={block.paragrafos.map((pt) => ({ pt }))} />
+      </div>
       {block.nota && <p className="special-note">{block.nota}</p>}
       <p className="source">{block.credito}</p>
     </section>
@@ -86,10 +92,25 @@ function SongBlock({ block }: { readonly block: BlockOf<'canto'> }) {
   return (
     <section className="panel special-song">
       <h2 className="panel-heading">{block.titulo}</h2>
-      {block.estrofes.map((verse) => (
-        <p key={verse[1]} className="reading">{verse.join('\n')}</p>
-      ))}
+      <SingAlong />
       <p className="source">{block.credito}</p>
+    </section>
+  )
+}
+
+function MusicBlock({ block }: { readonly block: BlockOf<'musicas'> }) {
+  return (
+    <section className="panel special-music">
+      <h2 className="panel-heading">{block.titulo}</h2>
+      <p className="special-text">{block.texto}</p>
+      {CAROLS.map((carol) => (
+        <div key={carol.slug} className="special-carol">
+          <h3>{carol.titulo}</h3>
+          <p>{carol.sobre}</p>
+          <SongButton song={carol} label="Tocar" />
+          <SongCredit song={carol} />
+        </div>
+      ))}
     </section>
   )
 }
@@ -128,6 +149,8 @@ export function SpecialBlockView({ block, active }: { readonly block: SpecialBlo
       return <ReadingBlock block={block} />
     case 'canto':
       return <SongBlock block={block} />
+    case 'musicas':
+      return <MusicBlock block={block} />
     case 'atalhos':
       return <ShortcutsBlock block={block} />
   }

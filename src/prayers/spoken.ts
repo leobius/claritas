@@ -92,6 +92,12 @@ export function passagesOf(prayer: Prayer): readonly Passage[] {
   }))
 }
 
+export function spokenTexts(texts: readonly string[], clipOfText: (text: string) => string | undefined): Passage | undefined {
+  const clips = texts.map(clipOfText)
+  if (texts.length === 0 || clips.some((clipe) => clipe === undefined)) return undefined
+  return { nome: '', verso: 0, linhas: texts.flatMap((text, verso) => cut(text, { tipo: 'oracao', parte: 'juntos', clipe: clips[verso] }).map((line) => ({ ...line, passo: verso, verso }))) }
+}
+
 export function spokenStep(guidedId: string, index: number, texto: string, quem: Speaker): Passage {
   const clipe = clipName(`guiada-${guidedId}`, quem, index + 1)
   const linhas = cut(texto.replace(REFERENCE, ''), { tipo: 'oracao', parte: 'juntos', clipe }).map((line) => ({ ...line, passo: 0, verso: 0 }))

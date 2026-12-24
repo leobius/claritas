@@ -1,5 +1,5 @@
 import type { GuidedPrayer } from '../../prayers/data/guiadas'
-import { BENCAO_DA_CEIA, LUCAS_2, NOITE_FELIZ, ORACAO_DO_MENINO } from './textos'
+import { BENCAO_DA_CEIA, LUCAS_2, ORACAO_DO_MENINO, ORACAO_PELOS_AUSENTES } from './textos'
 
 const FONTE_DA_CEIA =
   'Diretório sobre a piedade popular e a liturgia (2001), n. 109, que propõe para esta noite a leitura do nascimento segundo São Lucas, cânticos, preces e a bênção da mesa em família; Catecismo da Igreja Católica, n. 1669 (os leigos podem presidir algumas bênçãos). As orações foram escritas para o app.'
@@ -8,46 +8,56 @@ const CEIA: GuidedPrayer = {
   id: 'ceia-de-natal',
   titulo: 'A ceia de Natal',
   resumo: 'Para rezar em família antes de servir. Quem conduz lê em voz alta.',
+  naMesa: true,
   passos: [
     {
       titulo: 'Reunir todo mundo',
       instrucao: 'Desligue a televisão, acenda uma vela e chame todos para perto do presépio ou da mesa. De pé, façam juntos o sinal da cruz, devagar.',
+      quem: 'Todos juntos',
       oracao: 'Em nome do Pai, e do Filho e do Espírito Santo. Amém.',
     },
     {
       titulo: 'Ouvir o que aconteceu',
       instrucao: 'Alguém lê o Evangelho em voz alta. Pode ser um avô, uma criança que já sabe ler, ou um pouco cada um.',
+      quem: 'Quem lê',
       leitura: LUCAS_2,
     },
     {
       titulo: 'O Menino chega',
-      instrucao: 'O mais novo da casa coloca o Menino Jesus na manjedoura. Fiquem um instante em silêncio. Se não houver presépio, olhem para a vela acesa.',
+      instrucao: 'O mais novo da casa coloca o Menino Jesus na manjedoura. Se não houver presépio, coloquem neste aqui. Depois, um instante em silêncio.',
+      momento: 'menino',
+      quem: 'Quem conduz',
       oracao: ORACAO_DO_MENINO,
     },
     {
       titulo: 'Agradecer',
       instrucao: 'Cada um diz uma coisa boa deste ano, com poucas palavras. Ninguém é obrigado: quem não quiser falar agradece em silêncio. Depois de cada um, todos respondem.',
+      quem: 'Todos respondem',
       oracao: 'Obrigado, Senhor!',
     },
     {
       titulo: 'Lembrar quem não está',
       instrucao: 'Digam o nome de quem está longe, de quem está doente e de quem já morreu. Lembrem também de quem não tem ceia nem casa nesta noite.',
-      oracao: 'Senhor, cuidai de cada um deles. E às almas dos nossos fiéis defuntos, dai o descanso eterno. Amém.',
+      quem: 'Quem conduz',
+      oracao: ORACAO_PELOS_AUSENTES,
     },
     {
       titulo: 'Rezar como Jesus ensinou',
       instrucao: 'De mãos juntas, rezem todos o Pai-Nosso.',
+      quem: 'Todos juntos',
       prayerId: 'pai-nosso',
     },
     {
       titulo: 'Abençoar a mesa',
       instrucao: 'Quem conduz reza a bênção. No fim, todos fazem o sinal da cruz.',
+      quem: 'Quem conduz',
       oracao: BENCAO_DA_CEIA,
     },
     {
       titulo: 'Cantar e se abraçar',
       instrucao: 'Cantem "Noite feliz" e desejem uns aos outros um santo Natal. Agora é hora da ceia!',
-      leitura: NOITE_FELIZ.map((estrofe) => estrofe.join('\n')),
+      momento: 'canto',
+      quem: 'Todos cantam',
     },
   ],
   fonte: FONTE_DA_CEIA,
@@ -57,25 +67,31 @@ const CEIA_CURTA: GuidedPrayer = {
   id: 'ceia-curta',
   titulo: 'A ceia em dois minutos',
   resumo: 'Para quando a família não tem o costume de rezar. Curta, simples e inteira.',
+  naMesa: true,
   passos: [
     {
       titulo: 'Chamar com leveza',
       instrucao: 'Diga algo como: "Antes de comer, posso fazer uma oração rápida?". Quase ninguém diz não. Comece pelo sinal da cruz.',
+      quem: 'Todos juntos',
       oracao: 'Em nome do Pai, e do Filho e do Espírito Santo. Amém.',
     },
     {
       titulo: 'Dizer por que estamos aqui',
-      instrucao: 'Leia só este trecho, sem pressa.',
+      instrucao: 'Leia só este trecho, sem pressa. Depois, o mais novo coloca o Menino na manjedoura: a do presépio ou esta aqui.',
+      momento: 'menino',
+      quem: 'Quem lê',
       leitura: [LUCAS_2[2]],
     },
     {
       titulo: 'Rezar juntos',
       instrucao: 'O Pai-Nosso quase todo mundo sabe. Rezem em voz alta.',
+      quem: 'Todos juntos',
       prayerId: 'pai-nosso',
     },
     {
       titulo: 'Abençoar a mesa',
       instrucao: 'Termine com a bênção e o sinal da cruz. Pronto: feliz Natal, e bom apetite!',
+      quem: 'Quem conduz',
       oracao: BENCAO_DA_CEIA,
     },
   ],

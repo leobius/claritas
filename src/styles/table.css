@@ -1,0 +1,172 @@
+.table-scene {
+  position: absolute;
+  inset: 0;
+  padding-top: calc(48px + var(--safe-top));
+  background: #1d3560;
+}
+
+.table-scene .crib-scene {
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  overflow: visible;
+}
+
+.immersive:has(.table-scene) .immersive-art {
+  min-height: 31svh;
+  margin-bottom: -10px;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+}
+
+.immersive:has(.table-scene) .immersive-text {
+  max-height: 62svh;
+}
+
+@media (max-height: 680px) {
+  .immersive:has(.table-scene) .immersive-art {
+    min-height: 23svh;
+  }
+
+  .immersive:has(.table-scene) .immersive-text {
+    max-height: 70svh;
+  }
+}
+
+:root[data-letra='maior'] .immersive:has(.table-scene) .immersive-art {
+  min-height: 21svh;
+}
+
+:root[data-letra='maior'] .immersive:has(.table-scene) .immersive-text {
+  max-height: 72svh;
+}
+
+.table-title {
+  margin-top: 10px;
+  font-size: clamp(1.6rem, 7vw, 2.1rem);
+}
+
+.table-guide {
+  font-size: 1.06rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.immersive .prayer-text {
+  gap: 14px;
+  padding: 20px 18px;
+}
+
+.immersive .prayer-text .verse {
+  font-size: 1.4rem;
+  line-height: 1.42;
+}
+
+.immersive .prayer-text.is-reading .verse {
+  text-align: left;
+}
+
+.table-speaker {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.immersive .table-speaker + .prayer-text .passage-voice {
+  align-items: flex-end;
+  margin: -74px -18px 6px 0;
+}
+
+.immersive .table-speaker + .prayer-text .passage-voice small {
+  align-self: center;
+  margin: 18px 0 0 18px;
+}
+
+.table-came {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #fdf1cf;
+  animation: text-in 460ms ease-out both;
+}
+
+.table-came > p {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--primary-deep);
+}
+
+.table-manger {
+  align-self: stretch;
+  padding-block: 12px;
+}
+
+.sing-along {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.sing-along .reading {
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.song-line {
+  display: block;
+  transition: opacity 300ms ease, color 300ms ease;
+}
+
+.sing-along.is-singing .song-line:not(.is-now) {
+  opacity: 0.45;
+}
+
+.song-line.is-now {
+  font-weight: 650;
+}
+
+.song-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.song-control .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.special-carol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 18px;
+}
+
+.special-carol + .special-carol {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.special-carol h3 {
+  font-size: 1.35rem;
+}
+
+.special-carol > p:not(.source) {
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.special-carol .source {
+  margin: 0;
+  text-align: left;
+}

@@ -1,7 +1,7 @@
 import { APP_INVITE } from '../../share/appLinks'
 
 export const LUCAS_2: readonly string[] = [
-  'Aconteceu naqueles dias que saiu um édito de César Augusto, para que fosse recenseado todo o mundo. Este primeiro recenseamento foi feito por Cirino, governador da Síria. E iam todos recensear-se, cada um à sua cidade.',
+  'Aconteceu naqueles dias que saiu um edito de César Augusto, para que fosse recenseado todo o mundo. Este primeiro recenseamento foi feito por Cirino, governador da Síria. E iam todos recensear-se, cada um à sua cidade.',
   'E subiu também José da Galileia, da cidade de Nazaré, à Judeia, à cidade de Davi, que se chamava Belém, porque era da casa e família de Davi, para se recensear com a sua esposa Maria, que estava grávida.',
   'E, estando ali, aconteceu completarem-se os dias em que havia de dar à luz. E deu à luz o seu Filho primogênito, e o enfaixou, e o reclinou numa manjedoura, porque não havia lugar para eles na estalagem.',
   'Ora, naquela mesma comarca havia uns pastores que vigiavam e revezavam entre si as vigílias da noite, para guardarem o seu rebanho. E eis que se apresentou junto deles um anjo do Senhor, e a claridade de Deus os cercou de luz, e tiveram grande temor.',
@@ -23,6 +23,8 @@ export const NOITE_FELIZ_CREDITO =
 
 export const ORACAO_DO_MENINO =
   'Menino Jesus, não havia lugar para vós na estalagem. Há lugar para vós nesta casa. Entrai na nossa mesa, nas nossas conversas e no nosso coração, e ficai conosco. Amém.'
+
+export const ORACAO_PELOS_AUSENTES = 'Senhor, cuidai de cada um deles. E às almas dos nossos fiéis defuntos, dai o descanso eterno. Amém.'
 
 export const BENCAO_DA_CEIA =
   'Senhor, nesta noite nos destes o vosso Filho, e com ele nos destes tudo. Abençoai-nos, e a estes dons que da vossa bondade vamos receber. Abençoai quem preparou esta mesa e dai o pão a quem não o tem. Por Cristo, Senhor nosso. Amém.'

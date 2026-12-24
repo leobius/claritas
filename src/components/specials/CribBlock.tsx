@@ -2,14 +2,14 @@ import { useState } from 'react'
 import { useApp } from '../../app/context'
 import { useClockValue } from '../../app/useClockValue'
 import type { ActiveSpecial } from '../../specials'
+import { canChildArrive, CHILD, cribKey } from '../../specials/crib'
 import type { SpecialBlock } from '../../specials/types'
 import { loadGestures, persistGestures, toggleGesture } from '../../storage/specialGestures'
 import { usePersisted } from '../../storage/usePersisted'
 import { Icon } from '../ui/Icon'
 import { CribScene } from './CribScene'
 
-const NIGHT_HOUR = 18
-const CHILD = 'menino'
+const HOLY_FAMILY = 'familia'
 const readHour = () => new Date().getHours()
 
 interface GestureProps {
@@ -44,10 +44,11 @@ export function CribBlock({ block, active }: Props) {
   const hour = useClockValue(readHour)
   const [gestures, updateGestures, isUnsaved] = usePersisted(loadGestures, persistGestures)
   const [news, setNews] = useState('')
-  const key = `${active.special.id}:${active.ano}`
+  const key = cribKey(active)
   const done = new Set(gestures[key] ?? [])
-  const night = block.meninoEm(active.ano)
-  const holyNight = todayKey > night || (todayKey === night && hour >= NIGHT_HOUR)
+  const holyNight = canChildArrive(block.meninoEm(active.ano), todayKey, hour)
+  const childArrived = holyNight && done.has(CHILD)
+  const here = childArrived ? new Set([...done, HOLY_FAMILY]) : done
   const toggle = (id: string, arrived: string) => {
     setNews(done.has(id) ? '' : arrived)
     updateGestures((current) => toggleGesture(current, key, id))
@@ -55,7 +56,7 @@ export function CribBlock({ block, active }: Props) {
   return (
     <section className="panel crib" aria-labelledby="crib-title">
       <div className="crib-stage">
-        <CribScene here={done} childArrived={holyNight && done.has(CHILD)} magi={todayKey >= block.reisEm(active.ano)} />
+        <CribScene here={here} childArrived={childArrived} magi={todayKey >= block.reisEm(active.ano)} />
         <p className="crib-news" role="status">{news && <span key={news}>{news}</span>}</p>
       </div>
       <h2 id="crib-title" className="panel-heading">{block.titulo}</h2>
@@ -68,7 +69,7 @@ export function CribBlock({ block, active }: Props) {
         <Gesture
           titulo="Colocar o Menino na manjedoura"
           texto={holyNight ? 'Reze um instante diante dele. É por isso que tudo foi preparado.' : 'Ele chega na noite do dia 24. A manjedoura espera vazia, e nós também.'}
-          done={holyNight && done.has(CHILD)}
+          done={childArrived}
           locked={!holyNight}
           onToggle={() => toggle(CHILD, 'O Menino nasceu. Vinde, adoremos!')}
         />

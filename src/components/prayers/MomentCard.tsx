@@ -15,7 +15,7 @@ function readMinutes(): number {
 export function MomentCard({ compact = false }: { readonly compact?: boolean }) {
   const { open, todayKey } = useApp()
   const minutes = useClockValue(readMinutes)
-  const moment = prayerMoment(minutes, liturgicalDay(fromIsoKey(todayKey)).season)
+  const moment = prayerMoment(minutes, liturgicalDay(fromIsoKey(todayKey)).season, todayKey)
   return (
     <button type="button" className={['moment-card', `sky-${moment.sky}`, compact && 'is-compact'].filter(Boolean).join(' ')} onClick={() => open(moment.target)}>
       <Horizon sky={moment.sky} />

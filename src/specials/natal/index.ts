@@ -3,6 +3,7 @@ import type { Special } from '../types'
 import { GUIADAS_DO_NATAL } from './guiadas'
 import { PARTES_DO_NATAL } from './partes'
 import { christmasPeriod } from './periodo'
+import { GRAVACOES_DO_NATAL } from './voz'
 
 export const NATAL_E_ANO_NOVO: Special = {
   id: 'natal-e-ano-novo',
@@ -50,6 +51,11 @@ export const NATAL_E_ANO_NOVO: Special = {
       contagem: { ate: (ano) => `${ano + 1}-01-01`, hoje: 'Feliz ano novo', evento: 'o ano novo' },
     },
   ],
+  momentos: [
+    { guiadaId: 'ceia-de-natal', texto: 'Antes de servir, agradeçam juntos. O passo a passo está pronto.', de: (ano) => `${ano}-12-24T19`, ate: (ano) => `${ano}-12-25T03` },
+    { guiadaId: 'virada-do-ano', texto: 'Agradeça o ano que passou e entregue o próximo a Deus.', de: (ano) => `${ano}-12-31T21`, ate: (ano) => `${ano + 1}-01-01T02` },
+  ],
   partes: PARTES_DO_NATAL,
   guiadas: GUIADAS_DO_NATAL,
+  gravacoes: GRAVACOES_DO_NATAL,
 }

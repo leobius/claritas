@@ -13,4 +13,5 @@ export interface Chant {
   readonly licenca: string
   readonly fonte: string
   readonly duracao: number
+  readonly genero?: string
 }

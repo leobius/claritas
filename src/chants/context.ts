@@ -9,6 +9,7 @@ export interface ChantPlayerApi {
   readonly toggle: () => void
   readonly pause: () => void
   readonly stop: () => void
+  readonly at: () => number
 }
 
 export const ChantPlayerContext = createContext<ChantPlayerApi | null>(null)

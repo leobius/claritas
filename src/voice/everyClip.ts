@@ -1,18 +1,22 @@
 import { rosaryWalk } from '../content/learn/rosaryWalk'
 import { PRAYERS, ROSARY_MYSTERIES } from '../prayers'
 import { GUIDED_PRAYERS } from '../prayers/data/guiadas'
-import { passagesOf, spokenStep } from '../prayers/spoken'
+import { passagesOf, spokenStep, spokenTexts } from '../prayers/spoken'
 import { latinPassagesOf } from '../prayers/spokenLatin'
 import { isPartOfClip } from '../rosary/clipOf'
 import { clipTexts } from '../rosary/clipTexts'
 import { WORDINGS } from '../rosary/latin'
 import { rosaryScript, type Line, type Script } from '../rosary/script'
-import { SPECIALS } from '../specials'
+import { recordedClip, SPECIALS } from '../specials'
 import { wayOfTheCross } from '../viaSacra/way'
 
 function guidedLines(): readonly (readonly Line[])[] {
   const guides = [...GUIDED_PRAYERS, ...SPECIALS.flatMap(({ guiadas }) => guiadas)]
   return guides.flatMap(({ id, passos }) => passos.flatMap(({ oracao, voz }, index) => (oracao && voz ? [spokenStep(id, index, oracao, voz).linhas] : [])))
+}
+
+function specialLines(): readonly (readonly Line[])[] {
+  return SPECIALS.flatMap(({ gravacoes }) => Object.values(gravacoes)).map((texto) => spokenTexts([texto], recordedClip)?.linhas ?? [])
 }
 
 const toRecord = ({ linhas }: Script) => linhas.filter(({ clipe }) => !isPartOfClip(clipe))
@@ -24,6 +28,7 @@ export function everyReading(): readonly (readonly Line[])[] {
     ...[false, true].map((isShort) => wayOfTheCross(isShort).linhas),
     ...PRAYERS.flatMap(passagesOf).map(({ linhas }) => linhas),
     ...guidedLines(),
+    ...specialLines(),
     ...PRAYERS.flatMap(latinPassagesOf).map((passage) => passage?.linhas ?? []),
   ]
 }

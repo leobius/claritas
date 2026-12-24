@@ -4,10 +4,12 @@ interface Props {
   readonly here: ReadonlySet<string>
   readonly childArrived: boolean
   readonly magi: boolean
+  readonly isWaiting?: boolean
 }
 
 const STARS = [
   [28, 34, 1.6], [58, 62, 1.1], [84, 24, 1.3], [112, 54, 1], [146, 28, 1.5], [206, 22, 1.1], [300, 30, 1.6], [326, 66, 1.2], [342, 22, 1], [276, 74, 1], [36, 96, 1.1], [324, 104, 1.3], [98, 88, 0.9], [-38, 48, 1.3], [-86, 26, 1.1], [-124, 84, 1], [402, 44, 1.2], [446, 82, 1], [478, 30, 1.4],
+  [44, -18, 1.2], [128, -34, 1.4], [232, -22, 1], [318, -44, 1.3], [80, -78, 1], [186, -92, 1.3], [276, -110, 1.1], [24, -128, 1.4], [148, -152, 1], [334, -166, 1.2],
 ] as const
 
 function Arrival({ on, children }: { readonly on: boolean; readonly children: ReactNode }) {
@@ -203,10 +205,11 @@ function describe({ here, childArrived, magi }: Props): string {
 }
 
 export function CribScene(props: Props) {
-  const { here, childArrived, magi } = props
+  const { here, childArrived, magi, isWaiting = false } = props
   return (
     <svg className="crib-scene" viewBox="0 0 360 280" preserveAspectRatio="xMidYMax meet" role="img" aria-label={describe(props)}>
       <Defs />
+      <rect x="-500" y="-600" width="1360" height="601" fill="#1d3560" />
       <rect x="-500" width="1360" height="280" fill="url(#crib-sky)" />
       {STARS.map(([x, y, r], index) => (
         <circle key={`${x}-${y}`} className="crib-twinkle" style={{ animationDelay: `${(index % 5) * 0.7}s` }} cx={x} cy={y} r={r} fill="#fffaf0" />
@@ -221,6 +224,7 @@ export function CribScene(props: Props) {
         <Mary />
         <Joseph />
       </Arrival>
+      {isWaiting && <circle className="crib-pulse" cx="180" cy="218" r="34" fill="url(#crib-glow)" />}
       <Manger />
       <Arrival on={childArrived}><Child /></Arrival>
       <Arrival on={here.has('pastores')}>

@@ -16,6 +16,8 @@ interface Props {
   readonly art: ReactNode
   readonly light?: CSSProperties
   readonly compactArt?: boolean
+  /** O que o toque na cena faz. Com null, a cena não vira a página. */
+  readonly onArt?: (() => void) | null
   readonly hasSound?: boolean
   readonly children: ReactNode
   readonly next: FrameAction
@@ -34,7 +36,7 @@ function Progress({ index, total }: { readonly index: number; readonly total: nu
   )
 }
 
-export function ImmersiveFrame({ label, index, total, art, light, compactArt = false, hasSound = false, children, next, extra, onBack, onClose }: Props) {
+export function ImmersiveFrame({ label, index, total, art, light, compactArt = false, onArt, hasSound = false, children, next, extra, onBack, onClose }: Props) {
   useImmersive()
   const text = useFocusOnOpen<HTMLDivElement>()
   useEffect(() => {
@@ -45,8 +47,9 @@ export function ImmersiveFrame({ label, index, total, art, light, compactArt = f
       <h1 className="only-heard">{label}</h1>
       <div className="immersive-art" aria-hidden="true">
         {art}
-        {onBack && <span className="immersive-tap is-back" onClick={onBack} />}
-        <span className={onBack ? 'immersive-tap is-next' : 'immersive-tap is-next is-wide'} onClick={next.onClick} />
+        {onArt && <span className="immersive-tap is-wide" onClick={onArt} />}
+        {onArt === undefined && onBack && <span className="immersive-tap is-back" onClick={onBack} />}
+        {onArt === undefined && <span className={onBack ? 'immersive-tap is-next' : 'immersive-tap is-next is-wide'} onClick={next.onClick} />}
       </div>
       <header className="immersive-bar">
         <Progress index={index} total={total} />

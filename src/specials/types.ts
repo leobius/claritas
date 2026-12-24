@@ -41,7 +41,8 @@ export type SpecialBlock =
   | { readonly tipo: 'perguntas'; readonly titulo: string; readonly itens: readonly Question[] }
   | { readonly tipo: 'roteiro'; readonly titulo: string; readonly itens: readonly TimelineItem[] }
   | { readonly tipo: 'leitura'; readonly titulo: string; readonly referencia: string; readonly paragrafos: readonly string[]; readonly credito: string; readonly nota?: string }
-  | { readonly tipo: 'canto'; readonly titulo: string; readonly estrofes: readonly (readonly string[])[]; readonly credito: string }
+  | { readonly tipo: 'canto'; readonly titulo: string; readonly credito: string }
+  | { readonly tipo: 'musicas'; readonly titulo: string; readonly texto: string }
   | { readonly tipo: 'atalhos'; readonly titulo: string; readonly itens: readonly Shortcut[] }
 
 export interface SpecialPart {
@@ -62,6 +63,14 @@ export interface SpecialNotice {
   readonly contagem?: { readonly ate: (ano: number) => string; readonly hoje: string; readonly evento: string }
 }
 
+/** Horas em que o cartão "Para agora" abre uma oração do especial. */
+export interface SpecialMoment {
+  readonly guiadaId: string
+  readonly texto: string
+  readonly de: (ano: number) => string
+  readonly ate: (ano: number) => string
+}
+
 export interface Special {
   readonly id: string
   readonly titulo: string
@@ -69,6 +78,8 @@ export interface Special {
   readonly arte: ArtImage
   readonly periodo: (ano: number) => Period
   readonly avisos: readonly SpecialNotice[]
+  readonly momentos: readonly SpecialMoment[]
   readonly partes: readonly SpecialPart[]
   readonly guiadas: readonly GuidedPrayer[]
+  readonly gravacoes: Readonly<Record<string, string>>
 }
