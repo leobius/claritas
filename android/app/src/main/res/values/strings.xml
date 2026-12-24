@@ -4,4 +4,8 @@
     <string name="title_activity_main">Claritas</string>
     <string name="package_name">com.leobius.claritas</string>
     <string name="custom_url_scheme">com.leobius.claritas</string>
+    <string name="widget_nome">O dia na Igreja</string>
+    <string name="widget_descricao">O santo, a pintura e a cor de cada dia.</string>
+    <string name="widget_sem_dia">Hoje na Igreja</string>
+    <string name="widget_abrir">Toque para ver o dia</string>
 </resources>

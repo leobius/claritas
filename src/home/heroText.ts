@@ -42,7 +42,7 @@ function noteOf(day: LiturgicalDay, card: DayCard): string {
   return rank ? `${rank} · ${season}` : season
 }
 
-function verbOf(day: LiturgicalDay, card: DayCard): string {
+export function verbOf(day: LiturgicalDay, card: DayCard): string {
   if (!card.destaque) return GOSPEL_TITLES.has(day.season) ? 'Hoje no Evangelho' : 'Hoje na Igreja'
   return card.destaque.rank === 'devocao' ? 'Hoje se lembra' : 'Hoje a Igreja celebra'
 }

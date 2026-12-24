@@ -4,6 +4,7 @@ import { PageHeader } from '../ui/PageHeader'
 import { CurrentDevotion } from './CurrentDevotion'
 import { BackupPanel } from './BackupPanel'
 import { ErasePanel } from './ErasePanel'
+import { HomeScreenPanel } from './HomeScreenPanel'
 import { NameField } from './NameField'
 import { TextSizeField } from './TextSizeField'
 import { WidgetSettings } from './WidgetSettings'
@@ -33,6 +34,7 @@ export function SettingsScreen() {
         <p className="panel-intro">Ela já vem com o essencial. Se quiser mais, ligue um cartão: ele aparece no fim da página, na ordem que você escolher.</p>
         <WidgetSettings />
       </section>
+      <HomeScreenPanel />
       <BackupPanel />
       <section className="panel">
         <h2 className="panel-title">Conhecer o app</h2>

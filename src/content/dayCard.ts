@@ -13,8 +13,7 @@ import {
   seasonCard,
   seasonSuggestion,
 } from './fallback'
-import { paintingForDay } from './gospelArt'
-import { IMAGES } from './images'
+import { paintingForDay, paintingForFeast } from './gospelArt'
 import { suggestPrayers } from './prayerSuggestions'
 import { seasonDayContent, type SeasonDayContent } from './seasonDays'
 import { CELEBRATION_COSTUMES, seasonDayCostumes } from './traditions'
@@ -99,7 +98,7 @@ function buildCard(day: LiturgicalDay): DayCard {
     oracao: content.oracao,
     ilustracao:
       content.ilustracao ?? (featured ? KIND_ILLUSTRATION[featured.kind] : SEASON_ILLUSTRATION[day.season]),
-    arte: featured ? IMAGES[featured.id] : paintingForDay(day, content.titulo),
+    arte: featured ? paintingForFeast(featured.id) : paintingForDay(day, content.titulo),
     costumes,
     paraViverHoje,
     oracoes: content.oracoes ?? suggestPrayers(day),

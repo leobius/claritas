@@ -44,6 +44,12 @@ export const PAINTING_TITLES: Partial<Readonly<Record<GospelPainting, readonly s
   pastores: ['Vigília do Natal'],
 }
 
+const FEAST_PAINTING: Readonly<Record<string, ArtImage>> = { 'corpus-christi': GOSPEL_ART.ceia }
+
+export function paintingForFeast(id: string): ArtImage | undefined {
+  return IMAGES[id] ?? FEAST_PAINTING[id]
+}
+
 const TITLE_PAINTING: ReadonlyMap<string, ArtImage> = new Map([
   ...Object.entries(PAINTING_TITLES).flatMap(([id, titles]) => titles.map((title): [string, ArtImage] => [title, GOSPEL_ART[id as GospelPainting]])),
   ['A luz no monte', IMAGES.transfiguracao],

@@ -47,7 +47,7 @@ const PLACES: readonly SearchItem[] = [
   { id: 'salvos', titulo: 'Salvos', detalhe: 'As orações e os santos que você guardou', corpo: ['favoritos'], leva: page({ kind: 'salvos' }) },
   { id: 'imagens', titulo: 'Que imagem é esta?', detalhe: 'Descubra quem está no altar', corpo: ['estátua', 'altar', 'reconhecer o santo'], leva: page({ kind: 'imagens' }) },
   { id: 'devocao', titulo: 'Santo de devoção', detalhe: 'Escolher um intercessor', corpo: ['padroeiro'], leva: page({ kind: 'devocao' }) },
-  { id: 'ajustes', titulo: 'Ajustes', detalhe: 'Letra, nome, cópia das anotações', corpo: ['configurações', 'tamanho da letra', 'cópia de segurança', 'apagar dados', 'privacidade'], leva: page({ kind: 'ajustes' }) },
+  { id: 'ajustes', titulo: 'Ajustes', detalhe: 'Letra, nome, cópia das anotações', corpo: ['configurações', 'tamanho da letra', 'widget', 'tela inicial do celular', 'cópia de segurança', 'apagar dados', 'privacidade'], leva: page({ kind: 'ajustes' }) },
   { id: 'ajuda', titulo: 'Preciso de ajuda', detalhe: 'Telefones para falar com alguém agora', corpo: ['CVV', 'socorro', 'telefone'], leva: page({ kind: 'ajuda' }) },
 ]
 

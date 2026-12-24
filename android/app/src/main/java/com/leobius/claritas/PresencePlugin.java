@@ -49,10 +49,11 @@ public class PresencePlugin extends Plugin {
     @PluginMethod
     public void watchCalls(PluginCall call) {
         boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        boolean tellsOngoing = Boolean.TRUE.equals(call.getBoolean("ongoing", false));
         clock.post(() -> {
             clock.removeCallbacks(checkCall);
             isWatching = on;
-            wasInCall = false;
+            wasInCall = !tellsOngoing && isInCall();
             if (on) checkCall();
             call.resolve();
         });
