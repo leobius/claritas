@@ -1,6 +1,6 @@
 # Plano da Claritas
 
-Atualizado em 23 de dezembro de 2026. Diz para que o app existe, o que já está de pé e o que vem depois. O detalhe de cada parte está no README.
+Atualizado em 24 de dezembro de 2026. Diz para que o app existe, o que já está de pé e o que vem depois. O detalhe de cada parte está no README.
 
 ## Para quem e para quê
 
@@ -36,15 +36,15 @@ Fontes de referência, por assunto:
 - **Costumes e tradições:** quarenta costumes de casa e festas do povo, com pintura, fonte e a pergunta para quem viveu.
 - **Comunidade sem servidor:** Rosário Vivo, terço na mesma hora, novena, pedido de oração e convite para a Missa, por link. Minha paróquia guarda horários, fotos e anotações.
 - **Hábito:** Meu dia com Deus, com lembretes na hora escolhida.
+- **Depois do primeiro mês:** três caminhos curtos (o ritmo de quem ficou, achar um grupo, quando a vontade esfria). Entram em Hoje três semanas depois do último caminho lido.
+- **Tela inicial do celular:** o santo, a pintura e a cor do dia num widget, que troca sozinho à meia-noite.
 - **Buscar:** um campo só para tudo o que o app tem.
 
 ## O que vem depois
 
-1. **Voz do terço.** As vozes sintéticas servem de rascunho e trazem o aviso na tela. A meta é uma pessoa de voz calma, com autorização assinada: são cerca de onze minutos de fala. Os trechos têm nome fixo, então a troca é de arquivo (`scripts/instalar-voz.mjs`). Depois, a mesma voz na Via-Sacra.
-2. **Revisão de padre** dos textos novos: agradecimento do terço, Via-Sacra e costumes.
-3. **Depois do primeiro mês:** para onde vai quem terminou os primeiros caminhos (confissão, grupo da paróquia, catequese de adultos).
-4. **Teste com cinco jovens** rezando o terço inteiro, em aparelho simples, com letra grande e com leitor de tela.
-5. **Widget** com o santo e a cor do dia.
+1. **Voz do terço.** As vozes sintéticas servem de rascunho e trazem o aviso na tela. A meta é uma pessoa de voz calma, com autorização assinada: são cerca de onze minutos de fala. A folha para ler, a autorização e o montador, que reconhece cada áudio sozinho, estão em `claritas-tools/voz/gravar`. Depois, a mesma voz na Via-Sacra.
+2. **Revisão de padre** dos textos novos: agradecimento do terço, Via-Sacra, costumes e os três caminhos de depois do primeiro mês.
+3. **Teste com cinco jovens** rezando o terço inteiro, em aparelho simples, com letra grande e com leitor de tela.
 
 ## Imagens dos cartões e dos santos
 

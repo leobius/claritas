@@ -28,15 +28,22 @@ A MISSA EXPLICADA
 
 ORAÇÕES
 • Orações do cristão, orações marianas, salmos e novenas.
-• O terço, com os mistérios de cada dia.
+• O terço corre sozinho, frase por frase, com a pintura do mistério. Se quiser, com duas vozes que rezam junto.
+• A Via-Sacra, estação por estação.
 • Oração guiada para a manhã e para a noite.
 • Lembretes para rezar, na hora e nos dias que você escolher.
 
 O DIA DE HOJE
 • A celebração do dia, com a cor litúrgica e uma pintura.
-• As passagens que serão lidas na Missa.
-• Os costumes tradicionais de cada festa.
+• O Evangelho do dia, com o texto, e as passagens que serão lidas na Missa.
+• O santo e a cor do dia também na tela inicial do celular, se você quiser.
 • Uma mensagem do dia para compartilhar com quem você ama.
+
+COSTUMES E TRADIÇÕES
+• O que nossos avós faziam, de pedir a bênção à fogueira de São João: de onde vem e como fazer hoje.
+
+REZAR JUNTO
+• Chame alguém, por um link, para o terço, uma novena, o Rosário Vivo ou a Missa. Sem cadastro.
 
 CALENDÁRIO LITÚRGICO
 • Solenidades, festas e memórias celebradas no Brasil.
@@ -52,7 +59,7 @@ SANTOS COM HISTÓRIA
 • Cada vida traz as fontes.
 
 PRIMEIROS PASSOS
-• Ir à Missa pela primeira vez, voltar depois de muito tempo, começar a rezar: uma tela de cada vez.
+• Ir à Missa pela primeira vez, voltar depois de muito tempo, começar a rezar, achar um grupo: uma tela de cada vez.
 • Perguntas que todo mundo tem, com respostas honestas.
 • "Que imagem é esta?": descubra quem está no altar pelo que a imagem segura.
 
@@ -82,8 +89,8 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.4.0
+## Notas da versão 1.4.1
 
 ```
-O terço agora corre sozinho, com a pintura do mistério e, se você quiser, duas vozes que rezam junto. Chegaram a Via-Sacra, o texto do Evangelho do dia, Costumes e tradições (o que nossos avós faziam, e como fazer hoje), Rezar junto para chamar os amigos por um link, o som das velas numa Igreja em silêncio e uma busca no menu. Os caminhos continuam de onde você parou. Obrigado por testar!
+O santo, a pintura e a cor de cada dia agora podem ficar na tela inicial do celular: veja em Ajustes. Três caminhos novos para quem já vai à Missa: o que vem depois do primeiro mês, achar um grupo e o que fazer quando a vontade esfria. A voz do terço para quando chega uma ligação, a busca acha mais coisas e as orações continuam de onde você parou. Obrigado por testar!
 ```
