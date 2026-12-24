@@ -88,6 +88,14 @@ test('nenhuma aba sai da tela com a letra no máximo', async ({ page }) => {
   expect((last?.x ?? 0) + (last?.width ?? 999)).toBeLessThanOrEqual(360)
 })
 
+test('os cartões de Hoje não cortam palavra com a letra no máximo', async ({ page }) => {
+  await enter(page)
+  await page.addStyleTag({ content: ':root { font-size: 200% !important }' })
+  await page.evaluate(() => (document.documentElement.dataset.texto = 'enorme'))
+  const cut = await page.locator('.home-tiles > *').evaluateAll((tiles) => tiles.filter((tile) => tile.scrollWidth > tile.clientWidth || tile.getBoundingClientRect().right > innerWidth).length)
+  expect(cut).toBe(0)
+})
+
 test('o que a avó contou fica guardado no costume', async ({ page }) => {
   await enter(page)
   await openMenu(page, 'Costumes e tradições')
