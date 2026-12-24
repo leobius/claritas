@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { closeNotice, enter, goBack, kept, openMenu } from './app'
+import { enter, goBack, kept, openMenu } from './app'
 
 test('quem chega diz o que o trouxe, para no meio do caminho e continua dali', async ({ page }) => {
   await enter(page, { preferencias: { onboardingSeen: false } })
@@ -12,7 +12,7 @@ test('quem chega diz o que o trouxe, para no meio do caminho e continua dali', a
   await page.getByRole('button', { name: 'Fechar' }).click()
   await page.reload()
   await page.locator('dialog.tour').getByRole('button', { name: 'Pular' }).click()
-  await closeNotice(page)
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
   await page.locator('.home-row', { hasText: 'Você parou aqui' }).click()
   await expect(page.locator('.immersive-title')).toHaveText(step)
 })
@@ -104,7 +104,7 @@ test('o que a avó contou fica guardado no costume', async ({ page }) => {
   await page.locator('.custom-row', { hasText: 'Folia de Reis' }).click()
   await page.getByLabel('O que contaram').fill('O vô tocava caixa em Minas.')
   await page.reload()
-  await closeNotice(page)
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
   await openMenu(page, 'Costumes e tradições')
   await page.locator('.custom-row', { hasText: 'Folia de Reis' }).click()
   await expect(page.getByLabel('O que contaram')).toHaveValue('O vô tocava caixa em Minas.')

@@ -39,7 +39,7 @@
   border-radius: 20px;
   background: transparent;
   color: var(--ink-faint);
-  font-size: min(0.72rem, calc(14.5px / var(--zoom)));
+  font-size: min(0.72rem, calc(3.8vw / var(--zoom)), calc(14.5px / var(--zoom)));
   font-weight: 500;
   transition: background-color 180ms ease, color 180ms ease;
 }

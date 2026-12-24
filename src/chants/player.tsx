@@ -13,7 +13,11 @@ function mediaSession(): Promise<{ readonly plugin: Session } | null> {
   return session
 }
 
+// Os controles na notificação servem para quem sai da tela: no meio de uma oração em tela cheia, a pergunta só atrapalharia.
+const isPrayingFullScreen = () => document.documentElement.dataset.tela === 'cheia'
+
 async function askNotificationPermission(): Promise<void> {
+  if (isPrayingFullScreen()) return
   const { Capacitor } = await import('@capacitor/core')
   if (Capacitor.getPlatform() !== 'android') return
   const { LocalNotifications } = await import('@capacitor/local-notifications')

@@ -40,7 +40,7 @@ export function DevotionPicker() {
   const groups = groupByFeastMonth(found, (option) => option.dataFesta)
   return (
     <div className="devotion-picker">
-      <SearchField value={query} onChange={setQuery} placeholder="Buscar por nome, data ou padroado" />
+      <SearchField value={query} onChange={setQuery} placeholder="Nome, data ou padroado" />
       {groups.length === 0 && <p className="card-text">Nenhum santo encontrado para “{query.trim()}”.</p>}
       {groups.map(([month, options]) => (
         <section key={month} className="month-group" aria-label={groupLabel(month)}>

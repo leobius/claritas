@@ -35,7 +35,7 @@
 
 .scene-wait {
   position: absolute;
-  inset: 0;
+  inset: 24% 0 48%;
   display: grid;
   place-items: center;
   font-family: var(--font-body);
@@ -110,7 +110,6 @@
 }
 
 .scene-chip {
-  margin-right: auto;
   white-space: nowrap;
   padding: 4px 12px;
   border-radius: 999px;
@@ -149,7 +148,6 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex-wrap: wrap;
   gap: 10px;
   justify-self: stretch;
 }

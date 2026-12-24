@@ -21,7 +21,7 @@ export default [
     gancho: 'Uma mulher pobre se queixou de que o lobo tinha levado seu único porco, e ele sorriu, conta a lenda.',
     onde: 'Sebaste, Armênia, século IV',
     seculo: 4,
-    virada: 'São Brás lhe disse que não se aborrecesse, e o lobo devolveu o porco. É lenda. De certo, sabe-se que era bispo e deu a vida pela fé. Até hoje, no dia dele, a Igreja abençoa as gargantas.',
+    virada: 'São Brás lhe disse que não se aborrecesse, e o lobo devolveu o porco. É lenda. Ao certo, sabe-se que era bispo e deu a vida pela fé. Até hoje, no dia dele, a Igreja abençoa as gargantas.',
     marcas: ['Pássaros esperavam sua bênção, conta-se', 'Médico antes de bispo, diz a tradição', 'Duas velas cruzadas na garganta'],
     situacoes: [],
     jeitos: [{ id: 'amo-os-bichos', fato: 'Conta a tradição que cuidava dos animais selvagens que iam até a sua caverna.' }],

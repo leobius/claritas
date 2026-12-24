@@ -492,6 +492,14 @@
   animation: page-in 360ms ease-out;
 }
 
+.guided-step > .info-label {
+  margin: 18px 0 8px;
+}
+
+.guided-steps > .rosary-dock-buttons {
+  margin-top: 20px;
+}
+
 .guided-steps .verse p {
   white-space: pre-line;
 }

@@ -170,12 +170,12 @@ export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad, 
       {!choreography && <p className="scene-wait">Abrindo as portas da Igreja…</p>}
       {top && <div className="scene-top">{top}</div>}
       <figcaption className="scene-text">
+        {tag && <span className="scene-chip">{tag}</span>}
         {heading}
         <p className="scene-caption" aria-live={playing ? 'off' : 'polite'}>
           {caption}
         </p>
         <div className="scene-controls">
-          {tag && <span className="scene-chip">{tag}</span>}
           <SoundButton />
           {onStep && (
             <button type="button" className="glass-button" aria-label={stepLabels[0]} onClick={() => onStep(-1)}>

@@ -13,7 +13,7 @@
   flex: 0 1 300px;
   min-width: 0;
   min-height: 48px;
-  padding: 0 20px;
+  padding: 0 min(20px, 4vw);
   border-radius: 999px;
   background: var(--surface-strong);
   box-shadow: 0 0 0 1px var(--hairline-strong), var(--shadow-soft);
@@ -32,7 +32,7 @@
 }
 
 .day-picker-text {
-  font-size: 1.05rem;
+  font-size: min(1.05rem, calc(4.5vw / var(--zoom)));
   font-weight: 700;
   white-space: nowrap;
 }

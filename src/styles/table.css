@@ -52,20 +52,6 @@
   color: var(--ink-soft);
 }
 
-.immersive .prayer-text {
-  gap: 14px;
-  padding: 20px 18px;
-}
-
-.immersive .prayer-text .verse {
-  font-size: 1.4rem;
-  line-height: 1.42;
-}
-
-.immersive .prayer-text.is-reading .verse {
-  text-align: left;
-}
-
 .table-speaker {
   display: flex;
   align-items: center;

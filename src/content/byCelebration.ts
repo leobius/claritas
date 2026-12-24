@@ -26,7 +26,7 @@ export const CARDS_BY_CELEBRATION: Readonly<Record<string, CardContent>> = {
   'apresentacao-do-senhor': {
     titulo: 'Festa das Candeias',
     texto:
-      'Quarenta dias depois do Natal, Maria e José levam o Menino ao Templo, e o velho Simeão o reconhece como luz das nações. Por isso se bênzem as velas neste dia.',
+      'Quarenta dias depois do Natal, Maria e José levam o Menino ao Templo, e o velho Simeão o reconhece como luz das nações. Por isso se benzem as velas neste dia.',
     paraViverHoje: 'Levar uma vela para ser abençoada na Missa e guardá-la para os momentos de oração em casa.',
     ilustracao: 'vela',
   },

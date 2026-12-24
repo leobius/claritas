@@ -8,6 +8,11 @@ const PREFERENCES = { homeLayout: 2, onboardingSeen: true, toursSeen: Object.key
 
 type Kept = Readonly<Record<string, unknown>>
 
+/** Na primeira vez a pessoa vê as boas-vindas, e o aviso da época espera. */
+function isFirstAccess({ preferencias }: Kept): boolean {
+  return typeof preferencias === 'object' && preferencias !== null && 'onboardingSeen' in preferencias && !preferencias.onboardingSeen
+}
+
 export async function enter(page: Page, kept: Kept = {}): Promise<void> {
   await page.clock.setFixedTime(new Date(`${TODAY}T10:00:00-03:00`))
   const items = Object.entries({ preferencias: PREFERENCES, ...kept }).map(([key, value]) => [`missario:${key}`, typeof value === 'string' ? value : JSON.stringify(value)])
@@ -17,13 +22,14 @@ export async function enter(page: Page, kept: Kept = {}): Promise<void> {
     entries.forEach(([key, value]) => localStorage.setItem(key, value))
   }, items)
   await page.goto('/')
+  if (isFirstAccess(kept)) return
   await expect(page.locator('.tab-bar')).toBeVisible()
   await closeNotice(page)
 }
 
-export async function closeNotice(page: Page): Promise<void> {
-  const later = page.locator('dialog[open]').getByRole('button', { name: 'Agora não', exact: true })
-  await later.click({ timeout: 1500 }).catch(() => undefined)
+async function closeNotice(page: Page): Promise<void> {
+  await page.locator('dialog[open]').getByRole('button', { name: 'Agora não', exact: true }).click()
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
 }
 
 export async function goBack(page: Page): Promise<void> {

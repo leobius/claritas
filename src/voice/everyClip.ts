@@ -1,4 +1,5 @@
 import { rosaryWalk } from '../content/learn/rosaryWalk'
+import { PRAYER_RECORDINGS, recordedPrayer } from '../gospel'
 import { PRAYERS, ROSARY_MYSTERIES } from '../prayers'
 import { GUIDED_PRAYERS } from '../prayers/data/guiadas'
 import { passagesOf, spokenStep, spokenTexts } from '../prayers/spoken'
@@ -19,6 +20,10 @@ function specialLines(): readonly (readonly Line[])[] {
   return SPECIALS.flatMap(({ gravacoes }) => Object.values(gravacoes)).map((texto) => spokenTexts([texto], recordedClip)?.linhas ?? [])
 }
 
+function gospelLines(): readonly (readonly Line[])[] {
+  return Object.values(PRAYER_RECORDINGS).map((texto) => spokenTexts([texto], recordedPrayer)?.linhas ?? [])
+}
+
 const toRecord = ({ linhas }: Script) => linhas.filter(({ clipe }) => !isPartOfClip(clipe))
 
 export function everyReading(): readonly (readonly Line[])[] {
@@ -29,6 +34,7 @@ export function everyReading(): readonly (readonly Line[])[] {
     ...PRAYERS.flatMap(passagesOf).map(({ linhas }) => linhas),
     ...guidedLines(),
     ...specialLines(),
+    ...gospelLines(),
     ...PRAYERS.flatMap(latinPassagesOf).map((passage) => passage?.linhas ?? []),
   ]
 }

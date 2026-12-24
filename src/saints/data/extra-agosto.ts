@@ -134,7 +134,7 @@ export const SAINTS_EXTRA_AGOSTO: readonly Saint[] = [
       },
     ],
     comoReconhecer:
-      'Nossa Senhora das Neves é representada com o Menino no braço, muitas vezes segundo o modelo do ícone Salus Populi Romani, com manto azul escuro, ou com flocos de neve e a planta da basílica ao lado.',
+      'Nossa Senhora das Neves é representada com o Menino no braço, muitas vezes segundo o modelo do ícone Salus Populi Romani, com manto azul-escuro, ou com flocos de neve e a planta da basílica ao lado.',
     padroeiro:
       'Padroeira de João Pessoa e de muitas paróquias no Brasil e em Portugal. A basílica é uma das quatro basílicas papais maiores de Roma.',
     oracao:

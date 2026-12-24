@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { useApp } from '../../app/context'
 import { focusOf, lightOf } from '../../content/artLight'
 import { paintingByName } from '../../content/paintingByName'
-import { gospelEncounterById } from '../../gospel'
+import { gospelEncounterById, recordedPrayer } from '../../gospel'
 import type { GospelEncounter } from '../../gospel/types'
+import { spokenTexts } from '../../prayers/spoken'
 import { ImmersiveFrame } from '../immersive/ImmersiveFrame'
+import { SpokenPassage } from '../prayers/SpokenPassage'
 import { gospelSteps, type GospelStep } from './gospelSteps'
 
 const ZOOM_STEP = 0.045
@@ -18,10 +20,20 @@ function Step({ step }: { readonly step: GospelStep }) {
       </>
     )
   }
+  if (step.tipo === 'oracao') {
+    return (
+      <>
+        <p className="immersive-label">{step.rotulo}</p>
+        <section className="prayer-text" aria-label="Para rezar">
+          <SpokenPassage passage={spokenTexts([step.texto], recordedPrayer)} verses={[{ pt: step.texto }]} />
+        </section>
+      </>
+    )
+  }
   return (
     <>
       <p className="immersive-label">{step.rotulo}</p>
-      {step.tipo === 'palavra' ? <blockquote className="immersive-quote">{step.texto}</blockquote> : <p className={step.tipo === 'oracao' ? 'immersive-reading is-prayer' : 'immersive-reading'}>{step.texto}</p>}
+      {step.tipo === 'palavra' ? <blockquote className="immersive-quote">{step.texto}</blockquote> : <p className="immersive-reading">{step.texto}</p>}
       {step.fonte && <p className="immersive-source">{step.fonte}</p>}
     </>
   )

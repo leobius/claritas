@@ -4,7 +4,7 @@ import type { ActiveSpecial } from '../../specials'
 import type { SpecialBlock } from '../../specials/types'
 import { appendToNote } from '../../storage/notes'
 
-const HINTS = ['Uma pessoa', 'Algo que aprendi', 'Um dia que não quero esquecer'] as const
+const HINTS = ['Uma pessoa', 'Algo que aprendi', 'Um dia para lembrar'] as const
 const EMPTY: readonly string[] = HINTS.map(() => '')
 
 const KEPT = 'Guardado no caderno do dia, na aba Missário. Só você pode ler.'

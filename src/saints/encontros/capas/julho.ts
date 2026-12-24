@@ -167,7 +167,7 @@ export default [
     gancho: 'A lenda fala de um gigante que largava o patrão quando descobria que ele tinha medo de alguém.',
     onde: 'Lenda escrita no século XIII',
     seculo: null,
-    virada: 'Ele queria servir o rei mais poderoso do mundo. Na lenda, acabou levando nos ombros o próprio Cristo. Daí o nome São Cristóvão, "o que carrega Cristo". De certo, sabe-se que foi um cristão morto pela fé.',
+    virada: 'Ele queria servir o rei mais poderoso do mundo. Na lenda, acabou levando nos ombros o próprio Cristo. Daí o nome São Cristóvão, "o que carrega Cristo". Ao certo, sabe-se que foi um cristão morto pela fé.',
     marcas: ['A medalha dele viaja no painel dos carros', 'Na lenda, só servia ao mais forte', 'Gigante na lenda, mártir na história'],
     situacoes: [],
     jeitos: [{ id: 'teimosia', fato: 'Na lenda, trocou de senhor até encontrar o maior de todos.' }],
