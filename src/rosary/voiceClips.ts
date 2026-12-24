@@ -428,7 +428,7 @@ export const VOICE_CLIPS: Readonly<Record<string, VoiceClip>> = {
   'salmo-90-5': { arquivo: '/voz/salmo-90-5.ogg', dura: 5.56, marcas: [0, 3.02] },
   'salmo-90-6-ela': { arquivo: '/voz/salmo-90-6-ela.ogg', dura: 8.24, marcas: [0, 2.26, 5.22] },
   'salmo-90-7': { arquivo: '/voz/salmo-90-7.ogg', dura: 5.97, marcas: [0, 1.79, 3.95] },
-  'salmo-90-8-ela': { arquivo: '/voz/salmo-90-8-ela.ogg', dura: 6.15, marcas: [0, 3.53] },
+  'salmo-90-8-ela': { arquivo: '/voz/salmo-90-8-ela.ogg', dura: 6.16, marcas: [0, 3.54] },
   'salmo-90-9': { arquivo: '/voz/salmo-90-9.ogg', dura: 6.27, marcas: [0, 1.57, 3.37] },
   'salve-rainha': { arquivo: '/voz/salve-rainha.ogg', dura: 38.72, marcas: [0, 1.56, 3.96, 7.18, 8.64, 10.46, 12.38, 15.4, 17.54, 20.96, 24.64, 26.54, 29.4, 31.94, 33.48, 34.74, 36.22] },
   'santo-anjo-ela': { arquivo: '/voz/santo-anjo-ela.ogg', dura: 12.4, marcas: [0, 1.94, 3.94, 6.9, 9.34] },
