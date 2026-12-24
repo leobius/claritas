@@ -42,6 +42,8 @@ export function rosaryPlan(day: LiturgicalDay): AmbiencePlan {
   return { fundo: MARIAN[day.season] ?? MARIAN_ALWAYS }
 }
 
+export const WAY_PLAN: AmbiencePlan = { fundo: ['crux-fidelis'] }
+
 export function massPlan(partId: string, day: LiturgicalDay): AmbiencePlan {
   const { fundo } = dayPlan(day)
   if (SILENT_PARTS.has(partId)) return { fundo, silencio: true }

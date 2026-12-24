@@ -3,7 +3,7 @@ import { useApp } from '../../app/context'
 import { decadeWalk, placeAt, type RosaryPlace } from '../../livingRosary/places'
 import { markPrayed } from '../../storage/livingRosary'
 import { decadeView } from './rosaryView'
-import { ReadingPrayer } from './ReadingPrayer'
+import { RosaryReading } from './RosaryReading'
 import { TouchPrayer } from './TouchPrayer'
 
 interface DecadeProps {
@@ -20,7 +20,7 @@ function Decade({ place, eyesClosed }: DecadeProps) {
   }
   if (eyesClosed) return <TouchPrayer walk={walk} viewOf={decadeView} onAmen={finish} />
   return (
-    <ReadingPrayer
+    <RosaryReading
       label={`A minha dezena, ${place.nome}`}
       set={place.terco}
       walk={walk}

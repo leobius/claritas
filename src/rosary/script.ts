@@ -22,7 +22,7 @@ export interface Script {
   readonly linhas: readonly Line[]
 }
 
-type Draft = Omit<Line, 'passo'>
+export type Draft = Omit<Line, 'passo'>
 
 const SHORT = 14
 const HALF = 18
@@ -48,9 +48,12 @@ function breathe(piece: string): readonly string[] {
   return best === undefined ? [piece] : [...breathe(piece.slice(0, best)), ...breathe(piece.slice(best + 1))]
 }
 
+const endsSentence = (piece: string) => /[.!?]$/.test(piece)
+
 function settle(done: readonly string[], piece: string): readonly string[] {
   const last = done.at(-1)
-  if (last === undefined || (last.length >= SHORT && piece.length >= LEFTOVER)) return [...done, piece]
+  const opensNext = last !== undefined && endsSentence(last) && !endsSentence(piece)
+  if (last === undefined || (last.length >= SHORT && (piece.length >= LEFTOVER || opensNext))) return [...done, piece]
   const before = done.at(-2)
   const fitsBefore = before !== undefined && `${before} ${last}`.length <= COMFORT && `${last} ${piece}`.length > COMFORT
   return fitsBefore ? [...done.slice(0, -2), `${before} ${last}`, piece] : [...done.slice(0, -1), `${last} ${piece}`]
@@ -58,12 +61,14 @@ function settle(done: readonly string[], piece: string): readonly string[] {
 
 export function phrases(text: string): readonly string[] {
   return text
-    .split(/(?<=[,;:.!?])\s+/)
+    .split(/(?<=[,;:.!?])(?<!(?:^|\s)(?:ah!|ai!|oh!|e,))\s+/i)
     .reduce(settle, [])
     .flatMap(breathe)
 }
 
-const cut = (text: string, line: Omit<Draft, 'texto'>): readonly Draft[] => phrases(text).map((texto) => ({ ...line, texto }))
+export const SILENCE_LINE: Draft = { tipo: 'silencio', parte: 'juntos', texto: SILENCE }
+
+export const cut = (text: string, line: Omit<Draft, 'texto'>): readonly Draft[] => phrases(text).map((texto) => ({ ...line, texto }))
 
 function mysteryLines(step: RosaryStep, set: RosaryMysterySet, index: number, intention?: string): readonly Draft[] {
   const { titulo, meditacao } = set.misterios[index]
@@ -73,11 +78,11 @@ function mysteryLines(step: RosaryStep, set: RosaryMysterySet, index: number, in
     { tipo: 'titulo', parte: 'juntos', texto: titulo, clipe },
     ...cut(meditacao, { tipo: 'meditacao', parte: 'juntos', clipe }),
     ...(intention ? cut(intention, { tipo: 'meditacao', parte: 'juntos' }) : []),
-    { tipo: 'silencio', parte: 'juntos', texto: SILENCE },
+    SILENCE_LINE,
   ]
 }
 
-function prayerLines(prayerId: string, variant: number): readonly Draft[] {
+export function prayerLines(prayerId: string, variant: number): readonly Draft[] {
   const texts = prayerById(prayerId)?.texto ?? []
   const answerFrom = ANSWER_FROM[prayerId]
   const suffix = prayerId === 'ave-maria' ? `-${variant}` : ''

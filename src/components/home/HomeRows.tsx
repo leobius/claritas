@@ -9,6 +9,7 @@ import { prayerById } from '../../prayers'
 import { activeSpecial, currentNotice } from '../../specials'
 import { NOVENA_DAYS, novenaDay, visibleNovenas } from '../../storage/novenas'
 import { Icon } from '../ui/Icon'
+import { WayRow } from '../viaSacra/WayRow'
 import { HomeRow } from './HomeRow'
 import { JourneyRow } from './JourneyRow'
 import { RosaryStopRow } from './RosaryStopRow'
@@ -77,6 +78,7 @@ export function HomeRows({ day }: { readonly day: LiturgicalDay }) {
     <div className="home-rows">
       <MassRow />
       <RosaryStopRow />
+      <WayRow day={day} />
       <JourneyRow />
       <SpecialRow />
       <NovenaRows />

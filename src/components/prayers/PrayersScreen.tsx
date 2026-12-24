@@ -13,6 +13,7 @@ import { GuideSheet } from './GuideSheet'
 import { GuidedPrayerTeaser } from './GuidedPrayerScreen'
 import { MomentCard } from './MomentCard'
 import { RosaryTeaser } from '../rosary/RosaryTeaser'
+import { WayTeaser } from '../viaSacra/WayTeaser'
 
 const CATEGORY_TILES: readonly Tile<PrayerCategory>[] = CATEGORY_ORDER.filter((id) => PRAYERS.some((p) => p.categoria === id)).map((id) => ({
   id,
@@ -52,6 +53,7 @@ export function PrayersScreen({ parte }: { readonly parte?: string }) {
       <div className="duo">
         <RosaryTeaser />
         <GuidedPrayerTeaser />
+        <WayTeaser />
       </div>
       <SearchField value={query} onChange={setQuery} placeholder="Buscar uma oração ou salmo" />
       <TileGrid label="Tipos de oração" tiles={CATEGORY_TILES} value={isSearching ? null : category} onChange={chooseCategory} className="category-grid" />

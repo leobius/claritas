@@ -123,6 +123,7 @@
   flex: none;
   height: 0;
   margin-top: -34px;
+  pointer-events: none;
 }
 
 .cord-thread {
@@ -179,6 +180,24 @@
   left: calc(50% - 13px);
   width: 26px;
   height: 32px;
+}
+
+.cord-bead.is-estacao {
+  top: -17px;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 34px;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: polygon(38% 0, 62% 0, 62% 26%, 100% 26%, 100% 42%, 62% 42%, 62% 100%, 38% 100%, 38% 42%, 0 42%, 0 26%, 38% 26%);
+}
+
+.cord-bead.is-estacao.is-now {
+  top: -26px;
+  left: calc(50% - 15px);
+  width: 30px;
+  height: 50px;
+  background: linear-gradient(120deg, #fff1c9, #d9ac4c);
 }
 
 .cord-bead.is-cruz {

@@ -1,7 +1,7 @@
 import { BEADS, type BeadKind, type RosaryStep } from '../content/learn/rosaryWalk'
 
 export interface CordBead {
-  readonly kind: BeadKind
+  readonly kind: BeadKind | 'estacao'
   readonly passo: number
 }
 

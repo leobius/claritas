@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { Saint } from '../saints/types'
 import { ART_LIGHTS, type ArtLight } from './art/luzes'
+import { STATION_LIGHTS } from './art/luzesViaSacra'
 import { IMAGES, type ArtImage } from './images'
 
 const PLAIN_LIGHT: ArtLight = { foco: [50, 25], luz: ['#f7e3b5', '#dbe6f5', '#f6d8cb'] }
@@ -10,7 +11,7 @@ export function nameOf({ arquivo }: ArtImage): string {
 }
 
 export function artLight(art: ArtImage | undefined): ArtLight {
-  return (art && ART_LIGHTS[nameOf(art)]) ?? PLAIN_LIGHT
+  return (art && (ART_LIGHTS[nameOf(art)] ?? STATION_LIGHTS[nameOf(art)])) ?? PLAIN_LIGHT
 }
 
 export function focusOf(art: ArtImage, headroom = 0): string {

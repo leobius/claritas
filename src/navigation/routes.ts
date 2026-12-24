@@ -42,6 +42,8 @@ export type Page =
   | { readonly kind: 'terco' }
   | { readonly kind: 'rezar-misterio'; readonly lugar: number }
   | { readonly kind: 'rezar-terco'; readonly olhosFechados?: boolean }
+  | { readonly kind: 'via-sacra' }
+  | { readonly kind: 'rezar-via-sacra'; readonly curta?: boolean }
   | { readonly kind: 'guiada'; readonly id: string }
   | { readonly kind: 'especial'; readonly id: string; readonly parte?: string }
 

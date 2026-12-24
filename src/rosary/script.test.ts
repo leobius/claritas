@@ -71,6 +71,15 @@ describe('roteiro do terço', () => {
     expect(lineTime(name, 'normal')).toBeGreaterThan(lineTime({ ...name, texto: name.texto.replace('Jesus.', 'Maria.') }, 'normal'))
   })
 
+  it('uma exclamação ou um chamado abre a frase seguinte, não fecha a anterior', () => {
+    expect(phrases('Os meus pecados vos condenaram. Ah! pelo merecimento deste caminho, assisti a minha alma. Meu Jesus, quero viver unido a vós. Amém.')).toEqual([
+      'Os meus pecados vos condenaram.',
+      'Ah! pelo merecimento deste caminho,',
+      'assisti a minha alma.',
+      'Meu Jesus, quero viver unido a vós. Amém.',
+    ])
+  })
+
   it('o ritmo ligeiro apressa a oração repetida, nunca o anúncio e a meditação', () => {
     const { linhas } = SCRIPTS[0]
     const meditation = linhas.find(({ tipo }) => tipo === 'meditacao') as Line

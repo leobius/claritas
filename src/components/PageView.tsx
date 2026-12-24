@@ -25,6 +25,8 @@ import { LivingRosaryScreen } from './rosary/LivingRosaryScreen'
 import { MysteryPrayer } from './rosary/MysteryPrayer'
 import { RosaryPrayer } from './rosary/RosaryPrayer'
 import { RosaryScreen } from './rosary/RosaryScreen'
+import { WayPrayer } from './viaSacra/WayPrayer'
+import { WayScreen } from './viaSacra/WayScreen'
 import { RoutineScreen } from './routine/RoutineScreen'
 import { DoorScreen } from './saints/DoorScreen'
 import { DoorsScreen } from './saints/DoorsScreen'
@@ -73,6 +75,8 @@ export function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'rezar-misterio') return <MysteryPrayer place={placeAt(page.lugar) ?? PLACES[0]} />
   if (page.kind === 'terco') return <RosaryScreen />
   if (page.kind === 'rezar-terco') return <RosaryPrayer eyesClosed={page.olhosFechados} />
+  if (page.kind === 'via-sacra') return <WayScreen />
+  if (page.kind === 'rezar-via-sacra') return <WayPrayer isShort={page.curta ?? false} />
   if (page.kind === 'guiada') return <GuidedPrayerScreen key={page.id} id={page.id} />
   if (page.kind === 'especial') return <SpecialScreen key={page.id} id={page.id} parte={page.parte} />
   if (page.kind === 'oracao') return <PrayerDetail key={page.id} id={page.id} />

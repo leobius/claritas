@@ -34,6 +34,22 @@ test('o terço vai do sinal da cruz ao fim', async ({ page }) => {
   await expect(page.locator('.rosary-prayer')).toHaveCount(0)
 })
 
+test('a Via-Sacra abre em Orações, corre sozinha e continua na estação em que parou', async ({ page }) => {
+  await enter(page)
+  await page.locator('.tab-bar button', { hasText: 'Orações' }).click()
+  await page.locator('.feature-card', { hasText: 'Via-Sacra' }).click()
+  await page.getByRole('button', { name: /^Forma mais breve/ }).click()
+  await expect(page.locator('.rosary-line.is-now')).toHaveText('Em nome do Pai,')
+  const next = page.getByRole('button', { name: 'Próxima oração' })
+  for (let prayer = 0; prayer < 3; prayer += 1) await next.click()
+  await expect(page.locator('.rosary-where')).toHaveText('1ª estação · Meditação')
+  await expect(page.locator('.rosary-line.is-now')).toHaveText('depois de ter sido açoitado e coroado de espinhos,', { timeout: 6000 })
+  await page.getByRole('button', { name: 'Fechar' }).click()
+  await expect(page.getByRole('heading', { name: '1ª estação: Jesus é condenado à morte' })).toBeVisible()
+  await page.getByRole('button', { name: 'Continuar de onde parou' }).click()
+  await expect(page.locator('.rosary-where')).toHaveText('1ª estação · Meditação')
+})
+
 test('um convite colado vira um combinado', async ({ page }) => {
   await enter(page)
   await openMenu(page, 'Rezar junto')
