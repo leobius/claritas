@@ -7,3 +7,4 @@ exemplos/
 .chant-staging/
 dist-apk
 __pycache__/
+/.env
