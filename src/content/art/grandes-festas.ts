@@ -54,7 +54,7 @@ export const ART_GRANDES_FESTAS: Readonly<Record<string, ArtImage>> = {
     titulo: 'A Ressurreição de Cristo',
     autor: 'Carl Bloch',
     data: '1875',
-    fonte: `${COMMONS}TheResurrectionOfChrist.jpg`,
+    fonte: `${COMMONS}Carl_Heinrich_Bloch_-_The_Resurrection.jpg`,
     licenca: DOMINIO_PUBLICO,
     posicao: '50% 25%',
   },

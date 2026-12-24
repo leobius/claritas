@@ -1,3 +1,4 @@
+import { placeAt, PLACES } from '../livingRosary/places'
 import { Calendar } from './calendar/Calendar'
 import { ChantScreen } from './chants/ChantScreen'
 import { CustomScreen } from './customs/CustomScreen'
@@ -21,6 +22,7 @@ import { QuestionScreen } from './questions/QuestionScreen'
 import { QuestionsScreen } from './questions/QuestionsScreen'
 import { DecadePrayer } from './rosary/DecadePrayer'
 import { LivingRosaryScreen } from './rosary/LivingRosaryScreen'
+import { MysteryPrayer } from './rosary/MysteryPrayer'
 import { RosaryPrayer } from './rosary/RosaryPrayer'
 import { RosaryScreen } from './rosary/RosaryScreen'
 import { RoutineScreen } from './routine/RoutineScreen'
@@ -60,7 +62,7 @@ export function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'terco-juntos') return <RosaryTogetherScreen />
   if (page.kind === 'pedir-oracao') return <AskPrayerScreen />
   if (page.kind === 'rosario-vivo') return <LivingRosaryScreen />
-  if (page.kind === 'rezar-dezena') return <DecadePrayer />
+  if (page.kind === 'rezar-dezena') return <DecadePrayer eyesClosed={page.olhosFechados} />
   if (page.kind === 'costumes') return <CustomsScreen />
   if (page.kind === 'costume') return <CustomScreen key={page.id} id={page.id} />
   if (page.kind === 'ajuda') return <HelpScreen />
@@ -68,8 +70,9 @@ export function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'salvos') return <SavedScreen />
   if (page.kind === 'ajustes') return <SettingsScreen />
   if (page.kind === 'devocao') return <DevotionScreen />
+  if (page.kind === 'rezar-misterio') return <MysteryPrayer place={placeAt(page.lugar) ?? PLACES[0]} />
   if (page.kind === 'terco') return <RosaryScreen />
-  if (page.kind === 'rezar-terco') return <RosaryPrayer />
+  if (page.kind === 'rezar-terco') return <RosaryPrayer eyesClosed={page.olhosFechados} />
   if (page.kind === 'guiada') return <GuidedPrayerScreen key={page.id} id={page.id} />
   if (page.kind === 'especial') return <SpecialScreen key={page.id} id={page.id} parte={page.parte} />
   if (page.kind === 'oracao') return <PrayerDetail key={page.id} id={page.id} />

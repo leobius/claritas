@@ -119,7 +119,7 @@ export const ART_LIGHTS: Readonly<Record<string, ArtLight>> = {
   'nossa-senhora-dos-navegantes': { foco: [51, 11], luz: ['#ead3be', '#ffc6b5', '#e0d2eb'] },
   'nossa-senhora-rainha': { foco: [50, 33], luz: ['#f3cfc8', '#f3ced2', '#e6d5bd'] },
   'padre-pio': { foco: [47, 24], luz: ['#f3cfc7', '#f3ced2', '#ebcfe3'] },
-  pascoa: { foco: [51, 32], luz: ['#e3d6bd', '#d3dac0', '#bedbef'] },
+  pascoa: { foco: [51, 22], luz: ['#efd9a6', '#e6d3b0', '#d9c7a8'] },
   'paulo-miki': { foco: [64, 41], luz: ['#facfb3', '#e4d6ba', '#d0dbc4'] },
   'pedro-e-paulo': { foco: [71, 19], luz: ['#ffc6c4', '#f6d0b9', '#c3deca'] },
   pentecostes: { foco: [53, 43], luz: ['#ffc8af', '#f5d1a7', '#d4dbb3'] },

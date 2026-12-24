@@ -26,12 +26,12 @@ test('o terço vai do sinal da cruz ao fim', async ({ page }) => {
   await enter(page)
   await page.locator('.tab-bar button', { hasText: 'Orações' }).click()
   await page.getByRole('button', { name: /Rezar o terço/ }).first().click()
-  await page.getByRole('button', { name: 'Rezar agora' }).click()
-  await expect(page.locator('.immersive-title')).toHaveText('Sinal da cruz')
-  const next = page.locator('.immersive-row .primary')
-  for (let touch = 0; touch < 120 && (await next.innerText()) !== 'Amém'; touch += 1) await next.click()
-  await next.click()
-  await expect(page.locator('.immersive')).toHaveCount(0)
+  await page.getByRole('button', { name: /^Rezar o terço/ }).click()
+  await expect(page.locator('.rosary-line').first()).toHaveText('Em nome do Pai,')
+  const next = page.getByRole('button', { name: 'Próxima oração' })
+  for (let prayer = 0; prayer < 78; prayer += 1) await next.click()
+  await page.getByRole('button', { name: 'Amém' }).click({ timeout: 12_000 })
+  await expect(page.locator('.rosary-prayer')).toHaveCount(0)
 })
 
 test('um convite colado vira um combinado', async ({ page }) => {
@@ -65,12 +65,18 @@ test('o que a avó contou fica guardado no costume', async ({ page }) => {
   await expect(page.getByLabel('O que contaram')).toHaveValue('O vô tocava caixa em Minas.')
 })
 
-test('o terço continua na conta em que parou', async ({ page }) => {
+test('o terço continua na conta em que parou e corre sozinho', async ({ page }) => {
   await enter(page, { 'terco-parado': { conjunto: 'dolorosos', passo: 24, em: Date.parse('2027-01-02T09:00:00-03:00') } })
   await page.locator('.home-row', { hasText: 'Continuar o terço' }).click()
-  await expect(page.getByRole('dialog').or(page.locator('.immersive')).first()).toBeVisible()
-  await expect(page.locator('.immersive-label').first()).toHaveText('A Flagelação de Jesus')
-  await page.getByRole('button', { name: 'Próxima conta' }).click()
+  await expect(page.locator('.rosary-where')).toHaveText('2º mistério · Ave-Maria 2 de 10')
+  const now = page.locator('.rosary-line.is-now')
+  await expect(now).toHaveText('Ave Maria, cheia de graça,')
+  await expect(now).toHaveText('o Senhor é convosco;', { timeout: 6000 })
+  await page.getByRole('button', { name: 'Pausar' }).click()
+  const stopped = await now.textContent()
+  await page.waitForTimeout(2500)
+  await expect(now).toHaveText(stopped ?? '')
+  await page.getByRole('button', { name: 'Próxima oração' }).click()
   await expect.poll(() => kept(page, 'terco-parado')).toContain('"passo":25')
 })
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useApp } from '../../app/context'
-import { mysteryArt } from '../../content/learn/mysteryArt'
+import { largeMysteryArt } from '../../content/learn/mysteryArt'
 import { rosaryWalk } from '../../content/learn/rosaryWalk'
 import { ROSARY_MYSTERIES } from '../../prayers'
 import { recentStop } from '../../storage/rosaryStop'
@@ -14,5 +14,5 @@ export function useRosaryStop() {
   if (!stop || !set) return undefined
   const walk = rosaryWalk(set)
   if (stop.passo >= walk.length) return undefined
-  return { set, passo: stop.passo, title: stopTitle(walk, stop.passo), art: mysteryArt(set.id, rosaryView(walk, stop.passo).mystery) }
+  return { set, passo: stop.passo, title: stopTitle(walk, stop.passo), art: largeMysteryArt(set.id, rosaryView(walk, stop.passo).mystery) }
 }

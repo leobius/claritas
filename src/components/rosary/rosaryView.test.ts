@@ -3,7 +3,7 @@ import { mysteryArt } from '../../content/learn/mysteryArt'
 import { rosaryWalk } from '../../content/learn/rosaryWalk'
 import { ROSARY_MYSTERIES } from '../../prayers'
 import { decadeWalk, placeAt } from '../../livingRosary/places'
-import { DECADE_PARTS, decadeView, PARTS, rosaryView, stopTitle } from './rosaryView'
+import { DECADE_PARTS, decadeView, PARTS, placeName, rosaryView, stopTitle } from './rosaryView'
 
 const WALK = rosaryWalk(ROSARY_MYSTERIES[0])
 const at = (title: string, from = 0) => WALK.findIndex((step, index) => index >= from && step.titulo === title)
@@ -22,6 +22,12 @@ describe('rezar o terço conta por conta', () => {
     expect(rosaryView(WALK, at('Ave-Maria 1 de 10')).beads).toBeDefined()
     expect(rosaryView(WALK, at('Glória ao Pai', 10)).beads).toBeUndefined()
     expect(rosaryView(WALK, at('Primeiro mistério gozoso')).beads).toBeUndefined()
+  })
+
+  it('diz onde a pessoa está, sem repetir o anúncio do mistério', () => {
+    expect(placeName(WALK[at('Ave-Maria 4 de 10', at('Segundo mistério gozoso'))])).toBe('2º mistério · Ave-Maria 4 de 10')
+    expect(placeName(WALK[at('Primeiro mistério gozoso')])).toBe('')
+    expect(placeName(WALK[1])).toBe('Creio')
   })
 
   it('diz em que mistério parou', () => {

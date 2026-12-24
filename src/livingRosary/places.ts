@@ -32,6 +32,10 @@ export function placeAt(lugar: number): RosaryPlace | undefined {
   return PLACES[lugar - 1]
 }
 
+export function placeOf(setId: RosaryMysterySet['id'], posicao: number): RosaryPlace | undefined {
+  return PLACES.find((place) => place.terco.id === setId && place.posicao === posicao)
+}
+
 export function decadeWalk({ terco, posicao }: RosaryPlace): readonly RosaryStep[] {
   return [
     { bead: 0, prayerId: 'sinal-da-cruz', titulo: 'Sinal da cruz', detalhe: 'Para começar' },

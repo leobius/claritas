@@ -1,0 +1,305 @@
+.rosary-prayer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  max-width: 620px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--bg);
+  animation: immersive-in 420ms ease-out;
+}
+
+.rosary-prayer::before {
+  content: '';
+  position: absolute;
+  inset: 34% 0 0;
+  background:
+    radial-gradient(80% 44% at 4% 24%, var(--luz-a), transparent 72%),
+    radial-gradient(80% 44% at 98% 34%, var(--luz-b), transparent 72%),
+    radial-gradient(100% 40% at 50% 92%, var(--luz-c), transparent 76%);
+  opacity: 0.8;
+}
+
+.rosary-prayer > * {
+  position: relative;
+}
+
+.rosary-scene {
+  flex: none;
+  touch-action: pan-y;
+}
+
+.mystery-painting {
+  position: relative;
+  height: 40svh;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 58%, rgba(0, 0, 0, 0.5) 80%, transparent);
+  mask-image: linear-gradient(#000 58%, rgba(0, 0, 0, 0.5) 80%, transparent);
+}
+
+.mystery-painting img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: var(--foco);
+  animation:
+    painting-in 1400ms ease-out,
+    painting-near 200s linear forwards;
+  animation-play-state: running, paused;
+}
+
+.mystery-painting .is-moving {
+  animation-play-state: running, running;
+}
+
+.painting-glory {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 80% at var(--foco), rgba(255, 238, 190, 0.78), rgba(255, 226, 150, 0.3) 46%, transparent 78%);
+  opacity: 0;
+  transition: opacity 1800ms ease;
+}
+
+.painting-glory.is-lit {
+  opacity: 1;
+}
+
+@keyframes painting-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes painting-near {
+  to {
+    transform: scale(1.18);
+  }
+}
+
+.rosary-bar {
+  position: absolute !important;
+  top: calc(14px + var(--safe-top));
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cord {
+  flex: none;
+  height: 0;
+  margin-top: -34px;
+}
+
+.cord-thread {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--raio) * 2);
+  height: calc(var(--raio) * 2);
+  margin-left: calc(var(--raio) * -1);
+  border: 1.5px solid rgba(120, 88, 34, 0.55);
+  border-radius: 50%;
+  clip-path: inset(56% 0 0 0);
+}
+
+.cord-bead {
+  position: absolute;
+  top: -10px;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff, #efe6d4 58%, #cdbd9c);
+  box-shadow: 0 2px 6px rgba(50, 36, 12, 0.34);
+  transition: transform 700ms cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+.cord-bead.is-grande {
+  top: -13px;
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 26px;
+}
+
+.cord-bead.is-past,
+.cord-bead.is-now {
+  background: radial-gradient(circle at 34% 28%, #fff6dc, #dcb75f 52%, #8f6a26);
+}
+
+.cord-bead.is-now {
+  box-shadow:
+    0 0 0 3px rgba(255, 246, 220, 0.9),
+    0 0 22px 12px rgba(255, 218, 128, 0.72);
+}
+
+.cord-bead.is-corrente {
+  width: 8px;
+  height: 8px;
+  top: -4px;
+  left: calc(50% - 4px);
+}
+
+.cord-bead.is-medalha {
+  top: -16px;
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 32px;
+}
+
+.cord-bead.is-cruz {
+  top: -4px;
+  width: 20px;
+  height: 34px;
+  border-radius: 0;
+  background: linear-gradient(120deg, #f3dc9f, #b8892f);
+  box-shadow: none;
+  clip-path: polygon(36% 0, 64% 0, 64% 26%, 100% 26%, 100% 44%, 64% 44%, 64% 100%, 36% 100%, 36% 44%, 0 44%, 0 26%, 36% 26%);
+}
+
+.rosary-where {
+  flex: none;
+  min-height: 1.5em;
+  margin-top: 34px;
+  padding: 0 22px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--gold-on-light);
+}
+
+.rosary-column {
+  flex: 1;
+  min-height: 0;
+  padding: 0 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 14px, #000 90%, transparent);
+}
+
+.rosary-part {
+  position: relative;
+  padding: 10px 0 80%;
+  animation: text-in 700ms ease-out both;
+}
+
+.rosary-block + .rosary-block {
+  margin-top: 40px;
+}
+
+.rosary-line {
+  padding: 2px 0;
+  font-family: var(--font-title);
+  font-size: 1.32rem;
+  font-weight: 460;
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--ink);
+  opacity: 0.5;
+  transition: opacity 420ms ease;
+}
+
+.rosary-line.is-now {
+  opacity: 1;
+}
+
+.rosary-line.is-past {
+  opacity: 0.42;
+}
+
+.rosary-line .holy-name {
+  font-weight: 640;
+  color: var(--gold-on-light);
+}
+
+.rosary-line.is-anuncio {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--gold-on-light);
+}
+
+.rosary-line.is-titulo {
+  font-size: 2rem;
+  font-weight: 540;
+  line-height: 1.12;
+}
+
+.rosary-line.is-silencio {
+  margin-top: 14px;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.rosary-line.is-answer {
+  color: var(--marian);
+}
+
+.rosary-controls {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto auto auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px calc(18px + var(--safe-bottom));
+}
+
+.rosary-controls .icon-button {
+  width: 52px;
+  height: 52px;
+}
+
+.rosary-play {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--primary);
+  box-shadow: var(--shadow-lift);
+}
+
+.rosary-play .icon {
+  width: 30px;
+  height: 30px;
+}
+
+.rosary-choice {
+  min-height: 48px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+}
+
+.rosary-amen {
+  flex: none;
+  margin: 8px 22px calc(20px + var(--safe-bottom));
+}
+
+@media (max-height: 780px) {
+  .mystery-painting {
+    height: 35svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mystery-painting img,
+  .cord-bead {
+    animation: none;
+    transition: none;
+  }
+}

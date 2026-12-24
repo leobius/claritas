@@ -12,3 +12,8 @@ export function mysteryArt(setId: string, mystery: number): ArtImage | undefined
   const name = PAINTINGS[setId]?.[mystery]
   return name === undefined ? undefined : paintingByName(name)
 }
+
+export function largeMysteryArt(setId: string, mystery: number): ArtImage | undefined {
+  const art = mysteryArt(setId, mystery)
+  return art && { ...art, arquivo: `/imagens/misterios/${PAINTINGS[setId][mystery]}.webp` }
+}

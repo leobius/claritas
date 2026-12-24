@@ -27,7 +27,7 @@ export function EyesClosed({ title, detail, beads, onNext, onLeave }: Props) {
       </button>
       <div className="eyes-closed-actions">
         <button type="button" className="button secondary" onClick={onLeave}>
-          Voltar às palavras
+          Fechar
         </button>
         <SoundButton />
       </div>

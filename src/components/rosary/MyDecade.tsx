@@ -7,6 +7,7 @@ import { BLOCKED, useReminderSwitch } from '../../notifications/useReminderSwitc
 import { isPrayedOn, setDecadeHour, type LivingRosary } from '../../storage/livingRosary'
 import { ConfirmDialog } from '../ui/ConfirmDialog'
 import { SwitchRow } from '../ui/SwitchRow'
+import { EyesClosedButton } from './EyesClosedButton'
 import { GroupPlaces } from './GroupPlaces'
 
 const FIRST_HOUR = '20:00'
@@ -26,6 +27,7 @@ function PrayMine({ group }: { readonly group: LivingRosary }) {
       <button type="button" className={isDone ? 'button secondary big' : 'button primary big'} onClick={() => open({ kind: 'rezar-dezena' })}>
         {isDone ? 'Rezar outra vez' : 'Rezar a minha dezena'}
       </button>
+      <EyesClosedButton page={{ kind: 'rezar-dezena', olhosFechados: true }} />
     </section>
   )
 }

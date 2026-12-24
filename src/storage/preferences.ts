@@ -1,3 +1,5 @@
+import { VOICES, type VoiceMode } from '../rosary/reader'
+import { PACES, type Pace } from '../rosary/script'
 import { browserStore, isRecord, readJson, writeJson, type KeyValueStore } from './store'
 
 export type WidgetId =
@@ -43,6 +45,8 @@ export interface Preferences {
   readonly toursSeen: readonly string[]
   readonly textSize: TextSize
   readonly noticesSeen: readonly string[]
+  readonly rosaryVoice: VoiceMode
+  readonly rosaryPace: Pace
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -54,6 +58,8 @@ export const DEFAULT_PREFERENCES: Preferences = {
   toursSeen: [],
   textSize: 'normal',
   noticesSeen: [],
+  rosaryVoice: 'sem',
+  rosaryPace: 'normal',
 }
 
 const KEY = 'preferencias'
@@ -92,6 +98,8 @@ export function parsePreferences(raw: unknown): Preferences {
     toursSeen: uniqueStrings(raw.toursSeen),
     noticesSeen: uniqueStrings(raw.noticesSeen),
     textSize: TEXT_SIZES.find((size) => size === raw.textSize) ?? 'normal',
+    rosaryVoice: VOICES.find((voice) => voice === raw.rosaryVoice) ?? 'sem',
+    rosaryPace: PACES.find((pace) => pace === raw.rosaryPace) ?? 'normal',
   }
 }
 
@@ -146,6 +154,14 @@ export function setName(prefs: Preferences, name: string): Preferences {
 
 export function setTextSize(prefs: Preferences, textSize: TextSize): Preferences {
   return { ...prefs, textSize }
+}
+
+export function setRosaryVoice(prefs: Preferences, rosaryVoice: VoiceMode): Preferences {
+  return { ...prefs, rosaryVoice }
+}
+
+export function setRosaryPace(prefs: Preferences, rosaryPace: Pace): Preferences {
+  return { ...prefs, rosaryPace }
 }
 
 export function enabledWidgets(prefs: Preferences): readonly WidgetId[] {

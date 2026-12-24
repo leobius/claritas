@@ -29,7 +29,7 @@ export type Page =
   | { readonly kind: 'terco-juntos' }
   | { readonly kind: 'pedir-oracao' }
   | { readonly kind: 'rosario-vivo' }
-  | { readonly kind: 'rezar-dezena' }
+  | { readonly kind: 'rezar-dezena'; readonly olhosFechados?: boolean }
   | { readonly kind: 'costumes' }
   | { readonly kind: 'costume'; readonly id: string }
   | { readonly kind: 'ajuda' }
@@ -40,7 +40,8 @@ export type Page =
   | { readonly kind: 'devocao' }
   | { readonly kind: 'oracao'; readonly id: string }
   | { readonly kind: 'terco' }
-  | { readonly kind: 'rezar-terco' }
+  | { readonly kind: 'rezar-misterio'; readonly lugar: number }
+  | { readonly kind: 'rezar-terco'; readonly olhosFechados?: boolean }
   | { readonly kind: 'guiada'; readonly id: string }
   | { readonly kind: 'especial'; readonly id: string; readonly parte?: string }
 
