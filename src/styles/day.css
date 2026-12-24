@@ -143,12 +143,6 @@
   color: var(--gold-text);
 }
 
-.tradition .costumes,
-.tradition .live-today {
-  max-width: 600px;
-  text-align: center;
-}
-
 .current-devotion {
   display: flex;
   align-items: center;

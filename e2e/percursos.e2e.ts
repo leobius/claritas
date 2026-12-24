@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { closeNotice, enter, goBack, kept, openMenu } from './app'
 
 test('quem chega diz o que o trouxe, para no meio do caminho e continua dali', async ({ page }) => {
@@ -162,6 +162,51 @@ test('o Evangelho do dia abre com o texto e leva ao caderno', async ({ page }) =
   await expect(page.getByText('Glória a vós, Senhor.')).toBeVisible()
   await page.getByRole('button', { name: 'Escrever no caderno' }).click()
   await expect(page.getByRole('heading', { name: 'Caderno da Missa' })).toBeVisible()
+})
+
+const openMissal = (page: Page) => page.locator('.tab-bar button', { hasText: 'Missário' }).click()
+
+test('no Missário o Evangelho cabe na primeira tela, mesmo com segunda leitura', async ({ page }) => {
+  await enter(page)
+  await openMissal(page)
+  await page.locator('.week-strip button').first().click()
+  await expect(page.getByText('2ª leitura')).toBeVisible()
+  const [gospel, tabs] = await Promise.all([page.locator('.gospel-open').boundingBox(), page.locator('.tab-bar').boundingBox()])
+  expect((gospel?.y ?? 999) + (gospel?.height ?? 999)).toBeLessThanOrEqual(tabs?.y ?? 0)
+  await page.locator('.gospel-open').click()
+  await expect(page.getByText('Glória a vós, Senhor.')).toBeVisible()
+})
+
+test('as quatro partes do Missário aparecem inteiras num celular estreito', async ({ page }) => {
+  await enter(page)
+  await openMissal(page)
+  const [last, row] = await Promise.all([page.locator('.segment', { hasText: 'Caderno' }).boundingBox(), page.locator('.page:visible .segmented').boundingBox()])
+  expect((last?.x ?? 0) + (last?.width ?? 999)).toBeLessThanOrEqual((row?.x ?? 0) + (row?.width ?? 0))
+})
+
+test('os costumes e as orações do dia abrem na mensagem, a partir do Missário', async ({ page }) => {
+  await enter(page)
+  await openMissal(page)
+  await expect(page.locator('.costume')).toHaveCount(0)
+  await page.getByRole('button', { name: /^Mensagem do dia/ }).click()
+  const message = page.locator('dialog.card-dialog[open]')
+  await expect(message.locator('.costume').first()).toBeVisible()
+  await expect(message.locator('.pray-item').first()).toBeVisible()
+  await message.getByRole('button', { name: 'Fechar' }).click()
+  await page.getByRole('button', { name: /^Anotar no caderno/ }).click()
+  await expect(page.getByRole('heading', { name: 'Caderno da Missa' })).toBeVisible()
+})
+
+test('nada sai da tela do Missário com a letra no máximo', async ({ page }) => {
+  await enter(page)
+  await openMissal(page)
+  await page.addStyleTag({ content: ':root { font-size: 200% !important }' })
+  for (const tab of ['O dia', 'A Missa', 'Tridentina', 'Caderno']) {
+    await page.locator('.segment', { hasText: tab }).click()
+    await page.locator('.page:visible details').evaluateAll((all) => all.forEach((el) => el.setAttribute('open', '')))
+    const outside = await page.locator('.page:visible :is(.day-summary, .panel, .day-picker) *').evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().right > innerWidth + 1).length)
+    expect(outside, tab).toBe(0)
+  }
 })
 
 test('com a voz, a frase acesa segue a gravação', async ({ page }) => {

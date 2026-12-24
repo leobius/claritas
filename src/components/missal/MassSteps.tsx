@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { MassPart } from '../../missal/types'
 
 function groupByRite(parts: readonly MassPart[]): readonly (readonly [string, readonly MassPart[]])[] {
@@ -25,9 +26,10 @@ interface Props {
   readonly parts: readonly MassPart[]
   readonly title?: string
   readonly intro?: string
+  readonly children?: ReactNode
 }
 
-export function MassSteps({ parts, title = 'A Missa, parte por parte', intro = 'Toque num rito para ver o que acontece, a postura e a resposta.' }: Props) {
+export function MassSteps({ parts, title = 'A Missa, parte por parte', intro = 'Toque num rito para ver o que acontece, a postura e a resposta.', children }: Props) {
   const groups = groupByRite(parts)
   return (
     <section className="panel" aria-labelledby="mass-title">
@@ -50,6 +52,7 @@ export function MassSteps({ parts, title = 'A Missa, parte por parte', intro = '
               </ol>
             </details>
           ))}
+          {children}
         </div>
       )}
     </section>

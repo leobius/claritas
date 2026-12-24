@@ -62,22 +62,15 @@
   text-wrap: balance;
 }
 
-.day-summary p {
-  font-size: 0.94rem;
+.day-summary p:not(.eyebrow) {
+  font-size: 0.92rem;
   color: var(--ink-soft);
 }
 
-.day-summary .chip-row {
-  margin-top: 4px;
-}
-
-.year-chip {
-  padding: 5px 14px;
-  border-radius: 999px;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--season-ink);
-  background: var(--season-pale);
+.color-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .date-button {
@@ -98,16 +91,38 @@
   outline-offset: 3px;
 }
 
+.week-context h2,
+.readings-card h2 {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.week-context h2 {
+  margin: 4px 0 8px;
+}
+
+.week-context .reading {
+  font-size: 1.12rem;
+}
+
 .week-context-preview .reading {
   display: -webkit-box;
   overflow: hidden;
-  -webkit-line-clamp: 4;
+  margin-bottom: 0;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
 
-.week-context .button {
-  align-self: flex-start;
-  margin-top: 12px;
+.text-button {
+  min-height: 48px;
+  margin-bottom: -14px;
+  padding: 0;
+  border: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--marian);
+  background: transparent;
 }
 
 .callout {
@@ -126,7 +141,6 @@
 .accordion {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 .accordion-item,
@@ -181,6 +195,65 @@
   color: var(--ink-faint);
 }
 
+.accordion .accordion-item {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.accordion .accordion-item:first-child {
+  border-top: 0;
+}
+
+.accordion .accordion-item:last-child {
+  margin-bottom: -14px;
+}
+
+.accordion .accordion-item summary {
+  min-height: 52px;
+  padding: 8px 4px 8px 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.accordion .accordion-item summary small {
+  flex: none;
+  font-size: 0.88rem;
+}
+
+.accordion .accordion-item summary > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.accordion .accordion-item summary span small {
+  display: block;
+}
+
+.accordion .mass-parts {
+  margin: 0;
+  padding: 4px 0 18px;
+  border-top: 0;
+}
+
+.fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 0 18px;
+  overflow-wrap: anywhere;
+}
+
+.fold-body p:not(.reading) {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.fold-body .reading {
+  margin-bottom: 0;
+}
+
 .mass-parts {
   display: flex;
   flex-direction: column;
@@ -193,6 +266,11 @@
 .mass-part {
   display: flex;
   gap: 14px;
+}
+
+.mass-part > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .mass-index {
@@ -278,128 +356,143 @@
 }
 
 .readings-card {
+  padding-top: 18px;
   background: linear-gradient(170deg, rgba(247, 240, 223, 0.95), var(--card) 45%);
+}
+
+.readings-note {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
 }
 
 .reading-list {
   display: grid;
-  margin: 14px 0 0;
+  margin: 4px 0 6px;
   padding: 0;
   list-style: none;
 }
 
 .reading-row {
-  padding: 12px 0;
+  display: flex;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.reading-row + .reading-row {
   border-top: 1px solid var(--line-soft);
 }
 
-.reading-row:first-child {
-  border-top: 0;
-}
-
-.reading-row.gospel {
-  margin-top: 6px;
-  padding: 14px 16px;
-  border: 0;
-  border-radius: 14px;
-  color: #fff;
-  background: linear-gradient(135deg, var(--marian), var(--primary-deep));
-  box-shadow: var(--shadow-lift);
-}
-
 .reading-label {
-  font-size: 0.86rem;
+  flex: none;
+  width: 4.6rem;
+  font-size: 0.88rem;
   font-weight: 600;
+  line-height: 1.7;
   color: var(--gold-text);
 }
 
-.gospel .reading-label {
-  color: var(--gold-light);
+.reading-list.is-vigil .reading-row {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reading-list.is-vigil .reading-row .reading-label {
+  width: auto;
 }
 
 .reading-options {
   display: grid;
+  flex: 1;
   gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.reading-options li {
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.reading-book {
-  font-family: var(--font-title);
-  font-size: 1.5rem;
-  font-weight: 600;
-  font-variant-numeric: lining-nums;
-  line-height: 1.15;
-}
-
-.gospel .reading-book {
-  font-size: 1.8rem;
-}
-
-.reading-place {
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.reading-options small {
+.reading-option small {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--ink-faint);
 }
 
-.gospel .reading-options small {
+.reading-book {
+  font-weight: 650;
+}
+
+.gospel-open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 14px 12px 16px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  color: #fff;
+  background: linear-gradient(135deg, var(--marian), var(--primary-deep));
+  transition: transform 160ms ease;
+}
+
+.gospel-open:active {
+  transform: scale(0.98);
+}
+
+.gospel-open .reading-options {
+  gap: 2px;
+}
+
+.gospel-open .reading-label,
+.gospel-open .reading-option small {
   color: var(--gold-light);
+}
+
+.gospel-open .reading-option {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.gospel-open .reading-book {
+  font-family: var(--font-title);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.gospel-cue {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.gospel-cue .icon {
+  width: 18px;
+  height: 18px;
 }
 
 .other-masses {
   display: grid;
-  gap: 8px;
-  margin: 16px 0 0;
+  gap: 10px;
+  margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   color: var(--ink-soft);
 }
 
 .other-masses strong {
   display: block;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ink);
-}
-
-.reading-help {
-  margin-top: 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 0 1px var(--hairline);
-}
-
-.reading-help summary {
-  display: flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 16px;
-  font-weight: 650;
-  color: var(--primary);
-  cursor: pointer;
-}
-
-.reading-help p {
-  padding: 0 16px 12px;
-  font-size: 0.98rem;
-  color: var(--ink-soft);
 }
 
 .reading-key {
   display: grid;
   gap: 8px;
-  margin: 2px 0 14px;
-  padding: 0 16px;
+  margin: 0;
 }
 
 .reading-key div {
@@ -425,6 +518,58 @@
 
 .reading-source {
   margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+}
+
+.day-links {
+  margin: 0;
+  padding: 4px 20px;
+  list-style: none;
+}
+
+.day-links li + li {
+  border-top: 1px solid var(--line);
+}
+
+.day-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 0;
+  border: 0;
+  text-align: left;
+  background: none;
+}
+
+.day-link > .icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--season-ink);
+}
+
+.day-link > .day-link-arrow {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-faint);
+}
+
+.day-link-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.day-link-text strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.day-link-text small {
   font-size: 0.88rem;
   color: var(--ink-faint);
 }

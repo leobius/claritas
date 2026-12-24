@@ -9,6 +9,7 @@ import { PageHeader } from '../ui/PageHeader'
 import { Segmented } from '../ui/Segmented'
 import { WeekStrip } from '../home/WeekStrip'
 import { DateButton } from './DateButton'
+import { DayLinks } from './DayLinks'
 import { DayPicker } from './DayPicker'
 import { DaySummary } from './DaySummary'
 import { MassSteps } from './MassSteps'
@@ -16,9 +17,6 @@ import { NotebookView } from './NotebookView'
 import { ReadingsCard } from './ReadingsCard'
 import { TridentineView } from './TridentineView'
 import { WeekContextCard } from './WeekContextCard'
-import { dayCard } from '../../content/dayCard'
-import { PrayToday } from '../day/PrayToday'
-import { TraditionBlock } from '../home/TraditionBlock'
 
 type View = 'dia' | 'missa' | 'tridentina' | 'caderno'
 
@@ -70,15 +68,7 @@ export function MissalScreen({ parte, data }: Props) {
           <DaySummary day={day} />
           <ReadingsCard day={day} onReadGospel={() => open({ kind: 'evangelho', data: dateKey })} />
           <WeekContextCard key={dateKey} context={weekContext(day)} />
-          <TraditionBlock day={day} />
-          {dayCard(day).oracoes.length > 0 && (
-            <section className="panel">
-              <PrayToday suggestions={dayCard(day).oracoes} />
-            </section>
-          )}
-          <button type="button" className="button secondary wide-center" onClick={() => setView('caderno')}>
-            Anotar sobre a Missa deste dia
-          </button>
+          <DayLinks day={day} onWrite={() => setView('caderno')} />
         </>
       )}
       {view === 'missa' && <MassSteps parts={MASS_PARTS} />}

@@ -7,7 +7,7 @@ export function WeekContextCard({ context }: { readonly context: WeekContext }) 
   return (
     <section className="panel week-context" aria-labelledby="week-title">
       <p className="eyebrow">{context.rotulo}</p>
-      <h2 id="week-title" className="panel-heading">{context.titulo}</h2>
+      <h2 id="week-title">{context.titulo}</h2>
       {context.texto.length === 0 && <p className="reading soft">O texto que explica esta semana está sendo preparado.</p>}
       <div className={isOpen ? undefined : 'week-context-preview'}>
         {paragraphs.map((paragraph) => <p key={paragraph.slice(0, 40)} className="reading">{paragraph}</p>)}
@@ -19,7 +19,7 @@ export function WeekContextCard({ context }: { readonly context: WeekContext }) 
         </div>
       )}
       {context.texto.length > 0 && (
-        <button type="button" className="button secondary small" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+        <button type="button" className="text-button" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
           {isOpen ? 'Mostrar menos' : 'Continuar lendo'}
         </button>
       )}

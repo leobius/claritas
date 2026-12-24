@@ -2,7 +2,8 @@ import { fromIsoKey } from '../../liturgy/dates'
 import { day1962 } from '../../tridentine/calendar1962'
 import { TRIDENTINE_GUIDE, TRIDENTINE_SOURCES } from '../../tridentine/guia'
 import { TRIDENTINE_PARTS } from '../../tridentine/missa'
-import { ColorChip } from '../ui/ColorChip'
+import { ColorLine } from './ColorLine'
+import { FoldItem } from './FoldItem'
 import { MassSteps } from './MassSteps'
 
 const POSTURES_NOTE =
@@ -11,17 +12,14 @@ const POSTURES_NOTE =
 function Today1962({ dateKey }: { readonly dateKey: string }) {
   const day = day1962(fromIsoKey(dateKey))
   return (
-    <section className="panel day-summary" aria-labelledby="day-1962-title">
+    <section className="day-summary" aria-labelledby="day-1962-title">
       <p className="eyebrow">No calendário de 1962</p>
-      <h2 id="day-1962-title" className="summary-title">{day.titulo ?? day.tempo}</h2>
-      {day.titulo && <p className="summary-rank">{day.tempo}</p>}
-      <div className="chip-row">
-        <ColorChip color={day.cor} />
-      </div>
+      <h2 id="day-1962-title">{day.titulo ?? day.tempo}</h2>
+      <ColorLine color={day.cor} details={day.titulo ? [day.tempo] : []} />
       {day.notas.map((note) => (
-        <p key={note} className="summary-note">{note}</p>
+        <p key={note}>{note}</p>
       ))}
-      <p className="summary-note">A cor é a do tempo; numa festa de santo pode ser outra.</p>
+      <p>A cor é a do tempo; numa festa de santo pode ser outra.</p>
     </section>
   )
 }
@@ -31,23 +29,25 @@ export function TridentineView({ dateKey }: { readonly dateKey: string }) {
     <>
       <Today1962 dateKey={dateKey} />
       <section className="panel" aria-labelledby="tridentine-guide-title">
-        <p className="eyebrow">Missal Romano de 1962</p>
-        <h2 id="tridentine-guide-title" className="panel-heading">A Missa tridentina</h2>
+        <h2 id="tridentine-guide-title" className="panel-title">Conhecer a Missa tridentina</h2>
         <div className="accordion">
           {TRIDENTINE_GUIDE.map((section) => (
-            <details key={section.id} className="accordion-item">
-              <summary>
-                <span>{section.titulo}</span>
-              </summary>
+            <FoldItem key={section.id} title={section.titulo}>
               {section.paragrafos.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)} className="reading">{paragraph}</p>
               ))}
-            </details>
+            </FoldItem>
           ))}
+          <FoldItem title="Fontes">
+            <p>{TRIDENTINE_SOURCES}</p>
+          </FoldItem>
         </div>
       </section>
-      <MassSteps parts={TRIDENTINE_PARTS} title="A Missa tridentina, parte por parte" intro={POSTURES_NOTE} />
-      <p className="source">Fontes: {TRIDENTINE_SOURCES}</p>
+      <MassSteps parts={TRIDENTINE_PARTS} title="Parte por parte">
+        <FoldItem title="Sobre as posturas">
+          <p>{POSTURES_NOTE}</p>
+        </FoldItem>
+      </MassSteps>
     </>
   )
 }

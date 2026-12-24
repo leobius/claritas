@@ -1,82 +1,61 @@
 import type { LiturgicalDay } from '../../liturgy/types'
 import { readingsFor } from '../../missal/lectionary'
-import { citationExample, readingOptions } from '../../missal/lectionary/citation'
+import { readingOptions, type Citation, type ReadingOption } from '../../missal/lectionary/citation'
+import { Icon } from '../ui/Icon'
+import { HowToFind, OtherReadings } from './ReadingsHelp'
 
-interface ReadingProps {
-  readonly label: string
-  readonly cell?: string
-  readonly onRead?: () => void
+const PSALM = { label: 'Salmo', abbreviation: 'Sl' }
+
+const DAY_LABELS = { primeira: '1ª leitura', salmo: PSALM.label, segunda: '2ª leitura' }
+const VIGIL_LABELS = { primeira: 'Antigo Testamento', salmo: 'Salmos e cânticos', segunda: 'Epístola' }
+
+function Place({ label, citation }: { readonly label: string; readonly citation: Citation }) {
+  if (label === PSALM.label && citation.abbreviation === PSALM.abbreviation) return citation.place
+  return (
+    <>
+      <span className="reading-book">{citation.book}</span> {citation.place}
+    </>
+  )
 }
 
-function Reading({ label, cell, onRead }: ReadingProps) {
+function Options({ label, options }: { readonly label: string; readonly options: readonly ReadingOption[] }) {
+  return options.map(({ main, others }) => (
+    <span key={`${main.abbreviation} ${main.place}`} className="reading-option">
+      <Place label={label} citation={main} />
+      {others.map((other) => (
+        <small key={other}>ou {other}</small>
+      ))}
+    </span>
+  ))
+}
+
+function Reading({ label, cell }: { readonly label: string; readonly cell?: string }) {
   const options = cell ? readingOptions(cell) : []
   if (options.length === 0) return null
   return (
-    <li className={onRead ? 'reading-row gospel' : 'reading-row'}>
-      <p className="reading-label">{label}</p>
-      <ul className="reading-options">
-        {options.map(({ main, others }) => (
-          <li key={`${main.abbreviation} ${main.place}`}>
-            <span className="reading-book">{main.book}</span> <span className="reading-place">{main.place}</span>
-            {others.map((other) => (
-              <small key={other}>ou {other}</small>
-            ))}
-          </li>
-        ))}
-      </ul>
-      {onRead && (
-        <button type="button" className="button secondary gospel-open" onClick={onRead}>
-          Ler o Evangelho
-        </button>
-      )}
+    <li className="reading-row">
+      <span className="reading-label">{label}</span>
+      <span className="reading-options">
+        <Options label={label} options={options} />
+      </span>
     </li>
   )
 }
 
-function OtherMasses({ text }: { readonly text: string }) {
+function Gospel({ cell, onRead }: { readonly cell: string; readonly onRead: () => void }) {
   return (
-    <ul className="other-masses">
-      {text.replace(/\.$/, '').split('. ').map((sentence) => {
-        const [name, ...rest] = sentence.split(': ')
-        return (
-          <li key={sentence}>
-            {rest.length > 0 ? (
-              <>
-                <strong>{name}</strong> {rest.join(': ')}
-              </>
-            ) : (
-              sentence
-            )}
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
-
-function HowToFind({ gospel }: { readonly gospel: string }) {
-  const example = citationExample(gospel)
-  if (!example) return null
-  return (
-    <details className="reading-help">
-      <summary>Como achar na Bíblia</summary>
-      <dl className="reading-key">
-        <div>
-          <dt>{example.abbreviation}</dt>
-          <dd>livro: {example.book}</dd>
-        </div>
-        <div>
-          <dt>{example.chapter}</dt>
-          <dd>capítulo, o número grande</dd>
-        </div>
-        <div>
-          <dt>{example.verses}</dt>
-          <dd>versículos, os números pequenos</dd>
-        </div>
-      </dl>
-      <p>O ponto pula versículos. A letra marca só uma parte do versículo.</p>
-      <p>Nos salmos há dois números, porque as Bíblias contam de dois jeitos. Procure por qualquer um deles.</p>
-    </details>
+    <li>
+      <button type="button" className="gospel-open" onClick={onRead}>
+        <span className="reading-options">
+          <span className="reading-label">Evangelho</span>
+          <Options label="Evangelho" options={readingOptions(cell)} />
+        </span>
+        <span className="gospel-cue">
+          Ler
+          <Icon name="avancar" />
+        </span>
+      </button>
+    </li>
   )
 }
 
@@ -84,19 +63,21 @@ export function ReadingsCard({ day, onReadGospel }: { readonly day: LiturgicalDa
   const readings = readingsFor(day)
   if (!readings) return null
   const isVigil = readings.primeira?.includes(' + ')
+  const labels = isVigil ? VIGIL_LABELS : DAY_LABELS
   return (
     <section className="panel readings-card" aria-labelledby="readings-title">
-      <p className="eyebrow">Leituras da Missa</p>
-      <h2 id="readings-title" className="panel-heading">O que você vai ouvir</h2>
-      <ol className="reading-list">
-        <Reading label={isVigil ? 'Antigo Testamento' : 'Primeira leitura'} cell={readings.primeira} />
-        <Reading label={isVigil ? 'Salmos e cânticos' : 'Salmo'} cell={readings.salmo} />
-        <Reading label={isVigil ? 'Epístola' : 'Segunda leitura'} cell={readings.segunda} />
-        <Reading label="Evangelho" cell={readings.evangelho} onRead={onReadGospel} />
+      <h2 id="readings-title">O que você vai ouvir</h2>
+      {isVigil && readings.nota && <p className="readings-note">{readings.nota}</p>}
+      <ol className={isVigil ? 'reading-list is-vigil' : 'reading-list'}>
+        <Reading label={labels.primeira} cell={readings.primeira} />
+        <Reading label={labels.salmo} cell={readings.salmo} />
+        <Reading label={labels.segunda} cell={readings.segunda} />
+        <Gospel cell={readings.evangelho} onRead={onReadGospel} />
       </ol>
-      {readings.nota && <OtherMasses text={readings.nota} />}
-      <HowToFind gospel={readings.evangelho} />
-      <p className="reading-source">Segundo o Lecionário Romano usado no Brasil. Numa festa própria, a sua paróquia pode usar outras leituras.</p>
+      <div className="accordion">
+        {!isVigil && readings.nota && <OtherReadings note={readings.nota} />}
+        <HowToFind day={day} gospel={readings.evangelho} />
+      </div>
     </section>
   )
 }

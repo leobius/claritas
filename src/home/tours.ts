@@ -50,6 +50,7 @@ export const TOURS: Readonly<Record<TourId, readonly TourStep[]>> = {
     { focus: '.page .segmented', text: '"O dia" prepara você para a Missa, "A Missa" mostra cada parte da celebração, "Tridentina" apresenta a Missa do Missal de 1962, e no "Caderno" você anota o que tocou o seu coração.' },
     { focus: '.week-strip', text: 'Escolha a Missa que quer preparar, por exemplo a do próximo domingo. Deslize para mudar de semana.' },
     { focus: '.readings-card', text: 'As leituras que você vai ouvir. Logo abaixo, o sentido da semana, para ler antes de ir à Igreja.' },
+    { focus: '.day-links', text: 'A mensagem do dia traz os costumes, algo para viver e o que rezar. No caderno você guarda o que ficou da Missa.' },
   ],
   oracoes: [
     { focus: '.moment-card', text: 'Uma oração para este momento. Ela muda com a hora: manhã, Angelus, noite.' },
