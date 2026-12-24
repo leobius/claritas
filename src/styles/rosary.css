@@ -27,6 +27,7 @@
 }
 
 .rosary-scene {
+  position: relative;
   flex: none;
   touch-action: pan-y;
 }
@@ -37,7 +38,7 @@
   overflow: hidden;
 }
 
-.mystery-painting::after,
+.rosary-scene::after,
 .rosary-window::before,
 .rosary-window::after {
   content: '';
@@ -46,8 +47,9 @@
   pointer-events: none;
 }
 
-.mystery-painting::after {
-  background: linear-gradient(transparent 56%, color-mix(in srgb, var(--bg) 52%, transparent) 80%, var(--bg));
+.rosary-scene::after {
+  bottom: -1px;
+  background: linear-gradient(transparent 56%, color-mix(in srgb, var(--bg) 52%, transparent) 80%, var(--bg) 98%);
 }
 
 .rosary-window {

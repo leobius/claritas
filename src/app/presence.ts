@@ -6,7 +6,7 @@ export type Touch = 'conta' | 'dezena' | 'luz'
 interface PresencePlugin {
   touch(options: { readonly kind: Touch }): Promise<void>
   keepAwake(options: { readonly on: boolean }): Promise<void>
-  watchCalls(options: { readonly on: boolean }): Promise<void>
+  watchCalls(options: { readonly on: boolean; readonly ongoing?: boolean }): Promise<void>
   addListener(event: 'call', listener: () => void): Promise<PluginListenerHandle>
 }
 
@@ -22,11 +22,11 @@ export function feelTouch(kind: Touch): void {
 
 const onAndroid = () => canFeelTouch() && Capacitor.getPlatform() === 'android'
 
-export function watchCalls(onCall: () => void): () => void {
+export function watchCalls(onCall: () => void, ongoing: boolean): () => void {
   if (!onAndroid()) return () => undefined
   const report = (error: unknown) => console.error('Não deu para notar ligações', error)
   const handle = presence.addListener('call', onCall)
-  handle.then(() => presence.watchCalls({ on: true })).catch(report)
+  handle.then(() => presence.watchCalls({ on: true, ongoing })).catch(report)
   return () => {
     presence.watchCalls({ on: false }).catch(report)
     handle.then((listener) => listener.remove()).catch(report)

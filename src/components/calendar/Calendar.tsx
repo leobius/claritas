@@ -51,16 +51,18 @@ function DayCell({ day, isToday, isSelected, onSelect }: CellProps) {
 
 export function Calendar() {
   const { todayKey, openDay: onOpenDay } = useApp()
-  const [month, setMonth] = useState<MonthRef>(() => monthOf(todayKey))
-  const [selectedKey, setSelectedKey] = useState(todayKey)
-  const days = useMemo(() => monthDays(month.year, month.month), [month])
+  const [chosenMonth, setMonth] = useState<MonthRef>()
+  const [chosenKey, setSelectedKey] = useState<string>()
+  const month = chosenMonth ?? monthOf(todayKey)
+  const selectedKey = chosenKey ?? todayKey
+  const days = useMemo(() => monthDays(month.year, month.month), [month.year, month.month])
   const swipe = useSwipe((direction) => setMonth(shiftMonth(month, direction)))
   const leading = days[0].date.getUTCDay()
   const isCurrentMonth = days.some((day) => day.key === todayKey)
   const selected = days.find((day) => day.key === selectedKey)
   const goToToday = () => {
-    setSelectedKey(todayKey)
-    setMonth(monthOf(todayKey))
+    setSelectedKey(undefined)
+    setMonth(undefined)
   }
   return (
     <div className="page">

@@ -54,6 +54,7 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
   )
   const step = lines[current].passo
   const told = useRef(step)
+  const isChosen = useRef(false)
 
   useEffect(() => reader.setPace(pace), [reader, pace])
   useEffect(() => reader.setVoice(voice), [reader, voice])
@@ -83,7 +84,7 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
       reader.release()
       setCut(true)
       setPlaying(false)
-    })
+    }, !isChosen.current)
   }, [reader, playing, voice])
 
   useEffect(() => {
@@ -104,6 +105,7 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
   const goToLine = useCallback(
     (index: number) => {
       leap(index)
+      isChosen.current = true
       setPlaying(true)
     },
     [leap],
@@ -112,6 +114,7 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
   const toggle = () => {
     if (ended) return
     if (!playing && cut) goToStep(step)
+    isChosen.current = true
     setPlaying(!playing)
   }
   return { current, step, playing, ended, leaps, toggle, goToLine, goToStep }

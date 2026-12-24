@@ -108,7 +108,7 @@
 }
 
 .wheel-title {
-  font-family: var(--font-display);
+  font-family: var(--font-title);
   font-size: 17px;
   fill: var(--ink);
 }

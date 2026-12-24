@@ -43,3 +43,22 @@ test('nada do app esbarra na política de conteúdo', async ({ page }) => {
   await expect(page.locator('canvas').first()).toBeVisible({ timeout: 12_000 })
   expect(blocked).toEqual([])
 })
+
+test('os caminhos de quem já vai estão em Aprender e levam uns aos outros', async ({ page }) => {
+  await enter(page)
+  await page.locator('.tab-bar button', { hasText: 'Aprender' }).click()
+  await page.getByRole('button', { name: 'Achar o meu lugar' }).click()
+  await expect(page.getByText('Quase sempre é num grupo que se fazem amigos.')).toBeVisible()
+  await page.getByRole('button', { name: 'Fechar' }).first().click()
+  await page.getByRole('button', { name: 'A vontade esfriou' }).click()
+  await expect(page.getByText('Aconteceu com os santos também.')).toBeVisible()
+})
+
+test('o calendário passa para o dia novo depois da meia-noite', async ({ page }) => {
+  await enter(page)
+  await openMenu(page, 'Calendário')
+  await expect(page.locator('.day-cell.is-selected')).toHaveAttribute('aria-label', /^Hoje, .* 2 de janeiro/i)
+  await page.clock.setFixedTime(new Date('2027-01-03T00:05:00-03:00'))
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  await expect(page.locator('.day-cell.is-selected')).toHaveAttribute('aria-label', /^Hoje, .* 3 de janeiro/i)
+})
