@@ -45,7 +45,6 @@ const path: GuidedPath = {
       texto:
         'É o Pai-Nosso (Mt 6,9-13). Se você sabe, reze inteiro, devagar. Se não sabe, diga só o começo: a oração completa está no fim deste caminho. Ela diz "nosso", não "meu". A Igreja inteira reza com você.',
       dizer: 'Pai nosso, que estais nos céus, santificado seja o vosso nome.',
-      nota: 'Se a palavra pai pesa para você, diga isso a Deus. Ele não é como quem machuca. E, se alguém machuca você, conte a um adulto em quem você confia: alguém da família, da escola ou da paróquia.',
       cena: 'povo',
     },
     {

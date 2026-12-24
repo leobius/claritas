@@ -31,7 +31,6 @@ const path: GuidedPath = {
       titulo: 'Deixe o resultado com Deus',
       texto: 'Amanhã você faz a sua parte, do jeito que der. Pode ir bem, pode ir mal. Se for mal e doer, Deus continua com você. O amor dele não depende de nota.',
       dizer: 'Deus, amanhã eu faço a minha parte. O resultado fica nas tuas mãos.',
-      nota: 'Se o medo é da reação em casa, ou se ele não passa nem depois da prova, conte a um adulto em quem você confia: alguém da família, da escola ou da paróquia.',
     },
   ],
   fim: {

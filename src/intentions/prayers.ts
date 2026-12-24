@@ -34,7 +34,7 @@ export const INTENTION_PRAYERS: readonly IntentionPrayer[] = [
     rotulo: 'Alguém com quem briguei',
     oracao:
       'Deus, eu briguei com {nome}, e ainda dói. Não sei se já consigo perdoar, mas consigo rezar. Cuida de {nome} e cuida de mim. Me mostra o que foi culpa minha e tira de mim o peso do que não foi. E nos dá a paz, mesmo que demore. Amém.',
-    gesto: 'Se der, comece você: um "oi" já serve. Se essa pessoa machuca você, não a procure: conte a um adulto em quem você confia.',
+    gesto: 'Se der, comece você: um "oi" já serve.',
   },
   {
     id: 'partiu',

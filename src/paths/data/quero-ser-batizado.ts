@@ -55,7 +55,7 @@ const path: GuidedPath = {
       texto:
         'Pode pedir. A partir dos 7 anos, a Igreja quer ouvir a própria pessoa. Antes dos 18, em geral, a família também precisa concordar. Comece por quem cuida de você. Se ouvir "agora não", Deus não se afasta. Reze, e peça de novo outro dia.',
       dizer: 'Quero me batizar. Você vai comigo falar com o padre?',
-      nota: 'Não é seguro falar em casa? Conte a um adulto em quem você confia, da família, da escola ou da paróquia, e leve companhia. Se alguém machuca você, ligue 100: é de graça, a qualquer hora.',
+      nota: 'Não é seguro falar em casa? Conte a um adulto em quem você confia, da família, da escola ou da paróquia, e leve companhia.',
       cena: 'porta',
     },
     {
@@ -113,7 +113,6 @@ const path: GuidedPath = {
     'Sobre os horários, avisos de turmas à noite e no sábado: https://diariodorio.com/igreja-dos-capuchinhos-abre-inscricoes-para-batismo-eucaristia-e-crisma/ e https://www.acessa.com/cidade/arquivo/noticias/2015/02/03-inscricoes-abertas-para-primeira-eucaristia-crisma-e-retiro-de-carnaval-da-cate/',
     'Sobre os gastos da turma, aviso de paróquia com taxa de inscrição: https://diariodopara.com.br/para/paroquia-de-nazare-abre-vagas-para-eucaristia-e-crisma/',
     'Tamanho dos Evangelhos, na Nova Vulgata (vatican.va): Marcos tem 16 capítulos; João, 21; Lucas, 24; Mateus, 28.',
-    'Disque 100, do Ministério dos Direitos Humanos e da Cidadania: gratuito, 24 horas, todos os dias (Agência Gov, 2026).',
   ],
 }
 

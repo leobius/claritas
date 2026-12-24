@@ -51,8 +51,6 @@ const path: GuidedPath = {
       texto:
         'Só o cuidado. Confesse-se na Igreja, onde os outros veem e ninguém escuta, e vá com alguém de confiança. Se quiserem marcar a sós em outro lugar, você pode dizer não. O segredo obriga o padre, não você: conte o que quiser a quem confia.',
       dizer: 'Padre, pode ser aqui, onde todo mundo vê?',
-      nota: 'Se alguém machuca ou machucou você, a culpa não é sua. Conte também fora da confissão, a um adulto em quem confia: da família, da escola ou da paróquia. Ou ligue 100: é grátis, dia e noite.',
-      veja: { rotulo: 'Preciso de ajuda', leva: { tipo: 'pagina', page: { kind: 'ajuda' } } },
       cena: 'nave',
     },
     {
@@ -82,7 +80,6 @@ const path: GuidedPath = {
     'João Paulo II, Familiaris consortio (1981), nn. 81 a 84, e papa Francisco, Amoris laetitia (2016), nn. 242, 243, 297 a 300 e 312: as situações que pedem conversa.',
     'Penitenciaria Apostólica, Nota sobre a importância do foro interno e a inviolabilidade do sigilo sacramental (2019), textos em italiano e inglês: o segredo não tem exceção, e o confessor orienta a vítima sobre como denunciar.',
     'Confissão de menores em lugar visível: Arquidiocese de São Paulo, Diretrizes para a proteção de menores (2023), n. 13, e, sobre ficar sempre à vista dos outros quando há menores, Vicariato da Cidade do Vaticano, Diretrizes (2019), D, 1.',
-    'Disque 100, do Ministério dos Direitos Humanos e da Cidadania: gratuito, 24 horas, todos os dias (gov.br).',
   ],
 }
 
