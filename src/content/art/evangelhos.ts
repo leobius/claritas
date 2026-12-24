@@ -1,4 +1,5 @@
 import type { ArtImage } from '../images'
+import { TISSOT_PAINTINGS } from './evangelhosTissot'
 
 const COMMONS = 'https://commons.wikimedia.org/wiki/File:'
 const DOMINIO_PUBLICO = 'Domínio público'
@@ -436,8 +437,28 @@ const PAINTINGS = {
     licenca: DOMINIO_PUBLICO,
     posicao: '50% 30%',
   },
+  betesda: {
+    arquivo: '/imagens/evangelho-betesda.jpg',
+    titulo: 'Cristo cura o paralítico na piscina de Betesda',
+    autor: 'Bartolomé Esteban Murillo',
+    data: '1667–1670',
+    fonte: `${COMMONS}Curacion_del_paralitico_Murillo_1670.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 30%',
+  },
+  jerusalem: {
+    arquivo: '/imagens/evangelho-jerusalem.jpg',
+    titulo: 'Flevit super illam (Jesus chora sobre Jerusalém)',
+    autor: 'Enrique Simonet',
+    data: '1892',
+    fonte: `${COMMONS}Enrique_Simonet_-_Flevit_super_illam_1892.jpg`,
+    licenca: DOMINIO_PUBLICO,
+    posicao: '50% 30%',
+  },
 } satisfies Readonly<Record<string, ArtImage>>
 
-export type GospelPainting = keyof typeof PAINTINGS
+const EVERY_PAINTING = { ...PAINTINGS, ...TISSOT_PAINTINGS }
 
-export const GOSPEL_ART: Readonly<Record<GospelPainting, ArtImage>> = PAINTINGS
+export type GospelPainting = keyof typeof EVERY_PAINTING
+
+export const GOSPEL_ART: Readonly<Record<GospelPainting, ArtImage>> = EVERY_PAINTING
