@@ -258,3 +258,10 @@
   margin-top: 18px;
   justify-content: center;
 }
+
+.compact-list.is-brief small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

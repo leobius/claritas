@@ -105,6 +105,10 @@ export function SideMenu({ open, onClose }: Props) {
     >
       <div className="side-menu-panel">
         <Header onPatron={go(() => app.open(saintId ? { kind: 'santo', id: saintId } : { kind: 'devocao' }))} />
+        <button type="button" className="menu-search" onClick={go(() => app.open({ kind: 'buscar' }))}>
+          <Icon name="busca" />
+          Buscar
+        </button>
         <nav aria-label="Mais lugares da Claritas">
           <Group title="Seu espaço">
             <Item icon="hoje" label="Meu dia com Deus" onClick={go(() => app.open({ kind: 'rotina' }))} />

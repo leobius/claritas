@@ -177,3 +177,23 @@
   font-size: 0.84rem;
   color: var(--ink-faint);
 }
+
+.menu-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% - 32px);
+  min-height: 52px;
+  margin: 14px 16px 2px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 1rem;
+  text-align: left;
+  color: var(--ink-soft);
+  background: var(--card);
+}
+
+.menu-search:active {
+  background: var(--season-pale);
+}

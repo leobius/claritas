@@ -1,6 +1,12 @@
-# Plano do Missário
+# Plano da Claritas
 
-Escrito em 12 de dezembro de 2026, depois da primeira entrega (calendário e cartão do dia). Este documento diz o que falta, em que ordem e por quê.
+Atualizado em 23 de dezembro de 2026. Diz para que o app existe, o que já está de pé e o que vem depois. O detalhe de cada parte está no README.
+
+## Para quem e para quê
+
+Jovens de 13 a 25 anos que querem se converter ou voltar à fé católica. O app é gratuito, funciona sem internet, não tem conta nem servidor e não guarda nada fora do aparelho. Ele leva a pessoa à Igreja, à Missa e aos sacramentos, e não fica no lugar deles.
+
+Quatro coisas andam juntas: a tradição que os avós viviam, a conversa com a vida de hoje, a fé rezada com outras pessoas e o hábito de rezar todo dia. Tudo dito com sutileza, sem explicar demais e sem tratar o jovem como criança.
 
 ## Princípio do conteúdo
 
@@ -14,22 +20,32 @@ Fontes de referência, por assunto:
 - **Costumes do Brasil:** devoções populares registradas (festas juninas, Folia de Reis, Corpus Christi com tapetes, Semana Santa nas cidades históricas).
 - **Calendário de referência:** o "Ordo Doméstica" enviado pelo autor serve para conferir santos e costumes de cada dia. Os textos e as imagens dele não são copiados (é produto licenciado para uso pessoal).
 
-## Seções
+## Como o app se comporta
 
-1. **Calendário** (feito): o cartão do dia leva à página do santo quando ela existe.
-2. **Santos** (começado): história, milagres, como reconhecer a imagem, padroado, oração e fontes. Começa com Guadalupe. Próximos: os santos e as festas de dezembro e janeiro, depois o resto do ano, mês a mês.
-3. **Missário:** a liturgia do dia (tempo, cor, celebração, ciclo A/B/C dos domingos e ano par ou ímpar dos dias de semana, referências das leituras); "preparar-se" (jejum eucarístico, confissão, chegar antes); e um caderno com anotações de antes, durante e depois de cada Missa, salvas só no aparelho.
-4. **Aprender:** a catequese do zero. A Missa parte por parte, com postura e resposta de cada momento; o ano litúrgico; terço e rosário; novena; sacramentos; gestos.
-5. **Orações:** as orações tradicionais com texto e explicação, em português e em latim; novenas; salmos.
+- Sem pontos, sequência de dias, medalha, ranking nem contagem de orações. Quem parou volta sem cobrança.
+- Uma tela, uma ideia. Hoje mostra pouco, e o menu guarda o resto.
+- Costumes e festas do povo entram com fonte, e o que é tradição é dito como tradição.
+- Nenhuma tela simula sacramento nem guarda pecado.
+- Dúvida de doutrina vai para um padre ou catequista antes de ir ao ar.
 
-## Leituras da Missa e salmos
+## O que já está de pé
 
-O texto das leituras e dos salmos na tradução da CNBB depende de autorização. Até ela chegar:
+- **Hoje, Calendário e Missário:** ano litúrgico com cores e celebrações, referências das leituras de cada dia, a Missa parte por parte em cenas, a Missa Tridentina e o caderno.
+- **Santos:** 310 encontros, com história, provas e fontes.
+- **Orações:** orações em português e latim, guiadas, novenas e salmos. O **terço** e a **Via-Sacra** correm sozinhos, com pintura antiga, cordão e som de Igreja.
+- **Costumes e tradições:** quarenta costumes de casa e festas do povo, com pintura, fonte e a pergunta para quem viveu.
+- **Comunidade sem servidor:** Rosário Vivo, terço na mesma hora, novena, pedido de oração e convite para a Missa, por link. Minha paróquia guarda horários, fotos e anotações.
+- **Hábito:** Meu dia com Deus, com lembretes na hora escolhida.
+- **Buscar:** um campo só para tudo o que o app tem.
 
-- o Missário mostra as **referências** das leituras (por exemplo, Is 61,1-2a.10-11), calculadas pelo ciclo, sem o texto;
-- os salmos da seção de orações usam a tradução do Padre Antônio Pereira de Figueiredo (domínio público), conferida numa edição digitalizada, ou o latim da Vulgata.
+## O que vem depois
 
-A tabela completa do Lecionário (que leitura cai em cada dia) é um conjunto de dados grande e precisa vir de uma fonte conferível, não de memória.
+1. **Voz do terço.** As vozes sintéticas servem de rascunho e trazem o aviso na tela. A meta é uma pessoa de voz calma, com autorização assinada: são cerca de onze minutos de fala. Os trechos têm nome fixo, então a troca é de arquivo (`scripts/instalar-voz.mjs`). Depois, a mesma voz na Via-Sacra.
+2. **O Evangelho do dia com o texto**, na tela Hoje e no Missário.
+3. **Revisão de padre** dos textos novos: agradecimento do terço, Via-Sacra e costumes.
+4. **Depois do primeiro mês:** para onde vai quem terminou os primeiros caminhos (confissão, grupo da paróquia, catequese de adultos).
+5. **Teste com cinco jovens** rezando o terço inteiro, em aparelho simples, com letra grande e com leitor de tela.
+6. **Widget** com o santo e a cor do dia.
 
 ## Imagens dos cartões e dos santos
 
@@ -51,22 +67,3 @@ Aguenta, com cuidado. O peso de uma cena low poly está menos nos polígonos (um
 Com isso, um celular simples (por exemplo, um Galaxy da linha A de entrada) roda bem. Plano de reserva, se o teste num aparelho fraco decepcionar: modelar e animar no Blender, também em low poly, e exportar como **vídeo curto** (WebM) ou sequência de quadros. Fica com o mesmo visual e não gasta processamento nenhum, mas perde a interação (girar o terço na mão, por exemplo).
 
 Recomendação: Three.js com as regras acima para as animações em que a interação ajuda (o terço, o sinal da cruz que a pessoa acompanha), vídeo para as que são só demonstração. Toda animação tem a versão parada, em imagens.
-
-## Ordem de trabalho
-
-1. Conferir Guadalupe com as fontes e completar as páginas de santos de dezembro e janeiro.
-2. Orações básicas (português e latim) e o passo a passo do terço e do rosário.
-3. A Missa parte por parte, com posturas.
-4. Missário: liturgia do dia e caderno de anotações.
-5. Imagens: escolher as pinturas de domínio público dos santos de dezembro e janeiro.
-6. Protótipo de uma animação low poly (genuflexão), medida num celular fraco.
-7. Textos do cartão do dia para todo o ano de 2027, mês a mês, conferidos com o Ordo e revisados.
-
-## Terços e orações narrados
-
-Pedido do autor em 12 de dezembro de 2026, para uma próxima etapa. As telas de oração e do terço já reservam um espaço discreto para o áudio.
-
-- **Voz humana gravada** (recomendado): uma voz calma, com o terço completo, as orações principais em português e em latim, e um som ambiente opcional de igreja. É o que combina com a atmosfera do app. Arquivos em Opus ou AAC de baixa taxa ficam leves (um terço inteiro com cerca de 20 minutos ocupa de 5 a 8 MB) e funcionam sem internet.
-- **Voz sintética**: as vozes neurais de hoje são boas, mas soam artificiais em oração longa e erram a pronúncia do latim. Serve como rascunho, não como versão final.
-- **Leitura pelo próprio Android (TTS)**: é gratuita e não ocupa espaço, mas a qualidade varia de aparelho para aparelho. Fica como reserva de acessibilidade.
-- Recursos: tocar com a tela apagada, avançar e voltar por mistério, acompanhar o texto destacado enquanto a voz reza.

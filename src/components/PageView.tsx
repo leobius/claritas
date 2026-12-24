@@ -25,6 +25,7 @@ import { LivingRosaryScreen } from './rosary/LivingRosaryScreen'
 import { MysteryPrayer } from './rosary/MysteryPrayer'
 import { RosaryPrayer } from './rosary/RosaryPrayer'
 import { RosaryScreen } from './rosary/RosaryScreen'
+import { SearchScreen } from './search/SearchScreen'
 import { WayPrayer } from './viaSacra/WayPrayer'
 import { WayScreen } from './viaSacra/WayScreen'
 import { RoutineScreen } from './routine/RoutineScreen'
@@ -68,6 +69,7 @@ export function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'costumes') return <CustomsScreen />
   if (page.kind === 'costume') return <CustomScreen key={page.id} id={page.id} />
   if (page.kind === 'ajuda') return <HelpScreen />
+  if (page.kind === 'buscar') return <SearchScreen text={page.texto} />
   if (page.kind === 'pais') return <ParentsScreen />
   if (page.kind === 'salvos') return <SavedScreen />
   if (page.kind === 'ajustes') return <SettingsScreen />

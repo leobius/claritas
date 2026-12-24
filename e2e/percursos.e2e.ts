@@ -59,6 +59,17 @@ test('a Via-Sacra abre em Orações, corre sozinha e continua na estação em qu
   await expect(page.locator('.home-row', { hasText: 'Continuar a Via-Sacra' })).toBeVisible()
 })
 
+test('a busca acha em todo o app e guarda o que foi escrito', async ({ page }) => {
+  await enter(page)
+  await page.locator('.menu-button').first().click()
+  await page.getByRole('button', { name: 'Buscar' }).click()
+  await page.getByRole('searchbox').fill('fogueira')
+  await page.getByRole('button', { name: /^Fogueira e mastro de São João/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Fogueira e mastro de São João' })).toBeVisible()
+  await page.getByRole('button', { name: 'Voltar' }).click()
+  await expect(page.getByRole('searchbox')).toHaveValue('fogueira')
+})
+
 test('um convite colado vira um combinado', async ({ page }) => {
   await enter(page)
   await openMenu(page, 'Rezar junto')

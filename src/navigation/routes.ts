@@ -33,6 +33,7 @@ export type Page =
   | { readonly kind: 'costumes' }
   | { readonly kind: 'costume'; readonly id: string }
   | { readonly kind: 'ajuda' }
+  | { readonly kind: 'buscar'; readonly texto?: string }
   | { readonly kind: 'pais' }
   | { readonly kind: 'calendario' }
   | { readonly kind: 'salvos' }
