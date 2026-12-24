@@ -6,7 +6,7 @@ import { customsOfSeason, SEASONS } from './season'
 
 const LECTURE = /\b(que tal|bora|galera|você sabia|já parou para pensar|os jovens de hoje|scroll|curtidas|seguidores|redes sociais)\b/i
 
-describe('costumes dos avós', () => {
+describe('costumes e tradições', () => {
   it('cada costume aparece uma vez, com fonte ligada, e todo capítulo tem costumes', () => {
     const ids = CUSTOMS.map(({ id }) => id)
     expect(new Set(ids).size).toBe(ids.length)

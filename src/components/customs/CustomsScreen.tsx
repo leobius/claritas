@@ -11,7 +11,7 @@ export function CustomsScreen() {
   const now = useMemo(() => customsOfSeason(todayKey), [todayKey])
   return (
     <div className="page">
-      <PageHeader showBack title="Costumes dos avós" intro="Gestos, orações e festas que passaram de uma casa para outra até chegar aqui." />
+      <PageHeader showBack title="Costumes e tradições" intro="A bênção ao sair de casa, o terço em família, a fogueira de São João. Nossos avós viviam a fé assim, e queremos que isso volte a ser vivido. Aqui está o que cada costume é, de onde vem e como fazer." />
       {now.length > 0 && (
         <section className="saints-block">
           <h2>Nesta época</h2>

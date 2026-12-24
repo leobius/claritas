@@ -11,6 +11,7 @@ import { NOVENA_DAYS, novenaDay, visibleNovenas } from '../../storage/novenas'
 import { Icon } from '../ui/Icon'
 import { HomeRow } from './HomeRow'
 import { JourneyRow } from './JourneyRow'
+import { RosaryStopRow } from './RosaryStopRow'
 
 function SpecialRow() {
   const { todayKey, open } = useApp()
@@ -75,6 +76,7 @@ export function HomeRows({ day }: { readonly day: LiturgicalDay }) {
   return (
     <div className="home-rows">
       <MassRow />
+      <RosaryStopRow />
       <JourneyRow />
       <SpecialRow />
       <NovenaRows />

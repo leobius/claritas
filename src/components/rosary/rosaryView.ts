@@ -30,6 +30,13 @@ export function rosaryView(walk: readonly RosaryStep[], index: number): RosaryVi
   return hasStarted ? { part: PARTS - 1, mystery: DECADES - 1, beads } : { part: 0, mystery: 0, beads }
 }
 
+export function stopTitle(walk: readonly RosaryStep[], index: number): string {
+  const { misterio } = walk[index]
+  const opening = walk.find((step) => step.misterio === misterio)
+  if (misterio !== undefined && opening) return opening.titulo
+  return rosaryView(walk, index).part === 0 ? 'Começo do terço' : 'Fim do terço'
+}
+
 export function decadeView(walk: readonly RosaryStep[], index: number): RosaryView {
   const step = walk[index]
   const mystery = walk.find(({ misterio }) => misterio !== undefined)?.misterio ?? 0

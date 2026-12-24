@@ -76,7 +76,8 @@ function CustomsBlock() {
   const now = useMemo(() => customsOfSeason(todayKey), [todayKey])
   return (
     <section className="saints-block">
-      <h2>Costumes dos avós</h2>
+      <h2>Costumes e tradições</h2>
+      <p className="path-note">O que nossos avós faziam, para voltar a ser vivido.</p>
       <CustomShelf customs={now.length > 0 ? now : CHAPTERS[0].costumes} />
       <button type="button" className="button secondary" onClick={() => open({ kind: 'costumes' })}>
         Ver todos

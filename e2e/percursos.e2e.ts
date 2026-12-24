@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { closeNotice, enter, goBack, openMenu } from './app'
+import { closeNotice, enter, goBack, kept, openMenu } from './app'
 
 test('quem chega diz o que o trouxe, para no meio do caminho e continua dali', async ({ page }) => {
   await enter(page, { preferencias: { onboardingSeen: false } })
@@ -54,13 +54,28 @@ test('nenhuma aba sai da tela com a letra no máximo', async ({ page }) => {
 
 test('o que a avó contou fica guardado no costume', async ({ page }) => {
   await enter(page)
-  await openMenu(page, 'Costumes dos avós')
+  await openMenu(page, 'Costumes e tradições')
   await expect(page.getByRole('heading', { name: 'Nesta época' })).toBeVisible()
   await page.locator('.custom-row', { hasText: 'Folia de Reis' }).click()
   await page.getByLabel('O que contaram').fill('O vô tocava caixa em Minas.')
   await page.reload()
   await closeNotice(page)
-  await openMenu(page, 'Costumes dos avós')
+  await openMenu(page, 'Costumes e tradições')
   await page.locator('.custom-row', { hasText: 'Folia de Reis' }).click()
   await expect(page.getByLabel('O que contaram')).toHaveValue('O vô tocava caixa em Minas.')
+})
+
+test('o terço continua na conta em que parou', async ({ page }) => {
+  await enter(page, { 'terco-parado': { conjunto: 'dolorosos', passo: 24, em: Date.parse('2027-01-02T09:00:00-03:00') } })
+  await page.locator('.home-row', { hasText: 'Continuar o terço' }).click()
+  await expect(page.getByRole('dialog').or(page.locator('.immersive')).first()).toBeVisible()
+  await expect(page.locator('.immersive-label').first()).toHaveText('A Flagelação de Jesus')
+  await page.getByRole('button', { name: 'Próxima conta' }).click()
+  await expect.poll(() => kept(page, 'terco-parado')).toContain('"passo":25')
+})
+
+test('um terço parado ontem não volta', async ({ page }) => {
+  await enter(page, { 'terco-parado': { conjunto: 'dolorosos', passo: 24, em: Date.parse('2027-01-01T20:00:00-03:00') } })
+  await expect(page.locator('.home-row').first()).toBeVisible()
+  await expect(page.locator('.home-row', { hasText: 'Continuar o terço' })).toHaveCount(0)
 })

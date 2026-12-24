@@ -75,13 +75,16 @@ interface Props {
   readonly parts: number
   readonly viewOf: (walk: readonly RosaryStep[], index: number) => RosaryView
   readonly intention?: ReactNode
+  readonly start?: number
+  readonly onStep?: (index: number) => void
   readonly onAmen: () => void
 }
 
-export function WalkPrayer({ label, set, walk, parts, viewOf, intention, onAmen }: Props) {
+export function WalkPrayer({ label, set, walk, parts, viewOf, intention, start = 0, onStep, onAmen }: Props) {
   const { back, todayKey } = useApp()
   useAmbience(rosaryPlan(liturgicalDay(fromIsoKey(todayKey))))
-  const [index, setIndex] = useState(0)
+  const [first] = useState(start)
+  const [index, setIndex] = useState(first)
   const [eyesClosed, setEyesClosed] = useState(false)
   const { part, mystery, beads } = viewOf(walk, index)
   const step = walk[index]
@@ -89,6 +92,7 @@ export function WalkPrayer({ label, set, walk, parts, viewOf, intention, onAmen 
   const isLast = index === walk.length - 1
   const goTo = (next: number) => {
     setIndex(next)
+    onStep?.(next)
     feelTouch(viewOf(walk, next).beads ? 'conta' : 'dezena')
   }
   const advance = () => (isLast ? onAmen() : goTo(index + 1))
@@ -106,7 +110,7 @@ export function WalkPrayer({ label, set, walk, parts, viewOf, intention, onAmen 
       onBack={index > 0 ? () => goTo(index - 1) : undefined}
       next={{ label: isLast ? 'Amém' : beads ? 'Próxima conta' : 'Continuar', onClick: advance }}
       extra={
-        index === 0 &&
+        index === first &&
         canFeelTouch() && (
           <button type="button" className="button secondary big" onClick={() => setEyesClosed(true)}>
             Rezar de olhos fechados
