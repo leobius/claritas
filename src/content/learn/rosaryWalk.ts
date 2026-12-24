@@ -58,7 +58,7 @@ export const BEADS: readonly Bead[] = [...pendant(), ...loop()]
 const VIRTUES = ['pelo aumento da fé', 'pelo aumento da esperança', 'pelo aumento da caridade']
 const ORDINALS = ['Primeiro', 'Segundo', 'Terceiro', 'Quarto', 'Quinto']
 
-function decade(set: RosaryMysterySet, d: number): RosaryStep[] {
+export function decade(set: RosaryMysterySet, d: number): RosaryStep[] {
   const big = 7 + d * 11
   const mystery = set.misterios[d]
   const name = set.nome.replace('Mistérios ', '').replace(/s$/, '')

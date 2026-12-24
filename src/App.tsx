@@ -28,6 +28,12 @@ import { PrayersScreen } from './components/prayers/PrayersScreen'
 import { GuidedPrayerScreen } from './components/prayers/GuidedPrayerScreen'
 import { RosaryScreen } from './components/rosary/RosaryScreen'
 import { RosaryPrayer } from './components/rosary/RosaryPrayer'
+import { DecadePrayer } from './components/rosary/DecadePrayer'
+import { LivingRosaryScreen } from './components/rosary/LivingRosaryScreen'
+import { AskPrayerScreen } from './components/together/AskPrayerScreen'
+import { InviteScreen } from './components/together/InviteScreen'
+import { RosaryTogetherScreen } from './components/together/RosaryTogetherScreen'
+import { TogetherScreen } from './components/together/TogetherScreen'
 import { EncounterScreen } from './components/encounter/EncounterScreen'
 import { DoorScreen } from './components/saints/DoorScreen'
 import { DoorsScreen } from './components/saints/DoorsScreen'
@@ -52,6 +58,9 @@ import { currentPage, goBack, INITIAL_NAV, openPage, replacePage, selectTab, typ
 import { saintById } from './saints'
 import { activeSpecial, currentNotice } from './specials'
 import { finishOpening, loadPreferences, markNoticeSeen, markTourSeen, resetTours, savePreferences, setOnboardingSeen } from './storage/preferences'
+import { loadAppointments, persistAppointments } from './storage/appointments'
+import { loadLivingRosary, persistLivingRosary } from './storage/livingRosary'
+import { useInviteLinks } from './together/useInviteLinks'
 import { loadMet, meetSaint, persistMet } from './storage/encounters'
 import { loadIntentions, persistIntentions } from './storage/intentions'
 import { loadParish, persistParish } from './storage/parish'
@@ -87,6 +96,12 @@ function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'paroquia') return <ParishScreen />
   if (page.kind === 'rotina') return <RoutineScreen />
   if (page.kind === 'convites') return <InvitesScreen />
+  if (page.kind === 'junto') return <TogetherScreen />
+  if (page.kind === 'convite') return <InviteScreen key={page.id} link={page.id} />
+  if (page.kind === 'terco-juntos') return <RosaryTogetherScreen />
+  if (page.kind === 'pedir-oracao') return <AskPrayerScreen />
+  if (page.kind === 'rosario-vivo') return <LivingRosaryScreen />
+  if (page.kind === 'rezar-dezena') return <DecadePrayer />
   if (page.kind === 'ajuda') return <HelpScreen />
   if (page.kind === 'pais') return <ParentsScreen />
   if (page.kind === 'salvos') return <SavedScreen />
@@ -117,6 +132,8 @@ export default function App() {
   const [parish, updateParish] = usePersisted(loadParish, persistParish)
   const [routine, updateRoutine] = usePersisted(loadRoutine, persistRoutine)
   const [novenas, updateNovenas] = usePersisted(loadNovenas, persistNovenas)
+  const [livingRosary, updateLivingRosary] = usePersisted(loadLivingRosary, persistLivingRosary)
+  const [appointments, updateAppointments] = usePersisted(loadAppointments, persistAppointments)
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const page = currentPage(nav)
@@ -164,7 +181,8 @@ export default function App() {
     },
     [open],
   )
-  useReminders({ parish, routine, todayKey, onOpen: openReminder })
+  useReminders({ parish, routine, appointments, livingRosary, todayKey, onOpen: openReminder })
+  useInviteLinks(openReminder)
 
   const replace = useCallback((next: Page) => {
     setNav((state) => replacePage(state, next))
@@ -219,15 +237,20 @@ export default function App() {
         window.scrollTo({ top: 0 })
       },
       novenas,
-      startNovena: (id) => updateNovenas((items) => startNovena(items, id, todayKey)),
+      startNovena: (id, startDate = todayKey) => updateNovenas((items) => startNovena(items, id, startDate)),
       stopNovena: (id) => updateNovenas((items) => stopNovena(items, id)),
+      livingRosary,
+      updateLivingRosary,
+      appointments,
+      updateAppointments,
     }),
-    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas],
+    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas, livingRosary, updateLivingRosary, appointments, updateAppointments],
   )
 
   const enter = (next?: Page) => {
     updatePrefs((p) => finishOpening(p, { tours: Object.keys(TOURS), notice: notice?.key }))
-    setNav(next ? openPage(INITIAL_NAV, next) : INITIAL_NAV)
+    const invited = page?.kind === 'convite' ? openPage(INITIAL_NAV, page) : INITIAL_NAV
+    setNav(next ? openPage(invited, next) : invited)
     window.scrollTo({ top: 0 })
   }
 

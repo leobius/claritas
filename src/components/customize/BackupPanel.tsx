@@ -56,7 +56,7 @@ export function BackupPanel() {
     <section className="panel">
       <h2 className="panel-title">Cópia das suas anotações</h2>
       <p className="panel-intro">
-        Tudo fica só neste aparelho. Guarde uma cópia antes de trocar de celular: ela leva o caderno, os salvos, as novenas, a paróquia, os horários de oração e as preferências. As fotos e os nomes das pessoas por quem você reza não entram. Ao trazer de volta, nada do que está aqui se perde.
+        Tudo fica só neste aparelho. Guarde uma cópia antes de trocar de celular: ela leva o caderno, os salvos, as novenas, o Rosário Vivo com os nomes do grupo, os combinados, a paróquia, os horários de oração e as preferências. As fotos e os nomes das pessoas por quem você reza não entram. Ao trazer de volta, nada do que está aqui se perde.
       </p>
       <div className="panel-actions">
         <button type="button" className="button secondary small" onClick={() => void save()}>

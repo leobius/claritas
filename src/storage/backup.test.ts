@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_ROUTINE, loadRoutine, persistRoutine, setMomentHour, switchMoment } from './routine'
 import { backupFileName, createBackup, mergeNotes, mergePreferences, restoreBackup } from './backup'
+import { addAppointment, loadAppointments, persistAppointments } from './appointments'
+import { loadLivingRosary, namePlace, persistLivingRosary, setDecadeHour, startGroup } from './livingRosary'
 import { loadMet, meetSaint, persistMet } from './encounters'
 import { loadNotes, persistNotes, updateNote } from './notes'
 import { loadParish, persistParish } from './parish'
@@ -29,6 +31,27 @@ describe('cópia das anotações', () => {
     expect(loadSaved(target).map((item) => item.id)).toEqual(['angelus'])
     expect(loadPreferences(target)).toMatchObject({ name: 'Teresa', onboardingSeen: true })
     expect(loadParish(target)).toEqual({ nome: 'São José', missas: [{ dia: 0, hora: '19:00' }], lembrar: false, anotacoes: '' })
+  })
+
+  it('leva o Rosário Vivo e os combinados, sem ligar o lembrete no aparelho novo', () => {
+    const source = filledStore()
+    const group = namePlace(startGroup('Crisma', 3), 4, 'Ana')
+    persistLivingRosary(setDecadeHour(group, '20:00'), source)
+    persistAppointments(addAppointment([], { tipo: 'terco', dia: '2027-01-08', hora: '21:00', com: 'Ana', lugar: '' }), source)
+    const target = memoryStore()
+    restoreBackup(createBackup(source), target)
+    restoreBackup(createBackup(source), target)
+    expect(loadLivingRosary(target)).toEqual(group)
+    expect(loadAppointments(target)).toHaveLength(1)
+  })
+
+  it('não troca o grupo do Rosário Vivo que já está no aparelho', () => {
+    const source = filledStore()
+    persistLivingRosary(startGroup('Outro', 9), source)
+    const target = memoryStore()
+    persistLivingRosary(startGroup('Meu', 3), target)
+    restoreBackup(createBackup(source), target)
+    expect(loadLivingRosary(target)?.grupo).toBe('Meu')
   })
 
   it('junta os dois textos quando o mesmo dia foi escrito em dois aparelhos', () => {

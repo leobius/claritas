@@ -16,6 +16,27 @@ Para o recém-convertido que quer viver a fé com seriedade e se sente perdido: 
 
 O app ensina sem infantilizar e sem pressa. Quem abre deve sentir que entrou numa igreja vazia no fim da tarde.
 
+## A regra central: reviver a tradição
+
+Decidida pelo autor em 23 de dezembro de 2026. **Tudo na Claritas gira em torno da tradição.** O app existe para reviver a fé e a cultura católica do Brasil: o que os nossos avós faziam e muitos jovens nem sabem que existe, das devoções da Igreja às festas do povo (festa junina, folia de Reis, malhação do Judas, mês de Maria).
+
+- **Nada de inventar moda.** Oração, devoção, costume e forma de rezar junto só entram se já existem na tradição, com a origem e a fonte. A interface pode ser nova; a prática, não.
+- **Fontes confiáveis:** Santa Sé, CNBB, dioceses, Diretório sobre a Piedade Popular, Ritual Romano, Guéranger, Câmara Cascudo, IPHAN e o Centro Nacional de Folclore e Cultura Popular.
+- **Três coisas sempre separadas:** o que é da Igreja, o que é costume do povo e o que é lenda ou crendice.
+- **A tradição precisa estar à vista.** Um costume que só aparece no cartão do seu dia ninguém descobre. Ele também tem lugar próprio, com o "como fazer".
+
+## O objetivo: conquistar o coração do jovem
+
+A tradição é a raiz, não um museu. O autor pediu cinco coisas que valem juntas:
+
+1. **Conversar com a modernidade:** a forma, a linguagem e o ritmo são de hoje. A prática é a de sempre.
+2. **Senso de comunidade:** ninguém vive a fé sozinho. O app aproxima de gente de verdade, da família e da paróquia.
+3. **Reviver as tradições**, com origem e fonte.
+4. **Ajudar a criar hábito**, sem pontos, sequência nem culpa: um gesto pequeno, ligado a algo que a pessoa já faz.
+5. **Principalmente, ajudar a enxergar a fé no cotidiano:** a escola, a casa, o trabalho, o caminho, e um gesto possível hoje.
+
+**Com sutileza.** O jovem é inteligente e percebe quando falam de cima. A ligação com o dia a dia aparece num detalhe verdadeiro, e ele conclui sozinho. O texto não supõe defeito nem hábito de quem lê ("você vive no celular"), não explica a moral, não usa gíria, pergunta retórica nem "que tal". Se a ligação não vier natural, fica de fora.
+
 ## Tom e atmosfera
 
 - **Tradicional, etéreo e sério, e ao mesmo tempo aconchegante.**
@@ -84,6 +105,9 @@ Decidido em dezembro de 2026, depois de pesquisa sobre curiosidade, motivação,
 - **O player do canto se recolhe** numa bolinha no canto da tela, e o canto continua, também com a tela apagada.
 - **Minha paróquia** (`src/parish`, `src/components/parish`): a pessoa procura pelo nome ou pela cidade, ou toca em "Igrejas perto de mim", e a escolhida já vem com nome, endereço, telefone e caminho no mapa. Depois ela junta a Missa em que vai (com lembrete), fotos e anotações. Tudo fica no aparelho; a localização é aproximada, usada só no toque, e não é guardada.
 - **Meu dia com Deus** (`src/routine`, `src/components/routine`, `src/notifications`): lembretes para rezar ao acordar, no Angelus, no terço (de manhã ou antes de dormir) e à noite, e o da Missa. Tudo começa desligado, com hora e dias à escolha. Um aviso por momento, sem repetir, sem cobrar e sem contar dias. O texto segue o tempo litúrgico, e há uma opção discreta que não fala de oração. São marcados no próprio aparelho, 30 dias à frente, e renovados quando o app abre: quem passa um mês sem abrir deixa de ser avisado. O convite para ligar aparece uma única vez, depois de uma oração guiada. No plugin, o mês de `schedule.on` conta do zero no Android (`androidMonth`): conferir ao atualizar a versão. O Android pode atrasar um aviso em até uma hora; `scripts/corrigir-lembretes.mjs` roda a cada `npm install` e corrige o plugin para pedir no máximo dez minutos, sem permissão extra.
+- **Rezar junto, sem servidor** (`src/together`, `src/livingRosary`, `src/components/together`): o convite sai do celular direto para a conversa. A mensagem se explica sozinha, e o link leva os dados só depois do `#`, parte do endereço que o navegador nunca envia a servidor nenhum. O link é tratado como entrada de fora: `gatheringFrom` confere cada campo. Cinco formas, todas já praticadas na Igreja: Rosário Vivo, terço na mesma hora, novena, pedido de oração e ir à Missa com alguém. Ninguém vê quem rezou.
+- **Rosário Vivo:** Beata Paulina Jaricot, Lyon, 1826; aprovado por Gregório XVI em 1832. Segue o roteiro de 2026 das Pontifícias Obras Missionárias do Brasil: vinte pessoas, um mistério por dia cada uma, com um continente por mistério, e o próprio roteiro aceita grupos por WhatsApp e aplicativos. O app só guarda se a dezena de hoje foi rezada, sem contar dias.
+- **O endereço do convite** é `https://leobius.com.br/claritas/junto`. Para abrir direto no app, o site precisa da página e do arquivo `/.well-known/assetlinks.json` com a impressão digital da chave da Play. Sem isso, a pessoa cola a mensagem em "Recebi um convite".
 - **Só Igrejas católicas romanas na lista.** `public/dados/igrejas.json` sai do Overture Maps (licença aberta) por `scripts/paroquias/baixar.py` e `limpar.py`, que tiram as de outras confissões pelo nome, pelo site e pelas redes, e na dúvida deixam de fora. O Google Maps só é aberto por link: os termos dele não deixam guardar nome, endereço nem foto.
 - **O app não simula sacramento,** não responde como se fosse padre e não guarda pecado.
 

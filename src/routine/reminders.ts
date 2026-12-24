@@ -66,6 +66,8 @@ export function momentPage(moment: MomentId, season: Season): Page {
 
 export function reminderPage(target: unknown, season: Season): Page | undefined {
   if (target === 'missa') return { kind: 'paroquia' }
+  if (target === 'junto') return { kind: 'junto' }
+  if (target === 'dezena') return { kind: 'rezar-dezena' }
   const moment = MOMENT_IDS.find((id) => id === target)
   return moment && momentPage(moment, season)
 }

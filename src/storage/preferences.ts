@@ -57,7 +57,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
 }
 
 const KEY = 'preferencias'
-const NAME_MAX = 40
+export const NAME_MAX = 40
 
 export function cleanName(raw: unknown): string {
   return typeof raw === 'string' ? raw.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX) : ''

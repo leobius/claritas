@@ -107,6 +107,7 @@ export function SideMenu({ open, onClose }: Props) {
           <Group title="Seu espaço">
             <Item icon="hoje" label="Meu dia com Deus" onClick={go(() => app.open({ kind: 'rotina' }))} />
             <Item icon="igreja" label="Minha paróquia" onClick={go(() => app.open({ kind: 'paroquia' }))} />
+            <Item icon="terco" label="Rezar junto" detail={app.livingRosary ? 'Rosário Vivo' : undefined} onClick={go(() => app.open({ kind: 'junto' }))} />
             <Item icon="coracao" label="Rezar por alguém" onClick={go(() => app.open({ kind: 'pessoas' }))} />
             <Item icon="oracoes" label="Novenas" detail={novenas > 0 ? `${novenas} em andamento` : undefined} onClick={go(() => app.selectTab('oracoes', { parte: 'novenas' }))} />
             <Item icon="caderno" label="Caderno da Missa" onClick={go(() => app.selectTab('missario', { parte: 'caderno' }))} />

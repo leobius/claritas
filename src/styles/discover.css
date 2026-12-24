@@ -868,3 +868,72 @@
   flex-direction: column;
   gap: 12px;
 }
+
+.way-row {
+  justify-content: flex-start;
+}
+
+.way-row > span {
+  flex: 1;
+}
+
+.way-row > .icon:first-child {
+  width: 24px;
+  height: 24px;
+  color: var(--gold-text);
+}
+
+.rosary-places {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.accordion-item .rosary-places {
+  padding: 0 18px;
+}
+
+.rosary-places.panel {
+  padding: 4px 18px;
+}
+
+.rosary-place {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 0;
+}
+
+.rosary-place + .rosary-place {
+  border-top: 1px solid var(--hairline);
+}
+
+.rosary-place strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.rosary-place small {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.rosary-place .button {
+  flex: none;
+}
+
+.accordion-item > .path-note,
+.together-paste {
+  padding: 6px 18px 18px;
+}
+
+.together-paste {
+  display: flex;
+  flex-direction: column;
+}

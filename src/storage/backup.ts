@@ -1,3 +1,5 @@
+import { addAppointment, loadAppointments, parseAppointments, persistAppointments } from './appointments'
+import { loadLivingRosary, parseLivingRosary, persistLivingRosary, setDecadeHour } from './livingRosary'
 import { loadMet, mergeMet, parseMet, persistMet } from './encounters'
 import { loadNotes, NOTE_FIELDS, parseNotes, persistNotes, type MassNote, type NoteBook } from './notes'
 import { loadNovenas, parseNovenas, persistNovenas } from './novenas'
@@ -28,6 +30,8 @@ export function createBackup(store: KeyValueStore | undefined = browserStore(), 
     novenas: loadNovenas(store),
     paroquia: loadParish(store),
     rotina: loadRoutine(store),
+    rosarioVivo: loadLivingRosary(store),
+    combinados: loadAppointments(store),
     preferencias: loadPreferences(store),
   }
   return JSON.stringify(content, null, 2)
@@ -86,12 +90,16 @@ export function restoreBackup(text: string, store: KeyValueStore | undefined = b
   const incoming = parseNotes(raw.caderno)
   const saved = mergeById(loadSaved(store), parseSaved(raw.salvos), (item) => `${item.type}:${item.id}`)
   const novenas = mergeById(loadNovenas(store), parseNovenas(raw.novenas), (item) => item.prayerId)
+  const group = parseLivingRosary(raw.rosarioVivo)
+  const incomingGroup = group && setDecadeHour(group, '')
   const isWritten = writeAtOnce(store, (draft) => {
     persistNotes(mergeNotes(loadNotes(store), incoming), draft)
     persistSaved(saved, draft)
     persistMet(mergeMet(loadMet(store), parseMet(raw.encontros)), draft)
     persistNovenas(novenas, draft)
     persistParish(mergeParish(loadParish(store), parseParish(raw.paroquia)), draft)
+    persistLivingRosary(loadLivingRosary(store) ?? incomingGroup, draft)
+    persistAppointments(parseAppointments(raw.combinados).reduce(addAppointment, loadAppointments(store)), draft)
     persistRoutine(mergeRoutine(loadRoutine(store), parseRoutine(raw.rotina)), draft)
     if (isRecord(raw.preferencias)) savePreferences(mergePreferences(loadPreferences(store), parsePreferences(raw.preferencias)), draft)
   })

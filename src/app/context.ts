@@ -6,6 +6,8 @@ import type { Intention } from '../storage/intentions'
 import type { Parish } from '../storage/parish'
 import type { Preferences } from '../storage/preferences'
 import type { Routine } from '../storage/routine'
+import type { Appointment } from '../storage/appointments'
+import type { LivingRosary } from '../storage/livingRosary'
 import type { NovenaProgress } from '../storage/novenas'
 import type { SavedItem, SavedType } from '../storage/saved'
 
@@ -32,8 +34,12 @@ export interface AppApi {
   readonly showOnboarding: () => void
   readonly replayTours: () => void
   readonly novenas: readonly NovenaProgress[]
-  readonly startNovena: (prayerId: string) => void
+  readonly startNovena: (prayerId: string, startDate?: string) => void
   readonly stopNovena: (prayerId: string) => void
+  readonly livingRosary: LivingRosary | null
+  readonly updateLivingRosary: (update: (group: LivingRosary | null) => LivingRosary | null) => void
+  readonly appointments: readonly Appointment[]
+  readonly updateAppointments: (update: (items: readonly Appointment[]) => readonly Appointment[]) => void
 }
 
 export const AppContext = createContext<AppApi | null>(null)

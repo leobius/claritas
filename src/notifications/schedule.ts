@@ -1,11 +1,13 @@
 import type { LocalNotificationSchema, LocalNotificationsPlugin, ScheduleOn } from '@capacitor/local-notifications'
+import { DECADE_IDS } from '../livingRosary/reminders'
 import { REMINDER_IDS } from '../parish/reminders'
 import { ROUTINE_IDS } from '../routine/reminders'
+import { APPOINTMENT_IDS } from '../together/reminders'
 import type { Reminder } from './types'
 
 type Notifier = Pick<LocalNotificationsPlugin, 'checkPermissions' | 'requestPermissions' | 'createChannel' | 'cancel' | 'schedule'>
 
-export const ALL_IDS: readonly number[] = [...REMINDER_IDS, ...ROUTINE_IDS]
+export const ALL_IDS: readonly number[] = [...REMINDER_IDS, ...ROUTINE_IDS, ...APPOINTMENT_IDS, ...DECADE_IDS]
 
 const HIGH = 4
 const NORMAL = 3
@@ -13,6 +15,7 @@ const NORMAL = 3
 const CHANNELS = {
   missa: { id: 'missa', name: 'Lembrete da Missa', description: 'Avisa antes da Missa que você escolheu.', importance: HIGH },
   rotina: { id: 'rotina', name: 'Meu dia com Deus', description: 'Avisa na hora de rezar que você escolheu.', importance: NORMAL },
+  junto: { id: 'junto', name: 'Rezar junto', description: 'Avisa do terço ou da Missa que você combinou com alguém.', importance: HIGH },
 } as const
 
 const DISCREET = { title: 'Um momento para você', body: 'Abra quando puder.' } as const
@@ -34,7 +37,7 @@ function notificationOf(reminder: Reminder, isDiscreet: boolean): LocalNotificat
     ...words,
     channelId: CHANNELS[reminder.canal].id,
     isExactNotification: false,
-    schedule: { on: whenOf(reminder), allowWhileIdle: reminder.canal === 'missa' },
+    schedule: { on: whenOf(reminder), allowWhileIdle: reminder.canal !== 'rotina' },
     extra: { abre: reminder.abre },
   }
 }

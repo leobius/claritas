@@ -24,6 +24,12 @@ export type Page =
   | { readonly kind: 'paroquia' }
   | { readonly kind: 'rotina' }
   | { readonly kind: 'convites' }
+  | { readonly kind: 'junto' }
+  | { readonly kind: 'convite'; readonly id: string }
+  | { readonly kind: 'terco-juntos' }
+  | { readonly kind: 'pedir-oracao' }
+  | { readonly kind: 'rosario-vivo' }
+  | { readonly kind: 'rezar-dezena' }
   | { readonly kind: 'ajuda' }
   | { readonly kind: 'pais' }
   | { readonly kind: 'calendario' }

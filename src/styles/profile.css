@@ -170,7 +170,8 @@
   font-weight: 600;
 }
 
-.name-field input {
+.name-field input,
+.name-field textarea {
   min-height: 52px;
   padding: 0 16px;
   border: 1px solid var(--hairline-strong);
@@ -180,9 +181,16 @@
   font-weight: 400;
 }
 
-.name-field input:focus {
+.name-field input:focus,
+.name-field textarea:focus {
   outline: 2px solid var(--marian);
   outline-offset: 1px;
+}
+
+.name-field textarea {
+  padding: 14px 16px;
+  line-height: 1.45;
+  resize: vertical;
 }
 
 .novena-control {

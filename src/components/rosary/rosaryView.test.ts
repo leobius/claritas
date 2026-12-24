@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { mysteryArt } from '../../content/learn/mysteryArt'
 import { rosaryWalk } from '../../content/learn/rosaryWalk'
 import { ROSARY_MYSTERIES } from '../../prayers'
-import { PARTS, rosaryView, touchFor } from './rosaryView'
+import { decadeWalk, placeAt } from '../../livingRosary/places'
+import { DECADE_PARTS, decadeView, PARTS, rosaryView } from './rosaryView'
 
 const WALK = rosaryWalk(ROSARY_MYSTERIES[0])
 const at = (title: string, from = 0) => WALK.findIndex((step, index) => index >= from && step.titulo === title)
@@ -17,10 +18,20 @@ describe('rezar o terço conta por conta', () => {
     expect(new Set(parts).size).toBe(PARTS)
   })
 
-  it('o toque das Ave-Marias é leve, e o das outras orações é mais forte', () => {
-    expect(touchFor(WALK, at('Ave-Maria 1 de 10'))).toBe('conta')
-    expect(touchFor(WALK, at('Glória ao Pai', 10))).toBe('dezena')
-    expect(touchFor(WALK, at('Primeiro mistério gozoso'))).toBe('dezena')
+  it('só as Ave-Marias contadas mostram as contas, que decidem o toque leve ou forte', () => {
+    expect(rosaryView(WALK, at('Ave-Maria 1 de 10')).beads).toBeDefined()
+    expect(rosaryView(WALK, at('Glória ao Pai', 10)).beads).toBeUndefined()
+    expect(rosaryView(WALK, at('Primeiro mistério gozoso')).beads).toBeUndefined()
+  })
+
+  it('uma dezena sozinha fica na pintura do seu mistério do começo ao fim', () => {
+    const place = placeAt(18)
+    if (!place) throw new Error('lugar 18')
+    const walk = decadeWalk(place)
+    const views = walk.map((_, index) => decadeView(walk, index))
+    expect(new Set(views.map(({ mystery }) => mystery))).toEqual(new Set([2]))
+    expect(new Set(views.map(({ part }) => part)).size).toBe(DECADE_PARTS)
+    expect(views.filter(({ beads }) => beads)).toHaveLength(10)
   })
 
   it('cada mistério tem uma pintura', () => {
