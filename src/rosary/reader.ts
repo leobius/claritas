@@ -15,6 +15,7 @@ export interface ReaderAudio {
   currentTime: number
   playbackRate: number
   readonly paused: boolean
+  readonly ended: boolean
   play: () => Promise<void>
   pause: () => void
 }
@@ -85,13 +86,14 @@ export function createReader({ lines, start = 0, clipOf, makeAudio, onLine, onEn
 
   const listen = (clip: VoiceClip, first: number) => {
     if (!audio) return
-    if (audio.paused && audio.currentTime < clip.dura - 1) return onInterrupted()
+    const isOver = audio.ended || audio.currentTime >= clip.dura - LISTEN_MS / 1000
+    if (audio.paused && !isOver) return onInterrupted()
     const next = index + 1
     const mark = lines[next]?.clipe === lines[index].clipe && lines[next].passo === lines[index].passo ? clip.marcas[next - first] : undefined
-    if (mark !== undefined && audio.currentTime >= mark - LIGHT_AHEAD_MS / 1000) {
+    if (mark !== undefined && (isOver || audio.currentTime >= mark - LIGHT_AHEAD_MS / 1000)) {
       index = next
       onLine(index)
-    } else if (mark === undefined && audio.currentTime >= clip.dura - LISTEN_MS / 1000) {
+    } else if (mark === undefined && isOver) {
       return later(() => enter(next), lines[next]?.passo === lines[index].passo ? HALF_BREATH_MS : PRAYER_BREATH_MS)
     }
     later(() => listen(clip, first), LISTEN_MS)
@@ -142,6 +144,7 @@ export function createReader({ lines, start = 0, clipOf, makeAudio, onLine, onEn
     goTo(next) {
       if (next < 0 || next >= lines.length) return
       run += 1
+      silentStep = -1
       audio?.pause()
       enter(next)
     },

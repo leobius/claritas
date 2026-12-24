@@ -223,7 +223,11 @@
 }
 
 .rosary-line {
+  display: block;
+  width: 100%;
   padding: 2px 0;
+  border: 0;
+  text-align: left;
   font-family: var(--font-title);
   font-size: 1.5rem;
   font-weight: 460;
@@ -231,6 +235,7 @@
   letter-spacing: -0.01em;
   text-wrap: balance;
   color: var(--ink);
+  background: none;
   opacity: 0.65;
   transition: opacity 420ms ease;
 }
@@ -278,11 +283,12 @@
 }
 
 .rosary-controls {
-  display: grid;
+  display: flex;
   flex: none;
-  grid-template-columns: 1fr auto auto auto 1fr;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 4px 10px;
   padding: 8px 16px calc(18px + var(--safe-bottom));
   transition: opacity 200ms ease;
 }
@@ -290,6 +296,13 @@
 .rosary-controls.is-resting {
   opacity: 0.58;
   transition-duration: 900ms;
+}
+
+.rosary-moves {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
 }
 
 .rosary-controls .icon-button {
@@ -315,6 +328,8 @@
 }
 
 .rosary-choice {
+  flex: 1 0 0;
+  min-width: max-content;
   min-height: 48px;
   padding: 0 6px;
   border: 0;
@@ -333,6 +348,12 @@
 @media (max-height: 780px) {
   .mystery-painting {
     height: 35svh;
+  }
+}
+
+@media (max-height: 520px) {
+  .mystery-painting {
+    height: 24svh;
   }
 }
 

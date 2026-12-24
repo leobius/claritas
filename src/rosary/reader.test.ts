@@ -19,11 +19,14 @@ function fakeAudio(works = true) {
     currentTime: 0,
     playbackRate: 1,
     playing: false,
+    ended: false,
+    works,
     get paused() {
       return !audio.playing
     },
     play: () => {
-      if (!works) return Promise.reject(new Error('sem som'))
+      if (!audio.works) return Promise.reject(new Error('sem som'))
+      audio.ended = false
       audio.playing = true
       return Promise.resolve()
     },
@@ -125,6 +128,40 @@ describe('leitura que corre sozinha', () => {
     audio.playing = false
     await pass(300)
     expect(onInterrupted).toHaveBeenCalledTimes(1)
+  })
+
+  it('cortada bem no fim do trecho, também fica em pausa em vez de travar', async () => {
+    const { audio, onInterrupted, reader, pass } = setup()
+    reader.setVoice('junto')
+    reader.play()
+    await pass(1700)
+    audio.playing = false
+    await pass(500)
+    expect(onInterrupted).toHaveBeenCalledTimes(1)
+  })
+
+  it('se o arquivo acaba antes do previsto, segue para a oração seguinte', async () => {
+    const { audio, seen, onInterrupted, reader, pass } = setup()
+    reader.setVoice('junto')
+    reader.play()
+    await pass(1500)
+    audio.playing = false
+    audio.ended = true
+    await pass(1200)
+    expect(seen).toEqual([1, 2])
+    expect(onInterrupted).not.toHaveBeenCalled()
+  })
+
+  it('depois de uma falha, voltar à oração tenta a voz outra vez', async () => {
+    const { audio, reader, pass } = setup(false)
+    reader.setVoice('junto')
+    reader.play()
+    await pass(600)
+    expect(audio.playing).toBe(false)
+    audio.works = true
+    reader.goTo(0)
+    await pass(600)
+    expect(audio.playing).toBe(true)
   })
 
   it('ao fechar, cala e não chama mais ninguém', async () => {

@@ -1,7 +1,8 @@
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useAmbience } from '../../ambience/context'
 import { rosaryPlan } from '../../ambience/plans'
 import { useApp } from '../../app/context'
+import { useChantPlayer } from '../../chants/context'
 import { useFocusOnOpen } from '../../app/useFocusOnOpen'
 import { feelTouch } from '../../app/presence'
 import { lightOf } from '../../content/artLight'
@@ -38,11 +39,11 @@ interface Props {
   readonly onAmen: () => void
 }
 
+const takeFocus = (button: HTMLButtonElement | null) => button?.focus()
 const HAS_VOICE = Object.keys(VOICE_CLIPS).length > 0
 
 export function ReadingPrayer({ label, set, walk, viewOf, intention, start = 0, onStep, onAmen }: Props) {
   const { back, todayKey, prefs, updatePrefs } = useApp()
-  useImmersive()
   const heading = useFocusOnOpen<HTMLHeadingElement>()
   const { linhas } = useMemo(() => rosaryScript(walk, set, intention), [walk, set, intention])
   const cord = useMemo(() => cordOf(walk), [walk])
@@ -55,7 +56,10 @@ export function ReadingPrayer({ label, set, walk, viewOf, intention, start = 0, 
   )
   const voice = HAS_VOICE ? prefs.rosaryVoice : 'sem'
   useAmbience(rosaryPlan(liturgicalDay(fromIsoKey(todayKey))), voice !== 'sem')
-  const { current, step, playing, ended, toggle, goToLine, goToStep } = useReader({ lines: linhas, startStep: start, pace: prefs.rosaryPace, voice, onStep: arrive })
+  const { pause: hushChant } = useChantPlayer()
+  useEffect(() => hushChant(), [hushChant])
+  const { current, step, playing, ended, leaps, toggle, goToLine, goToStep } = useReader({ lines: linhas, startStep: start, pace: prefs.rosaryPace, voice, onStep: arrive })
+  useImmersive(playing)
   const { resting, wake } = useResting(playing)
   const { part, mystery } = viewOf(walk, step)
   const inPart = ({ passo }: { readonly passo: number }) => viewOf(walk, passo).part === part
@@ -79,12 +83,12 @@ export function ReadingPrayer({ label, set, walk, viewOf, intention, start = 0, 
       </header>
       <Cord cord={cord} step={step} />
       <p className="rosary-where">{placeName(walk[step])}</p>
-      <ReadingText lines={linhas} from={from} to={to} current={current} onPick={goToLine} />
+      <ReadingText lines={linhas} from={from} to={to} current={current} leaps={leaps} onPick={goToLine} />
       <p className="only-heard" role="status">
-        {playing ? '' : walk[step].titulo}
+        {ended ? 'A oração chegou ao fim.' : playing ? '' : `Em pausa. ${walk[step].titulo}`}
       </p>
       {ended ? (
-        <button type="button" className="button primary big rosary-amen" onClick={onAmen}>
+        <button ref={takeFocus} type="button" className="button primary big rosary-amen" onClick={onAmen}>
           Amém
         </button>
       ) : (

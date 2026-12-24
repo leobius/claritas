@@ -34,6 +34,12 @@ describe('o terço conta por conta', () => {
     expect(announced[0].titulo).toBe('Primeiro mistério gozoso')
   })
 
+  it('agradece antes da Salve-Rainha, como se reza em casa', () => {
+    const at = walk.findIndex(({ prayerId }) => prayerId === 'agradecimento-do-terco')
+    expect(walk[at - 1].misterio).toBe(4)
+    expect(walk[at + 1].prayerId).toBe('salve-rainha')
+  })
+
   it('as contas não se sobrepõem', () => {
     for (const a of BEADS) for (const b of BEADS) if (a.id < b.id) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(9)
   })

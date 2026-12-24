@@ -36,6 +36,25 @@ export const MARIANAS: readonly Prayer[] = [
     fonte: 'Antífona mariana do Ofício Divino (Breviário Romano), século XI. Atribuição tradicional a Hermano Contracto (1013-1054), discutida pelos estudiosos. Texto de uso comum no Brasil; latim tradicional.',
   },
   {
+    id: 'agradecimento-do-terco',
+    titulo: 'Agradecimento do terço (Infinitas graças)',
+    categoria: 'marianas',
+    resumo: 'O agradecimento a Nossa Senhora que se reza nas casas brasileiras entre a última dezena e a Salve-Rainha.',
+    quando: 'No terço, terminadas as cinco dezenas, logo antes da Salve-Rainha.',
+    porque: 'O terço rezado em família no Brasil costuma ter um oferecimento no começo e um agradecimento no fim. Este é o agradecimento: reconhece o que se recebeu, pede o amparo de Nossa Senhora e emenda na Salve-Rainha. Passou de boca em boca, e por isso o final muda de um lugar para outro: "para mais vos agradar", "vos alegrar", "vos obrigar".',
+    comoRezar: [
+      'Quem puxa o terço diz esta oração, e todos continuam com a Salve-Rainha.',
+      'Em "mãos liberais", a palavra tem o sentido antigo: mãos generosas.',
+      'Se na sua casa o final é diferente, reze como aprendeu.',
+    ],
+    texto: [
+      'Infinitas graças vos damos, Soberana Rainha, pelos benefícios que todos os dias recebemos de vossas mãos liberais.',
+      'Dignai-vos, agora e para sempre, tomar-nos debaixo do vosso poderoso amparo.',
+      'E, para mais vos agradar, vos saudamos com uma Salve-Rainha.',
+    ],
+    fonte: 'Oração popular, de autor desconhecido. Texto do roteiro "Terço em família", da Arquidiocese de Fortaleza (2020), com as palavras "vossas mãos liberais" conferidas em outros roteiros de paróquia.',
+  },
+  {
     id: 'angelus',
     titulo: 'Angelus (O Anjo do Senhor)',
     categoria: 'marianas',

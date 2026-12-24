@@ -9,6 +9,7 @@ interface PresencePlugin {
 }
 
 const NAME = 'Presence'
+const PAUSE_AWAKE_MS = 180_000
 const presence = registerPlugin<PresencePlugin>(NAME)
 
 export const canFeelTouch = () => Capacitor.isPluginAvailable(NAME)
@@ -21,10 +22,15 @@ function setAwake(on: boolean): void {
   presence.keepAwake({ on }).catch((error: unknown) => console.error('A tela não ficou acesa', error))
 }
 
-export function useKeepAwake(): void {
+export function useKeepAwake(isPraying = true): void {
   useEffect(() => {
     if (!canFeelTouch()) return
-    setAwake(true)
+    if (isPraying) return setAwake(true)
+    const timer = setTimeout(() => setAwake(false), PAUSE_AWAKE_MS)
+    return () => clearTimeout(timer)
+  }, [isPraying])
+  useEffect(() => {
+    if (!canFeelTouch()) return
     return () => setAwake(false)
   }, [])
 }

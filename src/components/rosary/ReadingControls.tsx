@@ -28,21 +28,23 @@ export function ReadingControls({ playing, resting, pace, voice, hasVoice, onTog
       <button type="button" className="rosary-choice" aria-label={`Ritmo: ${PACE_LABEL[pace]}`} onClick={() => onPace(after(PACES, pace))}>
         {PACE_LABEL[pace]}
       </button>
-      <button type="button" className="icon-button" aria-label="Oração anterior" onClick={onBack} disabled={!onBack}>
-        <Icon name="voltar" />
-      </button>
-      <button type="button" className="rosary-play" aria-label={playing ? 'Pausar' : 'Continuar'} onClick={onToggle}>
-        <Icon name={playing ? 'pausa' : 'tocar'} />
-      </button>
-      <button type="button" className="icon-button" aria-label="Próxima oração" onClick={onNext}>
-        <Icon name="avancar" />
-      </button>
+      <div className="rosary-moves">
+        <button type="button" className="icon-button" aria-label="Oração anterior" onClick={onBack} disabled={!onBack}>
+          <Icon name="voltar" />
+        </button>
+        <button type="button" className="rosary-play" aria-label={playing ? 'Pausar' : 'Continuar'} onClick={onToggle}>
+          <Icon name={playing ? 'pausa' : 'tocar'} />
+        </button>
+        <button type="button" className="icon-button" aria-label="Próxima oração" onClick={onNext}>
+          <Icon name="avancar" />
+        </button>
+      </div>
       {hasVoice ? (
         <button type="button" className="rosary-choice" aria-label={`Voz: ${VOICE_LABEL[voice]}`} onClick={() => onVoice(after(VOICES, voice))}>
           {VOICE_LABEL[voice]}
         </button>
       ) : (
-        <span />
+        <span className="rosary-choice" />
       )}
     </div>
   )

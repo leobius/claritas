@@ -11,7 +11,7 @@ export const STEPS: readonly string[] = [
   'Nas dez contas pequenas, reze dez Ave-Marias, com o pensamento posto no mistério.',
   'No fim da dezena, reze um Glória ao Pai e, por costume, a Oração de Fátima (Ó meu Jesus).',
   'Repita o mesmo para o segundo, o terceiro, o quarto e o quinto mistério: anunciar o mistério, um Pai-Nosso, dez Ave-Marias, um Glória ao Pai e a Oração de Fátima.',
-  'Terminadas as cinco dezenas, reze a Salve-Rainha, com o versículo "Rogai por nós, santa Mãe de Deus. Para que sejamos dignos das promessas de Cristo".',
+  'Terminadas as cinco dezenas, reze, por costume, o agradecimento "Infinitas graças vos damos" e, em seguida, a Salve-Rainha, com o versículo "Rogai por nós, santa Mãe de Deus. Para que sejamos dignos das promessas de Cristo".',
   'Faça o sinal da cruz e beije o crucifixo, se quiser.',
   'O rosário completo são os quatro terços: gozosos, luminosos, dolorosos e gloriosos. Na forma tradicional, de quinze mistérios, são três: gozosos, dolorosos e gloriosos.',
 ]

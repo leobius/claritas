@@ -18,6 +18,7 @@ export interface ReaderState {
   readonly step: number
   readonly playing: boolean
   readonly ended: boolean
+  readonly leaps: number
   readonly toggle: () => void
   readonly goToLine: (index: number) => void
   readonly goToStep: (step: number) => void
@@ -32,6 +33,7 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
   const [playing, setPlaying] = useState(true)
   const [ended, setEnded] = useState(false)
   const [cut, setCut] = useState(false)
+  const [leaps, setLeaps] = useState(0)
   const [reader] = useState(() =>
     createReader({
       lines,
@@ -66,13 +68,13 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
 
   useEffect(() => {
     const rest = () => {
-      if (!document.hidden || voice !== 'sem') return
+      if (!document.hidden || !playing) return
       setCut(true)
       setPlaying(false)
     }
     document.addEventListener('visibilitychange', rest)
     return () => document.removeEventListener('visibilitychange', rest)
-  }, [voice])
+  }, [playing])
 
   useEffect(() => {
     if (told.current === step) return
@@ -80,18 +82,27 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
     onStep(step)
   }, [step, onStep])
 
-  const goToLine = useCallback(
+  const leap = useCallback(
     (index: number) => {
       setEnded(false)
+      setCut(false)
+      setLeaps((count) => count + 1)
       reader.goTo(index)
     },
     [reader],
   )
-  const goToStep = useCallback((next: number) => goToLine(firstLineOf(lines, next)), [goToLine, lines])
+  const goToLine = useCallback(
+    (index: number) => {
+      leap(index)
+      setPlaying(true)
+    },
+    [leap],
+  )
+  const goToStep = (next: number) => leap(firstLineOf(lines, next))
   const toggle = () => {
+    if (ended) return
     if (!playing && cut) goToStep(step)
-    setCut(false)
     setPlaying(!playing)
   }
-  return { current, step, playing, ended, toggle, goToLine, goToStep }
+  return { current, step, playing, ended, leaps, toggle, goToLine, goToStep }
 }

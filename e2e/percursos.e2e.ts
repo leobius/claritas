@@ -29,8 +29,8 @@ test('o terço vai do sinal da cruz ao fim', async ({ page }) => {
   await page.getByRole('button', { name: /^Rezar o terço/ }).click()
   await expect(page.locator('.rosary-line').first()).toHaveText('Em nome do Pai,')
   const next = page.getByRole('button', { name: 'Próxima oração' })
-  for (let prayer = 0; prayer < 78; prayer += 1) await next.click()
-  await page.getByRole('button', { name: 'Amém' }).click({ timeout: 12_000 })
+  for (let prayer = 0; prayer < 79; prayer += 1) await next.click()
+  await page.getByRole('button', { name: 'Amém', exact: true }).click({ timeout: 12_000 })
   await expect(page.locator('.rosary-prayer')).toHaveCount(0)
 })
 
@@ -78,6 +78,33 @@ test('o terço continua na conta em que parou e corre sozinho', async ({ page })
   await expect(now).toHaveText(stopped ?? '')
   await page.getByRole('button', { name: 'Próxima oração' }).click()
   await expect.poll(() => kept(page, 'terco-parado')).toContain('"passo":25')
+})
+
+test('o terço pausa ao sair do app, e tocar numa frase reza a partir dela', async ({ page }) => {
+  await enter(page, { 'terco-parado': { conjunto: 'dolorosos', passo: 24, em: Date.parse('2027-01-02T09:00:00-03:00') } })
+  await page.locator('.home-row', { hasText: 'Continuar o terço' }).click()
+  await expect(page.getByRole('button', { name: 'Pausar' })).toBeVisible()
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await expect(page.getByRole('button', { name: 'Continuar', exact: true })).toBeVisible()
+  await expect(page.locator('.rosary-prayer > .only-heard[role=status]')).toHaveText('Em pausa. Ave-Maria 2 de 10')
+  await page.getByRole('button', { name: 'bendita sois vós entre as mulheres,' }).first().click()
+  await expect(page.locator('.rosary-line.is-now')).toHaveText('bendita sois vós entre as mulheres,')
+  await expect(page.locator('.rosary-line.is-now')).toContainText('Jesus.', { timeout: 8000 })
+})
+
+test('os botões do terço cabem na tela com a letra no máximo', async ({ page }) => {
+  await enter(page, { 'terco-parado': { conjunto: 'dolorosos', passo: 24, em: Date.parse('2027-01-02T09:00:00-03:00') } })
+  await page.locator('.home-row', { hasText: 'Continuar o terço' }).click()
+  await page.addStyleTag({ content: ':root { font-size: 200% !important }' })
+  const buttons = await page.locator('.rosary-controls button').all()
+  for (const button of buttons) {
+    const box = await button.boundingBox()
+    expect(box?.x ?? -1).toBeGreaterThanOrEqual(0)
+    expect((box?.x ?? 0) + (box?.width ?? 999)).toBeLessThanOrEqual(360)
+  }
 })
 
 test('um terço parado ontem não volta', async ({ page }) => {

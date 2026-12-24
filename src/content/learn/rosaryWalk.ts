@@ -83,7 +83,8 @@ export function rosaryWalk(set: RosaryMysterySet): readonly RosaryStep[] {
     ...VIRTUES.map((virtue, i) => ({ bead: 2 + i, prayerId: 'ave-maria', titulo: `Ave-Maria ${i + 1} de 3`, detalhe: `Costuma-se pedir ${virtue}` })),
     { bead: 5, prayerId: 'gloria-ao-pai', titulo: 'Glória ao Pai', detalhe: 'Antes da medalha' },
     ...[0, 1, 2, 3, 4].flatMap((d) => decade(set, d)),
-    { bead: 6, prayerId: 'salve-rainha', titulo: 'Salve-Rainha', detalhe: 'Terminadas as cinco dezenas, na medalha' },
+    { bead: 6, prayerId: 'agradecimento-do-terco', titulo: 'Agradecimento', detalhe: 'Terminadas as cinco dezenas, na medalha, por costume' },
+    { bead: 6, prayerId: 'salve-rainha', titulo: 'Salve-Rainha', detalhe: 'Ainda na medalha' },
     { bead: 0, prayerId: 'sinal-da-cruz', titulo: 'Sinal da cruz', detalhe: 'Para terminar; se quiser, beije o crucifixo' },
   ]
 }

@@ -56,9 +56,18 @@ const ReadingBlock = memo(function ReadingBlock({ block: { first, lines }, curre
         const state = index === current ? ' is-now' : index < current ? ' is-past' : ''
         const answer = parte === 'responde' ? ' is-answer' : ''
         return (
-          <p key={index} data-line={index} data-parte={parte} className={`rosary-line is-${tipo}${state}${answer}`} onClick={() => onPick(index)}>
+          <button
+            key={index}
+            type="button"
+            data-line={index}
+            data-parte={parte}
+            className={`rosary-line is-${tipo}${state}${answer}`}
+            aria-current={index === current || undefined}
+            tabIndex={index === current ? 0 : -1}
+            onClick={() => onPick(index)}
+          >
             <LineText texto={texto} />
-          </p>
+          </button>
         )
       })}
     </div>
@@ -70,13 +79,15 @@ interface Props {
   readonly from: number
   readonly to: number
   readonly current: number
+  readonly leaps: number
   readonly onPick: (line: number) => void
 }
 
-export function ReadingText({ lines, from, to, current, onPick }: Props) {
+export function ReadingText({ lines, from, to, current, leaps, onPick }: Props) {
   const column = useRef<HTMLDivElement>(null)
   const touchedAt = useRef(0)
   const wasAt = useRef(from)
+  const leapt = useRef(leaps)
   const blocks = useMemo(() => blocksOf(lines, from, to), [lines, from, to])
   const free = () => {
     touchedAt.current = Date.now()
@@ -84,11 +95,14 @@ export function ReadingText({ lines, from, to, current, onPick }: Props) {
 
   useEffect(() => {
     const line = column.current?.querySelector<HTMLElement>(`[data-line="${current}"]`)
-    if (!column.current || !line || Date.now() - touchedAt.current < FREE_MS) return
     const isNew = wasAt.current !== from
+    const isAsked = leapt.current !== leaps
     wasAt.current = from
+    leapt.current = leaps
+    if (isNew || isAsked) touchedAt.current = 0
+    if (!column.current || !line || Date.now() - touchedAt.current < FREE_MS) return
     column.current.scrollTo({ top: restingPlace(column.current, line), behavior: isNew || prefersStillness() ? 'instant' : 'smooth' })
-  }, [current, from])
+  }, [current, from, leaps])
 
   return (
     <div className="rosary-window">
