@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { enter, goBack } from './app'
+import { enter, goBack, kept } from './app'
 
 const spoken = (page: Page) => page.locator('.verse.is-spoken')
 
@@ -57,4 +57,30 @@ test('a mesma oração pode ser ouvida em latim, e trocar de língua cala a outr
   await expect(page.locator('.verse.is-spoken-pt')).toHaveCount(1)
   await expect(page.locator('.verse.is-spoken-la')).toHaveCount(0)
   await expect(page.getByRole('button', { name: /^Pausar/ })).toHaveCount(1)
+})
+
+test('o terço pode ser rezado em latim, com o sentido embaixo, e a língua troca no meio sem perder a conta', async ({ page }) => {
+  await enter(page)
+  await page.locator('.tab-bar button', { hasText: 'Orações' }).click()
+  await page.locator('.feature-card', { hasText: 'Rezar o terço' }).click()
+  await page.getByRole('button', { name: 'Latim', exact: true }).click()
+  await page.getByRole('button', { name: 'Voz junto' }).click()
+  await page.getByRole('button', { name: /^Rezar o terço/ }).click()
+  const now = page.locator('.rosary-line.is-now')
+  const meaning = page.locator('.rosary-meaning')
+  await expect(now).toHaveText('In nomine Patris, et Filii,')
+  await expect(meaning).toHaveText('Em nome do Pai, e do Filho,')
+  await expect(now).toHaveText('Credo in Deum Patrem omnipotentem,', { timeout: 12_000 })
+  await expect(meaning).toHaveText('Creio em Deus Pai todo-poderoso,')
+  await page.getByRole('button', { name: 'Próxima oração' }).click()
+  await page.getByRole('button', { name: 'Pausar' }).click()
+  await expect(now).toHaveText('Pater noster, qui es in caelis,')
+  await page.getByRole('button', { name: 'Língua: Latim' }).click()
+  await expect(now).toHaveText('Pai nosso, que estais nos céus,')
+  await expect(meaning).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Continuar', exact: true })).toBeVisible()
+  await expect.poll(() => kept(page, 'preferencias')).toContain('"rosaryLanguage":"portugues"')
+  await expect(page.getByRole('button', { name: 'Língua: Português' })).toBeFocused()
+  await page.getByRole('button', { name: 'Língua: Português' }).click()
+  await expect(now).toHaveText('Pater noster, qui es in caelis,')
 })

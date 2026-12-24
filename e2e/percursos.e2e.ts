@@ -144,7 +144,9 @@ test('os botões do terço cabem na tela com a letra no máximo', async ({ page 
   await enter(page, { 'terco-parado': { conjunto: 'dolorosos', passo: 24, em: Date.parse('2027-01-02T09:00:00-03:00') } })
   await page.locator('.home-row', { hasText: 'Continuar o terço' }).click()
   await page.addStyleTag({ content: ':root { font-size: 200% !important }' })
-  const buttons = await page.locator('.rosary-controls button').all()
+  await page.getByRole('button', { name: 'Língua: Português' }).click()
+  await expect(page.locator('.rosary-meaning')).toBeVisible()
+  const buttons = await page.locator('.rosary-controls button, .rosary-bar button').all()
   for (const button of buttons) {
     const box = await button.boundingBox()
     expect(box?.x ?? -1).toBeGreaterThanOrEqual(0)

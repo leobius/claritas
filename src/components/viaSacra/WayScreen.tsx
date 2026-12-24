@@ -1,6 +1,6 @@
 import { useApp } from '../../app/context'
 import { focusOf } from '../../content/artLight'
-import { VOICE_CLIPS } from '../../rosary/voiceClips'
+import { clipOf } from '../../rosary/clipOf'
 import { voicedMinutes } from '../../rosary/voiceMinutes'
 import { stationArt } from '../../viaSacra/art'
 import { WAY_SOURCES } from '../../viaSacra/sources'
@@ -25,7 +25,7 @@ function StartWay() {
     updateWayStop(() => null)
     open({ kind: 'rezar-via-sacra', curta: isShort })
   }
-  const minutes = (isShort: boolean) => voicedMinutes(wayOfTheCross(isShort), prefs.rosaryPace, prefs.rosaryVoice, VOICE_CLIPS)
+  const minutes = (isShort: boolean) => voicedMinutes(wayOfTheCross(isShort), prefs.rosaryPace, prefs.rosaryVoice, clipOf)
   return (
     <section className="rosary-now">
       <img src={art.arquivo} alt={art.titulo} style={{ objectPosition: focusOf(art) }} />

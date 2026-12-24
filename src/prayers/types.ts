@@ -19,9 +19,15 @@ export interface GuideSection {
   readonly paragrafos: readonly string[]
 }
 
+export interface RosaryMystery {
+  readonly titulo: string
+  readonly meditacao: string
+  readonly referencia: string
+}
+
 export interface RosaryMysterySet {
   readonly id: 'gozosos' | 'luminosos' | 'dolorosos' | 'gloriosos'
   readonly nome: string
   readonly dias: readonly number[]
-  readonly misterios: readonly { readonly titulo: string; readonly meditacao: string; readonly referencia: string }[]
+  readonly misterios: readonly RosaryMystery[]
 }

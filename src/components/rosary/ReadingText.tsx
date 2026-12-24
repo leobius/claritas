@@ -51,7 +51,7 @@ interface BlockProps {
 const ReadingBlock = memo(function ReadingBlock({ block: { first, lines }, current, onPick }: BlockProps) {
   return (
     <div className="rosary-block">
-      {lines.map(({ texto, tipo, parte }, position) => {
+      {lines.map(({ texto, tipo, parte, lingua }, position) => {
         const index = first + position
         const state = index === current ? ' is-now' : index < current ? ' is-past' : ''
         const answer = parte === 'responde' ? ' is-answer' : ''
@@ -61,6 +61,7 @@ const ReadingBlock = memo(function ReadingBlock({ block: { first, lines }, curre
             type="button"
             data-line={index}
             data-parte={parte}
+            lang={lingua}
             className={`rosary-line is-${tipo}${state}${answer}`}
             aria-current={index === current || undefined}
             tabIndex={index === current ? 0 : -1}

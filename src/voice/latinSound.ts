@@ -2,7 +2,7 @@ import { STRESSED_WORDS } from './latinStress'
 
 const WORD = /[\p{L}\u0300-\u036f]+/gu
 const DIPHTHONGS = /[ao]e|[æœ]/g
-const RESPELLED: Readonly<Record<string, string>> = { incedo: 'incièdo', acceptabis: 'accieptàbis' }
+const RESPELLED: Readonly<Record<string, string>> = { incedo: 'incièdo', acceptabis: 'accieptàbis', resurrectio: 'resurrèctzio' }
 const VOWEL = '[aeiouàèìòù]'
 const SOUNDS: readonly (readonly [RegExp, string])[] = [
   [/j/g, 'i'],

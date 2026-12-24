@@ -1,6 +1,6 @@
 import type { RosaryStep } from '../content/learn/rosaryWalk'
 import { prayerById } from '../prayers'
-import type { RosaryMysterySet } from '../prayers/types'
+import type { RosaryMystery, RosaryMysterySet } from '../prayers/types'
 
 export const PACES = ['calmo', 'normal', 'ligeiro'] as const
 
@@ -17,6 +17,8 @@ export interface Line {
   readonly texto: string
   readonly clipe?: string
   readonly verso?: number
+  readonly lingua?: 'la'
+  readonly sentido?: string
 }
 
 export interface Script {
@@ -24,6 +26,11 @@ export interface Script {
 }
 
 export type Draft = Omit<Line, 'passo'>
+
+export interface Wording {
+  readonly mystery: (step: RosaryStep, set: RosaryMysterySet, index: number, intention?: string) => readonly Draft[]
+  readonly prayer: (prayerId: string, variant: number) => readonly Draft[]
+}
 
 const SHORT = 14
 const HALF = 18
@@ -40,6 +47,10 @@ const PACE_RATE: Readonly<Record<Pace, number>> = { calmo: 0.82, normal: 1, lige
 
 const ANSWER_FROM: Readonly<Record<string, number>> = { 'pai-nosso': 2, 'ave-maria': 2, 'gloria-ao-pai': 1 }
 const ONLY_FIRST_LINE = new Set(['sinal-da-cruz'])
+
+export const answersFrom = (prayerId: string): number | undefined => ANSWER_FROM[prayerId]
+
+export const mysteryClip = ({ id }: RosaryMysterySet, index: number): string => `misterio-${id}-${index + 1}`
 
 function breathe(piece: string): readonly string[] {
   if (piece.length <= LONG) return [piece]
@@ -71,21 +82,26 @@ export const SILENCE_LINE: Draft = { tipo: 'silencio', parte: 'juntos', texto: S
 
 export const cut = (text: string, line: Omit<Draft, 'texto'>): readonly Draft[] => phrases(text).map((texto) => ({ ...line, texto }))
 
-function mysteryLines(step: RosaryStep, set: RosaryMysterySet, index: number, intention?: string): readonly Draft[] {
-  const { titulo, meditacao } = set.misterios[index]
-  const clipe = `misterio-${set.id}-${index + 1}`
+export function contemplation({ meditacao }: RosaryMystery, clipe: string, intention?: string): readonly Draft[] {
   return [
-    { tipo: 'anuncio', parte: 'juntos', texto: step.titulo, clipe },
-    { tipo: 'titulo', parte: 'juntos', texto: titulo, clipe },
     ...cut(meditacao, { tipo: 'meditacao', parte: 'juntos', clipe }),
     ...(intention ? cut(intention, { tipo: 'meditacao', parte: 'juntos' }) : []),
     SILENCE_LINE,
   ]
 }
 
+function mysteryLines(step: RosaryStep, set: RosaryMysterySet, index: number, intention?: string): readonly Draft[] {
+  const clipe = mysteryClip(set, index)
+  return [
+    { tipo: 'anuncio', parte: 'juntos', texto: step.titulo, clipe },
+    { tipo: 'titulo', parte: 'juntos', texto: set.misterios[index].titulo, clipe },
+    ...contemplation(set.misterios[index], clipe, intention),
+  ]
+}
+
 export function prayerLines(prayerId: string, variant: number): readonly Draft[] {
   const texts = prayerById(prayerId)?.texto ?? []
-  const answerFrom = ANSWER_FROM[prayerId]
+  const answerFrom = answersFrom(prayerId)
   const suffix = prayerId === 'ave-maria' ? `-${variant}` : ''
   return texts.slice(0, ONLY_FIRST_LINE.has(prayerId) ? 1 : undefined).flatMap((text, index) => {
     if (answerFrom === undefined) return cut(text, { tipo: 'oracao', parte: 'juntos', clipe: prayerId, verso: index })
@@ -94,18 +110,21 @@ export function prayerLines(prayerId: string, variant: number): readonly Draft[]
   })
 }
 
-export function rosaryScript(walk: readonly RosaryStep[], set: RosaryMysterySet, intention?: string): Script {
+export const IN_PORTUGUESE: Wording = { mystery: mysteryLines, prayer: prayerLines }
+
+export function rosaryScript(walk: readonly RosaryStep[], set: RosaryMysterySet, intention?: string, wording: Wording = IN_PORTUGUESE): Script {
   const linhas = walk.flatMap((step, passo) => {
-    const drafts = !step.prayerId && step.misterio !== undefined ? mysteryLines(step, set, step.misterio, intention) : prayerLines(step.prayerId, (passo % VARIANTS) + 1)
+    const drafts = !step.prayerId && step.misterio !== undefined ? wording.mystery(step, set, step.misterio, intention) : wording.prayer(step.prayerId, (passo % VARIANTS) + 1)
     return drafts.map((draft) => ({ ...draft, passo }))
   })
   return { linhas }
 }
 
-const HOLY_NAME = 'Jesus.'
+const HOLY_NAME = /[JI]esus\.$/
 
 export function splitHolyName(texto: string): readonly [string, string] {
-  return texto.endsWith(HOLY_NAME) ? [texto.slice(0, -HOLY_NAME.length), HOLY_NAME] : [texto, '']
+  const [name = ''] = HOLY_NAME.exec(texto) ?? []
+  return [texto.slice(0, texto.length - name.length), name]
 }
 
 export function scriptMinutes({ linhas }: Script, pace: Pace): number {

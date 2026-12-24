@@ -40,7 +40,8 @@ function setAwake(on: boolean): void {
 export function useKeepAwake(isPraying = true): void {
   useEffect(() => {
     if (!canFeelTouch()) return
-    if (isPraying) return setAwake(true)
+    setAwake(true)
+    if (isPraying) return
     const timer = setTimeout(() => setAwake(false), PAUSE_AWAKE_MS)
     return () => clearTimeout(timer)
   }, [isPraying])

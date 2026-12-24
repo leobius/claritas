@@ -12,6 +12,7 @@ import {
   setDevotion,
   setName,
   setOnboardingSeen,
+  setRosaryLanguage,
   setTextSize,
   toggleWidget,
   WIDGET_IDS,
@@ -55,6 +56,13 @@ describe('preferências', () => {
     savePreferences(setTextSize(DEFAULT_PREFERENCES, 'maior'), store)
     expect(loadPreferences(store).textSize).toBe('maior')
     expect(parsePreferences({ textSize: 'gigante' }).textSize).toBe('normal')
+  })
+
+  it('guarda a língua do terço, e o português é o padrão', () => {
+    const store = memoryStore()
+    savePreferences(setRosaryLanguage(DEFAULT_PREFERENCES, 'latim'), store)
+    expect(loadPreferences(store).rosaryLanguage).toBe('latim')
+    expect(parsePreferences({ rosaryLanguage: 'grego' }).rosaryLanguage).toBe('portugues')
   })
 
   it('liga e desliga um widget sem alterar o original', () => {

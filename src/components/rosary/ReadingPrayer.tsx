@@ -5,9 +5,9 @@ import { useChantPlayer } from '../../chants/context'
 import { useFocusOnOpen } from '../../app/useFocusOnOpen'
 import { feelTouch } from '../../app/presence'
 import { lightOf } from '../../content/artLight'
+import { clipOf } from '../../rosary/clipOf'
 import type { ReadingGuide } from '../../rosary/guide'
 import { useReader } from '../../rosary/useReader'
-import { VOICE_CLIPS } from '../../rosary/voiceClips'
 import { setRosaryPace, setRosaryVoice } from '../../storage/preferences'
 import '../../styles/rosary.css'
 import { useImmersive } from '../immersive/useImmersive'
@@ -20,21 +20,29 @@ import { ReadingText } from './ReadingText'
 import { useResting } from './useResting'
 import { useSwipe } from './useSwipe'
 
+interface LanguageSwitch {
+  readonly label: string
+  readonly hasFocus: boolean
+  readonly onChange: (step: number, isPlaying: boolean) => void
+}
+
 interface Props {
   readonly label: string
   readonly guide: ReadingGuide
   readonly start?: number
+  readonly waits?: boolean
+  readonly language?: LanguageSwitch
   readonly onStep?: (index: number) => void
   readonly onAmen: () => void
 }
 
 const takeFocus = (button: HTMLButtonElement | null) => button?.focus()
-const isSpoken = ({ linhas }: ReadingGuide) => linhas.some(({ tipo, clipe }) => tipo === 'anuncio' && clipe !== undefined && clipe in VOICE_CLIPS)
+const isSpoken = ({ linhas }: ReadingGuide) => linhas.some(({ tipo, clipe }) => tipo === 'anuncio' && clipe !== undefined && clipOf(clipe) !== undefined)
 
-export function ReadingPrayer({ label, guide, start = 0, onStep, onAmen }: Props) {
+export function ReadingPrayer({ label, guide, start = 0, waits, language, onStep, onAmen }: Props) {
   const { back, prefs, updatePrefs } = useApp()
   const { linhas, total, cord, ambience, titleOf, placeOf, partOf, artOf, isGlory, isTurn } = guide
-  const heading = useFocusOnOpen<HTMLHeadingElement>()
+  const heading = useFocusOnOpen<HTMLHeadingElement>(!language?.hasFocus)
   const arrive = useCallback(
     (step: number) => {
       if (isTurn(step)) feelTouch('dezena')
@@ -43,11 +51,12 @@ export function ReadingPrayer({ label, guide, start = 0, onStep, onAmen }: Props
     [isTurn, onStep],
   )
   const hasVoice = isSpoken(guide)
+  const hasMeaning = linhas.some(({ sentido }) => sentido)
   const voice = hasVoice ? prefs.rosaryVoice : 'sem'
   useAmbience(ambience, voice !== 'sem')
   const { stop: hushChant } = useChantPlayer()
   useEffect(() => hushChant(), [hushChant])
-  const { current, step, playing, ended, leaps, toggle, goToLine, goToStep } = useReader({ lines: linhas, startStep: start, pace: prefs.rosaryPace, voice, onStep: arrive })
+  const { current, step, playing, ended, leaps, toggle, goToLine, goToStep } = useReader({ lines: linhas, startStep: start, pace: prefs.rosaryPace, voice, onStep: arrive, waits })
   useImmersive(playing)
   const { resting, wake } = useResting(playing)
   const part = partOf(step)
@@ -68,11 +77,19 @@ export function ReadingPrayer({ label, guide, start = 0, onStep, onAmen }: Props
         <button type="button" className="glass-button" aria-label="Fechar" onClick={back}>
           <Icon name="fechar" />
         </button>
-        <SoundButton />
+        <span>
+          {language && !ended && (
+            <button ref={language.hasFocus ? takeFocus : undefined} type="button" className="glass-pill" aria-label={`Língua: ${language.label}`} onClick={() => language.onChange(step, playing)}>
+              {language.label}
+            </button>
+          )}
+          <SoundButton />
+        </span>
       </header>
       <Cord cord={cord} step={step} />
       <p className="rosary-where">{placeOf(step)}</p>
       <ReadingText lines={linhas} from={from} to={to} current={current} leaps={leaps} onPick={goToLine} />
+      {hasMeaning && <p className="rosary-meaning">{linhas[current].sentido}</p>}
       <p className="only-heard" role="status">
         {ended ? 'A oração chegou ao fim.' : playing ? '' : `Em pausa. ${titleOf(step)}`}
       </p>

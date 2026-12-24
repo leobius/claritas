@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { rosaryWalk } from '../content/learn/rosaryWalk'
 import { ROSARY_MYSTERIES } from '../prayers'
+import { clipOf } from './clipOf'
 import { rosaryScript, scriptMinutes, type Line } from './script'
 import { VOICE_CLIPS } from './voiceClips'
 import { voicedMinutes } from './voiceMinutes'
@@ -38,10 +39,10 @@ describe('voz do terço', () => {
 
   it('o tempo mostrado acompanha a voz escolhida', () => {
     SCRIPTS.forEach((script) => {
-      expect(voicedMinutes(script, 'normal', 'sem', VOICE_CLIPS)).toBe(scriptMinutes(script, 'normal'))
+      expect(voicedMinutes(script, 'normal', 'sem', clipOf)).toBe(scriptMinutes(script, 'normal'))
       ;(['junto', 'puxa'] as const).forEach((voice) => {
-        expect(voicedMinutes(script, 'normal', voice, VOICE_CLIPS)).toBeGreaterThan(14)
-        expect(voicedMinutes(script, 'normal', voice, VOICE_CLIPS)).toBeLessThan(32)
+        expect(voicedMinutes(script, 'normal', voice, clipOf)).toBeGreaterThan(14)
+        expect(voicedMinutes(script, 'normal', voice, clipOf)).toBeLessThan(32)
       })
     })
   })

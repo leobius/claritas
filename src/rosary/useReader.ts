@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { watchCalls } from '../app/presence'
+import { clipOf } from './clipOf'
 import { createReader, type VoiceMode } from './reader'
 import type { Line, Pace } from './script'
-import { VOICE_CLIPS } from './voiceClips'
 
 const LEAD_MS = 900
 
@@ -41,7 +41,7 @@ export function useReader({ lines, startStep, pace, voice, onStep, waits = false
     createReader({
       lines,
       start: firstLineOf(lines, startStep),
-      clipOf: (id) => VOICE_CLIPS[id],
+      clipOf,
       makeAudio: () => new Audio(),
       onLine: setCurrent,
       onEnd: () => {

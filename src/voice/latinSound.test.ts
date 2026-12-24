@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PRAYERS } from '../prayers'
+import { LATIN_SETS, latinMystery } from '../rosary/latinWords'
 import { hasStress, latinSound, plainLatin } from './latinSound'
 
 const LONG = 3
@@ -28,12 +29,14 @@ describe('latim como a Igreja pronuncia', () => {
     ['a Domino Deo excelso', 'a Dòmino Deo ecscèlso'],
     ['Legem pone mihi', 'Lègem pone michi'],
     ['contristatus incedo', 'contristàtus incièdo'],
+    ['Resurrectio', 'Resurrèctzio'],
     ['Iesu', 'Ièsu'],
     ['trahe nos', 'trae nos'],
   ])('%s', (written, spoken) => expect(latinSound(written)).toBe(spoken))
 
   it('toda palavra comprida das orações tem a sílaba forte marcada', () => {
-    const words = PRAYERS.flatMap(({ latim = [] }) => latim).flatMap((text) => text.match(/\p{L}+/gu) ?? [])
+    const mysteries = LATIN_SETS.flatMap((set) => [0, 1, 2, 3, 4].flatMap((index) => latinMystery(set, index)))
+    const words = [...PRAYERS.flatMap(({ latim = [] }) => latim), ...mysteries].flatMap((text) => text.match(/\p{L}+/gu) ?? [])
     expect([...new Set(words.filter((word) => syllables(word) >= LONG && !hasStress(word)))]).toEqual([])
   })
 })

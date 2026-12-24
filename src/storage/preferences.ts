@@ -1,3 +1,4 @@
+import { ROSARY_LANGUAGES, type RosaryLanguage } from '../rosary/language'
 import { VOICES, type VoiceMode } from '../rosary/reader'
 import { PACES, type Pace } from '../rosary/script'
 import { browserStore, isRecord, readJson, writeJson, type KeyValueStore } from './store'
@@ -47,6 +48,7 @@ export interface Preferences {
   readonly noticesSeen: readonly string[]
   readonly rosaryVoice: VoiceMode
   readonly rosaryPace: Pace
+  readonly rosaryLanguage: RosaryLanguage
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -60,6 +62,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   noticesSeen: [],
   rosaryVoice: 'sem',
   rosaryPace: 'normal',
+  rosaryLanguage: 'portugues',
 }
 
 const KEY = 'preferencias'
@@ -100,6 +103,7 @@ export function parsePreferences(raw: unknown): Preferences {
     textSize: TEXT_SIZES.find((size) => size === raw.textSize) ?? 'normal',
     rosaryVoice: VOICES.find((voice) => voice === raw.rosaryVoice) ?? 'sem',
     rosaryPace: PACES.find((pace) => pace === raw.rosaryPace) ?? 'normal',
+    rosaryLanguage: ROSARY_LANGUAGES.find((language) => language === raw.rosaryLanguage) ?? 'portugues',
   }
 }
 
@@ -153,6 +157,10 @@ export function setTextSize(prefs: Preferences, textSize: TextSize): Preferences
 
 export function setRosaryVoice(prefs: Preferences, rosaryVoice: VoiceMode): Preferences {
   return { ...prefs, rosaryVoice }
+}
+
+export function setRosaryLanguage(prefs: Preferences, rosaryLanguage: RosaryLanguage): Preferences {
+  return { ...prefs, rosaryLanguage }
 }
 
 export function setRosaryPace(prefs: Preferences, rosaryPace: Pace): Preferences {

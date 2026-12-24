@@ -46,7 +46,9 @@ timébo timéntes timéntibus timóre tradéntur tradíderis transiérunt trans�
 ténebris tértia unguentórum univérsis univérsæ utriúsque velaménto venerándum venerátur ventúrus venántium veníre veritátem verúmtamen vestiméntum
 vidébis vidére vidérem virtúte virtútem virtútes viríliter viscéribus vitémus vivéntium vociferatiónis voluntáte voluntátem voluntátes voluptátem
 voluísses volánte volúntas véniam véniet vénio véritas vídeam vígilo vírgine vírginem vírginis vírginum vísita vísitem vítulos vúlnera vúlpium ádipe
-ágimus ámen spléndor mémor légem rége ámplius ángele ángeli ángelis ángelo ángelus ánima ánimam ánimas ánimæ áperis áperit áquilæ áspero áspidem áuferas ædificéntur ætérna
+ágimus ámen spléndor mémor légem rége
+mystérium gaudiósum luminósum dolorósum gloriósum annuntiátio visitátio natívitas praesentátio invéntio baptísma iordánem autorevelátio cananénse matrimónium proclamátio
+coniúncta invitaménto conversiónem transfigurátio eucharístiae institútio agonía flagellátio coronátio baiulátio crucifíxio resurréctio ascénsio descénsus assúmptio tértium ámplius ángele ángeli ángelis ángelo ángelus ánima ánimam ánimas ánimæ áperis áperit áquilæ áspero áspidem áuferas ædificéntur ætérna
 ætérnam ætérno ætérnum ætérnæ éxitum éxsules ídeo ímperet ímpii índigent ínferos ínnova ínvia ínvocat ísraël óculis óculos óleo ómnia ómnibus ómnium
 ópera óriens únctio únicum úterum útique útraque
 `.trim().split(/\s+/)

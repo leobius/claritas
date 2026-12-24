@@ -42,7 +42,7 @@ Fontes de referência, por assunto:
 
 ## O que vem depois
 
-1. **Vozes.** São da ElevenLabs desde 24/12/2026, no terço, na Via-Sacra e nas orações, com o latim em duas vozes italianas, e continuam com o aviso na tela. Se um dia aparecer uma pessoa de voz calma, com autorização assinada, são cerca de nove minutos de fala para o terço. A folha para ler, a autorização e o montador, que reconhece cada áudio sozinho, estão em `claritas-tools/voz/gravar`.
+1. **Vozes.** São da ElevenLabs desde 24/12/2026, no terço, na Via-Sacra e nas orações, com o latim em duas vozes italianas (o terço inteiro também pode ser rezado em latim), e continuam com o aviso na tela. Se um dia aparecer uma pessoa de voz calma, com autorização assinada, são cerca de nove minutos de fala para o terço. A folha para ler, a autorização e o montador, que reconhece cada áudio sozinho, estão em `claritas-tools/voz/gravar`.
 2. **Revisão de padre** dos textos novos: agradecimento do terço, Via-Sacra, costumes e os três caminhos de depois do primeiro mês.
 3. **Teste com cinco jovens** rezando o terço inteiro, em aparelho simples, com letra grande e com leitor de tela.
 

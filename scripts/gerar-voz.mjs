@@ -18,7 +18,7 @@ async function appTexts() {
   const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
   try {
     const [{ everyClip }, { isLatin, voiceOf }, { latinSound }] = await Promise.all(['everyClip', 'speaker', 'latinSound'].map((name) => server.ssrLoadModule(`/src/voice/${name}.ts`)))
-    return { texts: everyClip(), orderOf: (name, phrases) => (isLatin(name) ? { voice: VOICES[voiceOf(name)], language: 'it', phrases: phrases.map(latinSound) } : { voice: VOICES[voiceOf(name)], language: 'pt', phrases: withStops(phrases).map(oldSpelling) }) }
+    return { texts: everyClip(), orderOf: (name, phrases) => (isLatin(name) ? { voice: VOICES[voiceOf(name)], language: 'it', phrases: withStops(phrases).map(latinSound) } : { voice: VOICES[voiceOf(name)], language: 'pt', phrases: withStops(phrases).map(oldSpelling) }) }
   } finally {
     await server.close()
   }

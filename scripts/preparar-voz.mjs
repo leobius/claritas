@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { access, mkdir, readFile, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { availableParallelism } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
@@ -10,6 +10,11 @@ const BEFORE = 0.05
 const AFTER = 0.25
 const AHEAD = 0.06
 const APART = 0.2
+const MYSTERY = /^misterio-/
+const MEDITATION = 2
+const HUSH = 500
+const STEP = 0.01
+const NEAR = { before: 0.8, after: 1.5 }
 const SOUND = 'highpass=f=70,loudnorm=I=-19:TP=-2:LRA=7'
 
 const run = promisify(execFile)
@@ -36,6 +41,19 @@ function marksOf(starts, from) {
   return starts.reduce((marks, start, index) => [...marks, index === 0 ? 0 : round(Math.max(marks[index - 1] + APART, start - from - AHEAD))], [])
 }
 
+function endOfPause(samples, around) {
+  const size = STEP * RATE
+  const steps = Array.from({ length: Math.floor((NEAR.before + NEAR.after) / STEP) }, (_, index) => Math.max(0, around - NEAR.before) + index * STEP)
+  const isQuiet = (at) => samples.subarray(Math.round(at * RATE), Math.round(at * RATE) + size).every((sample) => Math.abs(sample) < HUSH)
+  const runs = steps.reduce(({ best, length }, at) => {
+    const now = isQuiet(at) ? length + 1 : 0
+    return { length: now, best: now > best.length ? { length: now, end: at + STEP } : best }
+  }, { length: 0, best: { length: 0, end: around } })
+  return runs.best.end
+}
+
+const startsFor = (name, starts, samples) => (MYSTERY.test(name) ? starts.with(MEDITATION, endOfPause(samples, starts[MEDITATION])) : starts)
+
 async function isFresh(wav, ogg) {
   const [recorded, ready, marked] = await Promise.all([wav, ogg, join(target, 'marcas.json')].map(ageOf))
   return recorded < ready && ready < marked
@@ -45,10 +63,11 @@ async function prepare(name, before) {
   const wav = join(source, `${name}.wav`)
   const ogg = join(target, `${name}.ogg`)
   if (before && (await isFresh(wav, ogg))) return before
-  await access(join(source, `${name}.json`))
-  const { from, to } = voicedPart(samplesOf(await readFile(wav)))
+  const samples = samplesOf(await readFile(wav))
+  const { from, to } = voicedPart(samples)
+  const starts = startsFor(name, await readJson(join(source, `${name}.json`)), samples)
   await run('ffmpeg', ['-v', 'error', '-y', '-ss', String(from), '-to', String(to), '-i', wav, '-af', SOUND, '-ar', String(RATE), '-ac', '1', '-c:a', 'libopus', '-b:a', '32k', '-map_metadata', '-1', ogg])
-  return { dura: round(to - from), marcas: marksOf(await readJson(join(source, `${name}.json`)), from) }
+  return { dura: round(to - from), marcas: marksOf(starts, from) }
 }
 
 await mkdir(target, { recursive: true })

@@ -74,6 +74,7 @@ export function mergePreferences(current: Preferences, incoming: Preferences): P
     textSize: current.textSize === DEFAULT_PREFERENCES.textSize ? incoming.textSize : current.textSize,
     rosaryVoice: current.rosaryVoice === 'sem' ? incoming.rosaryVoice : current.rosaryVoice,
     rosaryPace: current.rosaryPace === 'normal' ? incoming.rosaryPace : current.rosaryPace,
+    rosaryLanguage: current.rosaryLanguage === 'portugues' ? incoming.rosaryLanguage : current.rosaryLanguage,
     noticesSeen: union(current.noticesSeen, incoming.noticesSeen),
   }
 }

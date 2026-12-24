@@ -4,11 +4,13 @@ import { largeMysteryArt } from '../../content/learn/mysteryArt'
 import { rosaryWalk, type RosaryStep } from '../../content/learn/rosaryWalk'
 import { decadeWalk, placeOf } from '../../livingRosary/places'
 import type { RosaryMysterySet } from '../../prayers/types'
+import { clipOf } from '../../rosary/clipOf'
+import { WORDINGS } from '../../rosary/latin'
 import { rosaryScript } from '../../rosary/script'
-import { VOICE_CLIPS } from '../../rosary/voiceClips'
 import { voicedMinutes } from '../../rosary/voiceMinutes'
 import { DecadeButton } from './DecadeButton'
 import { EyesClosedButton } from './EyesClosedButton'
+import { LanguageChoice } from './LanguageChoice'
 import { useRosaryStop } from './useRosaryStop'
 import { VoiceChoice } from './VoiceChoice'
 
@@ -43,7 +45,7 @@ export function StartRosary({ set, mystery }: Props) {
   const stop = useRosaryStop()
   const art = stop?.art ?? largeMysteryArt(set.id, 0)
   const place = placeOf(set.id, mystery)
-  const minutesOf = (walk: readonly RosaryStep[]) => voicedMinutes(rosaryScript(walk, set), prefs.rosaryPace, prefs.rosaryVoice, VOICE_CLIPS)
+  const minutesOf = (walk: readonly RosaryStep[]) => voicedMinutes(rosaryScript(walk, set, undefined, WORDINGS[prefs.rosaryLanguage]), prefs.rosaryPace, prefs.rosaryVoice, clipOf)
   return (
     <section className="rosary-now">
       {art && <img src={art.arquivo} alt={art.titulo} style={{ objectPosition: focusOf(art) }} />}
@@ -59,6 +61,7 @@ export function StartRosary({ set, mystery }: Props) {
           {place && <DecadeButton place={place} minutes={minutesOf(decadeWalk(place))} />}
         </>
       )}
+      <LanguageChoice />
       <VoiceChoice />
       <EyesClosedButton page={{ kind: 'rezar-terco', olhosFechados: true }} />
     </section>
