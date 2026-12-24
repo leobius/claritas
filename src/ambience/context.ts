@@ -1,9 +1,10 @@
 import { createContext, useContext, useEffect } from 'react'
 import type { AmbiencePlan } from './plans'
+import type { Sound } from './sound'
 
 export interface AmbienceApi {
-  readonly enabled: boolean
-  readonly toggle: () => void
+  readonly sound: Sound
+  readonly next: () => void
   readonly setPlan: (plan: AmbiencePlan | null) => void
 }
 

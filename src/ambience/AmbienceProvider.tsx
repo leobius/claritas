@@ -2,28 +2,45 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { chantBySlug } from '../chants/catalog'
 import { useChantPlayer } from '../chants/context'
 import { AmbienceContext, type AmbienceApi } from './context'
-import { createAmbience } from './engine'
+import { createAmbience, ROOM_VOLUME } from './engine'
+import type { AmbiencePlan } from './plans'
+import { nextSound, ROOM_FILE, ROOM_PLAN, type Sound } from './sound'
 
 export function AmbienceProvider({ children }: { readonly children: ReactNode }) {
   const { playing, pause } = useChantPlayer()
-  const [engine] = useState(() => createAmbience(() => new Audio(), (slug) => chantBySlug(slug)?.arquivo))
-  const [wantsSound, setWantsSound] = useState(false)
-  if (playing && wantsSound) setWantsSound(false)
-  const enabled = wantsSound && !playing
-
-  useEffect(() => engine.setEnabled(enabled), [engine, enabled])
+  const [chant] = useState(() => createAmbience(() => new Audio(), (slug) => chantBySlug(slug)?.arquivo))
+  const [room] = useState(() => createAmbience(() => new Audio(), () => ROOM_FILE, ROOM_VOLUME))
+  const [wanted, setWanted] = useState<Sound>('mudo')
+  if (playing && wanted !== 'mudo') setWanted('mudo')
+  const sound: Sound = playing ? 'mudo' : wanted
 
   useEffect(() => {
-    const follow = () => engine.setHidden(document.hidden)
+    chant.setEnabled(sound === 'canto')
+    room.setEnabled(sound !== 'mudo')
+  }, [chant, room, sound])
+
+  useEffect(() => {
+    const follow = () => {
+      chant.setHidden(document.hidden)
+      room.setHidden(document.hidden)
+    }
     document.addEventListener('visibilitychange', follow)
     return () => document.removeEventListener('visibilitychange', follow)
-  }, [engine])
+  }, [chant, room])
 
-  const toggle = useCallback(() => {
-    if (!enabled) pause()
-    setWantsSound(!enabled)
-  }, [enabled, pause])
+  const next = useCallback(() => {
+    if (sound === 'mudo') pause()
+    setWanted(nextSound(sound))
+  }, [sound, pause])
 
-  const api = useMemo<AmbienceApi>(() => ({ enabled, toggle, setPlan: engine.setPlan }), [enabled, toggle, engine])
+  const setPlan = useCallback(
+    (plan: AmbiencePlan | null) => {
+      chant.setPlan(plan)
+      room.setPlan(plan && ROOM_PLAN)
+    },
+    [chant, room],
+  )
+
+  const api = useMemo<AmbienceApi>(() => ({ sound, next, setPlan }), [sound, next, setPlan])
   return <AmbienceContext value={api}>{children}</AmbienceContext>
 }

@@ -1,6 +1,7 @@
 import type { AmbiencePlan } from './plans'
 
 export const AMBIENCE_VOLUME = 0.4
+export const ROOM_VOLUME = 0.4
 export const FADE_MS = 700
 const TICK_MS = 50
 
@@ -29,7 +30,7 @@ export function trackAfter(plan: AmbiencePlan | null, ended: string | null): str
   return plan.fundo[(position + 1) % plan.fundo.length]
 }
 
-export function createAmbience(makeAudio: () => AmbienceAudio, fileOf: (slug: string) => string | undefined): AmbienceEngine {
+export function createAmbience(makeAudio: () => AmbienceAudio, fileOf: (slug: string) => string | undefined, fullVolume = AMBIENCE_VOLUME): AmbienceEngine {
   let audio: AmbienceAudio | null = null
   let plan: AmbiencePlan | null = null
   let enabled = false
@@ -56,10 +57,10 @@ export function createAmbience(makeAudio: () => AmbienceAudio, fileOf: (slug: st
 
   const tick = () => {
     if (!audio) return rest()
-    const step = (AMBIENCE_VOLUME * TICK_MS) / FADE_MS
+    const step = (fullVolume * TICK_MS) / FADE_MS
     if (playing !== null && playing === wanted) {
-      audio.volume = Math.min(AMBIENCE_VOLUME, audio.volume + step)
-      if (audio.volume >= AMBIENCE_VOLUME) rest()
+      audio.volume = Math.min(fullVolume, audio.volume + step)
+      if (audio.volume >= fullVolume) rest()
       return
     }
     audio.volume = Math.max(0, audio.volume - step)

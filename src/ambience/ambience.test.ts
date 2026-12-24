@@ -3,7 +3,8 @@ import { CHANTS } from '../chants/catalog'
 import { liturgicalDay } from '../liturgy/calendar'
 import { fromIsoKey } from '../liturgy/dates'
 import { MASS_PARTS } from '../missal'
-import { AMBIENCE_VOLUME, createAmbience, FADE_MS, type AmbienceAudio } from './engine'
+import { AMBIENCE_VOLUME, createAmbience, FADE_MS, ROOM_VOLUME, type AmbienceAudio } from './engine'
+import { nextSound, ROOM_FILE, ROOM_PLAN, SOUND_LABEL } from './sound'
 import { colorPlan, dayPlan, massPlan, rosaryPlan } from './plans'
 
 const day = (key: string) => liturgicalDay(fromIsoKey(key))
@@ -65,6 +66,27 @@ describe('som ao fundo', () => {
     expect(audio).toMatchObject({ sounding: true, src: 'a', volume: 0 })
     settle()
     expect(audio.volume).toBeCloseTo(AMBIENCE_VOLUME)
+  })
+
+  it('o silêncio da Igreja recomeça sozinho e toca no próprio volume', () => {
+    const { audio, element, end } = fakeAudio()
+    const room = createAmbience(() => element, () => ROOM_FILE, ROOM_VOLUME)
+    room.setPlan(ROOM_PLAN)
+    room.setEnabled(true)
+    settle()
+    expect(audio).toMatchObject({ src: ROOM_FILE, sounding: true })
+    expect(audio.volume).toBeCloseTo(ROOM_VOLUME)
+    audio.sounding = false
+    end()
+    settle()
+    expect(audio.sounding).toBe(true)
+  })
+
+  it('o botão passa do silêncio do celular às velas, das velas ao canto, e volta', () => {
+    expect(nextSound('mudo')).toBe('velas')
+    expect(nextSound('velas')).toBe('canto')
+    expect(nextSound('canto')).toBe('mudo')
+    expect(new Set(Object.values(SOUND_LABEL)).size).toBe(3)
   })
 
   it('silenciar apaga o som', () => {
