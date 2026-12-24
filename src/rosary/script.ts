@@ -109,5 +109,6 @@ export function scriptMinutes({ linhas }: Script, pace: Pace): number {
 export function lineTime({ tipo, parte, texto }: Line, pace: Pace): number {
   if (tipo === 'silencio') return SILENCE_MS
   const breath = parte === 'puxa' && splitHolyName(texto)[1] ? HOLY_NAME_MS : 0
-  return Math.round((LINE_MS + texto.length * CHAR_MS) / PACE_RATE[pace]) + breath
+  const rate = tipo === 'oracao' ? PACE_RATE[pace] : Math.min(1, PACE_RATE[pace])
+  return Math.round((LINE_MS + texto.length * CHAR_MS) / rate) + breath
 }

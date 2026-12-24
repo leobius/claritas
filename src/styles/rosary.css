@@ -16,9 +16,9 @@
   position: absolute;
   inset: 34% 0 0;
   background:
-    radial-gradient(80% 44% at 4% 24%, var(--luz-a), transparent 72%),
-    radial-gradient(80% 44% at 98% 34%, var(--luz-b), transparent 72%),
-    radial-gradient(100% 40% at 50% 92%, var(--luz-c), transparent 76%);
+    radial-gradient(76% 30% at 0% 34%, var(--luz-a), transparent 74%),
+    radial-gradient(76% 30% at 100% 42%, var(--luz-b), transparent 74%),
+    radial-gradient(110% 26% at 50% 100%, var(--luz-c), transparent 78%);
   opacity: 0.8;
 }
 
@@ -35,8 +35,39 @@
   position: relative;
   height: 40svh;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(#000 58%, rgba(0, 0, 0, 0.5) 80%, transparent);
-  mask-image: linear-gradient(#000 58%, rgba(0, 0, 0, 0.5) 80%, transparent);
+}
+
+.mystery-painting::after,
+.rosary-window::before,
+.rosary-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mystery-painting::after {
+  background: linear-gradient(transparent 56%, color-mix(in srgb, var(--bg) 52%, transparent) 80%, var(--bg));
+}
+
+.rosary-window {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.rosary-window::before {
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 12px;
+  background: linear-gradient(var(--bg), transparent);
+}
+
+.rosary-window::after {
+  inset: auto 0 0;
+  height: 44px;
+  background: linear-gradient(transparent, var(--bg) 78%);
 }
 
 .mystery-painting img {
@@ -44,6 +75,7 @@
   height: 100%;
   object-fit: cover;
   transform-origin: var(--foco);
+  will-change: transform;
   animation:
     painting-in 1400ms ease-out,
     painting-near 200s linear forwards;
@@ -178,8 +210,6 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 90%, transparent);
-  mask-image: linear-gradient(transparent, #000 14px, #000 90%, transparent);
 }
 
 .rosary-part {
@@ -195,13 +225,13 @@
 .rosary-line {
   padding: 2px 0;
   font-family: var(--font-title);
-  font-size: 1.32rem;
+  font-size: 1.5rem;
   font-weight: 460;
-  line-height: 1.26;
+  line-height: 1.28;
   letter-spacing: -0.01em;
   text-wrap: balance;
   color: var(--ink);
-  opacity: 0.5;
+  opacity: 0.65;
   transition: opacity 420ms ease;
 }
 
@@ -210,7 +240,7 @@
 }
 
 .rosary-line.is-past {
-  opacity: 0.42;
+  opacity: 0.55;
 }
 
 .rosary-line .holy-name {
@@ -243,6 +273,10 @@
   color: var(--marian);
 }
 
+.rosary-line.is-answer:not(.is-now) {
+  opacity: 0.74;
+}
+
 .rosary-controls {
   display: grid;
   flex: none;
@@ -250,6 +284,12 @@
   align-items: center;
   gap: 10px;
   padding: 8px 16px calc(18px + var(--safe-bottom));
+  transition: opacity 200ms ease;
+}
+
+.rosary-controls.is-resting {
+  opacity: 0.58;
+  transition-duration: 900ms;
 }
 
 .rosary-controls .icon-button {

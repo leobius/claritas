@@ -11,6 +11,7 @@ function after<T>(options: readonly T[], value: T): T {
 
 interface Props {
   readonly playing: boolean
+  readonly resting: boolean
   readonly pace: Pace
   readonly voice: VoiceMode
   readonly hasVoice: boolean
@@ -21,9 +22,9 @@ interface Props {
   readonly onVoice: (voice: VoiceMode) => void
 }
 
-export function ReadingControls({ playing, pace, voice, hasVoice, onToggle, onBack, onNext, onPace, onVoice }: Props) {
+export function ReadingControls({ playing, resting, pace, voice, hasVoice, onToggle, onBack, onNext, onPace, onVoice }: Props) {
   return (
-    <div className="rosary-controls">
+    <div className={resting ? 'rosary-controls is-resting' : 'rosary-controls'}>
       <button type="button" className="rosary-choice" aria-label={`Ritmo: ${PACE_LABEL[pace]}`} onClick={() => onPace(after(PACES, pace))}>
         {PACE_LABEL[pace]}
       </button>

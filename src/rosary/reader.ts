@@ -14,6 +14,7 @@ export interface ReaderAudio {
   src: string
   currentTime: number
   playbackRate: number
+  readonly paused: boolean
   play: () => Promise<void>
   pause: () => void
 }
@@ -25,6 +26,7 @@ interface Options {
   readonly makeAudio: () => ReaderAudio
   readonly onLine: (index: number) => void
   readonly onEnd: () => void
+  readonly onInterrupted: () => void
 }
 
 export interface Reader {
@@ -37,7 +39,9 @@ export interface Reader {
 }
 
 const LISTEN_MS = 80
-const BREATH_MS = 350
+const LIGHT_AHEAD_MS = 260
+const HALF_BREATH_MS = 100
+const PRAYER_BREATH_MS = 560
 const VOICE_RATE: Readonly<Record<Pace, number>> = { calmo: 0.9, normal: 1, ligeiro: 1.12 }
 
 export function clipStart(lines: readonly Line[], index: number): number {
@@ -47,7 +51,7 @@ export function clipStart(lines: readonly Line[], index: number): number {
   return first
 }
 
-export function createReader({ lines, start = 0, clipOf, makeAudio, onLine, onEnd }: Options): Reader {
+export function createReader({ lines, start = 0, clipOf, makeAudio, onLine, onEnd, onInterrupted }: Options): Reader {
   let index = start
   let playing = false
   let pace: Pace = 'normal'
@@ -81,13 +85,14 @@ export function createReader({ lines, start = 0, clipOf, makeAudio, onLine, onEn
 
   const listen = (clip: VoiceClip, first: number) => {
     if (!audio) return
+    if (audio.paused && audio.currentTime < clip.dura - 1) return onInterrupted()
     const next = index + 1
     const mark = lines[next]?.clipe === lines[index].clipe && lines[next].passo === lines[index].passo ? clip.marcas[next - first] : undefined
-    if (mark !== undefined && audio.currentTime >= mark) {
+    if (mark !== undefined && audio.currentTime >= mark - LIGHT_AHEAD_MS / 1000) {
       index = next
       onLine(index)
     } else if (mark === undefined && audio.currentTime >= clip.dura - LISTEN_MS / 1000) {
-      return later(() => enter(next), BREATH_MS)
+      return later(() => enter(next), lines[next]?.passo === lines[index].passo ? HALF_BREATH_MS : PRAYER_BREATH_MS)
     }
     later(() => listen(clip, first), LISTEN_MS)
   }
@@ -113,9 +118,9 @@ export function createReader({ lines, start = 0, clipOf, makeAudio, onLine, onEn
     clearTimeout(timer)
     if (!playing) return
     const clip = clipAt(index)
-    if (clip) return speak(clip)
     run += 1
     audio?.pause()
+    if (clip) return later(() => speak(clip), LIGHT_AHEAD_MS)
     later(() => enter(index + 1), lineTime(lines[index], pace))
   }
 

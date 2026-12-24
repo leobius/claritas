@@ -31,6 +31,7 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
   const [current, setCurrent] = useState(() => firstLineOf(lines, startStep))
   const [playing, setPlaying] = useState(true)
   const [ended, setEnded] = useState(false)
+  const [cut, setCut] = useState(false)
   const [reader] = useState(() =>
     createReader({
       lines,
@@ -40,6 +41,10 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
       onLine: setCurrent,
       onEnd: () => {
         setEnded(true)
+        setPlaying(false)
+      },
+      onInterrupted: () => {
+        setCut(true)
         setPlaying(false)
       },
     }),
@@ -60,7 +65,11 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
   }, [reader, playing])
 
   useEffect(() => {
-    const rest = () => document.hidden && voice === 'sem' && setPlaying(false)
+    const rest = () => {
+      if (!document.hidden || voice !== 'sem') return
+      setCut(true)
+      setPlaying(false)
+    }
     document.addEventListener('visibilitychange', rest)
     return () => document.removeEventListener('visibilitychange', rest)
   }, [voice])
@@ -71,7 +80,6 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
     onStep(step)
   }, [step, onStep])
 
-  const toggle = useCallback(() => setPlaying((on) => !on), [])
   const goToLine = useCallback(
     (index: number) => {
       setEnded(false)
@@ -80,5 +88,10 @@ export function useReader({ lines, startStep, pace, voice, onStep }: Options): R
     [reader],
   )
   const goToStep = useCallback((next: number) => goToLine(firstLineOf(lines, next)), [goToLine, lines])
+  const toggle = () => {
+    if (!playing && cut) goToStep(step)
+    setCut(false)
+    setPlaying(!playing)
+  }
   return { current, step, playing, ended, toggle, goToLine, goToStep }
 }

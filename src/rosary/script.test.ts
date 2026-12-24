@@ -71,6 +71,13 @@ describe('roteiro do terço', () => {
     expect(lineTime(name, 'normal')).toBeGreaterThan(lineTime({ ...name, texto: name.texto.replace('Jesus.', 'Maria.') }, 'normal'))
   })
 
+  it('o ritmo ligeiro apressa a oração repetida, nunca o anúncio e a meditação', () => {
+    const { linhas } = SCRIPTS[0]
+    const meditation = linhas.find(({ tipo }) => tipo === 'meditacao') as Line
+    expect(lineTime(meditation, 'ligeiro')).toBe(lineTime(meditation, 'normal'))
+    expect(lineTime(linhas[0], 'ligeiro')).toBeLessThan(lineTime(linhas[0], 'normal'))
+  })
+
   it('nem no ritmo mais rápido uma Ave-Maria passa correndo', () => {
     const hail = SCRIPTS[0].linhas.filter(({ passo }) => passo === 9)
     expect(hail.reduce((total, line) => total + lineTime(line, 'ligeiro'), 0)).toBeGreaterThan(10_000)

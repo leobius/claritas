@@ -19,6 +19,9 @@ function fakeAudio(works = true) {
     currentTime: 0,
     playbackRate: 1,
     playing: false,
+    get paused() {
+      return !audio.playing
+    },
     play: () => {
       if (!works) return Promise.reject(new Error('sem som'))
       audio.playing = true
@@ -35,14 +38,15 @@ function setup(works = true) {
   const audio = fakeAudio(works)
   const seen: number[] = []
   const onEnd = vi.fn()
-  const reader = createReader({ lines: LINES, clipOf: (id) => CLIPS[id], makeAudio: () => audio as ReaderAudio, onLine: (index) => seen.push(index), onEnd })
+  const onInterrupted = vi.fn()
+  const reader = createReader({ lines: LINES, clipOf: (id) => CLIPS[id], makeAudio: () => audio as ReaderAudio, onLine: (index) => seen.push(index), onEnd, onInterrupted })
   const pass = async (ms: number) => {
     for (let spent = 0; spent < ms; spent += 50) {
       if (audio.playing) audio.currentTime += 0.05 * audio.playbackRate
       await vi.advanceTimersByTimeAsync(50)
     }
   }
-  return { audio, seen, onEnd, reader, pass }
+  return { audio, seen, onEnd, onInterrupted, reader, pass }
 }
 
 describe('leitura que corre sozinha', () => {
@@ -85,7 +89,7 @@ describe('leitura que corre sozinha', () => {
     await pass(500)
     expect(audio.src).toBe('/a.ogg')
     expect(seen).toEqual([])
-    await pass(700)
+    await pass(800)
     expect(seen).toEqual([1])
     await pass(1800)
     expect(audio.src).toBe('/b.ogg')
@@ -96,10 +100,10 @@ describe('leitura que corre sozinha', () => {
     const { audio, seen, reader, pass } = setup()
     reader.setVoice('puxa')
     reader.play()
-    await pass(2700)
+    await pass(2900)
     expect(seen).toEqual([1, 2])
     expect(audio.playing).toBe(false)
-    await pass(1500)
+    await pass(1300)
     expect(seen).toEqual([1, 2, 3])
     expect(audio.playing).toBe(true)
   })
@@ -111,6 +115,16 @@ describe('leitura que corre sozinha', () => {
     await pass(30_000)
     expect(seen).toEqual([1, 2, 3, 4, 5])
     expect(onEnd).toHaveBeenCalledTimes(1)
+  })
+
+  it('se uma ligação cala a voz, avisa para a tela ficar em pausa', async () => {
+    const { audio, onInterrupted, reader, pass } = setup()
+    reader.setVoice('junto')
+    reader.play()
+    await pass(600)
+    audio.playing = false
+    await pass(300)
+    expect(onInterrupted).toHaveBeenCalledTimes(1)
   })
 
   it('ao fechar, cala e não chama mais ninguém', async () => {
@@ -129,7 +143,7 @@ describe('leitura que corre sozinha', () => {
     reader.setVoice('junto')
     reader.goTo(4)
     reader.play()
-    await pass(50)
+    await pass(400)
     expect(audio.currentTime).toBeGreaterThanOrEqual(1)
   })
 })

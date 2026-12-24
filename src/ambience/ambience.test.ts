@@ -3,7 +3,7 @@ import { CHANTS } from '../chants/catalog'
 import { liturgicalDay } from '../liturgy/calendar'
 import { fromIsoKey } from '../liturgy/dates'
 import { MASS_PARTS } from '../missal'
-import { AMBIENCE_VOLUME, createAmbience, FADE_MS, ROOM_VOLUME, type AmbienceAudio } from './engine'
+import { AMBIENCE_VOLUME, createAmbience, FADE_MS, ROOM_VOLUME, UNDER_VOICE, type AmbienceAudio } from './engine'
 import { nextSound, ROOM_FILE, ROOM_PLAN, SOUND_LABEL } from './sound'
 import { colorPlan, dayPlan, massPlan, rosaryPlan } from './plans'
 
@@ -66,6 +66,27 @@ describe('som ao fundo', () => {
     expect(audio).toMatchObject({ sounding: true, src: 'a', volume: 0 })
     settle()
     expect(audio.volume).toBeCloseTo(AMBIENCE_VOLUME)
+  })
+
+  it('abaixa debaixo da voz e volta quando ela se cala', () => {
+    const { audio, engine } = setup()
+    engine.setPlan({ fundo: ['a', 'b'] })
+    engine.setEnabled(true)
+    settle()
+    engine.setLevel(UNDER_VOICE.canto)
+    settle()
+    expect(audio.volume).toBeCloseTo(UNDER_VOICE.canto)
+    engine.setLevel(AMBIENCE_VOLUME)
+    settle()
+    expect(audio.volume).toBeCloseTo(AMBIENCE_VOLUME)
+  })
+
+  it('mudar o volume com o som desligado não liga nada', () => {
+    const { audio, engine } = setup()
+    engine.setPlan({ fundo: ['a', 'b'] })
+    engine.setLevel(UNDER_VOICE.canto)
+    settle()
+    expect(audio.sounding).toBe(false)
   })
 
   it('o silêncio da Igreja recomeça sozinho e toca no próprio volume', () => {

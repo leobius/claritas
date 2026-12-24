@@ -6,6 +6,7 @@ export interface AmbienceApi {
   readonly sound: Sound
   readonly next: () => void
   readonly setPlan: (plan: AmbiencePlan | null) => void
+  readonly setUnderVoice: (isUnder: boolean) => void
 }
 
 export const AmbienceContext = createContext<AmbienceApi | null>(null)
@@ -16,11 +17,15 @@ export function useAmbienceApi(): AmbienceApi {
   return api
 }
 
-export function useAmbience(plan: AmbiencePlan): void {
-  const { setPlan } = useAmbienceApi()
+export function useAmbience(plan: AmbiencePlan, hasVoice = false): void {
+  const { setPlan, setUnderVoice } = useAmbienceApi()
   const key = JSON.stringify(plan)
   useEffect(() => {
     setPlan(JSON.parse(key) as AmbiencePlan)
   }, [key, setPlan])
   useEffect(() => () => setPlan(null), [setPlan])
+  useEffect(() => {
+    setUnderVoice(hasVoice)
+    return () => setUnderVoice(false)
+  }, [hasVoice, setUnderVoice])
 }

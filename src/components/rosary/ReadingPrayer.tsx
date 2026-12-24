@@ -24,6 +24,7 @@ import { MysteryPainting } from './MysteryPainting'
 import { ReadingControls } from './ReadingControls'
 import { ReadingText } from './ReadingText'
 import { placeName, type RosaryView } from './rosaryView'
+import { useResting } from './useResting'
 import { useSwipe } from './useSwipe'
 
 interface Props {
@@ -41,7 +42,6 @@ const HAS_VOICE = Object.keys(VOICE_CLIPS).length > 0
 
 export function ReadingPrayer({ label, set, walk, viewOf, intention, start = 0, onStep, onAmen }: Props) {
   const { back, todayKey, prefs, updatePrefs } = useApp()
-  useAmbience(rosaryPlan(liturgicalDay(fromIsoKey(todayKey))))
   useImmersive()
   const heading = useFocusOnOpen<HTMLHeadingElement>()
   const { linhas } = useMemo(() => rosaryScript(walk, set, intention), [walk, set, intention])
@@ -54,7 +54,9 @@ export function ReadingPrayer({ label, set, walk, viewOf, intention, start = 0, 
     [walk, viewOf, onStep],
   )
   const voice = HAS_VOICE ? prefs.rosaryVoice : 'sem'
+  useAmbience(rosaryPlan(liturgicalDay(fromIsoKey(todayKey))), voice !== 'sem')
   const { current, step, playing, ended, toggle, goToLine, goToStep } = useReader({ lines: linhas, startStep: start, pace: prefs.rosaryPace, voice, onStep: arrive })
+  const { resting, wake } = useResting(playing)
   const { part, mystery } = viewOf(walk, step)
   const inPart = ({ passo }: { readonly passo: number }) => viewOf(walk, passo).part === part
   const from = linhas.findIndex(inPart)
@@ -64,7 +66,7 @@ export function ReadingPrayer({ label, set, walk, viewOf, intention, start = 0, 
   const swipe = useSwipe({ onLeft: goOn, onRight: goBack })
   const art = largeMysteryArt(set.id, mystery)
   return (
-    <section className="rosary-prayer" aria-label={label} style={lightOf(art)}>
+    <section className="rosary-prayer" aria-label={label} style={lightOf(art)} onPointerDown={wake}>
       <h1 ref={heading} tabIndex={-1} className="only-heard">{label}</h1>
       <div className="rosary-scene" {...swipe} onClick={toggle}>
         <MysteryPainting art={art} playing={playing} glory={walk[step].prayerId === 'gloria-ao-pai'} />
@@ -88,6 +90,7 @@ export function ReadingPrayer({ label, set, walk, viewOf, intention, start = 0, 
       ) : (
         <ReadingControls
           playing={playing}
+          resting={resting}
           pace={prefs.rosaryPace}
           voice={voice}
           hasVoice={HAS_VOICE}

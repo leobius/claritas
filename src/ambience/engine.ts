@@ -2,6 +2,7 @@ import type { AmbiencePlan } from './plans'
 
 export const AMBIENCE_VOLUME = 0.4
 export const ROOM_VOLUME = 0.4
+export const UNDER_VOICE = { canto: 0.2, velas: 0.12 } as const
 export const FADE_MS = 700
 const TICK_MS = 50
 
@@ -17,6 +18,7 @@ export interface AmbienceEngine {
   readonly setPlan: (plan: AmbiencePlan | null) => void
   readonly setEnabled: (enabled: boolean) => void
   readonly setHidden: (hidden: boolean) => void
+  readonly setLevel: (level: number) => void
 }
 
 export function trackFor(plan: AmbiencePlan | null, current: string | null): string | null {
@@ -30,7 +32,8 @@ export function trackAfter(plan: AmbiencePlan | null, ended: string | null): str
   return plan.fundo[(position + 1) % plan.fundo.length]
 }
 
-export function createAmbience(makeAudio: () => AmbienceAudio, fileOf: (slug: string) => string | undefined, fullVolume = AMBIENCE_VOLUME): AmbienceEngine {
+export function createAmbience(makeAudio: () => AmbienceAudio, fileOf: (slug: string) => string | undefined, startLevel = AMBIENCE_VOLUME): AmbienceEngine {
+  let level = startLevel
   let audio: AmbienceAudio | null = null
   let plan: AmbiencePlan | null = null
   let enabled = false
@@ -57,10 +60,10 @@ export function createAmbience(makeAudio: () => AmbienceAudio, fileOf: (slug: st
 
   const tick = () => {
     if (!audio) return rest()
-    const step = (fullVolume * TICK_MS) / FADE_MS
+    const step = (startLevel * TICK_MS) / FADE_MS
     if (playing !== null && playing === wanted) {
-      audio.volume = Math.min(fullVolume, audio.volume + step)
-      if (audio.volume >= fullVolume) rest()
+      audio.volume = audio.volume > level ? Math.max(level, audio.volume - step) : Math.min(level, audio.volume + step)
+      if (audio.volume === level) rest()
       return
     }
     audio.volume = Math.max(0, audio.volume - step)
@@ -101,6 +104,10 @@ export function createAmbience(makeAudio: () => AmbienceAudio, fileOf: (slug: st
     setEnabled(next) {
       enabled = next
       choose()
+    },
+    setLevel(next) {
+      level = next
+      if (playing !== null) timer ??= setInterval(tick, TICK_MS)
     },
     setHidden(next) {
       hidden = next

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { chantBySlug } from '../chants/catalog'
 import { useChantPlayer } from '../chants/context'
 import { AmbienceContext, type AmbienceApi } from './context'
-import { createAmbience, ROOM_VOLUME } from './engine'
+import { AMBIENCE_VOLUME, createAmbience, ROOM_VOLUME, UNDER_VOICE } from './engine'
 import type { AmbiencePlan } from './plans'
 import { nextSound, ROOM_FILE, ROOM_PLAN, type Sound } from './sound'
 
@@ -41,6 +41,14 @@ export function AmbienceProvider({ children }: { readonly children: ReactNode })
     [chant, room],
   )
 
-  const api = useMemo<AmbienceApi>(() => ({ sound, next, setPlan }), [sound, next, setPlan])
+  const setUnderVoice = useCallback(
+    (isUnder: boolean) => {
+      chant.setLevel(isUnder ? UNDER_VOICE.canto : AMBIENCE_VOLUME)
+      room.setLevel(isUnder ? UNDER_VOICE.velas : ROOM_VOLUME)
+    },
+    [chant, room],
+  )
+
+  const api = useMemo<AmbienceApi>(() => ({ sound, next, setPlan, setUnderVoice }), [sound, next, setPlan, setUnderVoice])
   return <AmbienceContext value={api}>{children}</AmbienceContext>
 }
