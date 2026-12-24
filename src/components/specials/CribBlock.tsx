@@ -42,7 +42,7 @@ interface Props {
 export function CribBlock({ block, active }: Props) {
   const { todayKey } = useApp()
   const hour = useClockValue(readHour)
-  const [gestures, updateGestures] = usePersisted(loadGestures, persistGestures)
+  const [gestures, updateGestures, isUnsaved] = usePersisted(loadGestures, persistGestures)
   const [news, setNews] = useState('')
   const key = `${active.special.id}:${active.ano}`
   const done = new Set(gestures[key] ?? [])
@@ -60,6 +60,7 @@ export function CribBlock({ block, active }: Props) {
       </div>
       <h2 id="crib-title" className="panel-heading">{block.titulo}</h2>
       <p className="special-text">{block.texto}</p>
+      {isUnsaved && <p className="special-hint" role="alert">Não foi possível salvar neste aparelho.</p>}
       <div className="gesture-grid">
         {block.gestos.map((gesture) => (
           <Gesture key={gesture.id} titulo={gesture.titulo} texto={gesture.texto} done={done.has(gesture.id)} onToggle={() => toggle(gesture.id, gesture.chegou)} />

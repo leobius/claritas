@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useApp } from '../../app/context'
+import { faceOf } from '../../content/artLight'
 import { DEVOTION_OPTIONS, devotionSearchFields, type DevotionOption } from '../../content/devotions'
 import { groupByFeastMonth, groupLabel } from '../../content/feastDate'
 import { matchesQuery } from '../../home/search'
@@ -19,7 +20,7 @@ function Option({ option }: { readonly option: DevotionOption }) {
         onClick={() => updatePrefs((p) => setDevotion(p, selected ? null : option.id))}
       >
         <span className="devotion-thumb">
-          {option.arte ? <img src={option.arte.arquivo} alt="" style={{ objectPosition: option.arte.posicao }} loading="lazy" decoding="async" /> : <Icon name="cruz" />}
+          {option.arte ? <img src={faceOf(option.arte)} alt="" loading="lazy" decoding="async" /> : <Icon name="cruz" />}
           {selected && (
             <span className="devotion-check">
               <Icon name="check" />
@@ -43,7 +44,7 @@ export function DevotionPicker() {
       {groups.length === 0 && <p className="card-text">Nenhum santo encontrado para “{query.trim()}”.</p>}
       {groups.map(([month, options]) => (
         <section key={month} className="month-group" aria-label={groupLabel(month)}>
-          <h3 className="month-title">{groupLabel(month)}</h3>
+          <h2 className="month-title">{groupLabel(month)}</h2>
           <ul className="devotion-grid">
             {options.map((option) => (
               <Option key={option.id} option={option} />

@@ -2,8 +2,7 @@ import { useState } from 'react'
 import { useApp } from '../../app/context'
 import { fromIsoKey } from '../../liturgy/dates'
 import { longDate } from '../../liturgy/labels'
-import { deleteNote, loadNotes, noteFor, pastNotes, persistNotes, updateNote } from '../../storage/notes'
-import { usePersisted } from '../../storage/usePersisted'
+import { deleteNote, noteFor, pastNotes, updateNote } from '../../storage/notes'
 import { ConfirmDialog } from '../ui/ConfirmDialog'
 import { DayPicker } from './DayPicker'
 import { Notebook } from './Notebook'
@@ -15,12 +14,11 @@ interface Props {
 }
 
 export function NotebookView({ dateKey, onChangeDate }: Props) {
-  const { todayKey } = useApp()
-  const [book, setBook, saveFailed] = usePersisted(loadNotes, persistNotes)
+  const { todayKey, notes: book, updateNotes, notesFailed } = useApp()
   const [confirming, setConfirming] = useState(false)
   const note = noteFor(book, dateKey)
   const remove = () => {
-    setBook((b) => deleteNote(b, dateKey))
+    updateNotes((b) => deleteNote(b, dateKey))
     setConfirming(false)
   }
   return (
@@ -29,8 +27,8 @@ export function NotebookView({ dateKey, onChangeDate }: Props) {
       <DayPicker dateKey={dateKey} todayKey={todayKey} onChange={onChangeDate} />
       <Notebook
         note={note}
-        onChange={(field, value) => setBook((b) => updateNote(b, dateKey, field, value))}
-        saveFailed={saveFailed}
+        onChange={(field, value) => updateNotes((b) => updateNote(b, dateKey, field, value))}
+        saveFailed={notesFailed}
         onDelete={note.updatedAt ? () => setConfirming(true) : undefined}
       />
       <ConfirmDialog

@@ -1,0 +1,32 @@
+import { loadAppointments, persistAppointments } from '../storage/appointments'
+import { loadMet, persistMet } from '../storage/encounters'
+import { loadIntentions, persistIntentions } from '../storage/intentions'
+import { loadJourney, persistJourney } from '../storage/journey'
+import { loadLivingRosary, persistLivingRosary } from '../storage/livingRosary'
+import { loadNotes, persistNotes } from '../storage/notes'
+import { loadNovenas, persistNovenas } from '../storage/novenas'
+import { loadParish, persistParish } from '../storage/parish'
+import { loadPreferences, savePreferences } from '../storage/preferences'
+import { loadRoutine, persistRoutine } from '../storage/routine'
+import { loadSaved, persistSaved } from '../storage/saved'
+import { usePersisted } from '../storage/usePersisted'
+
+export function useAppData() {
+  const [prefs, updatePrefs, prefsFailed] = usePersisted(loadPreferences, savePreferences)
+  const [saved, updateSaved, savedFailed] = usePersisted(loadSaved, persistSaved)
+  const [met, updateMet, metFailed] = usePersisted(loadMet, persistMet)
+  const [people, updatePeople, peopleFailed] = usePersisted(loadIntentions, persistIntentions)
+  const [parish, updateParish, parishFailed] = usePersisted(loadParish, persistParish)
+  const [routine, updateRoutine, routineFailed] = usePersisted(loadRoutine, persistRoutine)
+  const [novenas, updateNovenas, novenasFailed] = usePersisted(loadNovenas, persistNovenas)
+  const [livingRosary, updateLivingRosary, rosaryFailed] = usePersisted(loadLivingRosary, persistLivingRosary)
+  const [appointments, updateAppointments, appointmentsFailed] = usePersisted(loadAppointments, persistAppointments)
+  const [journey, updateJourney, journeyFailed] = usePersisted(loadJourney, persistJourney)
+  const [notes, updateNotes, notesFailed] = usePersisted(loadNotes, persistNotes)
+  const saveFailed = [prefsFailed, savedFailed, metFailed, peopleFailed, parishFailed, routineFailed, novenasFailed, rosaryFailed, appointmentsFailed, journeyFailed].some(Boolean)
+  return {
+    prefs, updatePrefs, saved, updateSaved, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine,
+    novenas, updateNovenas, livingRosary, updateLivingRosary, appointments, updateAppointments, journey, updateJourney,
+    notes, updateNotes, notesFailed, saveFailed,
+  }
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { memoryStore, readJson, writeJson, type KeyValueStore } from './store'
+import { memoryStore, readDamaged, readJson, writeJson, type KeyValueStore } from './store'
 
 describe('store', () => {
   it('grava e lê JSON com prefixo', () => {
@@ -14,6 +14,23 @@ describe('store', () => {
     expect(readJson(store, 'x')).toBeUndefined()
     expect(readJson(store, 'y')).toBeUndefined()
     expect(readJson(undefined, 'x')).toBeUndefined()
+  })
+
+  it('guarda à parte o texto que não abre, antes que algo seja gravado por cima', () => {
+    const store = memoryStore({ 'missario:caderno': '{"2027-01-03":{"depois":"obrig' })
+    readJson(store, 'caderno')
+    readJson(store, 'caderno')
+    writeJson(store, 'caderno', {})
+    expect(readDamaged(store)).toEqual({ caderno: '{"2027-01-03":{"depois":"obrig' })
+  })
+
+  it('um segundo dano não apaga o primeiro', () => {
+    const store = memoryStore({ 'missario:caderno': '{"um' })
+    readJson(store, 'caderno')
+    store.setItem('missario:caderno', '{"dois')
+    readJson(store, 'caderno')
+    expect(readDamaged(store).caderno).toBe('{"um\n{"dois')
+    expect(readDamaged(memoryStore())).toEqual({})
   })
 
   it('não lança quando o armazenamento falha', () => {

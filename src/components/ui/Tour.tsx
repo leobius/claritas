@@ -58,7 +58,14 @@ export function Tour({ label, steps, onDone }: Props) {
   const last = index === list.length - 1
   const position = placeCard(box, cardHeight, window.innerHeight)
   return (
-    <div className="tour" role="dialog" aria-modal="true" aria-label={label}>
+    <dialog
+      className="tour"
+      aria-label={label}
+      onClose={onDone}
+      ref={(el) => {
+        if (el && !el.open) el.showModal()
+      }}
+    >
       {box ? (
         <div className="tour-hole" style={{ top: box.top - PAD, left: box.left - PAD, width: box.width + PAD * 2, height: box.height + PAD * 2 }} />
       ) : (
@@ -100,6 +107,6 @@ export function Tour({ label, steps, onDone }: Props) {
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   )
 }

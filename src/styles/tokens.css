@@ -69,7 +69,7 @@
 
 [data-cor='verde'] { --season: #4c8a46; --season-ink: #35692f; --season-pale: #ecf4e8; --season-fill: #3f7d3a; --season-on: #ffffff; --season-aura: rgba(134, 182, 108, 0.26); }
 [data-cor='roxo'] { --season: #7a50a3; --season-ink: #62378d; --season-pale: #f2ecf9; --season-fill: #6a3f96; --season-on: #ffffff; --season-aura: rgba(158, 122, 200, 0.24); }
-[data-cor='rosa'] { --season: #c96f90; --season-ink: #9b4366; --season-pale: #fceef3; --season-fill: #c05c80; --season-on: #ffffff; --season-aura: rgba(236, 160, 186, 0.28); }
+[data-cor='rosa'] { --season: #c96f90; --season-ink: #9b4366; --season-pale: #fceef3; --season-fill: #b65377; --season-on: #ffffff; --season-aura: rgba(236, 160, 186, 0.28); }
 [data-cor='branco'] { --season: #c99a34; --season-ink: #76581c; --season-pale: #fcf3dc; --season-fill: #f3cf78; --season-on: #43310a; --season-aura: rgba(246, 212, 120, 0.32); }
 [data-cor='vermelho'] { --season: #c04a3f; --season-ink: #98302a; --season-pale: #fdece8; --season-fill: #b83a32; --season-on: #ffffff; --season-aura: rgba(232, 128, 108, 0.24); }
 [data-cor='preto'] { --season: #5d5966; --season-ink: #4b4754; --season-pale: #f1f0f4; --season-fill: #45414f; --season-on: #ffffff; --season-aura: rgba(130, 126, 144, 0.22); }

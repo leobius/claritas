@@ -13,7 +13,7 @@
 
 .gesture-chip {
   flex: none;
-  min-height: 40px;
+  min-height: 48px;
   padding: 0 16px;
   border-radius: 999px;
   border: 1px solid var(--hairline-strong);

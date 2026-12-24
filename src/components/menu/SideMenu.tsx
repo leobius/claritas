@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { useBackHandler } from '../../app/backHandlers'
 import { useApp } from '../../app/context'
 import { useClockValue } from '../../app/useClockValue'
+import { faceOf } from '../../content/artLight'
 import { devotionById } from '../../content/devotions'
 import { greeting } from '../../home/greeting'
 import { liturgicalDay } from '../../liturgy/calendar'
@@ -55,7 +56,7 @@ function Header({ onPatron }: { readonly onPatron: () => void }) {
       </p>
       <button type="button" className="menu-patron" onClick={onPatron}>
         <span className="menu-patron-art">
-          {devotion?.arte ? <img src={devotion.arte.arquivo} alt="" style={{ objectPosition: devotion.arte.posicao }} /> : <Icon name="santos" />}
+          {devotion?.arte ? <img src={faceOf(devotion.arte)} alt="" /> : <Icon name="santos" />}
         </span>
         <span>
           <small>Santo de devoção</small>
@@ -84,6 +85,7 @@ export function SideMenu({ open, onClose }: Props) {
   }, [open])
 
   const go = (action: () => void) => () => {
+    ref.current?.close()
     onClose()
     action()
   }

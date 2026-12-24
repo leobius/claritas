@@ -12,7 +12,7 @@ export function useBackButton(onBack: () => boolean): void {
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return
     const listener = CapacitorApp.addListener('backButton', () => {
-      if (!handler.current()) void CapacitorApp.exitApp()
+      if (!handler.current()) void CapacitorApp.minimizeApp()
     })
     return () => {
       void listener.then((l) => l.remove())

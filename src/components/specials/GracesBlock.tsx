@@ -2,18 +2,13 @@ import { useState } from 'react'
 import { useApp } from '../../app/context'
 import type { ActiveSpecial } from '../../specials'
 import type { SpecialBlock } from '../../specials/types'
-import { appendToNote, loadNotes, persistNotes } from '../../storage/notes'
+import { appendToNote } from '../../storage/notes'
 
 const HINTS = ['Uma pessoa', 'Algo que aprendi', 'Um dia que não quero esquecer'] as const
 const EMPTY: readonly string[] = HINTS.map(() => '')
 
-type Status = 'escrevendo' | 'guardado' | 'falhou'
-
-const MESSAGE: Readonly<Record<Status, string>> = {
-  escrevendo: '',
-  guardado: 'Guardado no caderno do dia, na aba Missário. Só você pode ler.',
-  falhou: 'Não foi possível salvar neste aparelho.',
-}
+const KEPT = 'Guardado no caderno do dia, na aba Missário. Só você pode ler.'
+const FAILED = 'Não foi possível salvar neste aparelho.'
 
 interface Props {
   readonly block: Extract<SpecialBlock, { tipo: 'gracas' }>
@@ -21,15 +16,15 @@ interface Props {
 }
 
 export function GracesBlock({ block, active }: Props) {
-  const { todayKey } = useApp()
+  const { todayKey, updateNotes, notesFailed } = useApp()
   const [graces, setGraces] = useState(EMPTY)
-  const [status, setStatus] = useState<Status>('escrevendo')
+  const [isKept, setIsKept] = useState(false)
   const written = graces.map((grace) => grace.trim()).filter(Boolean)
   const save = () => {
     const text = [`Graças de ${active.ano}:`, ...written.map((grace, index) => `${index + 1}. ${grace}`)].join('\n')
-    const saved = persistNotes(appendToNote(loadNotes(), todayKey, 'depois', text))
-    setStatus(saved ? 'guardado' : 'falhou')
-    if (saved) setGraces(EMPTY)
+    updateNotes((book) => appendToNote(book, todayKey, 'depois', text))
+    setIsKept(true)
+    setGraces(EMPTY)
   }
   return (
     <section className="panel" aria-labelledby="graces-title">
@@ -46,7 +41,7 @@ export function GracesBlock({ block, active }: Props) {
               aria-label={`Graça ${index + 1}: ${hint}`}
               maxLength={160}
               onChange={(event) => {
-                setStatus('escrevendo')
+                setIsKept(false)
                 setGraces((current) => current.map((grace, i) => (i === index ? event.target.value : grace)))
               }}
             />
@@ -56,7 +51,7 @@ export function GracesBlock({ block, active }: Props) {
       <button type="button" className="button primary wide" disabled={written.length === 0} onClick={save}>
         Guardar no meu caderno
       </button>
-      <p className="special-hint" role="status">{MESSAGE[status]}</p>
+      <p className="special-hint" role="status">{isKept && (notesFailed ? FAILED : KEPT)}</p>
     </section>
   )
 }

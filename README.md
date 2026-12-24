@@ -182,6 +182,8 @@ Valem no Clarice e devem valer aqui, até o autor dizer o contrário:
 - Não escrever comentários no código.
 - Ações secundárias são botões de verdade, nunca texto sublinhado com cara de link.
 - Testar antes de cada commit; commit e push depois de cada entrega.
+- **Percursos no navegador** (`npm run percursos`, em `e2e/`): abrem o app de verdade e conferem o que os testes de unidade não veem, como o caderno que não pode perder texto, o foco ao abrir uma página e o terço do começo ao fim. Rodam também no CI.
+- **Nada do que a pessoa escreveu se perde calado.** O que fica guardado tem uma fonte só, em `src/app/useAppData.ts`. Se não couber no aparelho, o app avisa; se um texto guardado não abrir, o original fica separado em `danificado` e vai na cópia de segurança.
 - Commits sem menção ao Claude e sem linha Co-Authored-By.
 
 ## Primeiros passos

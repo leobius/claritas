@@ -14,14 +14,44 @@ export function browserStore(): KeyValueStore | undefined {
   }
 }
 
-export function readJson(store: KeyValueStore | undefined, key: string): unknown {
-  if (!store) return undefined
+function readRaw(store: KeyValueStore, key: string): string | null {
   try {
-    const raw = store.getItem(PREFIX + key)
-    return raw === null ? undefined : JSON.parse(raw)
+    return store.getItem(PREFIX + key)
   } catch {
-    return undefined
+    return null
   }
+}
+
+function parseText(raw: string): { readonly ok: boolean; readonly value?: unknown } {
+  try {
+    return { ok: true, value: JSON.parse(raw) }
+  } catch {
+    return { ok: false }
+  }
+}
+
+const DAMAGED_KEY = 'danificado'
+
+export type DamagedTexts = Readonly<Record<string, string>>
+
+export function readDamaged(store: KeyValueStore | undefined = browserStore()): DamagedTexts {
+  const raw = store && readRaw(store, DAMAGED_KEY)
+  const { value } = raw ? parseText(raw) : {}
+  return isRecord(value) ? Object.fromEntries(Object.entries(value).filter((entry): entry is [string, string] => typeof entry[1] === 'string')) : {}
+}
+
+function keepDamaged(store: KeyValueStore, key: string, raw: string): void {
+  const kept = readDamaged(store)
+  if (kept[key]?.includes(raw)) return
+  writeJson(store, DAMAGED_KEY, { ...kept, [key]: kept[key] ? `${kept[key]}\n${raw}` : raw })
+}
+
+export function readJson(store: KeyValueStore | undefined, key: string): unknown {
+  const raw = store && readRaw(store, key)
+  if (!store || !raw) return undefined
+  const { ok, value } = parseText(raw)
+  if (!ok) keepDamaged(store, key, raw)
+  return value
 }
 
 export function writeJson(store: KeyValueStore | undefined, key: string, value: unknown): boolean {

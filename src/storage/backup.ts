@@ -1,3 +1,4 @@
+import { todayKey } from '../liturgy/dates'
 import { addAppointment, loadAppointments, parseAppointments, persistAppointments } from './appointments'
 import { loadLivingRosary, parseLivingRosary, persistLivingRosary, setDecadeHour } from './livingRosary'
 import { loadMet, mergeMet, parseMet, persistMet } from './encounters'
@@ -7,7 +8,7 @@ import { loadParish, mergeParish, parseParish, persistParish } from './parish'
 import { DEFAULT_PREFERENCES, loadPreferences, parsePreferences, savePreferences, type Preferences } from './preferences'
 import { loadRoutine, mergeRoutine, parseRoutine, persistRoutine } from './routine'
 import { loadSaved, parseSaved, persistSaved } from './saved'
-import { browserStore, isRecord, type KeyValueStore } from './store'
+import { browserStore, isRecord, readDamaged, type KeyValueStore } from './store'
 import { writeAtOnce } from './writeAtOnce'
 
 const APP_ID = 'claritas'
@@ -16,10 +17,11 @@ const VERSION = 1
 export type RestoreResult = { readonly ok: true; readonly notes: number } | { readonly ok: false; readonly reason: 'invalido' | 'sem-espaco' }
 
 export function backupFileName(now: Date = new Date()): string {
-  return `claritas-copia-${now.toISOString().slice(0, 10)}.json`
+  return `claritas-copia-${todayKey(now)}.json`
 }
 
 export function createBackup(store: KeyValueStore | undefined = browserStore(), now: Date = new Date()): string {
+  const damaged = readDamaged(store)
   const content = {
     app: APP_ID,
     versao: VERSION,
@@ -33,6 +35,7 @@ export function createBackup(store: KeyValueStore | undefined = browserStore(), 
     rosarioVivo: loadLivingRosary(store),
     combinados: loadAppointments(store),
     preferencias: loadPreferences(store),
+    ...(Object.keys(damaged).length > 0 && { danificado: damaged }),
   }
   return JSON.stringify(content, null, 2)
 }

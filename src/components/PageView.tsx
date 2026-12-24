@@ -1,0 +1,74 @@
+import { Calendar } from './calendar/Calendar'
+import { ChantScreen } from './chants/ChantScreen'
+import { DevotionScreen } from './customize/DevotionScreen'
+import { SettingsScreen } from './customize/SettingsScreen'
+import { EncounterScreen } from './encounter/EncounterScreen'
+import { GospelScreen } from './gospel/GospelScreen'
+import { JesusScreen } from './gospel/JesusScreen'
+import { HelpScreen } from './help/HelpScreen'
+import { InvitesScreen } from './help/InvitesScreen'
+import { ParentsScreen } from './help/ParentsScreen'
+import { ImagesScreen } from './iconography/ImagesScreen'
+import { IntentionsScreen } from './intentions/IntentionsScreen'
+import { TopicScreen } from './learn/TopicScreen'
+import { ParishScreen } from './parish/ParishScreen'
+import { PathScreen } from './paths/PathScreen'
+import { GuidedPrayerScreen } from './prayers/GuidedPrayerScreen'
+import { PrayerDetail } from './prayers/PrayerDetail'
+import { QuestionScreen } from './questions/QuestionScreen'
+import { QuestionsScreen } from './questions/QuestionsScreen'
+import { DecadePrayer } from './rosary/DecadePrayer'
+import { LivingRosaryScreen } from './rosary/LivingRosaryScreen'
+import { RosaryPrayer } from './rosary/RosaryPrayer'
+import { RosaryScreen } from './rosary/RosaryScreen'
+import { RoutineScreen } from './routine/RoutineScreen'
+import { DoorScreen } from './saints/DoorScreen'
+import { DoorsScreen } from './saints/DoorsScreen'
+import { SaintPage } from './saints/SaintPage'
+import { SaintsList } from './saints/SaintsList'
+import { SavedScreen } from './saved/SavedScreen'
+import { SpecialScreen } from './specials/SpecialScreen'
+import { AskPrayerScreen } from './together/AskPrayerScreen'
+import { InviteScreen } from './together/InviteScreen'
+import { RosaryTogetherScreen } from './together/RosaryTogetherScreen'
+import { TogetherScreen } from './together/TogetherScreen'
+import type { Page } from '../navigation/routes'
+import { saintById } from '../saints'
+
+export function PageView({ page }: { readonly page: Page }) {
+  if (page.kind === 'santos') return <SaintsList />
+  if (page.kind === 'encontro') return <EncounterScreen key={page.id} id={page.id} />
+  if (page.kind === 'portas') return <DoorsScreen start={page.id} />
+  if (page.kind === 'porta') return <DoorScreen key={page.id} id={page.id} />
+  if (page.kind === 'calendario') return <Calendar />
+  if (page.kind === 'tema') return <TopicScreen key={page.id} id={page.id} />
+  if (page.kind === 'caminho') return <PathScreen key={page.id} id={page.id} />
+  if (page.kind === 'canto') return <ChantScreen key={page.id} slug={page.id} />
+  if (page.kind === 'perguntas') return <QuestionsScreen />
+  if (page.kind === 'pergunta') return <QuestionScreen key={page.id} id={page.id} />
+  if (page.kind === 'evangelhos') return <GospelScreen />
+  if (page.kind === 'jesus') return <JesusScreen key={page.id} id={page.id} />
+  if (page.kind === 'imagens') return <ImagesScreen />
+  if (page.kind === 'pessoas') return <IntentionsScreen />
+  if (page.kind === 'paroquia') return <ParishScreen />
+  if (page.kind === 'rotina') return <RoutineScreen />
+  if (page.kind === 'convites') return <InvitesScreen />
+  if (page.kind === 'junto') return <TogetherScreen />
+  if (page.kind === 'convite') return <InviteScreen key={page.id} link={page.id} />
+  if (page.kind === 'terco-juntos') return <RosaryTogetherScreen />
+  if (page.kind === 'pedir-oracao') return <AskPrayerScreen />
+  if (page.kind === 'rosario-vivo') return <LivingRosaryScreen />
+  if (page.kind === 'rezar-dezena') return <DecadePrayer />
+  if (page.kind === 'ajuda') return <HelpScreen />
+  if (page.kind === 'pais') return <ParentsScreen />
+  if (page.kind === 'salvos') return <SavedScreen />
+  if (page.kind === 'ajustes') return <SettingsScreen />
+  if (page.kind === 'devocao') return <DevotionScreen />
+  if (page.kind === 'terco') return <RosaryScreen />
+  if (page.kind === 'rezar-terco') return <RosaryPrayer />
+  if (page.kind === 'guiada') return <GuidedPrayerScreen key={page.id} id={page.id} />
+  if (page.kind === 'especial') return <SpecialScreen key={page.id} id={page.id} parte={page.parte} />
+  if (page.kind === 'oracao') return <PrayerDetail key={page.id} id={page.id} />
+  const saint = saintById(page.id)
+  return saint ? <SaintPage key={saint.id} saint={saint} /> : <SaintsList />
+}

@@ -1,53 +1,22 @@
 import { Activity, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { runTopBackHandler } from './app/backHandlers'
 import { AppContext, type AppApi } from './app/context'
+import { useAppData } from './app/useAppData'
 import { useClockValue } from './app/useClockValue'
-import { Calendar } from './components/calendar/Calendar'
-import { SettingsScreen } from './components/customize/SettingsScreen'
-import { DevotionScreen } from './components/customize/DevotionScreen'
+import { PageView } from './components/PageView'
 import { DayCardDialog } from './components/DayCardDialog'
 import { HomeScreen } from './components/home/HomeScreen'
-import { GospelScreen } from './components/gospel/GospelScreen'
-import { JesusScreen } from './components/gospel/JesusScreen'
-import { HelpScreen } from './components/help/HelpScreen'
-import { InvitesScreen } from './components/help/InvitesScreen'
-import { ParentsScreen } from './components/help/ParentsScreen'
-import { ImagesScreen } from './components/iconography/ImagesScreen'
-import { IntentionsScreen } from './components/intentions/IntentionsScreen'
-import { ParishScreen } from './components/parish/ParishScreen'
-import { RoutineScreen } from './components/routine/RoutineScreen'
 import { LearnScreen } from './components/learn/LearnScreen'
-import { TopicScreen } from './components/learn/TopicScreen'
-import { PathScreen } from './components/paths/PathScreen'
-import { QuestionScreen } from './components/questions/QuestionScreen'
-import { QuestionsScreen } from './components/questions/QuestionsScreen'
 import { MissalScreen } from './components/missal/MissalScreen'
 import { Opening, type Arrival } from './components/opening/Opening'
-import { PrayerDetail } from './components/prayers/PrayerDetail'
 import { PrayersScreen } from './components/prayers/PrayersScreen'
-import { GuidedPrayerScreen } from './components/prayers/GuidedPrayerScreen'
-import { RosaryScreen } from './components/rosary/RosaryScreen'
-import { RosaryPrayer } from './components/rosary/RosaryPrayer'
-import { DecadePrayer } from './components/rosary/DecadePrayer'
-import { LivingRosaryScreen } from './components/rosary/LivingRosaryScreen'
-import { AskPrayerScreen } from './components/together/AskPrayerScreen'
-import { InviteScreen } from './components/together/InviteScreen'
-import { RosaryTogetherScreen } from './components/together/RosaryTogetherScreen'
-import { TogetherScreen } from './components/together/TogetherScreen'
-import { EncounterScreen } from './components/encounter/EncounterScreen'
-import { DoorScreen } from './components/saints/DoorScreen'
-import { DoorsScreen } from './components/saints/DoorsScreen'
-import { SaintPage } from './components/saints/SaintPage'
-import { SaintsList } from './components/saints/SaintsList'
 import { SaintsScreen } from './components/saints/SaintsScreen'
-import { SavedScreen } from './components/saved/SavedScreen'
 import { SpecialPopup } from './components/specials/SpecialPopup'
-import { SpecialScreen } from './components/specials/SpecialScreen'
 import { SideMenu } from './components/menu/SideMenu'
 import { TabBar } from './components/ui/TabBar'
-import { ChantScreen } from './components/chants/ChantScreen'
 import { AmbienceProvider } from './ambience/AmbienceProvider'
 import { MiniPlayer } from './components/chants/MiniPlayer'
+import { StorageNotice } from './components/ui/StorageNotice'
 import { Tour } from './components/ui/Tour'
 import { TOURS, TOUR_LABEL } from './home/tours'
 import { ChantPlayerProvider } from './chants/player'
@@ -55,21 +24,14 @@ import { liturgicalDay } from './liturgy/calendar'
 import { fromIsoKey, isoKey, sundayOnOrAfter, todayKey as computeTodayKey } from './liturgy/dates'
 import type { LiturgicalDay } from './liturgy/types'
 import { currentPage, goBack, INITIAL_NAV, openPage, replacePage, selectTab, type NavState, type Page } from './navigation/routes'
-import { saintById } from './saints'
 import { activeSpecial, currentNotice } from './specials'
-import { finishOpening, loadPreferences, markNoticeSeen, markTourSeen, resetTours, savePreferences, setOnboardingSeen } from './storage/preferences'
-import { loadAppointments, persistAppointments } from './storage/appointments'
-import { loadLivingRosary, persistLivingRosary } from './storage/livingRosary'
+import { finishOpening, markNoticeSeen, markTourSeen, resetTours, setOnboardingSeen } from './storage/preferences'
 import { useInviteLinks } from './together/useInviteLinks'
-import { loadMet, meetSaint, persistMet } from './storage/encounters'
-import { loadIntentions, persistIntentions } from './storage/intentions'
-import { chooseMotive, loadJourney, persistJourney } from './storage/journey'
-import { loadParish, persistParish } from './storage/parish'
-import { loadRoutine, persistRoutine } from './storage/routine'
+import { meetSaint } from './storage/encounters'
+import { chooseMotive } from './storage/journey'
 import { useReminders } from './notifications/useReminders'
-import { loadNovenas, persistNovenas, startNovena, stopNovena } from './storage/novenas'
-import { loadSaved, persistSaved, toggleSaved } from './storage/saved'
-import { usePersisted } from './storage/usePersisted'
+import { startNovena, stopNovena } from './storage/novenas'
+import { toggleSaved } from './storage/saved'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { useBackButton } from './useBackButton'
 
@@ -77,44 +39,6 @@ const readTodayKey = () => computeTodayKey()
 
 function pageKey(page: Page, depth: number): string {
   return `${depth}:${page.kind}:${'id' in page ? page.id : ''}`
-}
-
-function PageView({ page }: { readonly page: Page }) {
-  if (page.kind === 'santos') return <SaintsList />
-  if (page.kind === 'encontro') return <EncounterScreen key={page.id} id={page.id} />
-  if (page.kind === 'portas') return <DoorsScreen start={page.id} />
-  if (page.kind === 'porta') return <DoorScreen key={page.id} id={page.id} />
-  if (page.kind === 'calendario') return <Calendar />
-  if (page.kind === 'tema') return <TopicScreen key={page.id} id={page.id} />
-  if (page.kind === 'caminho') return <PathScreen key={page.id} id={page.id} />
-  if (page.kind === 'canto') return <ChantScreen key={page.id} slug={page.id} />
-  if (page.kind === 'perguntas') return <QuestionsScreen />
-  if (page.kind === 'pergunta') return <QuestionScreen key={page.id} id={page.id} />
-  if (page.kind === 'evangelhos') return <GospelScreen />
-  if (page.kind === 'jesus') return <JesusScreen key={page.id} id={page.id} />
-  if (page.kind === 'imagens') return <ImagesScreen />
-  if (page.kind === 'pessoas') return <IntentionsScreen />
-  if (page.kind === 'paroquia') return <ParishScreen />
-  if (page.kind === 'rotina') return <RoutineScreen />
-  if (page.kind === 'convites') return <InvitesScreen />
-  if (page.kind === 'junto') return <TogetherScreen />
-  if (page.kind === 'convite') return <InviteScreen key={page.id} link={page.id} />
-  if (page.kind === 'terco-juntos') return <RosaryTogetherScreen />
-  if (page.kind === 'pedir-oracao') return <AskPrayerScreen />
-  if (page.kind === 'rosario-vivo') return <LivingRosaryScreen />
-  if (page.kind === 'rezar-dezena') return <DecadePrayer />
-  if (page.kind === 'ajuda') return <HelpScreen />
-  if (page.kind === 'pais') return <ParentsScreen />
-  if (page.kind === 'salvos') return <SavedScreen />
-  if (page.kind === 'ajustes') return <SettingsScreen />
-  if (page.kind === 'devocao') return <DevotionScreen />
-  if (page.kind === 'terco') return <RosaryScreen />
-  if (page.kind === 'rezar-terco') return <RosaryPrayer />
-  if (page.kind === 'guiada') return <GuidedPrayerScreen key={page.id} id={page.id} />
-  if (page.kind === 'especial') return <SpecialScreen key={page.id} id={page.id} parte={page.parte} />
-  if (page.kind === 'oracao') return <PrayerDetail key={page.id} id={page.id} />
-  const saint = saintById(page.id)
-  return saint ? <SaintPage key={saint.id} saint={saint} /> : <SaintsList />
 }
 
 interface Place {
@@ -126,16 +50,11 @@ export default function App() {
   const todayKey = useClockValue(readTodayKey)
   const [nav, setNav] = useState<NavState>(INITIAL_NAV)
   const [selected, setSelected] = useState<LiturgicalDay | null>(null)
-  const [prefs, updatePrefs] = usePersisted(loadPreferences, savePreferences)
-  const [saved, updateSaved] = usePersisted(loadSaved, persistSaved)
-  const [met, updateMet] = usePersisted(loadMet, persistMet)
-  const [people, updatePeople] = usePersisted(loadIntentions, persistIntentions)
-  const [parish, updateParish] = usePersisted(loadParish, persistParish)
-  const [routine, updateRoutine] = usePersisted(loadRoutine, persistRoutine)
-  const [novenas, updateNovenas] = usePersisted(loadNovenas, persistNovenas)
-  const [livingRosary, updateLivingRosary] = usePersisted(loadLivingRosary, persistLivingRosary)
-  const [appointments, updateAppointments] = usePersisted(loadAppointments, persistAppointments)
-  const [journey, updateJourney] = usePersisted(loadJourney, persistJourney)
+  const {
+    prefs, updatePrefs, saved, updateSaved, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine,
+    novenas, updateNovenas, livingRosary, updateLivingRosary, appointments, updateAppointments, journey, updateJourney,
+    notes, updateNotes, notesFailed, saveFailed,
+  } = useAppData()
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const page = currentPage(nav)
@@ -247,8 +166,11 @@ export default function App() {
       updateJourney,
       appointments,
       updateAppointments,
+      notes,
+      updateNotes,
+      notesFailed,
     }),
-    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas, livingRosary, updateLivingRosary, journey, updateJourney, appointments, updateAppointments],
+    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas, livingRosary, updateLivingRosary, journey, updateJourney, appointments, updateAppointments, notes, updateNotes, notesFailed],
   )
 
   const enter = ({ page: next, motivo }: Arrival = {}) => {
@@ -324,6 +246,7 @@ export default function App() {
         />
       )}
       <MiniPlayer />
+      <StorageNotice saveFailed={saveFailed} />
       {tourTab && <Tour key={tourTab} label={TOUR_LABEL[tourTab]} steps={TOURS[tourTab]} onDone={finishTour} />}
       </AmbienceProvider>
       </ChantPlayerProvider>

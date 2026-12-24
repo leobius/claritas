@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
+    "percursos": "vite build --logLevel error && playwright test",
     "postinstall": "node scripts/corrigir-lembretes.mjs",
     "corpos": "node scripts/gerar-corpos.mjs",
     "igreja": "node scripts/assar-igreja.mjs",
@@ -35,6 +36,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.7.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
