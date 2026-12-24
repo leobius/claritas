@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { loadRosaryStop, parseRosaryStop, persistRosaryStop, recentStop, reachPrayer, STOP_HOURS } from './rosaryStop'
+import { loadRosaryStop, loadWayStop, persistRosaryStop, persistWayStop, recentStop, reachPrayer, STOP_HOURS } from './rosaryStop'
 import { memoryStore } from './store'
 
 const NOW = Date.UTC(2026, 11, 23, 21, 0)
@@ -25,13 +25,24 @@ describe('onde o terço parou', () => {
     const stop = reachPrayer('gozosos', 12, 79, NOW)
     persistRosaryStop(stop, store)
     expect(loadRosaryStop(store)).toEqual(stop)
-    const way = reachPrayer('via-sacra', 30, 115, NOW)
-    persistRosaryStop(way, store)
-    expect(loadRosaryStop(store)).toEqual(way)
     persistRosaryStop(null, store)
     expect(loadRosaryStop(store)).toBeNull()
-    expect(parseRosaryStop({ conjunto: 'outros', passo: 3, em: NOW })).toBeNull()
-    expect(parseRosaryStop({ conjunto: 'gozosos', passo: 3.5, em: NOW })).toBeNull()
-    expect(parseRosaryStop({ conjunto: 'gozosos', passo: 3, em: 'ontem' })).toBeNull()
+    ;[{ conjunto: 'outros', passo: 3, em: NOW }, { conjunto: 'via-sacra', passo: 3, em: NOW }, { conjunto: 'gozosos', passo: 3.5, em: NOW }, { conjunto: 'gozosos', passo: 3, em: 'ontem' }].forEach((raw) => {
+      store.setItem('missario:terco-parado', JSON.stringify(raw))
+      expect(loadRosaryStop(store), JSON.stringify(raw)).toBeNull()
+    })
+  })
+
+  it('o terço e a Via-Sacra guardam cada um o seu lugar', () => {
+    const store = memoryStore()
+    const rosary = reachPrayer('gozosos', 12, 79, NOW)
+    const way = reachPrayer('via-sacra', 30, 115, NOW)
+    persistRosaryStop(rosary, store)
+    persistWayStop(way, store)
+    expect(loadRosaryStop(store)).toEqual(rosary)
+    expect(loadWayStop(store)).toEqual(way)
+    persistWayStop(null, store)
+    expect(loadRosaryStop(store)).toEqual(rosary)
+    expect(loadWayStop(store)).toBeNull()
   })
 })

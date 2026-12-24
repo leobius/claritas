@@ -1,14 +1,7 @@
 import { lineTime, type Line, type Pace } from './script'
+import { HALF_BREATH_MS, isSpokenLine, PRAYER_BREATH_MS, VOICE_RATE, type VoiceClip, type VoiceMode } from './voice'
 
-export const VOICES = ['sem', 'junto', 'puxa'] as const
-
-export type VoiceMode = (typeof VOICES)[number]
-
-export interface VoiceClip {
-  readonly arquivo: string
-  readonly marcas: readonly number[]
-  readonly dura: number
-}
+export { VOICES, type VoiceClip, type VoiceMode } from './voice'
 
 export interface ReaderAudio {
   src: string
@@ -41,9 +34,6 @@ export interface Reader {
 
 const LISTEN_MS = 80
 const LIGHT_AHEAD_MS = 260
-const HALF_BREATH_MS = 100
-const PRAYER_BREATH_MS = 560
-const VOICE_RATE: Readonly<Record<Pace, number>> = { calmo: 0.9, normal: 1, ligeiro: 1.12 }
 
 export function clipStart(lines: readonly Line[], index: number): number {
   const { passo, clipe } = lines[index]
@@ -68,9 +58,8 @@ export function createReader({ lines, start = 0, clipOf, makeAudio, onLine, onEn
   }
 
   const clipAt = (at: number): VoiceClip | undefined => {
-    const { clipe, parte, passo } = lines[at]
-    const isMine = voice === 'junto' || (voice === 'puxa' && parte !== 'responde')
-    return isMine && clipe && passo !== silentStep ? clipOf(clipe) : undefined
+    const { clipe, passo } = lines[at]
+    return isSpokenLine(lines[at], voice) && clipe && passo !== silentStep ? clipOf(clipe) : undefined
   }
 
   const enter = (next: number) => {

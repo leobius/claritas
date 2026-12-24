@@ -28,6 +28,11 @@
   list-style: none;
 }
 
+.way-station summary:focus-visible {
+  border-radius: 26px;
+  outline-offset: -4px;
+}
+
 .way-station summary::-webkit-details-marker {
   display: none;
 }
@@ -42,6 +47,8 @@
 
 .way-station summary span {
   display: flex;
+  flex: 1;
+  min-width: 0;
   flex-direction: column;
   gap: 2px;
 }

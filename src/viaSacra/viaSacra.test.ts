@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { artLight } from '../content/artLight'
-import { liturgicalDay } from '../liturgy/calendar'
-import { fromIsoKey } from '../liturgy/dates'
 import { scriptMinutes } from '../rosary/script'
 import { copyProblems } from '../text/copyCheck'
 import { stationArt } from './art'
@@ -82,13 +80,11 @@ describe('Via-Sacra', () => {
 })
 
 describe('dia de Via-Sacra', () => {
-  const on = (key: string) => isWayDay(key, liturgicalDay(fromIsoKey(key)))
-
   it('é toda sexta-feira da Quaresma, até a Sexta-feira Santa', () => {
-    ;['2027-02-12', '2027-02-19', '2027-03-19', '2027-03-26'].forEach((key) => expect(on(key), key).toBe(true))
+    ;['2027-02-12', '2027-02-19', '2027-03-19', '2027-03-26'].forEach((key) => expect(isWayDay(key), key).toBe(true))
   })
 
   it('não aparece nos outros dias', () => {
-    ;['2027-02-05', '2027-02-10', '2027-02-14', '2027-04-02', '2026-12-25'].forEach((key) => expect(on(key), key).toBe(false))
+    ;['2027-02-05', '2027-02-10', '2027-02-14', '2027-04-02', '2026-12-25'].forEach((key) => expect(isWayDay(key), key).toBe(false))
   })
 })

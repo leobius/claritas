@@ -48,6 +48,15 @@ test('a Via-Sacra abre em Orações, corre sozinha e continua na estação em qu
   await expect(page.getByRole('heading', { name: '1ª estação: Jesus é condenado à morte' })).toBeVisible()
   await page.getByRole('button', { name: 'Continuar de onde parou' }).click()
   await expect(page.locator('.rosary-where')).toHaveText('1ª estação · Meditação')
+  await page.getByRole('button', { name: 'Fechar' }).click()
+  await page.getByRole('button', { name: 'Voltar' }).click()
+  await page.locator('.feature-card', { hasText: 'Rezar o terço' }).click()
+  await page.getByRole('button', { name: /^Rezar o terço/ }).click()
+  await page.getByRole('button', { name: 'Próxima oração' }).click()
+  await page.getByRole('button', { name: 'Fechar' }).click()
+  await page.locator('.tab-bar button', { hasText: 'Hoje' }).click()
+  await expect(page.locator('.home-row', { hasText: 'Continuar o terço' })).toBeVisible()
+  await expect(page.locator('.home-row', { hasText: 'Continuar a Via-Sacra' })).toBeVisible()
 })
 
 test('um convite colado vira um combinado', async ({ page }) => {

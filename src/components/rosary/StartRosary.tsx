@@ -1,10 +1,12 @@
 import { useApp } from '../../app/context'
 import { focusOf } from '../../content/artLight'
 import { largeMysteryArt } from '../../content/learn/mysteryArt'
-import { rosaryWalk } from '../../content/learn/rosaryWalk'
+import { rosaryWalk, type RosaryStep } from '../../content/learn/rosaryWalk'
 import { decadeWalk, placeOf } from '../../livingRosary/places'
 import type { RosaryMysterySet } from '../../prayers/types'
-import { rosaryScript, scriptMinutes } from '../../rosary/script'
+import { rosaryScript } from '../../rosary/script'
+import { VOICE_CLIPS } from '../../rosary/voiceClips'
+import { voicedMinutes } from '../../rosary/voiceMinutes'
 import { DecadeButton } from './DecadeButton'
 import { EyesClosedButton } from './EyesClosedButton'
 import { useRosaryStop } from './useRosaryStop'
@@ -41,7 +43,7 @@ export function StartRosary({ set, mystery }: Props) {
   const stop = useRosaryStop()
   const art = stop?.art ?? largeMysteryArt(set.id, 0)
   const place = placeOf(set.id, mystery)
-  const minutes = scriptMinutes(rosaryScript(rosaryWalk(set), set), prefs.rosaryPace)
+  const minutesOf = (walk: readonly RosaryStep[]) => voicedMinutes(rosaryScript(walk, set), prefs.rosaryPace, prefs.rosaryVoice, VOICE_CLIPS)
   return (
     <section className="rosary-now">
       {art && <img src={art.arquivo} alt={art.titulo} style={{ objectPosition: focusOf(art) }} />}
@@ -52,9 +54,9 @@ export function StartRosary({ set, mystery }: Props) {
           <h2>{set.nome}</h2>
           <button type="button" className="button primary big is-double" onClick={() => open({ kind: 'rezar-terco' })}>
             Rezar o terço
-            <small>cerca de {minutes} minutos</small>
+            <small>cerca de {minutesOf(rosaryWalk(set))} minutos</small>
           </button>
-          {place && <DecadeButton place={place} minutes={scriptMinutes(rosaryScript(decadeWalk(place), set), prefs.rosaryPace)} />}
+          {place && <DecadeButton place={place} minutes={minutesOf(decadeWalk(place))} />}
         </>
       )}
       <VoiceChoice />

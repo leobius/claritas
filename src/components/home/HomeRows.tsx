@@ -78,7 +78,7 @@ export function HomeRows({ day }: { readonly day: LiturgicalDay }) {
     <div className="home-rows">
       <MassRow />
       <RosaryStopRow />
-      <WayRow day={day} />
+      <WayRow />
       <JourneyRow />
       <SpecialRow />
       <NovenaRows />

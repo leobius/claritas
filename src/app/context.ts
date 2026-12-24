@@ -9,7 +9,7 @@ import type { Preferences } from '../storage/preferences'
 import type { Routine } from '../storage/routine'
 import type { Appointment } from '../storage/appointments'
 import type { LivingRosary } from '../storage/livingRosary'
-import type { RosaryStop } from '../storage/rosaryStop'
+import type { RosaryStop, WayStop } from '../storage/rosaryStop'
 import type { Memories } from '../storage/memories'
 import type { NoteBook } from '../storage/notes'
 import type { NovenaProgress } from '../storage/novenas'
@@ -47,6 +47,8 @@ export interface AppApi {
   readonly appointments: readonly Appointment[]
   readonly rosaryStop: RosaryStop | null
   readonly updateRosaryStop: (update: (stop: RosaryStop | null) => RosaryStop | null) => void
+  readonly wayStop: WayStop | null
+  readonly updateWayStop: (update: (stop: WayStop | null) => WayStop | null) => void
   readonly memories: Memories
   readonly updateMemories: (update: (memories: Memories) => Memories) => void
   readonly notes: NoteBook

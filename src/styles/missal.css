@@ -156,6 +156,7 @@
 }
 
 .accordion-item summary::after,
+.way-station summary::after,
 .mystery-set summary::after {
   content: '';
   flex: none;
@@ -168,6 +169,7 @@
 }
 
 .accordion-item[open] summary::after,
+.way-station[open] summary::after,
 .mystery-set[open] summary::after {
   transform: rotate(-135deg);
 }

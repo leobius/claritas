@@ -16,9 +16,13 @@ const COVER = 5
 const BASE = { evangelho: 'Está no Evangelho', tradicao: 'Guardada pela tradição' } as const
 
 function StartWay() {
-  const { open, prefs, updateRosaryStop } = useApp()
+  const { open, prefs, updateWayStop } = useApp()
   const stop = useWayStop()
   const art = stationArt(stop?.estacao ?? COVER)
+  const startOver = (isShort: boolean) => {
+    updateWayStop(() => null)
+    open({ kind: 'rezar-via-sacra', curta: isShort })
+  }
   const minutes = (isShort: boolean) => scriptMinutes(wayOfTheCross(isShort), prefs.rosaryPace)
   return (
     <section className="rosary-now">
@@ -29,7 +33,7 @@ function StartWay() {
           <button type="button" className="button primary big" onClick={() => open({ kind: 'rezar-via-sacra', curta: stop.isShort })}>
             Continuar de onde parou
           </button>
-          <button type="button" className="button secondary" onClick={() => updateRosaryStop(() => null)}>
+          <button type="button" className="button secondary" onClick={() => startOver(stop.isShort)}>
             Começar de novo
           </button>
         </>

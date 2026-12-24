@@ -48,11 +48,11 @@ function breathe(piece: string): readonly string[] {
   return best === undefined ? [piece] : [...breathe(piece.slice(0, best)), ...breathe(piece.slice(best + 1))]
 }
 
-const endsSentence = (piece: string) => /[.!?]$/.test(piece)
+const endsThought = (piece: string) => /[.!?;:]$/.test(piece)
 
 function settle(done: readonly string[], piece: string): readonly string[] {
   const last = done.at(-1)
-  const opensNext = last !== undefined && endsSentence(last) && !endsSentence(piece)
+  const opensNext = last !== undefined && endsThought(last) && !endsThought(piece)
   if (last === undefined || (last.length >= SHORT && (piece.length >= LEFTOVER || opensNext))) return [...done, piece]
   const before = done.at(-2)
   const fitsBefore = before !== undefined && `${before} ${last}`.length <= COMFORT && `${last} ${piece}`.length > COMFORT

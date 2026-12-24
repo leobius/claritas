@@ -8,7 +8,7 @@ import { loadNotes, persistNotes } from '../storage/notes'
 import { loadNovenas, persistNovenas } from '../storage/novenas'
 import { loadParish, persistParish } from '../storage/parish'
 import { loadPreferences, savePreferences } from '../storage/preferences'
-import { loadRosaryStop, persistRosaryStop } from '../storage/rosaryStop'
+import { loadRosaryStop, loadWayStop, persistRosaryStop, persistWayStop } from '../storage/rosaryStop'
 import { loadRoutine, persistRoutine } from '../storage/routine'
 import { loadSaved, persistSaved } from '../storage/saved'
 import { usePersisted } from '../storage/usePersisted'
@@ -27,10 +27,11 @@ export function useAppData() {
   const [notes, updateNotes, notesFailed] = usePersisted(loadNotes, persistNotes)
   const [memories, updateMemories, memoriesFailed] = usePersisted(loadMemories, persistMemories)
   const [rosaryStop, updateRosaryStop, stopFailed] = usePersisted(loadRosaryStop, persistRosaryStop)
-  const saveFailed = [prefsFailed, savedFailed, metFailed, peopleFailed, parishFailed, routineFailed, novenasFailed, rosaryFailed, appointmentsFailed, journeyFailed, memoriesFailed, stopFailed].some(Boolean)
+  const [wayStop, updateWayStop, wayFailed] = usePersisted(loadWayStop, persistWayStop)
+  const saveFailed = [prefsFailed, savedFailed, metFailed, peopleFailed, parishFailed, routineFailed, novenasFailed, rosaryFailed, appointmentsFailed, journeyFailed, memoriesFailed, stopFailed, wayFailed].some(Boolean)
   return {
     prefs, updatePrefs, saved, updateSaved, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine,
     novenas, updateNovenas, livingRosary, updateLivingRosary, appointments, updateAppointments, journey, updateJourney,
-    notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, saveFailed,
+    notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, saveFailed,
   }
 }

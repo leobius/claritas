@@ -29,16 +29,16 @@ function wayGuide(isShort: boolean): ReadingGuide {
 }
 
 export function WayPrayer({ isShort }: { readonly isShort: boolean }) {
-  const { back, updateRosaryStop } = useApp()
+  const { back, updateWayStop } = useApp()
   const stop = useWayStop()
   const [start] = useState(() => (stop?.isShort === isShort ? stop.passo : 0))
   const guide = useMemo(() => wayGuide(isShort), [isShort])
   const keepPlace = useCallback(
-    (step: number) => updateRosaryStop(() => reachPrayer(isShort ? 'via-sacra-curta' : 'via-sacra', step, guide.total, Date.now())),
-    [updateRosaryStop, isShort, guide],
+    (step: number) => updateWayStop(() => reachPrayer(isShort ? 'via-sacra-curta' : 'via-sacra', step, guide.total, Date.now())),
+    [updateWayStop, isShort, guide],
   )
   const finish = () => {
-    updateRosaryStop(() => null)
+    updateWayStop(() => null)
     back()
   }
   return <ReadingPrayer label="Via-Sacra" guide={guide} start={start} onStep={keepPlace} onAmen={finish} />
