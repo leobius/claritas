@@ -596,6 +596,15 @@
   letter-spacing: -0.01em;
 }
 
+.opening-life.is-short {
+  min-height: 5.6rem;
+}
+
+.opening-life.is-short img {
+  width: 5.6rem;
+  object-position: center;
+}
+
 .opening-window:disabled {
   opacity: 1;
 }

@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { useApp } from '../../app/context'
 import { CHANTS } from '../../chants/catalog'
 import { chantOfDay } from '../../chants/chantOfDay'
@@ -10,28 +9,8 @@ import { prayerById } from '../../prayers'
 import { activeSpecial, currentNotice } from '../../specials'
 import { NOVENA_DAYS, novenaDay, visibleNovenas } from '../../storage/novenas'
 import { Icon } from '../ui/Icon'
-
-interface RowProps {
-  readonly media: ReactNode
-  readonly label: string
-  readonly title: string
-  readonly onClick: () => void
-  readonly end?: ReactNode
-  readonly pressed?: boolean
-}
-
-function HomeRow({ media, label, title, onClick, end = <Icon name="avancar" />, pressed }: RowProps) {
-  return (
-    <button type="button" className="home-row" onClick={onClick} aria-pressed={pressed}>
-      <span className="home-row-media">{media}</span>
-      <span className="home-row-text">
-        <small>{label}</small>
-        <strong>{title}</strong>
-      </span>
-      {end}
-    </button>
-  )
-}
+import { HomeRow } from './HomeRow'
+import { JourneyRow } from './JourneyRow'
 
 function SpecialRow() {
   const { todayKey, open } = useApp()
@@ -96,6 +75,7 @@ export function HomeRows({ day }: { readonly day: LiturgicalDay }) {
   return (
     <div className="home-rows">
       <MassRow />
+      <JourneyRow />
       <SpecialRow />
       <NovenaRows />
       <ChantRow day={day} />

@@ -22,7 +22,7 @@ import { PathScreen } from './components/paths/PathScreen'
 import { QuestionScreen } from './components/questions/QuestionScreen'
 import { QuestionsScreen } from './components/questions/QuestionsScreen'
 import { MissalScreen } from './components/missal/MissalScreen'
-import { Opening } from './components/opening/Opening'
+import { Opening, type Arrival } from './components/opening/Opening'
 import { PrayerDetail } from './components/prayers/PrayerDetail'
 import { PrayersScreen } from './components/prayers/PrayersScreen'
 import { GuidedPrayerScreen } from './components/prayers/GuidedPrayerScreen'
@@ -52,7 +52,7 @@ import { Tour } from './components/ui/Tour'
 import { TOURS, TOUR_LABEL } from './home/tours'
 import { ChantPlayerProvider } from './chants/player'
 import { liturgicalDay } from './liturgy/calendar'
-import { fromIsoKey, todayKey as computeTodayKey } from './liturgy/dates'
+import { fromIsoKey, isoKey, sundayOnOrAfter, todayKey as computeTodayKey } from './liturgy/dates'
 import type { LiturgicalDay } from './liturgy/types'
 import { currentPage, goBack, INITIAL_NAV, openPage, replacePage, selectTab, type NavState, type Page } from './navigation/routes'
 import { saintById } from './saints'
@@ -63,6 +63,7 @@ import { loadLivingRosary, persistLivingRosary } from './storage/livingRosary'
 import { useInviteLinks } from './together/useInviteLinks'
 import { loadMet, meetSaint, persistMet } from './storage/encounters'
 import { loadIntentions, persistIntentions } from './storage/intentions'
+import { chooseMotive, loadJourney, persistJourney } from './storage/journey'
 import { loadParish, persistParish } from './storage/parish'
 import { loadRoutine, persistRoutine } from './storage/routine'
 import { useReminders } from './notifications/useReminders'
@@ -134,6 +135,7 @@ export default function App() {
   const [novenas, updateNovenas] = usePersisted(loadNovenas, persistNovenas)
   const [livingRosary, updateLivingRosary] = usePersisted(loadLivingRosary, persistLivingRosary)
   const [appointments, updateAppointments] = usePersisted(loadAppointments, persistAppointments)
+  const [journey, updateJourney] = usePersisted(loadJourney, persistJourney)
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const page = currentPage(nav)
@@ -241,15 +243,19 @@ export default function App() {
       stopNovena: (id) => updateNovenas((items) => stopNovena(items, id)),
       livingRosary,
       updateLivingRosary,
+      journey,
+      updateJourney,
       appointments,
       updateAppointments,
     }),
-    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas, livingRosary, updateLivingRosary, appointments, updateAppointments],
+    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas, livingRosary, updateLivingRosary, journey, updateJourney, appointments, updateAppointments],
   )
 
-  const enter = (next?: Page) => {
+  const enter = ({ page: next, motivo }: Arrival = {}) => {
     updatePrefs((p) => finishOpening(p, { tours: Object.keys(TOURS), notice: notice?.key }))
-    const invited = page?.kind === 'convite' ? openPage(INITIAL_NAV, page) : INITIAL_NAV
+    if (motivo) updateJourney((current) => chooseMotive(current, motivo))
+    const start = motivo === 'fundo' ? selectTab(INITIAL_NAV, 'missario', { data: isoKey(sundayOnOrAfter(fromIsoKey(todayKey))) }) : INITIAL_NAV
+    const invited = page?.kind === 'convite' ? openPage(start, page) : start
     setNav(next ? openPage(invited, next) : invited)
     window.scrollTo({ top: 0 })
   }

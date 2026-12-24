@@ -3,6 +3,7 @@ import type { LiturgicalDay } from '../liturgy/types'
 import type { Page, Tab, TabView } from '../navigation/routes'
 import type { MetSaint } from '../storage/encounters'
 import type { Intention } from '../storage/intentions'
+import type { Journey } from '../storage/journey'
 import type { Parish } from '../storage/parish'
 import type { Preferences } from '../storage/preferences'
 import type { Routine } from '../storage/routine'
@@ -38,6 +39,8 @@ export interface AppApi {
   readonly stopNovena: (prayerId: string) => void
   readonly livingRosary: LivingRosary | null
   readonly updateLivingRosary: (update: (group: LivingRosary | null) => LivingRosary | null) => void
+  readonly journey: Journey
+  readonly updateJourney: (update: (journey: Journey) => Journey) => void
   readonly appointments: readonly Appointment[]
   readonly updateAppointments: (update: (items: readonly Appointment[]) => readonly Appointment[]) => void
 }

@@ -440,3 +440,23 @@
     align-items: start;
   }
 }
+
+.home-row-group {
+  position: relative;
+}
+
+.home-row-group .home-row {
+  padding-right: 64px;
+}
+
+.home-row-group .home-row-media img {
+  object-position: center;
+}
+
+.home-row-group > .icon-button {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  color: var(--ink-faint);
+  transform: translateY(-50%);
+}

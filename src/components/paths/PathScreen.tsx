@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react'
 import { useApp } from '../../app/context'
 import { useFollow } from '../../app/useFollow'
 import { pathById } from '../../paths'
+import { readingMinutes } from '../../paths/readingTime'
 import type { GuidedPath, PathId } from '../../paths/types'
+import { reachStep, resumeAt } from '../../storage/journey'
 import { ImmersiveFrame } from '../immersive/ImmersiveFrame'
 import { pathViews, type PathView } from './pathScreens'
 import { SceneArt } from './SceneArt'
@@ -44,13 +46,18 @@ function Sources({ path }: { readonly path: GuidedPath }) {
 }
 
 function Path({ path }: { readonly path: GuidedPath }) {
-  const { back } = useApp()
+  const { back, journey, updateJourney, todayKey } = useApp()
   const follow = useFollow()
   const views = useMemo(() => pathViews(path), [path])
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(() => resumeAt(journey, path.id, views.length))
   const view = views[index]
+  const minutes = readingMinutes(path)
   const isLast = index === views.length - 1
   const [first, ...others] = path.fim.acoes
+  const goTo = (next: number) => {
+    setIndex(next)
+    updateJourney((current) => reachStep(current, { id: path.id, passo: next, total: views.length }, todayKey))
+  }
   return (
     <ImmersiveFrame
       label={path.titulo}
@@ -59,8 +66,8 @@ function Path({ path }: { readonly path: GuidedPath }) {
       compactArt
       art={<SceneArt scene={view.cena} />}
       onClose={back}
-      onBack={index > 0 ? () => setIndex(index - 1) : undefined}
-      next={isLast ? { label: first.rotulo, onClick: () => follow(first.leva) } : { label: index === 0 ? 'Começar' : 'Continuar', onClick: () => setIndex(index + 1) }}
+      onBack={index > 0 ? () => goTo(index - 1) : undefined}
+      next={isLast ? { label: first.rotulo, onClick: () => follow(first.leva) } : { label: index === 0 ? 'Começar' : 'Continuar', onClick: () => goTo(index + 1) }}
       extra={
         isLast &&
         others.map((action) => (
@@ -71,6 +78,7 @@ function Path({ path }: { readonly path: GuidedPath }) {
       }
     >
       <View view={view} />
+      {index === 0 && <p className="path-note">Leitura de {minutes === 1 ? 'um minuto' : `uns ${minutes} minutos`}. Pode parar e voltar depois.</p>}
       {isLast && <Sources path={path} />}
     </ImmersiveFrame>
   )
