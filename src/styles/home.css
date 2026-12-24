@@ -145,6 +145,11 @@
   letter-spacing: -0.025em;
 }
 
+.whole-word {
+  display: inline-block;
+  max-width: 100%;
+}
+
 .day-hero-title.is-grande {
   font-size: clamp(2.5rem, 11.4vw, 3.6rem);
 }

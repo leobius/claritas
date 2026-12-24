@@ -4,10 +4,11 @@ import { useClockValue } from '../../app/useClockValue'
 import { useSwipe } from '../../app/useSwipe'
 import { dayCard } from '../../content/dayCard'
 import { heroText } from '../../home/heroText'
-import { coverOfDay } from '../../saints/featured'
+import { coverOfCelebration } from '../../saints/featured'
 import type { LiturgicalDay } from '../../liturgy/types'
 import { Icon } from '../ui/Icon'
 import { MenuButton } from '../ui/MenuButton'
+import { WholeWords } from '../ui/WholeWords'
 import { DayArt } from './DayArt'
 import { PaintingViewer } from './PaintingViewer'
 
@@ -26,7 +27,7 @@ export function TodayHero({ day, isToday, onMove, onToday }: Props) {
   const swipe = useSwipe(onMove)
   const [viewing, setViewing] = useState(false)
   const card = dayCard(day)
-  const cover = card.destaque ? coverOfDay(day.date) : undefined
+  const cover = coverOfCelebration(card.destaque)
   const text = heroText(day, card, { isToday, hour, name: prefs.name, hook: cover?.gancho })
   return (
     <>
@@ -50,7 +51,7 @@ export function TodayHero({ day, isToday, onMove, onToday }: Props) {
         <div key={day.key} className="day-hero-text" aria-live="polite">
           <p className="day-hero-lead">{text.lead}</p>
           <h1 id="hero-title" className={`day-hero-title is-${text.size}`}>
-            {text.title}
+            <WholeWords text={text.title} />
           </h1>
           <p className="day-hero-note">{text.note}</p>
           {text.hook && <p className="day-hero-hook">{text.hook}</p>}

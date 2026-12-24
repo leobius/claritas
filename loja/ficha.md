@@ -89,12 +89,13 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.5.0
+## Notas da versão 1.5.1
 
 ```
-A oração da ceia de Natal agora abre em tela cheia, para deixar o celular na mesa: letras grandes, quem fala em cada passo e a tela sempre acesa.
-O mais novo da casa pode colocar o Menino Jesus na manjedoura com um toque.
+A ceia de Natal abre em tela cheia, para deixar o celular na mesa: letras grandes, quem fala em cada passo e a tela sempre acesa.
+O mais novo da casa coloca o Menino Jesus na manjedoura com um toque.
 "Noite feliz" toca com a letra acendendo linha por linha, e chegou "Carol of the Bells".
-A leitura do nascimento de Jesus e as orações da ceia também podem ser ouvidas.
+As orações dos encontros com Jesus também podem ser ouvidas.
+Nas festas do Senhor, o Hoje mostra só o que é da festa.
 Feliz e santo Natal!
 ```
