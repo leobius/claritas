@@ -1,11 +1,8 @@
 import { useState } from 'react'
 import { useAmbience } from '../../ambience/context'
-import { rosaryPlan } from '../../ambience/plans'
 import { useApp } from '../../app/context'
 import { feelTouch } from '../../app/presence'
 import type { RosaryStep } from '../../content/learn/rosaryWalk'
-import { liturgicalDay } from '../../liturgy/calendar'
-import { fromIsoKey } from '../../liturgy/dates'
 import { EyesClosed } from './EyesClosed'
 import type { RosaryView } from './rosaryView'
 
@@ -18,8 +15,8 @@ interface Props {
 }
 
 export function TouchPrayer({ walk, viewOf, start = 0, onStep, onAmen }: Props) {
-  const { back, todayKey } = useApp()
-  useAmbience(rosaryPlan(liturgicalDay(fromIsoKey(todayKey))))
+  const { back } = useApp()
+  useAmbience()
   const [index, setIndex] = useState(start)
   const { titulo, detalhe } = walk[index]
   const advance = () => {

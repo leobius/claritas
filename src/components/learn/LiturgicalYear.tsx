@@ -1,8 +1,6 @@
 import { Suspense, useMemo, useState } from 'react'
 import { LazyAnimationPlayer, type AnimationEntry } from '../../animations/registry'
-import { colorPlan } from '../../ambience/plans'
 import { useApp } from '../../app/context'
-import { liturgicalDay } from '../../liturgy/calendar'
 import { COLORS, COLORS_SOURCE, YEAR_PARTS, liturgicalYearMap, type YearPartId } from '../../content/learn/liturgicalYear'
 import { addDays, fromIsoKey } from '../../liturgy/dates'
 import { shortDate } from '../../liturgy/labels'
@@ -85,7 +83,6 @@ const ONE_EACH = COLORS.map(() => 1)
 function Colors() {
   const { index, seek, go, onLoad, onProgress } = useChapters(COLORS.length)
   const info = COLORS[index]
-  const { todayKey } = useApp()
   return (
     <article className="panel scene-panel liturgical-colors">
       <Suspense fallback={<div className="scene" />}>
@@ -99,7 +96,6 @@ function Colors() {
           stepLabels={['Cor anterior', 'Próxima cor']}
           top={<SceneTop label="As cores da Igreja" index={index} sizes={ONE_EACH} />}
           heading={<h2 className="scene-title">Por que o padre muda de cor?</h2>}
-          som={colorPlan(info.cor, liturgicalDay(fromIsoKey(todayKey)))}
         />
       </Suspense>
       <p className="reading">A cor dos paramentos mostra, com um olhar, o tempo ou a festa que a Igreja está celebrando.</p>

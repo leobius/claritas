@@ -1,5 +1,6 @@
 import { useCallback, useEffect } from 'react'
 import { useAmbience } from '../../ambience/context'
+import { PRAYER_PLAN } from '../../ambience/plans'
 import { useApp } from '../../app/context'
 import { useChantPlayer } from '../../chants/context'
 import { useFocusOnOpen } from '../../app/useFocusOnOpen'
@@ -41,7 +42,7 @@ const isSpoken = ({ linhas }: ReadingGuide) => linhas.some(({ tipo, clipe }) => 
 
 export function ReadingPrayer({ label, guide, start = 0, waits, language, onStep, onAmen }: Props) {
   const { back, prefs, updatePrefs } = useApp()
-  const { linhas, total, cord, ambience, titleOf, placeOf, partOf, artOf, isGlory, isTurn } = guide
+  const { linhas, total, cord, titleOf, placeOf, partOf, artOf, isGlory, isTurn } = guide
   const heading = useFocusOnOpen<HTMLHeadingElement>(!language?.hasFocus)
   const arrive = useCallback(
     (step: number) => {
@@ -53,7 +54,7 @@ export function ReadingPrayer({ label, guide, start = 0, waits, language, onStep
   const hasVoice = isSpoken(guide)
   const hasMeaning = linhas.some(({ sentido }) => sentido)
   const voice = hasVoice ? prefs.rosaryVoice : 'sem'
-  useAmbience(ambience, voice !== 'sem')
+  useAmbience(PRAYER_PLAN, voice !== 'sem')
   const { stop: hushChant } = useChantPlayer()
   useEffect(() => hushChant(), [hushChant])
   const { current, step, playing, ended, leaps, toggle, goToLine, goToStep } = useReader({ lines: linhas, startStep: start, pace: prefs.rosaryPace, voice, onStep: arrive, waits })

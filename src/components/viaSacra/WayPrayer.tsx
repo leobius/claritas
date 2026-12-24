@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useState } from 'react'
-import { WAY_PLAN } from '../../ambience/plans'
 import { useApp } from '../../app/context'
 import { largeMysteryArt } from '../../content/learn/mysteryArt'
 import type { ReadingGuide } from '../../rosary/guide'
@@ -18,7 +17,6 @@ function wayGuide(isShort: boolean): ReadingGuide {
     linhas,
     total: passos.length,
     cord: wayCord(passos),
-    ambience: WAY_PLAN,
     titleOf: (step) => passos[step].titulo,
     placeOf: (step) => wayPlace(passos[step]),
     partOf: (step) => passos[step].estacao,

@@ -92,5 +92,8 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 ## Notas da versão 1.4.3
 
 ```
-Agora o terço também pode ser rezado em latim, com a pronúncia da Igreja. Escolha a língua antes de começar ou no alto da tela, no meio da oração, sem perder a conta. Cada frase leva o sentido em português embaixo, e a meditação dos mistérios continua em português. Obrigado por testar!
+O terço também pode ser rezado em latim, com o sentido em português embaixo de cada frase, e a língua troca no meio sem perder a conta.
+O som de fundo é novo: um órgão suave e contínuo, que se cala na Oração Eucarística. Ligue no botão de som das animações, do terço e das orações.
+O Missário ficou mais limpo: as leituras e o Evangelho aparecem logo na primeira tela.
+Obrigado por testar!
 ```

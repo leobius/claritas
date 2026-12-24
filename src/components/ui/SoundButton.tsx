@@ -5,7 +5,7 @@ import { Icon, type IconName } from './Icon'
 
 const NOTE_MS = 2200
 
-const ICONS: Readonly<Record<Sound, IconName>> = { mudo: 'mudo', velas: 'oracoes', canto: 'audio' }
+const ICONS: Readonly<Record<Sound, IconName>> = { mudo: 'mudo', orgao: 'audio' }
 
 export function SoundButton() {
   const { sound, next } = useAmbienceApi()

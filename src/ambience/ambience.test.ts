@@ -1,199 +1,136 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { CHANTS } from '../chants/catalog'
-import { liturgicalDay } from '../liturgy/calendar'
-import { fromIsoKey } from '../liturgy/dates'
+import { describe, expect, it, vi } from 'vitest'
 import { MASS_PARTS } from '../missal'
-import { AMBIENCE_VOLUME, createAmbience, FADE_MS, ROOM_VOLUME, UNDER_VOICE, type AmbienceAudio } from './engine'
-import { nextSound, ROOM_FILE, ROOM_PLAN, SOUND_LABEL } from './sound'
-import { colorPlan, dayPlan, massPlan, rosaryPlan } from './plans'
+import { createAmbience, FADE_S, UNDER_VOICE, VOLUME, type Loop } from './engine'
+import { massPlan, PRAYER_PLAN } from './plans'
+import { nextSound, SOUND_LABEL } from './sound'
 
-const day = (key: string) => liturgicalDay(fromIsoKey(key))
-const known = new Set(CHANTS.map((chant) => chant.slug))
-
-function fakeAudio() {
-  let ended = () => {}
-  const audio = { src: '', volume: 1, sounding: false }
-  const element: AmbienceAudio = Object.assign(audio, {
-    play: async () => void (audio.sounding = true),
-    pause: () => void (audio.sounding = false),
-    addEventListener: (_type: 'ended', listener: () => void) => void (ended = listener),
-  })
-  return { audio, element, end: () => ended() }
+function setup() {
+  const heard = { volume: 0, opened: 0, closed: 0 }
+  const fades: number[] = []
+  const openLoop = (): Loop => {
+    heard.opened += 1
+    return {
+      fadeTo: (volume, seconds) => {
+        heard.volume = volume
+        fades.push(seconds)
+      },
+      close: () => {
+        heard.volume = 0
+        heard.closed += 1
+      },
+    }
+  }
+  return { heard, fades, engine: createAmbience(openLoop) }
 }
 
 describe('o que toca em cada cena', () => {
-  it('o fundo é do tempo litúrgico', () => {
-    expect(dayPlan(day('2026-12-23')).fundo).toEqual(expect.arrayContaining(['rorate-caeli', 'veni-veni-emmanuel']))
-    expect(dayPlan(day('2027-01-12')).fundo).not.toContain('rorate-caeli')
+  it('na Oração Eucarística o som se cala, e só nela', () => {
+    const silent = MASS_PARTS.filter(({ id }) => massPlan(id).silencio).map(({ id }) => id)
+    expect(silent).toEqual(['oracao-eucaristica', 'consagracao', 'doxologia'])
+    expect(PRAYER_PLAN.silencio).toBe(false)
   })
 
-  it('no terço tocam cantos de Nossa Senhora, com o Regina Caeli na Páscoa', () => {
-    expect(rosaryPlan(day('2027-04-05')).fundo[0]).toBe('regina-caeli')
-    expect(rosaryPlan(day('2027-01-12')).fundo).toContain('salve-regina')
-  })
-
-  it('na Missa o Kyrie e o Glória tocam na sua hora, e a consagração fica em silêncio', () => {
-    const plan = (id: string) => massPlan(id, day('2027-01-12'))
-    expect(plan('kyrie').agora).toBe('kyrie-orbis-factor')
-    expect(plan('gloria').agora).toBe('gloria-v')
-    expect(plan('consagracao').silencio).toBe(true)
-    expect(plan('homilia')).toEqual({ fundo: dayPlan(day('2027-01-12')).fundo })
-  })
-
-  it('só pede cantos que existem, em partes que existem', () => {
-    const parts = MASS_PARTS.map((part) => part.id)
-    ;['kyrie', 'gloria', 'comunhao', 'acao-de-gracas', 'oracao-eucaristica', 'consagracao', 'doxologia'].forEach((id) => expect(parts).toContain(id))
-    const plans = [...parts.map((id) => massPlan(id, day('2026-12-23'))), ...(['verde', 'roxo', 'rosa', 'branco', 'vermelho', 'preto'] as const).map((color) => colorPlan(color, day('2027-04-05'))), rosaryPlan(day('2026-12-23')), rosaryPlan(day('2027-04-05'))]
-    plans.forEach((plan) => [...plan.fundo, ...(plan.agora ? [plan.agora] : [])].forEach((slug) => expect(known).toContain(slug)))
+  it('o botão liga e desliga', () => {
+    expect(nextSound('mudo')).toBe('orgao')
+    expect(nextSound('orgao')).toBe('mudo')
+    expect(new Set(Object.values(SOUND_LABEL)).size).toBe(2)
   })
 })
 
 describe('som ao fundo', () => {
-  beforeEach(() => void vi.useFakeTimers())
-  afterEach(() => void vi.useRealTimers())
-  const setup = () => {
-    const { audio, element, end } = fakeAudio()
-    return { audio, end, engine: createAmbience(() => element, (slug) => slug) }
-  }
-  const settle = () => vi.advanceTimersByTime(FADE_MS * 3)
-
   it('fica calado até a pessoa ligar, e entra baixo, aos poucos', () => {
-    const { audio, engine } = setup()
-    engine.setPlan({ fundo: ['a', 'b'] })
-    settle()
-    expect(audio.sounding).toBe(false)
+    const { heard, fades, engine } = setup()
+    engine.setPlan(PRAYER_PLAN)
+    expect(heard.opened).toBe(0)
     engine.setEnabled(true)
-    expect(audio).toMatchObject({ sounding: true, src: 'a', volume: 0 })
-    settle()
-    expect(audio.volume).toBeCloseTo(AMBIENCE_VOLUME)
+    expect(heard).toMatchObject({ opened: 1, volume: VOLUME })
+    expect(fades).toEqual([FADE_S])
   })
 
-  it('abaixa debaixo da voz e volta quando ela se cala', () => {
-    const { audio, engine } = setup()
-    engine.setPlan({ fundo: ['a', 'b'] })
+  it('ligado fora de uma cena, espera a próxima para tocar', () => {
+    const { heard, engine } = setup()
     engine.setEnabled(true)
-    settle()
-    engine.setLevel(UNDER_VOICE.canto)
-    settle()
-    expect(audio.volume).toBeCloseTo(UNDER_VOICE.canto)
-    engine.setLevel(AMBIENCE_VOLUME)
-    settle()
-    expect(audio.volume).toBeCloseTo(AMBIENCE_VOLUME)
+    expect(heard.opened).toBe(0)
+    engine.setPlan(PRAYER_PLAN)
+    expect(heard.volume).toBe(VOLUME)
   })
 
-  it('mudar o volume com o som desligado não liga nada', () => {
-    const { audio, engine } = setup()
-    engine.setPlan({ fundo: ['a', 'b'] })
-    engine.setLevel(UNDER_VOICE.canto)
-    settle()
-    expect(audio.sounding).toBe(false)
-  })
-
-  it('o silêncio da Igreja recomeça sozinho e toca no próprio volume', () => {
-    const { audio, element, end } = fakeAudio()
-    const room = createAmbience(() => element, () => ROOM_FILE, ROOM_VOLUME)
-    room.setPlan(ROOM_PLAN)
-    room.setEnabled(true)
-    settle()
-    expect(audio).toMatchObject({ src: ROOM_FILE, sounding: true })
-    expect(audio.volume).toBeCloseTo(ROOM_VOLUME)
-    audio.sounding = false
-    end()
-    settle()
-    expect(audio.sounding).toBe(true)
-  })
-
-  it('o botão passa do silêncio do celular às velas, das velas ao canto, e volta', () => {
-    expect(nextSound('mudo')).toBe('velas')
-    expect(nextSound('velas')).toBe('canto')
-    expect(nextSound('canto')).toBe('mudo')
-    expect(new Set(Object.values(SOUND_LABEL)).size).toBe(3)
-  })
-
-  it('silenciar apaga o som', () => {
-    const { audio, engine } = setup()
-    engine.setPlan({ fundo: ['a'] })
+  it('passar de uma tela a outra não recomeça a música', () => {
+    const { heard, engine } = setup()
+    engine.setPlan(PRAYER_PLAN)
     engine.setEnabled(true)
-    settle()
-    engine.setEnabled(false)
-    settle()
-    expect(audio.sounding).toBe(false)
-  })
-
-  it('troca de canto na hora certa e volta ao fundo quando ele termina', () => {
-    const { audio, end, engine } = setup()
-    engine.setPlan({ fundo: ['a', 'b'] })
-    engine.setEnabled(true)
-    settle()
-    engine.setPlan({ fundo: ['a', 'b'], agora: 'kyrie' })
-    settle()
-    expect(audio).toMatchObject({ src: 'kyrie', sounding: true })
-    engine.setPlan({ fundo: ['a', 'b'] })
-    settle()
-    expect(audio.src).toBe('kyrie')
-    end()
-    settle()
-    expect(audio.src).toBe('a')
-    end()
-    settle()
-    expect(audio.src).toBe('b')
-  })
-
-  it('cala no silêncio da Missa e volta depois', () => {
-    const { audio, engine } = setup()
-    engine.setPlan({ fundo: ['a'] })
-    engine.setEnabled(true)
-    settle()
-    engine.setPlan({ fundo: ['a'], silencio: true })
-    settle()
-    expect(audio.sounding).toBe(false)
-    engine.setPlan({ fundo: ['a'] })
-    settle()
-    expect(audio.sounding).toBe(true)
-  })
-
-  it('se o canto termina enquanto o app sai da tela, o próximo não começa', () => {
-    const { audio, end, engine } = setup()
-    engine.setPlan({ fundo: ['a', 'b'] })
-    engine.setEnabled(true)
-    settle()
-    engine.setHidden(true)
-    audio.sounding = false
-    end()
-    settle()
-    expect(audio.sounding).toBe(false)
-    engine.setHidden(false)
-    settle()
-    expect(audio.sounding).toBe(true)
-  })
-
-  it('se o celular recusa o som, não fica tentando sem parar', async () => {
-    const { element } = fakeAudio()
-    const play = vi.fn(async () => Promise.reject(new Error('recusado')))
-    const engine = createAmbience(() => ({ ...element, play }), (slug) => slug)
-    engine.setPlan({ fundo: ['a'] })
-    engine.setEnabled(true)
-    await vi.advanceTimersByTimeAsync(FADE_MS * 5)
-    expect(play).toHaveBeenCalledTimes(1)
-    engine.setHidden(true)
-    engine.setHidden(false)
-    expect(play).toHaveBeenCalledTimes(2)
-  })
-
-  it('cala quando a pessoa sai da cena ou do app, e lembra que estava ligado', () => {
-    const { audio, engine } = setup()
-    engine.setPlan({ fundo: ['a'] })
-    engine.setEnabled(true)
-    settle()
-    engine.setHidden(true)
-    settle()
-    expect(audio.sounding).toBe(false)
-    engine.setHidden(false)
     engine.setPlan(null)
-    settle()
-    expect(audio.sounding).toBe(false)
-    engine.setPlan({ fundo: ['c'] })
-    settle()
-    expect(audio).toMatchObject({ sounding: true, src: 'c' })
+    expect(heard.volume).toBe(0)
+    engine.setPlan(massPlan('kyrie'))
+    expect(heard).toEqual({ volume: VOLUME, opened: 1, closed: 0 })
+  })
+
+  it('cala no silêncio da Missa e volta depois, do ponto em que estava', () => {
+    const { heard, engine } = setup()
+    engine.setPlan(massPlan('santo'))
+    engine.setEnabled(true)
+    engine.setPlan(massPlan('consagracao'))
+    expect(heard).toMatchObject({ volume: 0, closed: 0 })
+    engine.setPlan(massPlan('comunhao'))
+    expect(heard).toMatchObject({ volume: VOLUME, opened: 1 })
+  })
+
+  it('abaixa debaixo da voz e volta quando ela se cala, sem ligar nada sozinho', () => {
+    const { heard, engine } = setup()
+    engine.setPlan(PRAYER_PLAN)
+    engine.setUnderVoice(true)
+    expect(heard.opened).toBe(0)
+    engine.setEnabled(true)
+    expect(heard.volume).toBe(UNDER_VOICE)
+    engine.setUnderVoice(false)
+    expect(heard.volume).toBe(VOLUME)
+  })
+
+  it('cala quando o app sai da tela, e lembra que estava ligado', () => {
+    const { heard, fades, engine } = setup()
+    engine.setPlan(PRAYER_PLAN)
+    engine.setEnabled(true)
+    engine.setHidden(true)
+    expect(heard.volume).toBe(0)
+    expect(fades.at(-1)).toBe(0)
+    engine.setHidden(false)
+    expect(heard).toMatchObject({ volume: VOLUME, opened: 1 })
+  })
+
+  it('com a tela apagada no meio de um silêncio que ainda descia, corta na hora', () => {
+    const { heard, fades, engine } = setup()
+    engine.setPlan(PRAYER_PLAN)
+    engine.setEnabled(true)
+    engine.setPlan(massPlan('consagracao'))
+    engine.setHidden(true)
+    expect(heard.volume).toBe(0)
+    expect(fades).toEqual([FADE_S, FADE_S, 0])
+  })
+
+  it('apagar a tela sem música aberta não abre nada', () => {
+    const { heard, engine } = setup()
+    engine.setEnabled(true)
+    engine.setHidden(true)
+    expect(heard.opened).toBe(0)
+  })
+
+  it('desligar solta a música da memória, e ligar de novo abre outra vez', () => {
+    const { heard, engine } = setup()
+    engine.setPlan(PRAYER_PLAN)
+    engine.setEnabled(true)
+    engine.setEnabled(false)
+    expect(heard).toEqual({ volume: 0, opened: 1, closed: 1 })
+    engine.setEnabled(true)
+    expect(heard).toEqual({ volume: VOLUME, opened: 2, closed: 1 })
+  })
+
+  it('não repete a ordem quando nada mudou', () => {
+    const fadeTo = vi.fn()
+    const engine = createAmbience(() => ({ fadeTo, close: () => undefined }))
+    engine.setPlan(PRAYER_PLAN)
+    engine.setEnabled(true)
+    engine.setPlan(massPlan('kyrie'))
+    engine.setHidden(false)
+    expect(fadeTo).toHaveBeenCalledTimes(1)
   })
 })

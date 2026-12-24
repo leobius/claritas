@@ -60,7 +60,7 @@ export function MassGuide() {
           top={<SceneTop label={part.rito} index={index} sizes={RITE_SIZES} />}
           heading={<h2 className="scene-title">{part.nome}</h2>}
           tag={part.postura}
-          som={massPlan(part.id, day)}
+          som={massPlan(part.id)}
         />
       </Suspense>
       <p className="reading">{part.oQueAcontece}</p>
@@ -86,7 +86,7 @@ export function MassGuide() {
         ))}
       </details>
       <p className="gesture-notes-inline">
-        Na animação, a casula do sacerdote é {COLOR_NAME[day.color]}, a cor litúrgica de hoje. Com o som ligado, o Kyrie e o Glória tocam na sua hora, e a Oração Eucarística fica em silêncio.
+        Na animação, a casula do sacerdote é {COLOR_NAME[day.color]}, a cor litúrgica de hoje. Com o som ligado, um órgão suave acompanha a leitura e se cala na Oração Eucarística.
       </p>
     </article>
   )

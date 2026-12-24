@@ -6,10 +6,8 @@ import { disposeChurch, loadChurch } from '../animations/church/library'
 import type { AnimationEntry } from '../animations/registry'
 import { vestmentOn } from '../animations/vestments'
 import { useAmbience } from '../ambience/context'
-import { dayPlan, type AmbiencePlan } from '../ambience/plans'
+import type { AmbiencePlan } from '../ambience/plans'
 import { useApp } from '../app/context'
-import { liturgicalDay } from '../liturgy/calendar'
-import { fromIsoKey } from '../liturgy/dates'
 import { prefersStill } from '../app/prefersStill'
 import { useSwipe } from '../app/useSwipe'
 import { Icon } from './ui/Icon'
@@ -40,7 +38,7 @@ function stillTime(choreography: Choreography, elapsed: number | null): number {
 
 export function AnimationPlayer({ entry, seekTo, seekToken, onProgress, onLoad, top, heading, tag, onStep, stepLabels = ['Anterior', 'Próxima'], som }: Props) {
   const { todayKey } = useApp()
-  useAmbience(som ?? dayPlan(liturgicalDay(fromIsoKey(todayKey))))
+  useAmbience(som)
   const dayVestment = vestmentOn(todayKey)
   const swipe = useSwipe(onStep ?? stay)
   const canvasRef = useRef<HTMLCanvasElement>(null)

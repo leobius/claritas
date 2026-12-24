@@ -1,10 +1,7 @@
 import { useMemo, useState } from 'react'
-import { rosaryPlan } from '../../ambience/plans'
 import { useApp } from '../../app/context'
 import { largeMysteryArt } from '../../content/learn/mysteryArt'
 import type { RosaryStep } from '../../content/learn/rosaryWalk'
-import { liturgicalDay } from '../../liturgy/calendar'
-import { fromIsoKey } from '../../liturgy/dates'
 import type { RosaryMysterySet } from '../../prayers/types'
 import { cordOf } from '../../rosary/cord'
 import type { ReadingGuide } from '../../rosary/guide'
@@ -27,7 +24,7 @@ interface Props {
 }
 
 export function RosaryReading({ label, set, walk, viewOf, intention, start = 0, onStep, onAmen }: Props) {
-  const { todayKey, prefs, updatePrefs } = useApp()
+  const { prefs, updatePrefs } = useApp()
   const language = prefs.rosaryLanguage
   const [entry, setEntry] = useState({ start, waits: false, hasFocus: false })
   const guide = useMemo<ReadingGuide>(
@@ -35,7 +32,6 @@ export function RosaryReading({ label, set, walk, viewOf, intention, start = 0, 
       linhas: rosaryScript(walk, set, intention, WORDINGS[language]).linhas,
       total: walk.length,
       cord: cordOf(walk),
-      ambience: rosaryPlan(liturgicalDay(fromIsoKey(todayKey))),
       titleOf: (step) => walk[step].titulo,
       placeOf: (step) => placeName(walk[step]),
       partOf: (step) => viewOf(walk, step).part,
@@ -43,7 +39,7 @@ export function RosaryReading({ label, set, walk, viewOf, intention, start = 0, 
       isGlory: (step) => walk[step].prayerId === 'gloria-ao-pai',
       isTurn: (step) => !viewOf(walk, step).beads,
     }),
-    [walk, set, intention, viewOf, todayKey, language],
+    [walk, set, intention, viewOf, language],
   )
   const changeLanguage = (step: number, isPlaying: boolean) => {
     setEntry({ start: step, waits: !isPlaying, hasFocus: true })

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect } from 'react'
-import type { AmbiencePlan } from './plans'
+import { PRAYER_PLAN, type AmbiencePlan } from './plans'
 import type { Sound } from './sound'
 
 export interface AmbienceApi {
@@ -17,12 +17,11 @@ export function useAmbienceApi(): AmbienceApi {
   return api
 }
 
-export function useAmbience(plan: AmbiencePlan, hasVoice = false): void {
+export function useAmbience({ silencio }: AmbiencePlan = PRAYER_PLAN, hasVoice = false): void {
   const { setPlan, setUnderVoice } = useAmbienceApi()
-  const key = JSON.stringify(plan)
   useEffect(() => {
-    setPlan(JSON.parse(key) as AmbiencePlan)
-  }, [key, setPlan])
+    setPlan({ silencio })
+  }, [silencio, setPlan])
   useEffect(() => () => setPlan(null), [setPlan])
   useEffect(() => {
     setUnderVoice(hasVoice)

@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAmbience } from '../../ambience/context'
-import { dayPlan } from '../../ambience/plans'
 import { useApp } from '../../app/context'
 import { useReadingPlace } from '../../app/useReadingPlace'
-import { liturgicalDay } from '../../liturgy/calendar'
-import { fromIsoKey } from '../../liturgy/dates'
 import { hasReminders } from '../../notifications/schedule'
 import { prayerById } from '../../prayers'
 import { GUIDED_PRAYERS, guidedPrayerById, guidedPrayerForNow, type GuidedPrayer, type GuidedPrayerId } from '../../prayers/data/guiadas'
@@ -104,9 +101,9 @@ function GuidedSteps({ guided, onAmen }: { readonly guided: GuidedPrayer; readon
 }
 
 export function GuidedPrayerScreen({ id }: { readonly id: string }) {
-  const { back, todayKey, routine, updateRoutine } = useApp()
+  const { back, routine, updateRoutine } = useApp()
   const [inviting, setInviting] = useState(false)
-  useAmbience(dayPlan(liturgicalDay(fromIsoKey(todayKey))))
+  useAmbience()
   const special = specialGuidedPrayer(id)
   const [current, setCurrent] = useState<GuidedPrayerId>(guidedPrayerById(id)?.id ?? 'manha')
   const guided = special ?? guidedPrayerById(current)
