@@ -24,7 +24,7 @@ interface ItemProps {
 function Item({ icon, label, detail, onClick }: ItemProps) {
   return (
     <li>
-      <button type="button" className="menu-item" onClick={onClick}>
+      <button type="button" className="menu-item" data-tour={label} onClick={onClick}>
         <Icon name={icon} />
         <span>{label}</span>
         {detail && <small>{detail}</small>}

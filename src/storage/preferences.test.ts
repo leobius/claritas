@@ -5,6 +5,7 @@ import {
   finishOpening,
   loadPreferences,
   markNoticeSeen,
+  markTourSeen,
   moveWidget,
   parsePreferences,
   savePreferences,
@@ -94,9 +95,9 @@ describe('preferências', () => {
   })
 
   it('quem entra pela primeira vez não recebe guias nem aviso por cima da tela', () => {
-    const entered = finishOpening(DEFAULT_PREFERENCES, { tours: ['hoje', 'santos'], notice: 'natal:2026:ceia' })
-    expect(entered).toMatchObject({ onboardingSeen: true, toursSeen: ['hoje', 'santos'], noticesSeen: ['natal:2026:ceia'] })
-    expect(finishOpening(entered, { tours: ['hoje'] })).toMatchObject({ toursSeen: ['hoje', 'santos'], noticesSeen: ['natal:2026:ceia'] })
+    const entered = finishOpening(DEFAULT_PREFERENCES, 'natal:2026:ceia')
+    expect(entered).toMatchObject({ onboardingSeen: true, toursSeen: [], noticesSeen: ['natal:2026:ceia'] })
+    expect(finishOpening(markTourSeen(entered, 'hoje:2'))).toMatchObject({ toursSeen: ['hoje:2'], noticesSeen: ['natal:2026:ceia'] })
     expect(DEFAULT_PREFERENCES.onboardingSeen).toBe(false)
   })
 

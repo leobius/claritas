@@ -23,6 +23,18 @@ test('as graças guardadas no especial continuam no caderno que já estava abert
   expect(await kept(page, 'caderno')).toContain('minha avó sarou')
 })
 
+test('o aviso do dia, depois de fechado, pode ser visto de novo no especial', async ({ page }) => {
+  await enter(page)
+  await openMenu(page, 'Natal')
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Ver de novo o aviso de hoje' }).click()
+  const notice = page.locator('dialog.special-popup[open]')
+  await expect(notice.getByRole('heading', { name: 'O seu ano em três graças' })).toBeVisible()
+  await notice.getByRole('button', { name: 'Fechar o ano com Deus' }).click()
+  await expect(notice).toHaveCount(0)
+  await expect(page.locator('.page:visible .segmented button[aria-pressed="true"]')).toHaveText('Ano novo')
+})
+
 test('quando não dá para guardar, o app diz', async ({ page }) => {
   await enter(page)
   await page.evaluate(() => {

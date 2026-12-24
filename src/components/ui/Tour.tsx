@@ -12,6 +12,12 @@ function visible(selector: string): Element | null {
   return r.width > 0 && r.height > 0 ? el : null
 }
 
+function openOver(dialog: HTMLDialogElement | null) {
+  if (!dialog) return
+  if (!dialog.open) dialog.showModal()
+  return () => dialog.close()
+}
+
 interface Props {
   readonly label: string
   readonly steps: readonly TourStep[]
@@ -61,10 +67,10 @@ export function Tour({ label, steps, onDone }: Props) {
     <dialog
       className="tour"
       aria-label={label}
-      onClose={onDone}
-      ref={(el) => {
-        if (el && !el.open) el.showModal()
+      onClose={({ currentTarget }) => {
+        if (!currentTarget.open) onDone()
       }}
+      ref={openOver}
     >
       {box ? (
         <div className="tour-hole" style={{ top: box.top - PAD, left: box.left - PAD, width: box.width + PAD * 2, height: box.height + PAD * 2 }} />

@@ -1,9 +1,10 @@
 import { expect, type Page } from '@playwright/test'
+import { TOURS, tourKey, type TourId } from '../src/home/tours'
 
 export const TODAY = '2027-01-02'
 
 const NOTICES = ['natal', 'caminho', 'noite', 'natal-dia', 'reis']
-const PREFERENCES = { homeLayout: 2, onboardingSeen: true, toursSeen: ['hoje', 'santos', 'missario', 'oracoes', 'aprender'], noticesSeen: NOTICES, name: '', textSize: 'normal', devotionId: null, widgets: [] }
+const PREFERENCES = { homeLayout: 2, onboardingSeen: true, toursSeen: Object.keys(TOURS).map((id) => tourKey(id as TourId)), noticesSeen: NOTICES, name: '', textSize: 'normal', devotionId: null, widgets: [] }
 
 type Kept = Readonly<Record<string, unknown>>
 

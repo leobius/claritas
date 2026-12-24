@@ -19,7 +19,7 @@ import { AmbienceProvider } from './ambience/AmbienceProvider'
 import { MiniPlayer } from './components/chants/MiniPlayer'
 import { StorageNotice } from './components/ui/StorageNotice'
 import { Tour } from './components/ui/Tour'
-import { TOURS, TOUR_LABEL } from './home/tours'
+import { TOUR_LABEL, tourKey, tourPlace, TOURS } from './home/tours'
 import { ChantPlayerProvider } from './chants/player'
 import { liturgicalDay } from './liturgy/calendar'
 import { fromIsoKey, isoKey, sundayOnOrAfter, todayKey as computeTodayKey } from './liturgy/dates'
@@ -59,14 +59,18 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const page = currentPage(nav)
-  const tourTab = !page && prefs.onboardingSeen && !selected && !prefs.toursSeen.includes(nav.tab) ? nav.tab : null
+  const place = tourPlace({ tab: nav.tab, parte: nav.view?.parte, isMenuOpen: menuOpen, isCovered: Boolean(page || selected) })
+  const tour = place && prefs.onboardingSeen && !prefs.toursSeen.includes(tourKey(place)) ? place : null
   const finishTour = useCallback(() => {
-    if (tourTab) updatePrefs((p) => markTourSeen(p, tourTab))
-  }, [tourTab, updatePrefs])
+    if (!tour) return
+    updatePrefs((p) => markTourSeen(p, tourKey(tour)))
+    window.scrollTo({ top: 0 })
+    document.querySelector('.side-menu-panel')?.scrollTo({ top: 0 })
+  }, [tour, updatePrefs])
 
   const special = useMemo(() => activeSpecial(todayKey), [todayKey])
   const notice = special && currentNotice(special, todayKey)
-  const onHome = !page && nav.tab === 'hoje' && prefs.onboardingSeen && !tourTab && !selected && !menuOpen
+  const onHome = !page && nav.tab === 'hoje' && prefs.onboardingSeen && !tour && !selected && !menuOpen
   const showNotice = onHome && notice !== undefined && !prefs.noticesSeen.includes(notice.key)
 
   useLayoutEffect(() => {
@@ -183,7 +187,7 @@ export default function App() {
   )
 
   const enter = ({ page: next, motivo }: Arrival = {}) => {
-    updatePrefs((p) => finishOpening(p, { tours: Object.keys(TOURS), notice: notice?.key }))
+    updatePrefs((p) => finishOpening(p, notice?.key))
     if (motivo) updateJourney((current) => chooseMotive(current, motivo))
     const start = motivo === 'fundo' ? selectTab(INITIAL_NAV, 'missario', { data: isoKey(sundayOnOrAfter(fromIsoKey(todayKey))) }) : INITIAL_NAV
     const invited = page?.kind === 'convite' ? openPage(start, page) : start
@@ -196,7 +200,7 @@ export default function App() {
       if (!runTopBackHandler()) enter()
       return true
     }
-    if (tourTab) {
+    if (tour) {
       finishTour()
       return true
     }
@@ -256,7 +260,7 @@ export default function App() {
       )}
       <MiniPlayer />
       <StorageNotice saveFailed={saveFailed} />
-      {tourTab && <Tour key={tourTab} label={TOUR_LABEL[tourTab]} steps={TOURS[tourTab]} onDone={finishTour} />}
+      {tour && <Tour key={tour} label={TOUR_LABEL[tour]} steps={TOURS[tour]} onDone={finishTour} />}
       </AmbienceProvider>
       </ChantPlayerProvider>
     </AppContext>

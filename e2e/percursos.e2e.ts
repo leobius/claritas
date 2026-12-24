@@ -11,6 +11,7 @@ test('quem chega diz o que o trouxe, para no meio do caminho e continua dali', a
   const step = await page.locator('.immersive-title').innerText()
   await page.getByRole('button', { name: 'Fechar' }).click()
   await page.reload()
+  await page.locator('dialog.tour').getByRole('button', { name: 'Pular' }).click()
   await closeNotice(page)
   await page.locator('.home-row', { hasText: 'Você parou aqui' }).click()
   await expect(page.locator('.immersive-title')).toHaveText(step)

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_PREFERENCES, markTourSeen, parsePreferences, resetTours } from '../storage/preferences'
 import { placeCard } from './tourPlacement'
-import { TOURS } from './tours'
+import { tourPlace, TOURS } from './tours'
 
 describe('tutorial guiado', () => {
   it('cada aba tem passos com destaque e texto', () => {
@@ -12,6 +12,16 @@ describe('tutorial guiado', () => {
         expect(step.text).not.toMatch(/\b(missa|igreja)\b/)
       }
     }
+  })
+
+  it('o passeio espera a aba estar à vista, na parte que ele explica', () => {
+    const open = { isMenuOpen: false, isCovered: false } as const
+    expect(tourPlace({ ...open, tab: 'missario' })).toBe('missario')
+    expect(tourPlace({ ...open, tab: 'missario', parte: 'dia' })).toBe('missario')
+    expect(tourPlace({ ...open, tab: 'missario', parte: 'caderno' })).toBeNull()
+    expect(tourPlace({ ...open, tab: 'oracoes', parte: 'novenas' })).toBe('oracoes')
+    expect(tourPlace({ ...open, tab: 'santos', isCovered: true })).toBeNull()
+    expect(tourPlace({ tab: 'santos', isMenuOpen: true, isCovered: true })).toBe('menu')
   })
 
   it('o balão vai para baixo, para cima ou para o rodapé conforme o espaço', () => {
