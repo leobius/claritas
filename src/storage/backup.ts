@@ -2,6 +2,7 @@ import { todayKey } from '../liturgy/dates'
 import { addAppointment, loadAppointments, parseAppointments, persistAppointments } from './appointments'
 import { loadLivingRosary, parseLivingRosary, persistLivingRosary, setDecadeHour } from './livingRosary'
 import { loadMet, mergeMet, parseMet, persistMet } from './encounters'
+import { loadMemories, mergeMemories, parseMemories, persistMemories } from './memories'
 import { loadNotes, NOTE_FIELDS, parseNotes, persistNotes, type MassNote, type NoteBook } from './notes'
 import { loadNovenas, parseNovenas, persistNovenas } from './novenas'
 import { loadParish, mergeParish, parseParish, persistParish } from './parish'
@@ -34,6 +35,7 @@ export function createBackup(store: KeyValueStore | undefined = browserStore(), 
     rotina: loadRoutine(store),
     rosarioVivo: loadLivingRosary(store),
     combinados: loadAppointments(store),
+    memorias: loadMemories(store),
     preferencias: loadPreferences(store),
     ...(Object.keys(damaged).length > 0 && { danificado: damaged }),
   }
@@ -103,6 +105,7 @@ export function restoreBackup(text: string, store: KeyValueStore | undefined = b
     persistParish(mergeParish(loadParish(store), parseParish(raw.paroquia)), draft)
     persistLivingRosary(loadLivingRosary(store) ?? incomingGroup, draft)
     persistAppointments(parseAppointments(raw.combinados).reduce(addAppointment, loadAppointments(store)), draft)
+    persistMemories(mergeMemories(loadMemories(store), parseMemories(raw.memorias)), draft)
     persistRoutine(mergeRoutine(loadRoutine(store), parseRoutine(raw.rotina)), draft)
     if (isRecord(raw.preferencias)) savePreferences(mergePreferences(loadPreferences(store), parsePreferences(raw.preferencias)), draft)
   })

@@ -1,5 +1,7 @@
 import { Calendar } from './calendar/Calendar'
 import { ChantScreen } from './chants/ChantScreen'
+import { CustomScreen } from './customs/CustomScreen'
+import { CustomsScreen } from './customs/CustomsScreen'
 import { DevotionScreen } from './customize/DevotionScreen'
 import { SettingsScreen } from './customize/SettingsScreen'
 import { EncounterScreen } from './encounter/EncounterScreen'
@@ -59,6 +61,8 @@ export function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'pedir-oracao') return <AskPrayerScreen />
   if (page.kind === 'rosario-vivo') return <LivingRosaryScreen />
   if (page.kind === 'rezar-dezena') return <DecadePrayer />
+  if (page.kind === 'costumes') return <CustomsScreen />
+  if (page.kind === 'costume') return <CustomScreen key={page.id} id={page.id} />
   if (page.kind === 'ajuda') return <HelpScreen />
   if (page.kind === 'pais') return <ParentsScreen />
   if (page.kind === 'salvos') return <SavedScreen />

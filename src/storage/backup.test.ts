@@ -4,6 +4,7 @@ import { backupFileName, createBackup, mergeNotes, mergePreferences, restoreBack
 import { addAppointment, loadAppointments, persistAppointments } from './appointments'
 import { loadLivingRosary, namePlace, persistLivingRosary, setDecadeHour, startGroup } from './livingRosary'
 import { loadMet, meetSaint, persistMet } from './encounters'
+import { loadMemories, persistMemories } from './memories'
 import { loadNotes, persistNotes, updateNote } from './notes'
 import { loadParish, persistParish } from './parish'
 import { loadPreferences, savePreferences, setName, DEFAULT_PREFERENCES } from './preferences'
@@ -125,5 +126,17 @@ describe('cópia das anotações', () => {
 
   it('dá ao arquivo o nome com a data', () => {
     expect(backupFileName(EARLY)).toBe('claritas-copia-2027-01-01.json')
+  })
+
+  it('leva o que os avós contaram e o texto danificado, sem perder o que já está no aparelho', () => {
+    const source = memoryStore({ 'missario:salvos': '[quebrado' })
+    persistMemories({ angelus: 'O sino tocava às seis.' }, source)
+    const target = memoryStore()
+    persistMemories({ promessa: 'A pé até a gruta.' }, target)
+    const copy = createBackup(source)
+    expect(restoreBackup(copy, target).ok).toBe(true)
+    expect(loadMemories(target)).toEqual({ angelus: 'O sino tocava às seis.', promessa: 'A pé até a gruta.' })
+    loadSaved(source)
+    expect(JSON.parse(createBackup(source)).danificado).toEqual({ salvos: '[quebrado' })
   })
 })

@@ -53,7 +53,7 @@ export default function App() {
   const {
     prefs, updatePrefs, saved, updateSaved, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine,
     novenas, updateNovenas, livingRosary, updateLivingRosary, appointments, updateAppointments, journey, updateJourney,
-    notes, updateNotes, notesFailed, saveFailed,
+    notes, updateNotes, notesFailed, memories, updateMemories, saveFailed,
   } = useAppData()
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
@@ -169,8 +169,10 @@ export default function App() {
       notes,
       updateNotes,
       notesFailed,
+      memories,
+      updateMemories,
     }),
-    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas, livingRosary, updateLivingRosary, journey, updateJourney, appointments, updateAppointments, notes, updateNotes, notesFailed],
+    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas, livingRosary, updateLivingRosary, journey, updateJourney, appointments, updateAppointments, notes, updateNotes, notesFailed, memories, updateMemories],
   )
 
   const enter = ({ page: next, motivo }: Arrival = {}) => {

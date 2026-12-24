@@ -118,6 +118,7 @@ export function SideMenu({ open, onClose }: Props) {
           <Group title="Descobrir">
             {special && <Item icon="estrela" label={special.titulo} onClick={go(() => app.open({ kind: 'especial', id: special.id }))} />}
             <Item icon="calendario" label="Calendário" onClick={go(() => app.open({ kind: 'calendario' }))} />
+            <Item icon="casa" label="Costumes dos avós" onClick={go(() => app.open({ kind: 'costumes' }))} />
             <Item icon="ajuda" label="Perguntas" onClick={go(() => app.open({ kind: 'perguntas' }))} />
             <Item icon="nota" label="Canto gregoriano" onClick={go(() => app.open({ kind: 'tema', id: 'canto' }))} />
             <Item icon="missario" label="Missa Tridentina" onClick={go(() => app.selectTab('missario', { parte: 'tridentina' }))} />

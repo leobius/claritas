@@ -51,3 +51,16 @@ test('nenhuma aba sai da tela com a letra no máximo', async ({ page }) => {
   const last = await page.locator('.tab-bar button').last().boundingBox()
   expect((last?.x ?? 0) + (last?.width ?? 999)).toBeLessThanOrEqual(360)
 })
+
+test('o que a avó contou fica guardado no costume', async ({ page }) => {
+  await enter(page)
+  await openMenu(page, 'Costumes dos avós')
+  await expect(page.getByRole('heading', { name: 'Nesta época' })).toBeVisible()
+  await page.locator('.custom-row', { hasText: 'Folia de Reis' }).click()
+  await page.getByLabel('O que contaram').fill('O vô tocava caixa em Minas.')
+  await page.reload()
+  await closeNotice(page)
+  await openMenu(page, 'Costumes dos avós')
+  await page.locator('.custom-row', { hasText: 'Folia de Reis' }).click()
+  await expect(page.getByLabel('O que contaram')).toHaveValue('O vô tocava caixa em Minas.')
+})

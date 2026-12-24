@@ -9,6 +9,7 @@ import type { Preferences } from '../storage/preferences'
 import type { Routine } from '../storage/routine'
 import type { Appointment } from '../storage/appointments'
 import type { LivingRosary } from '../storage/livingRosary'
+import type { Memories } from '../storage/memories'
 import type { NoteBook } from '../storage/notes'
 import type { NovenaProgress } from '../storage/novenas'
 import type { SavedItem, SavedType } from '../storage/saved'
@@ -43,6 +44,8 @@ export interface AppApi {
   readonly journey: Journey
   readonly updateJourney: (update: (journey: Journey) => Journey) => void
   readonly appointments: readonly Appointment[]
+  readonly memories: Memories
+  readonly updateMemories: (update: (memories: Memories) => Memories) => void
   readonly notes: NoteBook
   readonly updateNotes: (update: (book: NoteBook) => NoteBook) => void
   readonly notesFailed: boolean

@@ -6,6 +6,9 @@ import { pathById } from '../../paths'
 import type { GuidedPath, PathId, PathScene } from '../../paths/types'
 import { QUESTIONS } from '../../questions'
 import { sceneFile } from '../../paths/sceneFile'
+import { CHAPTERS } from '../../customs'
+import { customsOfSeason } from '../../customs/season'
+import { CustomShelf } from '../customs/CustomShelf'
 import { QuestionList } from '../questions/QuestionsScreen'
 import { PageHeader } from '../ui/PageHeader'
 import { TileGrid } from '../ui/TileGrid'
@@ -68,6 +71,20 @@ function QuestionsBlock() {
   )
 }
 
+function CustomsBlock() {
+  const { open, todayKey } = useApp()
+  const now = useMemo(() => customsOfSeason(todayKey), [todayKey])
+  return (
+    <section className="saints-block">
+      <h2>Costumes dos avós</h2>
+      <CustomShelf customs={now.length > 0 ? now : CHAPTERS[0].costumes} />
+      <button type="button" className="button secondary" onClick={() => open({ kind: 'costumes' })}>
+        Ver todos
+      </button>
+    </section>
+  )
+}
+
 export function LearnScreen() {
   const { open } = useApp()
   const first = pathById(FIRST_PATH)
@@ -80,6 +97,7 @@ export function LearnScreen() {
         <TileGrid label="Temas" tiles={TOPICS} value={null} onChange={(id) => open({ kind: 'tema', id })} className="topic-picker" />
       </section>
       <PathShelf />
+      <CustomsBlock />
       <QuestionsBlock />
     </section>
   )
