@@ -1,6 +1,7 @@
 import { Activity, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { runTopBackHandler } from './app/backHandlers'
 import { AppContext, type AppApi } from './app/context'
+import { markTextSize } from './app/textZoom'
 import { useAppData } from './app/useAppData'
 import { useClockValue } from './app/useClockValue'
 import { PageView } from './components/PageView'
@@ -69,7 +70,7 @@ export default function App() {
   const showNotice = onHome && notice !== undefined && !prefs.noticesSeen.includes(notice.key)
 
   useLayoutEffect(() => {
-    document.documentElement.dataset.letra = prefs.textSize
+    markTextSize(prefs.textSize)
   }, [prefs.textSize])
 
   const todayColor = useMemo(() => liturgicalDay(fromIsoKey(todayKey)).color, [todayKey])

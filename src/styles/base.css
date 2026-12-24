@@ -297,3 +297,8 @@ img {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+[data-texto='enorme'] :is(h1, h2, h3, p, li, strong) {
+  hyphens: auto;
+  hyphenate-limit-chars: 12 4 4;
+}

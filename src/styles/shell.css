@@ -39,7 +39,7 @@
   border-radius: 20px;
   background: transparent;
   color: var(--ink-faint);
-  font-size: min(0.72rem, 14.5px);
+  font-size: min(0.72rem, calc(14.5px / var(--zoom)));
   font-weight: 500;
   transition: background-color 180ms ease, color 180ms ease;
 }
@@ -77,7 +77,7 @@
 .tab-header h1 {
   flex: 1;
   min-width: 0;
-  font-size: 1.9rem;
+  font-size: min(1.9rem, calc(13vw / var(--zoom)));
 }
 
 .page {

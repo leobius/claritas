@@ -135,6 +135,14 @@
   max-width: 78%;
 }
 
+[data-texto='enorme'] :is(.moment-sun, .moment-halo, .moment-star, .moment-chapel) {
+  display: none;
+}
+
+[data-texto='enorme'] .moment-text {
+  max-width: 100%;
+}
+
 .sky-aurora {
   color: #4a2f22;
   background: linear-gradient(180deg, #cfe2f4, #fde3cd 58%, #ffd2a6);

@@ -197,7 +197,7 @@
   padding: 2px 14px;
   border-radius: 999px;
   font-family: var(--font-body);
-  font-size: min(1.12rem, 18px);
+  font-size: min(1.12rem, calc(18px / var(--zoom)));
   white-space: nowrap;
   font-style: italic;
   line-height: 1.3;

@@ -208,13 +208,13 @@
 }
 
 .week-letter {
-  font-size: min(0.76rem, 15px);
+  font-size: min(0.76rem, calc(15px / var(--zoom)));
   font-weight: 500;
   color: var(--ink-faint);
 }
 
 .week-number {
-  font-size: min(1.12rem, 23px);
+  font-size: min(1.12rem, calc(23px / var(--zoom)));
   font-weight: 600;
   line-height: 1.2;
 }
