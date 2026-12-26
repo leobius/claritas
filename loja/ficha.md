@@ -89,12 +89,12 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.7.0
+## Notas da versão 1.7.1
 
 ```
-Treze novenas famosas, cada uma com pinturas, história, símbolo e a oração guiada, dia por dia.
-Da novena se vai à história do santo, e do santo à novena.
-A Missa tridentina ganhou nova tela: por que ela é importante, de onde vem e o acompanhamento em latim e português.
-Cantos litúrgicos por coros, no lugar das gravações antigas, com letra e tradução.
+A Bíblia agora fica na tela Hoje, e lembra onde você parou.
+Hoje mostra quantos dias faltam para a próxima festa, e o menu, para a do seu santo de devoção.
+O app ficou mais enxuto: saíram telas e textos que se repetiam em dois lugares.
+O Terço do Aprender abre a oração completa, com voz e passo a passo.
 Se achar algum erro, conte para nós. Deus lhe pague!
 ```
