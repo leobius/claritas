@@ -27,6 +27,8 @@ import { TopicScreen } from './learn/TopicScreen'
 import { LiturgyScreen } from './missal/LiturgyScreen'
 import { ParishScreen } from './parish/ParishScreen'
 import { PathScreen } from './paths/PathScreen'
+import { NovenaPage } from './novenas/NovenaPage'
+import { NovenaPrayer } from './novenas/NovenaPrayer'
 import { GuidedPrayerScreen } from './prayers/GuidedPrayerScreen'
 import { PrayerDetail } from './prayers/PrayerDetail'
 import { QuestionScreen } from './questions/QuestionScreen'
@@ -50,10 +52,13 @@ import { AskPrayerScreen } from './together/AskPrayerScreen'
 import { InviteScreen } from './together/InviteScreen'
 import { RosaryTogetherScreen } from './together/RosaryTogetherScreen'
 import { TogetherScreen } from './together/TogetherScreen'
+import { MassReader } from './tridentine/MassReader'
+import { TridentineTopic } from './tridentine/TridentineTopic'
 import { ModerationScreen } from './wall/ModerationScreen'
 import { WallIntentionScreen } from './wall/WallIntentionScreen'
 import { WallScreen } from './wall/WallScreen'
 import type { Page } from '../navigation/routes'
+import { novenaById } from '../novenas'
 import { saintById } from '../saints'
 
 export function PageView({ page }: { readonly page: Page }) {
@@ -110,7 +115,16 @@ export function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'rezar-via-sacra') return <WayPrayer isShort={page.curta ?? false} />
   if (page.kind === 'guiada') return <GuidedPrayerScreen key={page.id} id={page.id} />
   if (page.kind === 'especial') return <SpecialScreen key={page.id} id={page.id} parte={page.parte} />
-  if (page.kind === 'oracao') return <PrayerDetail key={page.id} id={page.id} />
+  if (page.kind === 'tridentina') return <TridentineTopic key={page.id} id={page.id} />
+  if (page.kind === 'acompanhar-missa') return <MassReader />
+  if (page.kind === 'rezar-novena') {
+    const praying = novenaById(page.id)
+    return praying ? <NovenaPrayer key={page.id} novena={praying} /> : <PrayerDetail key={page.id} id={page.id} />
+  }
+  if (page.kind === 'oracao') {
+    const novena = novenaById(page.id)
+    return novena ? <NovenaPage key={page.id} novena={novena} /> : <PrayerDetail key={page.id} id={page.id} />
+  }
   const saint = saintById(page.id)
   return saint ? <SaintPage key={saint.id} saint={saint} /> : <SaintsList />
 }

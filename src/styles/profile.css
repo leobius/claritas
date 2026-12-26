@@ -192,10 +192,3 @@
   line-height: 1.45;
   resize: vertical;
 }
-
-.novena-control {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px;
-}

@@ -16,7 +16,7 @@ describe('busca em todo o app', () => {
     expect(first('via sacra')).toBe('Via-Sacra')
     expect(titles('fogueira')).toContain('Fogueira e mastro de São João')
     expect(titles('confissão').some((title) => /confiss/i.test(title))).toBe(true)
-    expect(titles('crux fidelis')).toContain('Crux fidelis')
+    expect(titles('locus iste')).toContain('Locus iste')
   })
 
   it('acha oração por um pedaço do texto e santo pelo que viveu', () => {

@@ -11,6 +11,7 @@ import { TileGrid, type Tile } from '../ui/TileGrid'
 import { CATEGORY_INFO, CATEGORY_ORDER, groupPrayers } from './categories'
 import { GuideSheet } from './GuideSheet'
 import { GuidedPrayerTeaser } from './GuidedPrayerScreen'
+import { NovenaList } from '../novenas/NovenaList'
 import { MomentCard } from './MomentCard'
 import { RosaryTeaser } from '../rosary/RosaryTeaser'
 import { WayTeaser } from '../viaSacra/WayTeaser'
@@ -63,7 +64,7 @@ export function PrayersScreen({ parte }: { readonly parte?: string }) {
         <section key={id} ref={index === 0 ? firstGroup : undefined} className="prayer-group" aria-labelledby={`cat-${id}`}>
           <h2 id={`cat-${id}`} className="group-title">{CATEGORY_INFO[id].label}</h2>
           <p className="group-intro">{CATEGORY_INFO[id].intro}</p>
-          <ul className="compact-list">
+          {id === 'novenas' && !isSearching ? <NovenaList /> : <ul className="compact-list">
             {list.map((prayer) => (
               <li key={prayer.id}>
                 <button type="button" className="compact-item" onClick={() => open({ kind: 'oracao', id: prayer.id })}>
@@ -75,7 +76,7 @@ export function PrayersScreen({ parte }: { readonly parte?: string }) {
                 </button>
               </li>
             ))}
-          </ul>
+          </ul>}
         </section>
       ))}
       <GuideSheet open={guideOpen} onClose={() => setGuideOpen(false)} />

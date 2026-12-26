@@ -1,6 +1,6 @@
-import type { Chant } from '../../chants/types'
+import type { CreditedTrack } from '../../chants/types'
 
-export function SongCredit({ song: { interprete, licenca, fonte } }: { readonly song: Chant }) {
+export function SongCredit({ song: { interprete, licenca, fonte } }: { readonly song: CreditedTrack }) {
   return (
     <p className="source">
       Gravação: {interprete} · {licenca} ·{' '}

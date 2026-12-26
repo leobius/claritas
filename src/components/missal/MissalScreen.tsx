@@ -10,7 +10,6 @@ import { Segmented } from '../ui/Segmented'
 import { WeekStrip } from '../home/WeekStrip'
 import { DateButton } from './DateButton'
 import { DayLinks } from './DayLinks'
-import { DayPicker } from './DayPicker'
 import { DaySummary } from './DaySummary'
 import { MassSteps } from './MassSteps'
 import { NotebookView } from './NotebookView'
@@ -72,12 +71,7 @@ export function MissalScreen({ parte, data }: Props) {
         </>
       )}
       {view === 'missa' && <MassSteps parts={MASS_PARTS} />}
-      {view === 'tridentina' && (
-        <>
-          <DayPicker dateKey={dateKey} todayKey={todayKey} onChange={setDateKey} />
-          <TridentineView dateKey={dateKey} />
-        </>
-      )}
+      {view === 'tridentina' && <TridentineView />}
       {view === 'caderno' && <TonightNotebook chosenKey={chosenKey} writing={writing} onWrite={setWriting} onChangeDate={setDateKey} />}
     </div>
   )

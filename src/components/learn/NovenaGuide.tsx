@@ -1,7 +1,7 @@
 import { prefersStill } from '../../app/prefersStill'
 import { useEffect, useState } from 'react'
 import { useApp } from '../../app/context'
-import { PRAYERS, PRAYER_GUIDE } from '../../prayers'
+import { PRAYER_GUIDE } from '../../prayers'
 
 const DAYS = 9
 const STEP_MS = 900
@@ -39,10 +39,9 @@ function Candles({ lit }: { readonly lit: number }) {
 }
 
 export function NovenaGuide() {
-  const { open } = useApp()
+  const { selectTab } = useApp()
   const lit = useLitCount()
   const section = PRAYER_GUIDE.find((s) => s.id === 'o-que-e-novena')
-  const novenas = PRAYERS.filter((p) => p.categoria === 'novenas')
   return (
     <article className="panel novena-guide">
       <p className="eyebrow">Nove dias de oração</p>
@@ -63,14 +62,10 @@ export function NovenaGuide() {
         <li>Se puder, inclua a Missa e a confissão nesses dias, e termine agradecendo, seja qual for a resposta de Deus.</li>
       </ol>
       <h3 className="novena-subtitle">Novenas no app</h3>
-      <div className="novena-links">
-        {novenas.map((n) => (
-          <button key={n.id} type="button" className="button secondary" onClick={() => open({ kind: 'oracao', id: n.id })}>
-            {n.titulo}
-          </button>
-        ))}
-      </div>
-      <p className="reading soft">Na página de cada novena, toque em "Começar a novena hoje": o app acompanha os nove dias com você.</p>
+      <p className="reading">Escolha uma e toque em "Começar hoje": o app acompanha os dias com você.</p>
+      <button type="button" className="button primary" onClick={() => selectTab('oracoes', { parte: 'novenas' })}>
+        Ver as novenas
+      </button>
     </article>
   )
 }

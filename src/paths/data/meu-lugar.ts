@@ -28,7 +28,7 @@ const path: GuidedPath = {
       titulo: 'Cantar ou tocar',
       texto: 'O coral reza cantando e ajuda os outros a rezar. Voz bonita ajuda, ensaio ajuda mais. Se você toca um instrumento, conte isso a quem cuida da música.',
       dizer: 'Eu toco violão. Vocês precisam de alguém?',
-      veja: { rotulo: 'Ouvir o canto gregoriano', leva: { tipo: 'pagina', page: { kind: 'tema', id: 'canto' } } },
+      veja: { rotulo: 'Ouvir os cantos litúrgicos', leva: { tipo: 'pagina', page: { kind: 'tema', id: 'canto' } } },
       cena: 'leitura',
     },
     {

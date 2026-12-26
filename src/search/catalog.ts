@@ -117,7 +117,7 @@ export function searchGroups(): readonly SearchGroup[] {
     },
     {
       id: 'cantos',
-      titulo: 'Canto gregoriano',
+      titulo: 'Cantos litúrgicos',
       itens: CHANTS.map(({ slug, titulo, tema, sobre }) => ({ id: slug, titulo, detalhe: tema, corpo: [sobre], leva: page({ kind: 'canto', id: slug }) })),
     },
   ]

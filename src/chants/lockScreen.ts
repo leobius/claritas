@@ -1,4 +1,4 @@
-import { GREGORIAN } from './carols'
+import { LITURGICAL } from './carols'
 import type { TrackPlayer } from './engine'
 import type { Track } from './types'
 
@@ -32,7 +32,7 @@ export function freshPlace(seconds: number, last: number): number {
   return ms > 0 ? ms - 1 : 1
 }
 
-const metadataOf = ({ titulo, interprete, genero }: Track) => ({ title: titulo, artist: interprete, album: `Claritas · ${genero ?? GREGORIAN}` })
+const metadataOf = ({ titulo, interprete, genero }: Track) => ({ title: titulo, artist: interprete, album: `Claritas · ${genero ?? LITURGICAL}` })
 
 async function answer(session: Session, player: TrackPlayer): Promise<void> {
   const skip = (direction: 1 | -1) => (action: SystemAction) => player.skip(direction * (action.seekOffset ?? SYSTEM_SKIP_S))

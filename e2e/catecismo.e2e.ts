@@ -11,7 +11,7 @@ test('o Catecismo vai da parte ao tema e ao texto, e lembra onde parou', async (
   await expect(page.getByRole('button', { name: /Resumindo/ })).toBeVisible()
   await page.getByRole('button', { name: /fonte e cume/ }).click()
   await expect(page.locator('.catechism-paragraph:visible').first()).toContainText('completa a iniciação cristã')
-  expect(await kept(page, 'catecismo-parada')).toBe('1322')
+  await expect.poll(() => kept(page, 'catecismo-parada')).toBe('1322')
   await page.getByRole('button', { name: /Próximo/ }).click()
   await expect(page.locator('h1:visible')).toHaveText('Como se chama este sacramento?')
   await goBack(page)

@@ -63,7 +63,7 @@ PRIMEIROS PASSOS
 • Perguntas que todo mundo tem, com respostas honestas.
 • "Que imagem é esta?": descubra quem está no altar pelo que a imagem segura.
 
-CANTO GREGORIANO
+CANTOS LITÚRGICOS
 • Cantos para cada tempo do ano, que continuam tocando com a tela apagada.
 
 SIMPLES E GRATUITA
@@ -89,15 +89,12 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.6.0
+## Notas da versão 1.7.0
 
 ```
-Bíblia por livros e capítulos, com o que o Catecismo diz dos versículos.
-Catecismo inteiro, com busca e "Em palavras simples".
-Glossário com 100 palavras da Igreja, muitas com imagem.
-Todas as leituras da Missa do dia, com reflexões dos santos.
-A história do santo do dia em áudio, até com a tela bloqueada.
-Ladainha de Nossa Senhora, Quaresma de São Miguel, Quarenta Horas, Sete Igrejas e o toque dos sinos.
-Uma página sobre escrúpulos.
+Treze novenas famosas, cada uma com pinturas, história, símbolo e a oração guiada, dia por dia.
+Da novena se vai à história do santo, e do santo à novena.
+A Missa tridentina ganhou nova tela: por que ela é importante, de onde vem e o acompanhamento em latim e português.
+Cantos litúrgicos por coros, no lugar das gravações antigas, com letra e tradução.
 Se achar algum erro, conte para nós. Deus lhe pague!
 ```

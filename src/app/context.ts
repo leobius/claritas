@@ -41,6 +41,7 @@ export interface AppApi {
   readonly replayTours: () => void
   readonly novenas: readonly NovenaProgress[]
   readonly startNovena: (prayerId: string, startDate?: string) => void
+  readonly markNovenaPrayed: (prayerId: string, on?: string) => void
   readonly stopNovena: (prayerId: string) => void
   readonly livingRosary: LivingRosary | null
   readonly updateLivingRosary: (update: (group: LivingRosary | null) => LivingRosary | null) => void

@@ -80,3 +80,8 @@ export function weekLine(season: Season, week: number): string {
   if (week <= 0) return SEASON_LABEL[season]
   return `${week}ª Semana ${SEASON_PHRASE[season]}`
 }
+
+export function dateAhead(date: Date, todayKey: string): string {
+  const year = String(date.getUTCFullYear())
+  return todayKey.startsWith(year) ? shortDate(date) : `${shortDate(date)} de ${year}`
+}

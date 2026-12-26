@@ -40,6 +40,7 @@ function Credits({ chant, lyrics }: { readonly chant: Chant; readonly lyrics?: C
           <a className="source-link" href={chant.fonte} target="_blank" rel="noopener noreferrer">
             ver a origem
           </a>
+          . O começo e o fim foram cortados, e o volume, igualado.
         </li>
         {lyrics && <li>Letra: {lyrics.fonte}</li>}
       </ul>

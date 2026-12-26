@@ -130,7 +130,7 @@ export const ADVENT_WEEKDAYS: Readonly<Record<string, CardContent>> = {
     titulo: 'Rorate caeli',
     texto:
       '"Céus, deixai cair o orvalho, e as nuvens chovam o Justo" (Is 45,8). Em latim, Rorate caeli desuper: as palavras deram nome a um dos cantos mais conhecidos do Advento. Os discípulos de João perguntam a Jesus se Ele é quem havia de vir, e Ele responde com as obras: os cegos veem, os pobres são evangelizados (Lc 7,19-23).',
-    paraViverHoje: 'Ouvir ou cantar o Rorate caeli, o canto gregoriano do Advento.',
+    paraViverHoje: 'Repetir durante o dia, devagar: "Céus, deixai cair o orvalho, e as nuvens chovam o Justo".',
   },
   '3-4': {
     titulo: 'Amor eterno',

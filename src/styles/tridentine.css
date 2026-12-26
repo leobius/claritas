@@ -1,0 +1,256 @@
+.tridentine-cover {
+  position: relative;
+  isolation: isolate;
+  margin: 0 -18px;
+}
+
+.tridentine-cover::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 30% 0 -40px;
+  background:
+    radial-gradient(70% 34% at 10% 46%, var(--luz-a), transparent 74%),
+    radial-gradient(70% 34% at 92% 54%, var(--luz-b), transparent 74%),
+    radial-gradient(90% 30% at 50% 84%, var(--luz-c), transparent 76%);
+  opacity: 0.8;
+}
+
+.tridentine-cover > img {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 42svh, 420px);
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 62%, transparent);
+  mask-image: linear-gradient(transparent, #000 7%, #000 62%, transparent);
+}
+
+.tridentine-cover > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: -34px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.tridentine-cover h2 {
+  font-size: clamp(1.9rem, 8.6vw, 2.4rem);
+  font-weight: 540;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+}
+
+.tridentine-cover p {
+  max-width: 32ch;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.42;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.tridentine-cover .button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.tridentine-why,
+.tridentine-more {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tridentine-why h2,
+.tridentine-more h2 {
+  font-size: 1.5rem;
+  font-weight: 540;
+  line-height: 1.15;
+}
+
+.reason-shelf {
+  grid-auto-columns: min(17.4rem, 78vw);
+}
+
+.reason-shelf .path-card {
+  gap: 0;
+  padding-bottom: 20px;
+}
+
+.reason-shelf .path-card img {
+  height: 10.6rem;
+}
+
+.reason-shelf h3 {
+  padding: 16px 18px 6px;
+  font-family: var(--font-title);
+  font-size: 1.28rem;
+  font-weight: 560;
+  line-height: 1.16;
+}
+
+.reason-shelf p {
+  padding: 0 18px;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.44;
+}
+
+.saint-cover.is-short .saint-cover-art {
+  height: clamp(240px, 40svh, 400px);
+}
+
+.tridentine-topic {
+  gap: 26px;
+}
+
+.tridentine-topic h1 {
+  font-size: clamp(1.9rem, 8.6vw, 2.5rem);
+  font-weight: 540;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.tridentine-call {
+  font-family: var(--font-body);
+  font-size: 1.22rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.tridentine-topic .custom-part {
+  gap: 6px;
+}
+
+.day-1962 {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mass-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: art-in 520ms ease-out;
+}
+
+.posture.is-large {
+  align-self: flex-start;
+  padding: 7px 16px;
+  font-size: 1.04rem;
+}
+
+.posture.is-large::first-letter {
+  text-transform: uppercase;
+}
+
+.mass-what {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.dialogue {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--hairline-strong);
+  list-style: none;
+}
+
+.dialogue li {
+  padding-left: 14px;
+  border-left: 3px solid var(--hairline-strong);
+}
+
+.dialogue .is-resposta,
+.dialogue .is-alternando {
+  border-left-color: var(--gold);
+}
+
+.dialogue small {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+
+.dialogue [lang='la'] {
+  font-family: var(--font-title);
+  font-size: 1.22rem;
+  line-height: 1.3;
+}
+
+.dialogue .is-resposta [lang='la'],
+.dialogue .is-alternando [lang='la'] {
+  font-weight: 600;
+}
+
+.dialogue p:last-child {
+  margin-top: 2px;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.mass-progress {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+}
+
+.mass-progress span {
+  flex-basis: 0;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 4px rgba(20, 16, 12, 0.35);
+}
+
+.mass-progress i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transition: width 300ms ease;
+}
+
+.mass-jump h3 {
+  margin: 18px 0 4px;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--gold-on-light);
+}
+
+.mass-jump ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mass-jump li + li {
+  border-top: 1px solid var(--hairline);
+}
+
+.mass-jump button {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  text-align: left;
+  font-size: 1.04rem;
+  background: none;
+}
+
+.mass-jump [aria-current] {
+  font-weight: 700;
+}

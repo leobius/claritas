@@ -2,6 +2,7 @@ import { fromIsoKey, daysBetween } from '../liturgy/dates'
 import { longDate, shortDate } from '../liturgy/labels'
 import { placeAt } from '../livingRosary/places'
 import { hourLabel } from '../parish/reminders'
+import { novenaDays } from '../novenas/length'
 import { prayerById } from '../prayers'
 import { linkFor } from './link'
 import type { Gathering } from './types'
@@ -46,7 +47,7 @@ function linesFor(gathering: Gathering, { todayKey, igreja }: Context): readonly
     return [`Vou à Missa ${dayWithHour(gathering.dia, gathering.hora, todayKey)}${place}. Quer ir comigo? Eu te espero na porta.`]
   }
   const name = prayerById(gathering.novena)?.titulo ?? 'uma novena'
-  return [`Reza comigo? ${name}: são nove dias, uma oração por dia, a partir de ${shortDate(fromIsoKey(gathering.inicio))}.`]
+  return [`Reza comigo? ${name}: são ${novenaDays(gathering.novena)}, uma oração por dia, a partir de ${shortDate(fromIsoKey(gathering.inicio))}.`]
 }
 
 export function messageFor(gathering: Gathering, context: Context): string {

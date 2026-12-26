@@ -1,7 +1,7 @@
 import { reachPrayer, recentStop, type PrayerStop } from './rosaryStop'
 import { browserStore, isRecord, readJson, writeJson, type KeyValueStore } from './store'
 
-export type ReadingKind = 'guiada' | 'encontro'
+export type ReadingKind = 'guiada' | 'encontro' | 'missa' | 'novena'
 
 export type ReadingStops = Readonly<Record<ReadingKind, PrayerStop<string> | null>>
 
@@ -10,7 +10,7 @@ interface Reading {
   readonly total: number
 }
 
-export const NO_STOPS: ReadingStops = { guiada: null, encontro: null }
+export const NO_STOPS: ReadingStops = { guiada: null, encontro: null, missa: null, novena: null }
 
 const KEY = 'leitura-parada'
 
@@ -32,7 +32,7 @@ function parseStop(raw: unknown): PrayerStop<string> | null {
 
 export function loadReadingStops(store: KeyValueStore | undefined = browserStore()): ReadingStops {
   const raw = readJson(store, KEY)
-  return isRecord(raw) ? { guiada: parseStop(raw.guiada), encontro: parseStop(raw.encontro) } : NO_STOPS
+  return isRecord(raw) ? { guiada: parseStop(raw.guiada), encontro: parseStop(raw.encontro), missa: parseStop(raw.missa), novena: parseStop(raw.novena) } : NO_STOPS
 }
 
 export function persistReadingStops(stops: ReadingStops, store: KeyValueStore | undefined = browserStore()): boolean {

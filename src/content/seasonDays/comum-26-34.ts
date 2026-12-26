@@ -324,7 +324,7 @@ export const ORDINARY_WEEKDAYS_26_34: Readonly<Record<string, CardContent>> = {
     titulo: 'Levantai a cabeça',
     texto:
       'O Filho do Homem virá com poder e glória, e nesse dia os seus devem levantar a cabeça, porque a libertação está próxima (Lc 21,20-28). É o que professamos no Creio: Cristo virá julgar os vivos e os mortos. O hino medieval Dies irae, que une o tremor e a confiança, é facultativo na Liturgia das Horas em latim nesta última semana.',
-    paraViverHoje: 'Ouvir o Dies irae em canto gregoriano, com a tradução ao lado.',
+    paraViverHoje: 'Rezar o Creio com calma e parar em "há de vir a julgar os vivos e os mortos".',
   },
   '34-5': {
     titulo: 'Palavras que não passam',

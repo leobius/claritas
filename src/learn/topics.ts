@@ -16,7 +16,7 @@ export const TOPICS: readonly Topic[] = [
   { id: 'confissao', label: 'Confissão', titulo: 'A confissão, passo a passo', icon: 'chave' },
   { id: 'sacramentos', label: 'Sacramentos', titulo: 'Os sete sacramentos', icon: 'gota' },
   { id: 'novena', label: 'Novena', titulo: 'O que é uma novena', icon: 'oracoes' },
-  { id: 'canto', label: 'Canto', titulo: 'O canto gregoriano', icon: 'nota' },
+  { id: 'canto', label: 'Canto', titulo: 'Cantos litúrgicos', icon: 'nota' },
   { id: 'ano', label: 'Ano e cores', titulo: 'O ano da Igreja e as cores', icon: 'calendario' },
 ]
 

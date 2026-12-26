@@ -3,6 +3,7 @@ import { CHANTS } from '../../chants/catalog'
 import { chantOfDay } from '../../chants/chantOfDay'
 import { useChantPlayer, type ChantPlayerApi } from '../../chants/context'
 import type { Track } from '../../chants/types'
+import { focusOf } from '../../content/artLight'
 import { dayCard } from '../../content/dayCard'
 import { fromIsoKey, weekday } from '../../liturgy/dates'
 import type { LiturgicalDay } from '../../liturgy/types'
@@ -13,12 +14,18 @@ import { saintById } from '../../saints'
 import { coverOfCelebration } from '../../saints/featured'
 import { minutesOf, storyTrack } from '../../saints/storyAudio'
 import { activeSpecial, currentNotice } from '../../specials'
-import { NOVENA_DAYS, novenaDay, visibleNovenas } from '../../storage/novenas'
+import { NOVENAS, novenaById } from '../../novenas'
+import { novenaLength } from '../../novenas/length'
+import { nextSeason } from '../../novenas/season'
+import { novenaState, rowLabel } from '../../novenas/state'
+import { novenaFor, visibleNovenas } from '../../storage/novenas'
 import { Icon } from '../ui/Icon'
 import { WayRow } from '../viaSacra/WayRow'
 import { HomeRow } from './HomeRow'
 import { JourneyRow } from './JourneyRow'
 import { RosaryStopRow } from './RosaryStopRow'
+
+const FRESH_DAYS = 2
 
 function SpecialRow() {
   const { todayKey, open } = useApp()
@@ -48,17 +55,32 @@ function NovenaRows() {
   return visibleNovenas(novenas, todayKey).map((novena) => {
     const prayer = prayerById(novena.prayerId)
     if (!prayer) return null
-    const day = novenaDay(novena, todayKey)
+    const art = novenaById(novena.prayerId)?.imagens.capa
     return (
       <HomeRow
         key={novena.prayerId}
-        media={<Icon name="oracoes" />}
-        label={day > NOVENA_DAYS ? 'Concluída. Deus seja louvado' : `Sua novena · dia ${day} de ${NOVENA_DAYS}`}
+        media={art ? <img src={art.arquivo} alt="" style={{ objectPosition: focusOf(art) }} /> : <Icon name="oracoes" />}
+        label={rowLabel(novenaState(novena, todayKey), novenaLength(novena.prayerId))}
         title={prayer.titulo}
         onClick={() => open({ kind: 'oracao', id: novena.prayerId })}
       />
     )
   })
+}
+
+function NovenaSeasonRow() {
+  const { novenas, todayKey, open } = useApp()
+  const novena = NOVENAS.find((item) => (nextSeason(item, todayKey).dia ?? FRESH_DAYS + 1) <= FRESH_DAYS)
+  if (!novena || novenaFor(novenas, novena.id)) return null
+  const { id, titulo, imagens } = novena
+  return (
+    <HomeRow
+      media={<img src={imagens.capa.arquivo} alt="" style={{ objectPosition: focusOf(imagens.capa) }} />}
+      label={nextSeason(novena, todayKey).dia === 1 ? 'Começa hoje' : 'Começou ontem, ainda dá tempo'}
+      title={titulo}
+      onClick={() => open({ kind: 'oracao', id })}
+    />
+  )
 }
 
 interface SoundRowProps {
@@ -109,6 +131,7 @@ export function HomeRows({ day }: { readonly day: LiturgicalDay }) {
       <JourneyRow />
       <SpecialRow />
       <NovenaRows />
+      <NovenaSeasonRow />
       <StoryRow day={day} />
       <ChantRow day={day} />
     </div>

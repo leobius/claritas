@@ -2,10 +2,13 @@ import { Suspense, use, type ReactNode } from 'react'
 import { useApp } from '../../app/context'
 import { lightOf, paintingOf } from '../../content/artLight'
 import { coverOf, loadStories } from '../../saints/encontros'
+import { novenaOfSaint } from '../../novenas'
+import { novenaDays } from '../../novenas/length'
 import { storyTrack } from '../../saints/storyAudio'
 import type { Saint } from '../../saints/types'
 import { ArtCredit } from '../ui/ArtCredit'
 import { SourceText } from '../ui/SourceText'
+import { NovenaCard } from '../novenas/NovenaCard'
 import { SaintCover } from './SaintCover'
 import { StoryButton } from './StoryButton'
 import { TieCard } from './TieCard'
@@ -93,6 +96,12 @@ function Sources({ sources }: { readonly sources: readonly string[] }) {
   )
 }
 
+function SaintNovena({ id }: { readonly id: string }) {
+  const { open } = useApp()
+  const novena = novenaOfSaint(id)
+  return novena ? <NovenaCard novena={novena} label={`Rezar por ${novenaDays(novena.id)}`} onOpen={() => open({ kind: 'oracao', id: novena.id })} /> : null
+}
+
 export function SaintPage({ saint }: { readonly saint: Saint }) {
   const cover = coverOf(saint.id)
   if (!cover) throw new Error(`Santo sem capa: ${saint.id}`)
@@ -106,6 +115,7 @@ export function SaintPage({ saint }: { readonly saint: Saint }) {
           <p className="saint-prayer">{saint.oracao}</p>
         </section>
       )}
+      <SaintNovena id={saint.id} />
       <Suspense fallback={null}>
         <Tie id={saint.id} />
       </Suspense>

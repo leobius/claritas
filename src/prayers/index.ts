@@ -5,10 +5,12 @@ import { MOMENTOS } from './data/momentos'
 import { NOVENAS } from './data/novenas'
 import { MYSTERIES, STEPS } from './data/rosary'
 import { SALMOS } from './data/salmos'
+import { NOVENAS as NOVENA_PAGES } from '../novenas'
+import { novenaAsPrayer } from '../novenas/asPrayer'
 import type { GuideSection, Prayer, RosaryMysterySet } from './types'
 
 export const PRAYER_GUIDE: readonly GuideSection[] = GUIDE_SECTIONS
-export const PRAYERS: readonly Prayer[] = [...BASICAS, ...MARIANAS, ...MOMENTOS, ...SALMOS, ...NOVENAS]
+export const PRAYERS: readonly Prayer[] = [...BASICAS, ...MARIANAS, ...MOMENTOS, ...SALMOS, ...NOVENAS, ...NOVENA_PAGES.filter(({ id }) => NOVENAS.every((prayer) => prayer.id !== id)).map(novenaAsPrayer)]
 export const ROSARY_STEPS: readonly string[] = STEPS
 export const ROSARY_MYSTERIES: readonly RosaryMysterySet[] = MYSTERIES
 

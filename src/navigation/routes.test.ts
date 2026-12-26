@@ -16,6 +16,14 @@ describe('navegação', () => {
     expect(openPage(a, { kind: 'santo', id: 'y' }).stack).toHaveLength(2)
   })
 
+  it('ir e voltar entre o santo e a novena não empilha páginas', () => {
+    const saint = openPage(INITIAL_NAV, { kind: 'santo', id: 'santa-rita-de-cassia' })
+    const novena = openPage(saint, { kind: 'oracao', id: 'novena-santa-rita' })
+    expect(openPage(novena, { kind: 'santo', id: 'santa-rita-de-cassia' })).toEqual(saint)
+    const search = openPage(openPage(INITIAL_NAV, { kind: 'buscar', texto: 'rita' }), { kind: 'santo', id: 'x' })
+    expect(openPage(search, { kind: 'buscar', texto: 'paz' }).stack).toHaveLength(3)
+  })
+
   it('troca a página de cima sem crescer a pilha', () => {
     const story = openPage(openPage(INITIAL_NAV, { kind: 'santo', id: 'x' }), { kind: 'encontro', id: 'x' })
     expect(replacePage(story, { kind: 'santo', id: 'y' }).stack).toEqual([{ kind: 'santo', id: 'x' }, { kind: 'santo', id: 'y' }])

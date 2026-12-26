@@ -2,6 +2,8 @@ import { use } from 'react'
 import { useApp } from '../../app/context'
 import { useReadingPlace } from '../../app/useReadingPlace'
 import { lightOf, paintingOf } from '../../content/artLight'
+import type { Page } from '../../navigation/routes'
+import { novenaOfSaint } from '../../novenas'
 import { saintById } from '../../saints'
 import { coverOf, loadStories } from '../../saints/encontros'
 import { prayInvite, quoteLabel } from '../../saints/encontros/address'
@@ -10,6 +12,7 @@ import type { Saint } from '../../saints/types'
 import { shareSaint } from '../../share/shareCard'
 import { Icon } from '../ui/Icon'
 import { ImmersiveFrame } from '../immersive/ImmersiveFrame'
+import { NovenaLink } from '../novenas/NovenaLink'
 import { SaintArt } from '../saints/SaintArt'
 import { TieCard } from '../saints/TieCard'
 import { storySteps, type StoryStep } from './storySteps'
@@ -18,13 +21,14 @@ const ZOOM_STEP = 0.045
 const HEADROOM = 14
 
 interface StepProps {
+  readonly saintId: string
   readonly step: StoryStep
   readonly cover: EncounterCover
   readonly story: EncounterStory
-  readonly onFollow: (id: string) => void
+  readonly onFollow: (page: Page) => void
 }
 
-function Step({ step, cover, story, onFollow }: StepProps) {
+function Step({ saintId, step, cover, story, onFollow }: StepProps) {
   if (step.tipo === 'cena') {
     return (
       <>
@@ -50,11 +54,13 @@ function Step({ step, cover, story, onFollow }: StepProps) {
       </>
     )
   }
+  const novena = novenaOfSaint(saintId)
   return (
     <>
       <p className="immersive-label">Para levar com você</p>
       <p className="immersive-reading">{story.gesto}</p>
-      {story.laco && <TieCard tie={story.laco} onOpen={onFollow} />}
+      {novena && <NovenaLink novena={novena} onOpen={() => onFollow({ kind: 'oracao', id: novena.id })} />}
+      {story.laco && <TieCard tie={story.laco} onOpen={(id) => onFollow({ kind: 'santo', id })} />}
     </>
   )
 }
@@ -101,7 +107,7 @@ function Encounter({ saint, cover }: Props) {
       }
       next={isLast ? { label: 'Ler a vida inteira', onClick: finish(() => replace({ kind: 'santo', id: saint.id })) } : { label: 'Continuar', onClick: () => goTo(index + 1) }}
     >
-      <Step step={step} cover={cover} story={story} onFollow={(id) => finish(() => replace({ kind: 'santo', id }))()} />
+      <Step saintId={saint.id} step={step} cover={cover} story={story} onFollow={(page) => finish(() => replace(page))()} />
     </ImmersiveFrame>
   )
 }

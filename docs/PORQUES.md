@@ -25,6 +25,26 @@ O código não leva comentários. As decisões que não se adivinham lendo o có
 - **Os plugins do Capacitor são devolvidos dentro de um objeto.** A ponte responde a qualquer nome, até `then`, e uma promessa que devolvesse o plugin o tomaria por outra promessa.
 - **O relógio da música fica fora do contexto,** para o app inteiro não ser desenhado de novo a cada instante.
 
+## Novenas
+
+- **O dia é o do calendário, não o de quantas vezes se rezou.** Quem pula um dia abre no dia de hoje. Não há aviso de falta nem sequência a perder.
+- **O dia de hoje só abre o símbolo depois do Amém** (`prayedOn`). Os dias passados aparecem abertos, rezados ou não: o cordão mostra o caminho, não cobra.
+- **Só a Novena de Natal se prende à data** (`soNaEpoca`): cada noite tem a sua antífona. Quem entra no dia 20 reza a do dia 20. Fora do tempo, só se marca para o próximo dia 16. As outras começam no primeiro dia, em qualquer época.
+- **`src/novenas/length.ts` fica fora dos dados** para que `src/storage` saiba a duração sem depender dos textos das novenas.
+- **Quando a novena repete uma oração, só as repetidas viram símbolo no cordão.** As 24 rosas de Santa Teresinha são os 24 Glórias; as outras orações são contas lisas.
+- **As pinturas novas ficam em `public/imagens/novenas`,** preparadas por `scripts/rostos/colecao.py`. O foco automático procura rostos e erra em flores e objetos: esses vão em `focos-novenas.json`.
+- **A página tem três partes, a história, o sinal e a oração,** para não virar uma tela sem fim. Na oração só aparecem os textos próprios da novena: ninguém precisa ler de novo o Pai-Nosso ali.
+- **O texto de cada novena vem de um livro ou de quem a guarda, e as mudanças ficam ditas nas fontes.** O que o livro manda escolher na hora ("diga aqui a graça") vira uma pausa na oração guiada: é a linha entre parênteses.
+- **Novena e santo levam um ao outro.** A novena mostra os seus santos logo abaixo da capa, e o santo tem "Rezar a novena" na capa e no fim da história. O laço fica em `santos`, no arquivo da novena, e cada santo leva a uma novena só.
+- **A Novena da Divina Misericórdia foi traduzida do polonês para o app.** O Terço da Misericórdia está como o povo o sabe de cor.
+
+## Missa tridentina
+
+- **A aba tem uma coisa principal, acompanhar a Missa.** O resto são assuntos que abrem em página própria. Antes eram duas caixas com doze linhas iguais.
+- **Acompanhar mostra uma parte por tela,** para usar dentro da Igreja: o que acontece, a posição do corpo e as respostas, com o latim em cima e o português embaixo. A tela não apaga e guarda onde a pessoa parou.
+- **O calendário de 1962 saiu do topo.** Quem chega pela primeira vez quer saber o que é, não que dia é. Ele ficou no último assunto, com a data de hoje já na linha da lista.
+- **Os textos dizem por que ela é importante sem comparar com a Missa de hoje.** É a mesma Missa, e o app não entra em disputa de ritos.
+
 ## Conta e cópia
 
 - **Falta qualquer valor de configuração, nada aparece.** No iPhone a conta espera o "Entrar com a Apple", que a loja exige.
@@ -59,3 +79,10 @@ O código não leva comentários. As decisões que não se adivinham lendo o có
 - **O `CROSS JOIN` das intenções é de propósito:** obriga o banco a começar por elas, pelo índice, sem varrer a tabela de pessoas.
 - **Os registros não levam endereço, corpo nem token.** As mensagens do D1 citam tabela e coluna, nunca o valor.
 - **Os testes terminam em `.teste.ts`** para o `npm test` da raiz não os abrir.
+
+## Cantos litúrgicos
+
+- **Só entra gravação de coro ou de conjunto vocal.** As primeiras eram de uma voz só, gravadas em casa, e destoavam do app. Trocar por outra pior é pior do que ter menos cantos.
+- **Todas as gravações ficam no mesmo volume** (cerca de -20 LUFS), para ninguém levar susto ao passar de um canto para outro. Ficam em estéreo: as de coro perdem corpo em mono.
+- **O que é de compositor vivo não vai dentro do app.** Marco Frisina abre no YouTube, nas gravações que a editora Paoline pôs lá, sem cópia do áudio.
+- **O grupo do dia já vem aberto na lista,** e os outros ficam fechados, para a tela não virar um catálogo.

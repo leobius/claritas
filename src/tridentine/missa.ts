@@ -1,14 +1,11 @@
 import type { MassPart } from '../missal/types'
 
-// Ordinário da Missa no Missal Romano de 1962. As posturas seguem o costume mais
-// comum na Missa rezada; a tela avisa que elas variam e que se segue a comunidade.
-
-const PE_DO_ALTAR = 'Orações ao pé do altar'
-const CATECUMENOS = 'Missa dos catecúmenos'
-const OFERTORIO = 'Ofertório'
-const CANON = 'Cânon'
-const COMUNHAO = 'Comunhão'
-const FINAIS = 'Ritos finais'
+export const PE_DO_ALTAR = 'Orações ao pé do altar'
+export const CATECUMENOS = 'Missa dos catecúmenos'
+export const OFERTORIO = 'Ofertório'
+export const CANON = 'Cânon'
+export const COMUNHAO = 'Comunhão'
+export const FINAIS = 'Ritos finais'
 
 export const TRIDENTINE_PARTS: readonly MassPart[] = [
   {
@@ -26,7 +23,6 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     postura: 'de joelhos',
     oQueAcontece:
       'Ao pé do altar, o sacerdote faz o sinal da cruz e reza, alternando com o coroinha, o Salmo 42: "Fazei-me justiça, ó Deus". A antífona repetida, "Subirei ao altar de Deus", lembra que ele vai subir ao Calvário. O salmo é omitido no Tempo da Paixão e nas Missas de defuntos.',
-    resposta: 'Introibo ad altare Dei. — Ad Deum qui laetificat iuventutem meam. (Subirei ao altar de Deus. — Ao Deus que alegra a minha juventude.)',
   },
   {
     id: 'tr-confiteor',
@@ -35,7 +31,6 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     postura: 'de joelhos',
     oQueAcontece:
       'O sacerdote, profundamente inclinado, confessa-se pecador diante de Deus, da Virgem Maria, dos santos e dos fiéis, batendo três vezes no peito. Depois o coroinha, em nome de todos, faz a mesma confissão, e o sacerdote pede o perdão para todos. É o primeiro grande gesto de humildade da Missa.',
-    resposta: 'Misereatur tui omnipotens Deus, et dimissis peccatis tuis, perducat te ad vitam aeternam. — Amen. (Deus todo-poderoso tenha misericórdia de ti, perdoe os teus pecados e te conduza à vida eterna. — Amém.)',
   },
   {
     id: 'tr-aufer',
@@ -44,7 +39,6 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     postura: 'de joelhos',
     oQueAcontece:
       'Rezando em voz baixa que Deus tire os pecados para que possa entrar no Santo dos Santos com a alma pura, o sacerdote sobe os degraus e beija o altar, no lugar onde estão as relíquias dos mártires.',
-    resposta: 'Dominus vobiscum. — Et cum spiritu tuo. (O Senhor esteja convosco. — E com o teu espírito.)',
   },
   {
     id: 'tr-introito',
@@ -60,8 +54,7 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     nome: 'Kyrie',
     postura: 'de joelhos',
     oQueAcontece:
-      'Nove invocações, três ao Pai, três ao Filho e três ao Espírito Santo, ditas alternadamente pelo sacerdote e pelo coroinha, ou cantadas pelo coro. O grego foi conservado desde os primeiros séculos.',
-    resposta: 'Kyrie, eleison (três vezes). Christe, eleison (três vezes). Kyrie, eleison (três vezes).',
+      'Nove invocações, três ao Pai, três ao Filho e três ao Espírito Santo, ditas alternadamente pelo sacerdote e pelo coroinha, ou cantadas pelo coro. O grego veio do Oriente cristão, e Roma o reza desde cerca do século V.',
   },
   {
     id: 'tr-gloria',
@@ -69,7 +62,7 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     nome: 'Gloria in excelsis',
     postura: 'de joelhos',
     oQueAcontece:
-      'O hino dos anjos em Belém, rezado nos domingos e festas fora do Advento e da Septuagésima até a Páscoa. O sacerdote inclina a cabeça para a cruz ao dizer o nome de Jesus. Na Missa cantada, o povo fica sentado enquanto o coro canta.',
+      'O hino dos anjos em Belém, rezado nas festas e nos domingos, menos nos domingos do Advento e da Septuagésima até a Páscoa. O sacerdote inclina a cabeça para a cruz ao dizer o nome de Jesus. Na Missa cantada, o povo fica sentado enquanto o coro canta.',
   },
   {
     id: 'tr-coleta',
@@ -78,7 +71,6 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     postura: 'de joelhos',
     oQueAcontece:
       'O sacerdote saúda o povo, volta-se ao missal e reza a oração do dia, às vezes seguida de outras orações de comemoração. Termina pedindo tudo por Nosso Senhor Jesus Cristo.',
-    resposta: 'Et cum spiritu tuo. — Amen.',
   },
   {
     id: 'tr-epistola',
@@ -86,8 +78,7 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     nome: 'Epístola',
     postura: 'sentado',
     oQueAcontece:
-      'O sacerdote lê a primeira leitura, quase sempre de uma carta dos Apóstolos, em latim e voltado para o altar. Muitas comunidades repetem a leitura em português antes do sermão. Acompanhe no missal bilíngue ou no folheto.',
-    resposta: 'Deo gratias. (Graças a Deus.)',
+      'A leitura, quase sempre de uma carta dos Apóstolos. No Missal ela está em latim, e hoje a Igreja pede que seja proclamada em português, como o Evangelho. Acompanhe no missal bilíngue ou no folheto.',
   },
   {
     id: 'tr-gradual',
@@ -104,7 +95,6 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     postura: 'de pé',
     oQueAcontece:
       'O coroinha leva o missal para o lado esquerdo do altar. O sacerdote reza inclinado o Munda cor meum, pedindo que Deus purifique os seus lábios como fez com o profeta Isaías, e lê o Evangelho. Todos se levantam e fazem com o polegar o pequeno sinal da cruz na testa, na boca e no peito.',
-    resposta: 'Et cum spiritu tuo. — Gloria tibi, Domine. No fim: Laus tibi, Christe. (Glória a vós, Senhor. — Louvor a vós, ó Cristo.)',
   },
   {
     id: 'tr-sermao',
@@ -112,7 +102,7 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     nome: 'Sermão',
     postura: 'sentado',
     oQueAcontece:
-      'Aos domingos o sacerdote vai ao púlpito, costuma ler a Epístola e o Evangelho em português e prega sobre eles. O sermão não faz parte do rito em si; é uma pausa na Missa para ensinar.',
+      'Depois do Evangelho, sobretudo aos domingos, o sacerdote prega ao povo, em português, sobre o que foi lido. Em muitas Igrejas ele sobe ao púlpito.',
   },
   {
     id: 'tr-credo',
@@ -145,7 +135,6 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     postura: 'sentado',
     oQueAcontece:
       'O sacerdote se volta para o povo: "Orai, irmãos, para que o meu e o vosso sacrifício seja aceito por Deus Pai todo-poderoso". Depois reza em silêncio a Secreta, oração própria do dia sobre as oferendas, e diz em voz alta só a conclusão. Em muitos lugares o povo já se ajoelha aqui.',
-    resposta: 'Suscipiat Dominus sacrificium de manibus tuis, ad laudem et gloriam nominis sui, ad utilitatem quoque nostram, totiusque Ecclesiae suae sanctae. (Receba o Senhor de tuas mãos este sacrifício, para louvor e glória do seu nome, para nosso bem e de toda a sua santa Igreja.) — Per omnia saecula saeculorum. Amen.',
   },
   {
     id: 'tr-prefacio',
@@ -154,7 +143,6 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     postura: 'de joelhos',
     oQueAcontece:
       'Um diálogo antiquíssimo abre a grande oração de ação de graças. O prefácio muda conforme o tempo ou a festa e termina unindo a Igreja ao canto dos anjos.',
-    resposta: 'Dominus vobiscum. — Et cum spiritu tuo. Sursum corda. — Habemus ad Dominum. Gratias agamus Domino Deo nostro. — Dignum et iustum est. (Corações ao alto. — O nosso coração está em Deus. Demos graças ao Senhor nosso Deus. — É digno e justo.)',
   },
   {
     id: 'tr-sanctus',
@@ -186,8 +174,7 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     nome: 'Fim do Cânon',
     postura: 'de joelhos',
     oQueAcontece:
-      'Seguem as orações que oferecem a Deus a Vítima pura e santa, a lembrança dos mortos e o Nobis quoque peccatoribus, "também a nós, pecadores", única frase que o sacerdote diz em voz um pouco mais alta, batendo no peito. O Cânon termina com a doxologia, quando ele ergue levemente a Hóstia sobre o Cálice.',
-    resposta: 'Per omnia saecula saeculorum. — Amen.',
+      'Seguem as orações que oferecem a Deus a Vítima pura e santa, a lembrança dos mortos e o Nobis quoque peccatoribus, "também a nós, pecadores", única frase que o sacerdote diz em voz um pouco mais alta, batendo no peito. O Cânon termina com a doxologia, quando ele ergue um pouco o Cálice junto com a Hóstia.',
   },
   {
     id: 'tr-pater',
@@ -196,7 +183,6 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     postura: 'de joelhos',
     oQueAcontece:
       'O sacerdote reza sozinho, em voz alta, o Pai-Nosso, e o povo responde a última petição. Em seguida ele parte a Hóstia e deixa cair uma pequena parte no Cálice, sinal da Ressurreição.',
-    resposta: 'Et ne nos inducas in tentationem. — Sed libera nos a malo. (E não nos deixeis cair em tentação. — Mas livrai-nos do mal.) Pax Domini sit semper vobiscum. — Et cum spiritu tuo.',
   },
   {
     id: 'tr-agnus',
@@ -213,7 +199,6 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     postura: 'de joelhos',
     oQueAcontece:
       'O sacerdote mostra a Hóstia: "Ecce Agnus Dei", e o povo diz três vezes o "Senhor, eu não sou digno", batendo no peito. Quem vai comungar se ajoelha na mesa de comunhão e recebe a Hóstia na língua, com o coroinha segurando a patena. O sacerdote diz a fórmula inteira e ele mesmo termina com Amém; quem comunga não responde nada. Quem não vai comungar fica rezando no banco, sem constrangimento.',
-    resposta: 'Domine, non sum dignus, ut intres sub tectum meum: sed tantum dic verbo, et sanabitur anima mea. (Senhor, eu não sou digno de que entreis em minha morada, mas dizei uma só palavra e a minha alma será salva.)',
   },
   {
     id: 'tr-pos-comunhao',
@@ -222,7 +207,6 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     postura: 'de joelhos',
     oQueAcontece:
       'O sacerdote purifica o cálice e os dedos com vinho e água, para que nenhum fragmento se perca. Lê a antífona da Comunhão, saúda o povo e reza a Pós-comunhão. É um bom tempo para a ação de graças pessoal.',
-    resposta: 'Et cum spiritu tuo. — Amen.',
   },
   {
     id: 'tr-ite',
@@ -230,8 +214,7 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     nome: 'Ite, missa est e bênção',
     postura: 'de joelhos',
     oQueAcontece:
-      'O sacerdote despede o povo: "Ide, a Missa terminou". Nos dias sem Glória diz "Benedicamus Domino". Reza inclinado o Placeat tibi e dá a bênção; todos fazem o sinal da cruz.',
-    resposta: 'Deo gratias. — Amen.',
+      'O sacerdote despede o povo: "Ide, a Missa terminou". Só quando a Missa é seguida de uma procissão, como na Quinta-feira Santa, ele diz "Benedicamus Domino". Reza inclinado o Placeat tibi e dá a bênção; todos fazem o sinal da cruz.',
   },
   {
     id: 'tr-ultimo-evangelho',
@@ -240,7 +223,6 @@ export const TRIDENTINE_PARTS: readonly MassPart[] = [
     postura: 'de pé',
     oQueAcontece:
       'No lado esquerdo do altar, o sacerdote lê o início do Evangelho de São João, "In principio erat Verbum" (Jo 1,1-14). Em "Et Verbum caro factum est", "e o Verbo se fez carne", todos fazem a genuflexão.',
-    resposta: 'Gloria tibi, Domine. No fim: Deo gratias.',
   },
   {
     id: 'tr-leoninas',

@@ -2,6 +2,8 @@ import { useApp } from '../../app/context'
 import { useFocusOnOpen } from '../../app/useFocusOnOpen'
 import { fromIsoKey } from '../../liturgy/dates'
 import { shortDate } from '../../liturgy/labels'
+import { novenaOfSaint } from '../../novenas'
+import { novenaKind } from '../../novenas/length'
 import { metLine } from '../../saints/encontros/address'
 import type { EncounterCover } from '../../saints/encontros/types'
 import type { Saint } from '../../saints/types'
@@ -38,6 +40,7 @@ interface Props {
 export function SaintCover({ saint, cover }: Props) {
   const { back, open, met } = useApp()
   const heading = useFocusOnOpen<HTMLHeadingElement>()
+  const novena = novenaOfSaint(saint.id)
   const meeting = met.find((item) => item.id === saint.id)
   return (
     <header className="saint-cover">
@@ -64,6 +67,11 @@ export function SaintCover({ saint, cover }: Props) {
         <button type="button" className="button primary big" onClick={() => open({ kind: 'encontro', id: saint.id })}>
           Conhecer a história
         </button>
+        {novena && (
+          <button type="button" className="button secondary big" onClick={() => open({ kind: 'oracao', id: novena.id })}>
+            Rezar a {novenaKind(novena.id)}
+          </button>
+        )}
         {meeting && <p className="saint-met">{metLine(cover.trato, shortDate(fromIsoKey(meeting.on)))}</p>}
       </div>
     </header>

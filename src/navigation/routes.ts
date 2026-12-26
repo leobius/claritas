@@ -61,6 +61,9 @@ export type Page =
   | { readonly kind: 'rezar-terco'; readonly olhosFechados?: boolean }
   | { readonly kind: 'via-sacra' }
   | { readonly kind: 'rezar-via-sacra'; readonly curta?: boolean }
+  | { readonly kind: 'tridentina'; readonly id: string }
+  | { readonly kind: 'acompanhar-missa' }
+  | { readonly kind: 'rezar-novena'; readonly id: string }
   | { readonly kind: 'guiada'; readonly id: string }
   | { readonly kind: 'especial'; readonly id: string; readonly parte?: string }
 
@@ -82,9 +85,16 @@ function samePage(a: Page, b: Page): boolean {
   return a.kind === b.kind && ('id' in a ? a.id : '') === ('id' in b ? b.id : '')
 }
 
+function isExactly(a: Page, b: Page): boolean {
+  const [from, to] = [Object.entries(a), new Map<string, unknown>(Object.entries(b))]
+  return from.length === to.size && from.every(([key, value]) => to.get(key) === value)
+}
+
 export function openPage(state: NavState, page: Page): NavState {
   const top = state.stack[state.stack.length - 1]
   if (top && samePage(top, page)) return state
+  const below = state.stack[state.stack.length - 2]
+  if (below && isExactly(below, page)) return { ...state, stack: state.stack.slice(0, -1) }
   return { ...state, stack: [...state.stack, page] }
 }
 

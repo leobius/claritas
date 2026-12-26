@@ -1,0 +1,39 @@
+.fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 10px 0;
+  gap: 12px;
+  font-size: 1.06rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border: solid var(--ink-faint);
+  border-width: 0 1.8px 1.8px 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.fold[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.fold p {
+  white-space: pre-line;
+}
+
+.fold[open] {
+  padding-bottom: 22px;
+}

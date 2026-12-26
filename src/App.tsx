@@ -31,7 +31,7 @@ import { useInviteLinks } from './together/useInviteLinks'
 import { meetSaint } from './storage/encounters'
 import { chooseMotive } from './storage/journey'
 import { useReminders } from './notifications/useReminders'
-import { startNovena, stopNovena } from './storage/novenas'
+import { markPrayed, startNovena, stopNovena } from './storage/novenas'
 import { toggleSaved } from './storage/saved'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { useBackButton } from './useBackButton'
@@ -165,6 +165,7 @@ export default function App() {
       },
       novenas,
       startNovena: (id, startDate = todayKey) => updateNovenas((items) => startNovena(items, id, startDate)),
+      markNovenaPrayed: (id, on = todayKey) => updateNovenas((items) => markPrayed(items, id, on)),
       stopNovena: (id) => updateNovenas((items) => stopNovena(items, id)),
       livingRosary,
       updateLivingRosary,

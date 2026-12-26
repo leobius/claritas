@@ -2,6 +2,8 @@ import type { Season } from '../liturgy/types'
 
 export type ChantTheme = Season | 'maria' | 'eucaristia' | 'espirito-santo' | 'defuntos' | 'festa' | 'sempre'
 
+export type ChantGroup = 'advento' | 'natal' | 'quaresma' | 'pascoa' | 'maria' | 'missa' | 'defuntos'
+
 export interface Track {
   readonly slug: string
   readonly titulo: string
@@ -14,9 +16,13 @@ export interface Track {
   readonly naInternet?: boolean
 }
 
-export interface Chant extends Track {
+export interface CreditedTrack extends Track {
   readonly sobre: string
   readonly temas: readonly ChantTheme[]
   readonly licenca: string
   readonly fonte: string
+}
+
+export interface Chant extends CreditedTrack {
+  readonly grupo: ChantGroup
 }

@@ -30,11 +30,12 @@ Fontes de referência, por assunto:
 
 ## O que já está de pé
 
-- **Hoje, Calendário e Missário:** ano litúrgico com cores e celebrações, a liturgia do dia com o texto de todas as leituras e uma reflexão dos santos sobre o Evangelho, a Missa parte por parte em cenas, a Missa Tridentina e o caderno.
+- **Hoje, Calendário e Missário:** ano litúrgico com cores e celebrações, a liturgia do dia com o texto de todas as leituras e uma reflexão dos santos sobre o Evangelho, a Missa parte por parte em cenas, a Missa tridentina para acompanhar em latim e português e o caderno.
 - **Santos:** 310 encontros, com história, provas e fontes.
 - **História do santo em voz:** toca com a tela bloqueada. Nove gravadas, até 21 de janeiro.
 - **Bíblia, Catecismo e Glossário:** a Bíblia inteira, com o que o Catecismo ensina ao citar cada versículo; o Catecismo por tema, ligado às perguntas em linguagem simples; e cem palavras da Igreja.
-- **Orações:** orações em português e latim, guiadas, novenas e salmos. O **terço** e a **Via-Sacra** correm sozinhos, com pintura antiga, cordão e som de Igreja.
+- **Orações:** orações em português e latim, guiadas e salmos. O **terço** e a **Via-Sacra** correm sozinhos, com pintura antiga, cordão e som de Igreja.
+- **Novenas:** as mais rezadas no Brasil, cada uma com a sua história, as suas pinturas, um sinal que se abre a cada dia e a oração guiada.
 - **Costumes e tradições:** quarenta e cinco costumes de casa e festas do povo, com pintura, fonte e a pergunta para quem viveu.
 - **Comunidade sem servidor:** Rosário Vivo, terço na mesma hora, novena, pedido de oração e convite para a Missa, por link. Minha paróquia guarda horários, fotos e anotações.
 - **Conta e mural de orações:** prontos no código e testados com um servidor de mentira. Faltam as contas do Firebase e da Cloudflare para ligar.

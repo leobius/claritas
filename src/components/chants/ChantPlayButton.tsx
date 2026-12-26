@@ -1,7 +1,7 @@
 import { useChantPlayer } from '../../chants/context'
-import type { Chant } from '../../chants/types'
+import type { Track } from '../../chants/types'
 
-export function ChantPlayButton({ chant }: { readonly chant: Chant }) {
+export function ChantPlayButton({ chant }: { readonly chant: Track }) {
   const { current, playing, play, toggle } = useChantPlayer()
   const isCurrent = current?.slug === chant.slug
   const isPlaying = isCurrent && playing

@@ -1,6 +1,6 @@
-import type { Chant } from './types'
+import type { CreditedTrack } from './types'
 
-export const GREGORIAN = 'Canto gregoriano'
+export const LITURGICAL = 'Canto litúrgico'
 
 const CHRISTMAS_SONG = 'Canção de Natal'
 const C = 'https://commons.wikimedia.org/wiki/File:'
@@ -12,7 +12,7 @@ const LINE_SECONDS = 7.2
 /** Quando cada linha da letra começa a ser tocada, medido na gravação. */
 export const SILENT_NIGHT_LINES: readonly number[] = VERSE_STARTS.flatMap((start) => Array.from({ length: LINES_IN_VERSE }, (_, line) => start + line * LINE_SECONDS))
 
-export const SILENT_NIGHT: Chant = {
+export const SILENT_NIGHT: CreditedTrack = {
   slug: 'noite-feliz',
   titulo: 'Noite feliz',
   tema: 'Áustria, 1818',
@@ -27,7 +27,7 @@ export const SILENT_NIGHT: Chant = {
   genero: CHRISTMAS_SONG,
 }
 
-export const CAROL_OF_THE_BELLS: Chant = {
+export const CAROL_OF_THE_BELLS: CreditedTrack = {
   slug: 'carol-of-the-bells',
   titulo: 'Carol of the Bells',
   tema: 'Ucrânia',
@@ -42,7 +42,7 @@ export const CAROL_OF_THE_BELLS: Chant = {
   genero: CHRISTMAS_SONG,
 }
 
-export const CAROLS: readonly Chant[] = [SILENT_NIGHT, CAROL_OF_THE_BELLS]
+export const CAROLS: readonly CreditedTrack[] = [SILENT_NIGHT, CAROL_OF_THE_BELLS]
 
 export function lineAt(starts: readonly number[], seconds: number): number {
   const last = starts.at(-1)

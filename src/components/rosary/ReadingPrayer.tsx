@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, type ReactNode } from 'react'
 import { useAmbience } from '../../ambience/context'
 import { PRAYER_PLAN } from '../../ambience/plans'
 import { useApp } from '../../app/context'
@@ -33,6 +33,7 @@ interface Props {
   readonly start?: number
   readonly waits?: boolean
   readonly language?: LanguageSwitch
+  readonly mark?: (isReached: boolean) => ReactNode
   readonly onStep?: (index: number) => void
   readonly onAmen: () => void
 }
@@ -40,7 +41,7 @@ interface Props {
 const takeFocus = (button: HTMLButtonElement | null) => button?.focus()
 const isSpoken = ({ linhas }: ReadingGuide) => linhas.some(({ tipo, clipe }) => tipo === 'anuncio' && clipe !== undefined && clipOf(clipe) !== undefined)
 
-export function ReadingPrayer({ label, guide, start = 0, waits, language, onStep, onAmen }: Props) {
+export function ReadingPrayer({ label, guide, start = 0, waits, language, mark, onStep, onAmen }: Props) {
   const { back, prefs, updatePrefs } = useApp()
   const { linhas, total, cord, titleOf, placeOf, partOf, artOf, isGlory, isTurn } = guide
   const heading = useFocusOnOpen<HTMLHeadingElement>(!language?.hasFocus)
@@ -87,7 +88,7 @@ export function ReadingPrayer({ label, guide, start = 0, waits, language, onStep
           <SoundButton />
         </span>
       </header>
-      <Cord cord={cord} step={step} />
+      <Cord cord={cord} step={step} mark={mark} />
       <p className="rosary-where">{placeOf(step)}</p>
       <ReadingText lines={linhas} from={from} to={to} current={current} leaps={leaps} onPick={goToLine} />
       {hasMeaning && <p className="rosary-meaning">{linhas[current].sentido}</p>}

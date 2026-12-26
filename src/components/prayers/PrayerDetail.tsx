@@ -4,7 +4,6 @@ import { EmptyState } from '../ui/EmptyState'
 import { PageHeader } from '../ui/PageHeader'
 import { SaveButton } from '../ui/SaveButton'
 import { CATEGORY_INFO, savedTypeOf } from './categories'
-import { NovenaControl } from './NovenaControl'
 import { PrayerText } from './PrayerText'
 
 export function PrayerDetail({ id }: { readonly id: string }) {
@@ -20,7 +19,6 @@ export function PrayerDetail({ id }: { readonly id: string }) {
   return (
     <article className="page">
       <PageHeader showBack eyebrow={CATEGORY_INFO[prayer.categoria].label} title={prayer.titulo} intro={prayer.resumo} action={<SaveButton type={savedTypeOf(prayer)} id={prayer.id} />} />
-      {prayer.categoria === 'novenas' && <NovenaControl prayerId={prayer.id} />}
       <div className="info-pair">
         <div className="info-card">
           <p className="info-label">Quando rezar</p>

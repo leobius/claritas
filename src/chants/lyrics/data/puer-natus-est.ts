@@ -14,9 +14,13 @@ const lyrics: ChantLyrics = {
       { la: 'et vocabitur nomen eius,', pt: 'e o seu nome será' },
       { la: 'magni consilii Angelus.', pt: 'Mensageiro do grande conselho.' },
     ],
+    [
+      { la: 'Cantate Domino canticum novum,', pt: 'Cantai ao Senhor um canto novo,' },
+      { la: 'quia mirabilia fecit.', pt: 'porque ele fez maravilhas.' },
+    ],
   ],
-  fonte: 'Liber Usualis (Solesmes, 1961), p. 408, em archive.org. As palavras vêm de Isaías 9,5. Tradução nossa, literal.',
-  nota: 'É o canto de entrada da Missa do dia de Natal. Na Missa ele continua com um verso de salmo e depois recomeça. A gravação canta só esta parte.',
+  fonte: 'Liber Usualis (Solesmes, 1961), p. 408, em archive.org. As palavras vêm de Isaías 9,5 e do Salmo 97(98),1. Tradução nossa, literal.',
+  nota: 'É o canto de entrada da Missa do dia de Natal. Depois do verso do Salmo 97, o começo volta. A música é de William Byrd, católico na Inglaterra quando a Missa era proibida lá.',
 }
 
 export default lyrics

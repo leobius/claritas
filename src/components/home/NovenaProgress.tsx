@@ -1,9 +1,7 @@
-import { NOVENA_DAYS } from '../../storage/novenas'
-
-export function NovenaSquares({ day }: { readonly day: number }) {
+export function NovenaSquares({ day, length }: { readonly day: number; readonly length: number }) {
   return (
-    <span className="novena-squares" role="img" aria-label={`Dia ${Math.min(day, NOVENA_DAYS)} de ${NOVENA_DAYS}`}>
-      {Array.from({ length: NOVENA_DAYS }, (_, i) => (
+    <span className="novena-squares" role="img" aria-label={`Dia ${Math.min(day, length)} de ${length}`}>
+      {Array.from({ length }, (_, i) => (
         <span key={i} className={i < day ? 'square is-done' : 'square'} />
       ))}
     </span>

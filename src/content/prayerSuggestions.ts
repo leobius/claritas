@@ -1,21 +1,16 @@
-import { anchorsFor } from '../liturgy/anchors'
-import { daysBetween, weekday } from '../liturgy/dates'
+import { weekday } from '../liturgy/dates'
 import { leadCelebration } from '../liturgy/featured'
 import type { Celebration, CelebrationKind, LiturgicalDay, Season } from '../liturgy/types'
+import { NOVENAS } from '../novenas'
+import { nextSeason } from '../novenas/season'
 import { monthDayKey } from './traditions'
 import type { PrayerSuggestion } from './types'
 
 const MAX_SUGGESTIONS = 3
 const FRIDAY = 5
 const SATURDAY = 6
-const NOVENA_DAYS = 9
 
 const DIRETORIO = 'Diretório sobre a piedade popular e a liturgia'
-
-const NOVENA_DE_NATAL: PrayerSuggestion = {
-  prayerId: 'novena-de-natal',
-  motivo: `Costume tradicional: a novena de Natal, de 16 a 24 de dezembro; de 17 a 23, a Igreja canta nas Vésperas as antífonas do Ó (${DIRETORIO}, n. 103).`,
-}
 
 const ANGELUS_NATAL: PrayerSuggestion = {
   prayerId: 'angelus',
@@ -123,21 +118,8 @@ const BY_SEASON: Readonly<Record<Season, PrayerSuggestion>> = {
   pascoa: { prayerId: 'regina-caeli', motivo: 'No Tempo Pascal, a Igreja reza o Regina Caeli no lugar do Angelus.' },
 }
 
-function christmasNovena(day: LiturgicalDay): readonly PrayerSuggestion[] {
-  const isDecember = day.date.getUTCMonth() === 11
-  const dayOfMonth = day.date.getUTCDate()
-  return isDecember && dayOfMonth >= 16 && dayOfMonth <= 24 ? [NOVENA_DE_NATAL] : []
-}
-
-function pentecostNovena(day: LiturgicalDay): readonly PrayerSuggestion[] {
-  const daysToPentecost = daysBetween(day.date, anchorsFor(day.date.getUTCFullYear()).pentecost)
-  if (daysToPentecost < 1 || daysToPentecost > NOVENA_DAYS) return []
-  return [
-    {
-      prayerId: 'novena-espirito-santo',
-      motivo: 'Costume tradicional: os nove dias de oração antes de Pentecostes, pedidos por Leão XIII na encíclica Divinum illud munus (1897).',
-    },
-  ]
+function seasonNovenas(day: LiturgicalDay): readonly PrayerSuggestion[] {
+  return NOVENAS.filter((novena) => nextSeason(novena, day.key).dia !== null).map(({ id, motivo }) => ({ prayerId: id, motivo }))
 }
 
 function weekdaySuggestions(day: LiturgicalDay): readonly PrayerSuggestion[] {
@@ -172,9 +154,8 @@ export function suggestPrayers(day: LiturgicalDay): readonly PrayerSuggestion[] 
   const featured = leadCelebration(day)
   const all = [
     ...(BY_MONTH_DAY[monthDayKey(day.date)] ?? []),
-    ...christmasNovena(day),
     ...celebrationSuggestions(featured),
-    ...pentecostNovena(day),
+    ...seasonNovenas(day),
     ...weekdaySuggestions(day),
     BY_SEASON[day.season],
   ]

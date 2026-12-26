@@ -508,12 +508,6 @@
   margin: 16px 0 8px;
 }
 
-.novena-links {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
 .chant-title {
   font-family: var(--font-title);
   font-size: 1.6rem;
@@ -591,6 +585,26 @@
 .chant-item-text small {
   font-size: 0.78rem;
   color: var(--ink-soft);
+}
+
+.chants-group {
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.costume-source + .chants-group {
+  margin-top: 20px;
+}
+
+.chants-group .chant-list {
+  margin-top: 0;
+}
+
+.chants-outside {
+  margin-top: 28px;
+}
+
+a.chant-item-text {
+  text-decoration: none;
 }
 
 .chant-today {

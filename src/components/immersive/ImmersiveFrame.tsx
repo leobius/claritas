@@ -19,6 +19,8 @@ interface Props {
   /** O que o toque na cena faz. Com null, a cena não vira a página. */
   readonly onArt?: (() => void) | null
   readonly hasSound?: boolean
+  readonly progress?: ReactNode
+  readonly tool?: ReactNode
   readonly children: ReactNode
   readonly next: FrameAction
   readonly extra?: ReactNode
@@ -36,7 +38,7 @@ function Progress({ index, total }: { readonly index: number; readonly total: nu
   )
 }
 
-export function ImmersiveFrame({ label, index, total, art, light, compactArt = false, onArt, hasSound = false, children, next, extra, onBack, onClose }: Props) {
+export function ImmersiveFrame({ label, index, total, art, light, compactArt = false, onArt, hasSound = false, progress, tool, children, next, extra, onBack, onClose }: Props) {
   useImmersive()
   const text = useFocusOnOpen<HTMLDivElement>()
   useEffect(() => {
@@ -52,8 +54,9 @@ export function ImmersiveFrame({ label, index, total, art, light, compactArt = f
         {onArt === undefined && <span className={onBack ? 'immersive-tap is-next' : 'immersive-tap is-next is-wide'} onClick={next.onClick} />}
       </div>
       <header className="immersive-bar">
-        <Progress index={index} total={total} />
+        {progress ?? <Progress index={index} total={total} />}
         {hasSound && <SoundButton />}
+        {tool}
         <button type="button" className="glass-button" aria-label="Fechar" onClick={onClose}>
           <Icon name="fechar" />
         </button>

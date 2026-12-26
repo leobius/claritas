@@ -77,7 +77,7 @@ function Discover({ go }: Props) {
       <PageItem go={go} icon="calendario" label="Calendário" page={{ kind: 'calendario' }} />
       <PageItem go={go} icon="casa" label="Costumes e tradições" page={{ kind: 'costumes' }} />
       <PageItem go={go} icon="ajuda" label="Perguntas" page={{ kind: 'perguntas' }} />
-      <PageItem go={go} icon="nota" label="Canto gregoriano" page={{ kind: 'tema', id: 'canto' }} />
+      <PageItem go={go} icon="nota" label="Cantos litúrgicos" page={{ kind: 'tema', id: 'canto' }} />
       <Item icon="missario" label="Missa Tridentina" onClick={go(() => selectTab('missario', { parte: 'tridentina' }))} />
     </Group>
   )
