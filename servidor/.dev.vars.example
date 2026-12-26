@@ -1,0 +1,4 @@
+# Copie para .dev.vars, que fica fora do git. Só vale no seu computador.
+DEV_ORIGINS="http://localhost:5173 http://localhost:4173"
+MODERATOR_UIDS=""
+UID_HMAC_KEY="so-para-testar-no-computador"

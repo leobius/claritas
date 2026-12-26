@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Como apagar a conta da Claritas e tudo o que está guardado nela." />
+    <title>Apagar a conta da Claritas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/apagar-conta.css" />
+    <script type="module" src="/apagar-conta.js"></script>
+  </head>
+  <body>
+    <main>
+      <p class="app">Claritas, da Leobius</p>
+      <h1>Apagar a conta</h1>
+      <p>Você pode apagar a sua conta por esta página ou pelo aplicativo. O efeito é o mesmo, vale na hora e não tem volta.</p>
+
+      <section aria-labelledby="por-aqui">
+        <h2 id="por-aqui">Por esta página</h2>
+
+        <div id="entrar">
+          <p>Entre com a conta que você usa no aplicativo. Nada é apagado antes de você confirmar.</p>
+          <button type="button" id="google">Entrar com o Google</button>
+          <form id="senha">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="username" required />
+            <label for="palavra">Senha</label>
+            <input id="palavra" name="palavra" type="password" autocomplete="current-password" required />
+            <button type="submit">Entrar com e-mail e senha</button>
+            <button type="button" id="esqueci" class="quiet">Esqueci a senha</button>
+          </form>
+        </div>
+
+        <div id="confirmar" hidden>
+          <p>Você entrou como <strong id="quem"></strong>.</p>
+          <button type="button" id="apagar" class="danger">Apagar a conta para sempre</button>
+          <button type="button" id="desistir" class="quiet">Desistir</button>
+        </div>
+
+        <p id="aviso" role="status" aria-live="polite"></p>
+        <noscript><p>Para entrar por aqui, ligue o JavaScript do navegador, ou escreva para nós (veja abaixo).</p></noscript>
+      </section>
+
+      <section aria-labelledby="pelo-app">
+        <h2 id="pelo-app">Pelo aplicativo</h2>
+        <ol>
+          <li>Abra a Claritas e toque no menu.</li>
+          <li>Toque em <strong>Sua conta</strong>.</li>
+          <li>Toque em <strong>Apagar a conta</strong> e confirme.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="sem-acesso">
+        <h2 id="sem-acesso">Se você não consegue entrar</h2>
+        <p>Escreva para <a href="mailto:contato@leobius.com.br?subject=Apagar%20a%20conta%20da%20Claritas">contato@leobius.com.br</a>, do mesmo e-mail da conta, com o assunto “Apagar a conta da Claritas”.</p>
+      </section>
+
+      <section aria-labelledby="o-que-sai o-que-fica">
+        <h2 id="o-que-sai">O que é apagado</h2>
+        <ul>
+          <li>O seu e-mail e a sua entrada no aplicativo.</li>
+          <li>O seu nome e o registro de que você aceitou as regras e autorizou guardar dados que falam da sua fé.</li>
+          <li>A cópia do caderno e das preferências guardada na internet.</li>
+          <li>Os pedidos de oração, os comentários e as reações que você deixou no mural.</li>
+          <li>As denúncias que você fez e os bloqueios.</li>
+        </ul>
+        <p>O que está dentro do celular continua lá. Para apagar também, use <strong>Apagar tudo</strong> nos ajustes do aplicativo ou desinstale-o.</p>
+
+        <h2 id="o-que-fica">O que ainda fica por um tempo</h2>
+        <p>Até o dia seguinte, fica no servidor um código feito a partir do número da sua conta, com a hora em que ela foi apagada e quantas vezes ela foi usada naquele dia. Ele não traz nome, e-mail nem nada do que você escreveu, e serve para a conta não ser recriada sozinha e para os limites do dia valerem para todos.</p>
+        <p>De uma conta suspensa por desrespeitar as regras ficam só códigos feitos a partir da conta e do e-mail, que não mostram quem é a pessoa, e a data da suspensão. Eles servem para ela não voltar com o mesmo e-mail e saem quando a suspensão acaba.</p>
+        <p>As cópias de segurança automáticas dos serviços que usamos ainda levam um tempo para sumir: até 7 dias no Cloudflare, onde fica o banco de dados, e até 180 dias no Google, que cuida da entrada com e-mail.</p>
+      </section>
+    </main>
+  </body>
+</html>

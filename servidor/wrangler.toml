@@ -1,0 +1,52 @@
+name = "claritas-servidor"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# Página de apagar a conta pela web. O que não for arquivo daqui cai no programa.
+[assets]
+directory = "./paginas"
+
+# TROCAR: o número verdadeiro sai de `npx wrangler d1 create claritas`.
+[[d1_databases]]
+binding = "DB"
+database_name = "claritas"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# O freio por pessoa: 60 pedidos por minuto.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "2027"
+
+[ratelimits.simple]
+limit = 60
+period = 60
+
+# E o freio só do que grava: 30 por minuto.
+[[ratelimits]]
+name = "WRITE_LIMITER"
+namespace_id = "2028"
+
+[ratelimits.simple]
+limit = 30
+period = 60
+
+# Faxina às 3h de São Paulo: intenções com mais de 30 dias e o que sobrou de contas apagadas.
+[triggers]
+crons = ["0 6 * * *"]
+
+# TROCAR as duas do Firebase. Nenhuma é segredo: as duas vão dentro do app.
+# MODERATOR_UIDS e UID_HMAC_KEY são segredos e não entram aqui: veja o LEIA-ME.
+# MAX_NEW_PEOPLE_PER_DAY: quantas contas novas por dia; 0 fecha a porta.
+[vars]
+FIREBASE_PROJECT_ID = "trocar-pelo-id-do-projeto"
+FIREBASE_WEB_API_KEY = "trocar-pela-chave-da-web"
+MAX_NEW_PEOPLE_PER_DAY = 500
+DEV_ORIGINS = ""
+
+# O registro automático guardaria o endereço e o IP de cada pedido.
+[observability.logs]
+enabled = true
+invocation_logs = false
