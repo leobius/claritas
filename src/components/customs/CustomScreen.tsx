@@ -5,7 +5,7 @@ import type { CustomOrigin } from '../../customs/types'
 import { prayerById } from '../../prayers'
 import { ArtCredit } from '../ui/ArtCredit'
 import { PageHeader } from '../ui/PageHeader'
-import { SourceText } from '../ui/SourceText'
+import { Sources } from '../ui/Sources'
 import { AskElders } from './AskElders'
 
 const ORIGINS: Readonly<Record<CustomOrigin, string>> = {
@@ -66,16 +66,7 @@ export function CustomScreen({ id }: { readonly id: string }) {
         </section>
       )}
       <AskElders custom={custom} />
-      <details className="path-sources">
-        <summary>Fontes</summary>
-        <ul>
-          {custom.fontes.map((source) => (
-            <li key={source}>
-              <SourceText source={source} />
-            </li>
-          ))}
-        </ul>
-      </details>
+      <Sources sources={custom.fontes} />
     </article>
   )
 }

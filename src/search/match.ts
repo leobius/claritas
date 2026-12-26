@@ -20,6 +20,7 @@ const asWords = (text: string) => ` ${fold(text).replace(/[^a-z0-9]+/g, ' ').tri
 export interface Searchable {
   readonly titulo: string
   readonly detalhe: string
+  readonly outrosNomes?: readonly string[]
   readonly corpo: readonly string[]
 }
 
@@ -29,8 +30,8 @@ export interface Prepared {
   readonly corpo: string
 }
 
-export function prepare({ titulo, detalhe, corpo }: Searchable): Prepared {
-  return { titulo: asWords(titulo), detalhe: asWords(detalhe), corpo: asWords(corpo.join(' ')) }
+export function prepare({ titulo, detalhe, outrosNomes = [], corpo }: Searchable): Prepared {
+  return { titulo: asWords(titulo), detalhe: asWords([detalhe, ...outrosNomes].join(' ')), corpo: asWords(corpo.join(' ')) }
 }
 
 export type Term = readonly [string, ...string[]]
@@ -60,5 +61,7 @@ export function scoreOf({ titulo, detalhe, corpo }: Prepared, terms: readonly Te
   })
   if (points.length === 0 || points.includes(0)) return 0
   const total = points.reduce<number>((sum, point) => sum + point, 0)
-  return total / points.length + (titulo.startsWith(` ${terms.map(([base]) => base).join(' ')}`) ? 1 : 0)
+  const query = ` ${terms.map(([base]) => base).join(' ')}`
+  const nearness = [titulo.startsWith(query), titulo === `${query} `].filter(Boolean).length
+  return total / points.length + nearness
 }

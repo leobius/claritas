@@ -1,15 +1,14 @@
-import { createContext, useContext } from 'react'
-import type { Chant } from './types'
+import { createContext, useContext, useSyncExternalStore } from 'react'
+import type { Clock, TrackPlayer } from './engine'
+import type { Failure } from './failure'
+import type { Track } from './types'
 
-export interface ChantPlayerApi {
-  readonly current: Chant | null
+export interface ChantPlayerApi extends Pick<TrackPlayer, 'play' | 'toggle' | 'pause' | 'stop' | 'skip' | 'at' | 'clock' | 'onClock'> {
+  readonly current: Track | null
   readonly playing: boolean
+  readonly loading: boolean
   readonly failed: boolean
-  readonly play: (chant: Chant) => void
-  readonly toggle: () => void
-  readonly pause: () => void
-  readonly stop: () => void
-  readonly at: () => number
+  readonly failure?: Failure
 }
 
 export const ChantPlayerContext = createContext<ChantPlayerApi | null>(null)
@@ -20,3 +19,7 @@ export function useChantPlayer(): ChantPlayerApi {
   return api
 }
 
+export function usePlayerClock(): Clock {
+  const { clock, onClock } = useChantPlayer()
+  return useSyncExternalStore(onClock, clock)
+}

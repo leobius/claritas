@@ -23,7 +23,7 @@ export function AskElders({ custom }: { readonly custom: Custom }) {
         <span>O que contaram</span>
         <textarea rows={4} maxLength={MEMORY_MAX} value={memories[id] ?? ''} onChange={(event) => updateMemories((items) => writeMemory(items, id, event.target.value))} />
       </label>
-      <p className="path-note">Fica guardado só neste aparelho e vai na cópia de segurança.</p>
+      <p className="path-note">Fica guardado e vai na cópia de segurança.</p>
     </section>
   )
 }

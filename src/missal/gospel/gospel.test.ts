@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import { loadBook } from '../../bible/text'
 import { liturgicalDay } from '../../liturgy/calendar'
 import { readingsFor } from '../lectionary'
-import { loadGospel, passageVerses } from './index'
-import { gospelPassages, type GospelBook } from './passage'
+import { passagesOf } from '../readings/passage'
+import { passageVerses } from '../readings/text'
+import { loadGospel } from './index'
+import type { GospelBook } from './passage'
 
 const FIRST_YEAR = 2026
 const LAST_YEAR = 2053
@@ -11,6 +14,7 @@ const BOOKS: readonly GospelBook[] = ['Mt', 'Mc', 'Lc', 'Jo']
 const OMITTED = 'Mt 18,11|Mt 23,14|Mc 7,16|Mc 9,44|Mc 9,46|Mc 15,28|Lc 23,17|Jo 5,4'.split('|')
 
 const texts = Object.fromEntries(await Promise.all(BOOKS.map(async (book) => [book, await loadGospel(book)] as const)))
+const books = new Map(await Promise.all(BOOKS.map(async (book) => [book as string, await loadBook(book)] as const)))
 
 function gospelsOfYears(): ReadonlyMap<string, string> {
   const start = Date.UTC(FIRST_YEAR, 0, 1)
@@ -20,22 +24,14 @@ function gospelsOfYears(): ReadonlyMap<string, string> {
   )
 }
 
-const verseText = (book: GospelBook, place: string) => passageVerses(texts[book], gospelPassages(`${book} ${place}`)[0]).flat().map(({ text }) => text).join(' ')
+const verseText = (book: GospelBook, place: string) => (passageVerses(books.get(book) ?? [], passagesOf(`${book} ${place}`)[0]) ?? []).flat().map(({ text }) => text).join(' ')
 
 describe('texto do Evangelho', () => {
   it('existe inteiro para todos os dias do calendário', () => {
     const problems = [...gospelsOfYears()].flatMap(([cell, key]) => {
-      const passages = gospelPassages(cell)
-      if (passages.length !== cell.split(' ou ').length) return [`${key}: ${cell}`]
-      return passages.flatMap((passage) => {
-        const groups = passageVerses(texts[passage.book], passage)
-        const isComplete = passage.ranges.every(({ from, to }, index) => {
-          const first = groups[index]?.[0]
-          const last = groups[index]?.at(-1)
-          return first?.chapter === from[0] && first.verse === from[1] && last?.chapter === to[0] && last.verse === to[1]
-        })
-        return isComplete ? [] : [`${key}: ${cell}`]
-      })
+      const passages = passagesOf(cell)
+      const isWhole = passages.length === cell.split(' ou ').length && passages.every((passage) => passageVerses(books.get(passage.book) ?? [], passage) !== undefined)
+      return isWhole ? [] : [`${key}: ${cell}`]
     })
     expect(problems).toEqual([])
   })

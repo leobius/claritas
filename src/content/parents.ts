@@ -1,3 +1,5 @@
+import { INTENTION_LIFE_DAYS, MIN_AGE } from '../cloud/contract'
+
 export interface ParentSection {
   readonly titulo: string
   readonly paragrafos: readonly string[]
@@ -5,7 +7,7 @@ export interface ParentSection {
 
 export const PARENTS_INTRO = 'Se você cuida de um adolescente que usa a Claritas, esta página é para você.'
 
-export const PARENTS_SECTIONS: readonly ParentSection[] = [
+const SECTIONS: readonly ParentSection[] = [
   {
     titulo: 'O que é a Claritas',
     paragrafos: [
@@ -55,3 +57,24 @@ export const PARENTS_SECTIONS: readonly ParentSection[] = [
     ],
   },
 ]
+
+const NO_ACCOUNT = ' Não há conta, anúncio, compra, rastreio nem conversa com outras pessoas dentro dele.'
+const NOBODY_ANSWERS = ' Ninguém responde do outro lado, nem pessoa nem robô.'
+
+const ACCOUNT_SECTION: ParentSection = {
+  titulo: 'A conta e o mural de orações',
+  paragrafos: [
+    `A conta é opcional e só para quem tem ${MIN_AGE} anos ou mais. Com ela, uma cópia do que a pessoa guardou fica nos nossos servidores, para passar a outro celular. Sem ela, tudo continua só no aparelho. Não há anúncio, compra nem rastreio.`,
+    'No mural, quem tem conta pede oração e os outros respondem que rezaram ou deixam um comentário, à vista de todos. Não há conversa particular entre pessoas. Links, telefones e e-mails são recusados.',
+    `Qualquer pessoa pode denunciar ou bloquear, e nós tiramos o que ofende ou põe alguém em risco. Cada pedido some em ${INTENTION_LIFE_DAYS} dias. A conta pode ser apagada no app, com tudo o que foi escrito.`,
+  ],
+}
+
+const without = (text: string) => (section: ParentSection): ParentSection => ({ ...section, paragrafos: section.paragrafos.map((paragraph) => paragraph.replace(text, '')) })
+
+export function parentsSections(hasCloud: boolean): readonly ParentSection[] {
+  if (!hasCloud) return SECTIONS
+  const [about, keeps, ...others] = SECTIONS
+  const device = without(NO_ACCOUNT)({ ...keeps, paragrafos: keeps.paragrafos.map((paragraph) => paragraph.replace('Tudo o que ele guarda fica só no aparelho:', 'Sem conta, tudo o que ele guarda fica só no aparelho:')) })
+  return [about, device, ACCOUNT_SECTION, ...others.map(without(NOBODY_ANSWERS))]
+}

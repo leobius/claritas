@@ -1,3 +1,4 @@
+import { paragraphOf, unitOf } from '../catechism/units'
 import type { TopicId } from '../learn/topics'
 import type { PathId } from '../paths/types'
 import type { DoorId } from '../saints/encontros'
@@ -13,7 +14,7 @@ export type Page =
   | { readonly kind: 'portas'; readonly id: DoorList }
   | { readonly kind: 'porta'; readonly id: DoorId }
   | { readonly kind: 'evangelhos' }
-  | { readonly kind: 'evangelho'; readonly data: string }
+  | { readonly kind: 'evangelho'; readonly data: string; readonly leitura?: string }
   | { readonly kind: 'jesus'; readonly id: string }
   | { readonly kind: 'imagens' }
   | { readonly kind: 'caminho'; readonly id: PathId }
@@ -32,6 +33,20 @@ export type Page =
   | { readonly kind: 'rosario-vivo' }
   | { readonly kind: 'rezar-dezena'; readonly olhosFechados?: boolean }
   | { readonly kind: 'costumes' }
+  | { readonly kind: 'glossario' }
+  | { readonly kind: 'palavra'; readonly id: string }
+  | { readonly kind: 'biblia'; readonly texto?: string }
+  | { readonly kind: 'livro'; readonly id: string }
+  | { readonly kind: 'capitulo'; readonly id: string; readonly versiculo?: number }
+  | { readonly kind: 'catecismo'; readonly texto?: string }
+  | { readonly kind: 'catecismo-tema'; readonly id: string }
+  | { readonly kind: 'paragrafo'; readonly id: string }
+  | { readonly kind: 'glossario-assunto'; readonly id: string }
+  | { readonly kind: 'conta' }
+  | { readonly kind: 'termos' }
+  | { readonly kind: 'mural' }
+  | { readonly kind: 'pedido'; readonly id: string }
+  | { readonly kind: 'moderacao' }
   | { readonly kind: 'costume'; readonly id: string }
   | { readonly kind: 'ajuda' }
   | { readonly kind: 'buscar'; readonly texto?: string }
@@ -73,9 +88,15 @@ export function openPage(state: NavState, page: Page): NavState {
   return { ...state, stack: [...state.stack, page] }
 }
 
+function listBelow(below: Page, page: Page): Page {
+  if (below.kind === 'livro' && page.kind === 'capitulo') return { kind: 'livro', id: page.id.split(' ')[0] }
+  if (below.kind === 'catecismo-tema' && page.kind === 'paragrafo') return { kind: 'catecismo-tema', id: String(unitOf(paragraphOf(page.id) ?? 1).from) }
+  return below
+}
+
 export function replacePage(state: NavState, page: Page): NavState {
-  const below = { ...state, stack: state.stack.slice(0, -1) }
-  return openPage(below, page)
+  const below = state.stack.slice(0, -1).map((item, index, { length }) => (index === length - 1 ? listBelow(item, page) : item))
+  return openPage({ ...state, stack: below }, page)
 }
 
 export function selectTab(state: NavState, tab: Tab, view?: TabView): NavState {

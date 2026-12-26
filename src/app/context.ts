@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react'
 import type { LiturgicalDay } from '../liturgy/types'
 import type { Page, Tab, TabView } from '../navigation/routes'
+import type { BibleStop } from '../storage/bibleStop'
 import type { MetSaint } from '../storage/encounters'
 import type { Intention } from '../storage/intentions'
 import type { Journey } from '../storage/journey'
@@ -52,6 +53,10 @@ export interface AppApi {
   readonly updateWayStop: (update: (stop: WayStop | null) => WayStop | null) => void
   readonly readingStops: ReadingStops
   readonly updateReadingStops: (update: (stops: ReadingStops) => ReadingStops) => void
+  readonly bibleStop: BibleStop | null
+  readonly updateBibleStop: (update: (stop: BibleStop | null) => BibleStop | null) => void
+  readonly catechismStop: number | null
+  readonly updateCatechismStop: (update: (stop: number | null) => number | null) => void
   readonly memories: Memories
   readonly updateMemories: (update: (memories: Memories) => Memories) => void
   readonly notes: NoteBook

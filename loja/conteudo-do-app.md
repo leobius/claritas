@@ -16,3 +16,14 @@ Só é preciso antes da produção. Os nomes das perguntas podem mudar um pouco.
 12. **Serviço em primeiro plano:** tipo **reprodução de mídia**.
     - Descrição: "Mantém o canto gregoriano tocando quando a pessoa sai do app ou apaga a tela, com os controles na notificação. Começa só quando ela toca em Ouvir e termina quando ela pausa ou fecha."
     - Vídeo: a Play pede um link. Grave a tela: abrir Aprender → Canto, tocar em Ouvir, sair do app, mostrar o controle na notificação e pausar. Suba no YouTube como "não listado".
+
+## Quando a conta e o mural forem ligados
+
+As respostas de cima valem enquanto a versão enviada não tiver `VITE_API_URL` nem `VITE_FIREBASE_*`. Na primeira versão com conta, mude **antes** de enviar:
+
+1. **Política de privacidade:** contar a conta, a cópia e o mural; que os dados ficam nos Estados Unidos (Cloudflare e Google); que cópias de segurança podem guardar o que foi apagado por até 7 dias na Cloudflare e 180 no Google; que, de quem foi suspenso do mural, fica depois da exclusão só um código da conta e do e-mail, que não se lê de volta, para a suspensão continuar valendo; e como pedir a exclusão.
+3. **Acesso ao app:** parte do app pede login. Dar um e-mail e uma senha de teste para quem revisa.
+4. **Classificação do conteúdo:** interação entre usuários, **sim**; troca de conteúdo entre usuários, **sim**, com denúncia, bloqueio e moderação.
+5. **Público-alvo:** a conta é para 16 anos ou mais (`MIN_AGE`); o resto do app continua de 13 em diante. Conferir com um advogado antes de baixar essa idade: a lei brasileira de proteção de crianças e adolescentes na internet pede cuidado a mais (**leitura minha**).
+6. **Segurança dos dados:** coleta, **sim**, opcional e ligada à pessoa: nome, e-mail, conteúdo escrito pela pessoa e identificador da conta. A data de nascimento só é conferida, não fica guardada. Uso: funcionamento do app e gestão da conta. Dados cifrados no caminho, **sim**. A pessoa pode pedir a exclusão, **sim**: no app e em `<endereço do servidor>/apagar-conta`.
+13. **Conteúdo gerado por usuários:** a Play exige regras aceitas antes de escrever, denúncia e bloqueio dentro do app e resposta às denúncias. As três coisas existem.

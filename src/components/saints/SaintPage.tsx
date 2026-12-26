@@ -2,10 +2,12 @@ import { Suspense, use, type ReactNode } from 'react'
 import { useApp } from '../../app/context'
 import { lightOf, paintingOf } from '../../content/artLight'
 import { coverOf, loadStories } from '../../saints/encontros'
+import { storyTrack } from '../../saints/storyAudio'
 import type { Saint } from '../../saints/types'
 import { ArtCredit } from '../ui/ArtCredit'
 import { SourceText } from '../ui/SourceText'
 import { SaintCover } from './SaintCover'
+import { StoryButton } from './StoryButton'
 import { TieCard } from './TieCard'
 
 function Section({ title, children }: { readonly title: string; readonly children: ReactNode }) {
@@ -18,9 +20,11 @@ function Section({ title, children }: { readonly title: string; readonly childre
 }
 
 function Story({ saint }: { readonly saint: Saint }) {
+  const track = storyTrack(saint)
   return (
     <>
       <Section title="A vida inteira">
+        {track && <StoryButton track={track} />}
         {saint.historia.map((paragraph) => (
           <p key={paragraph.slice(0, 32)}>{paragraph}</p>
         ))}

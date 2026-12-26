@@ -6,5 +6,8 @@ exemplos/
 *.apk
 .chant-staging/
 dist-apk
+dist-simulada
 __pycache__/
 /.env
+google-services.json
+GoogleService-Info.plist

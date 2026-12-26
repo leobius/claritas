@@ -1,0 +1,283 @@
+.catechism-page {
+  gap: 24px;
+}
+
+.catechism-page h2:not(.catechism-heading) {
+  font-size: 1.3rem;
+}
+
+.reading-rows,
+.text-hits ul,
+.passage-list,
+.note-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catechism-group {
+  border-top: 1px solid var(--line);
+}
+
+.catechism-group:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.catechism-group summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 4px 8px 0;
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  list-style: none;
+  cursor: pointer;
+}
+
+.catechism-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.catechism-group summary span {
+  flex: 1;
+}
+
+.catechism-group summary small {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+}
+
+.catechism-group summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-right: 1.5px solid var(--gold-text);
+  border-bottom: 1.5px solid var(--gold-text);
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform 180ms ease;
+}
+
+.catechism-group[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.catechism-group .reading-rows {
+  padding: 0 0 14px 14px;
+}
+
+.catechism-group li:last-child .reading-row {
+  border-bottom: 0;
+}
+
+.catechism-text {
+  display: grid;
+  gap: 1.5rem;
+  min-height: 40svh;
+}
+
+.catechism-heading {
+  margin-top: 0.7rem;
+  font-size: 1.24rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.catechism-heading:first-child {
+  margin-top: 0;
+}
+
+.catechism-epigraph {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--season);
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-style: italic;
+  line-height: 1.5;
+  white-space: pre-line;
+  color: var(--ink-soft);
+}
+
+.catechism-paragraph,
+.catechism-heading {
+  scroll-margin-top: var(--reading-top);
+}
+
+.catechism-heading:focus {
+  outline: 0;
+}
+
+.section-contents summary {
+  min-height: 52px;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.section-contents button {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--season-ink);
+  background: none;
+}
+
+.paragraph-number {
+  display: block;
+  min-width: 48px;
+  min-height: 48px;
+  margin: -14px 0 -10px;
+  padding: 0;
+  border: 0;
+  font-size: 0.88rem;
+  text-align: left;
+  background: none;
+  font-weight: 600;
+  color: var(--season-ink);
+}
+
+.catechism-paragraph > p {
+  font-family: var(--font-body);
+  font-size: 1.24rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  white-space: pre-line;
+}
+
+.catechism-paragraph > p + p {
+  margin-top: 0.7rem;
+}
+
+.catechism-paragraph > p[data-kind='citacao'],
+.catechism-paragraph > p[data-kind='item'],
+.catechism-paragraph > p[data-kind='miuda'] {
+  padding-left: 1rem;
+  font-size: 1.14rem;
+  color: var(--ink-soft);
+}
+
+.catechism-page sup {
+  margin-left: 0.12em;
+  font-family: var(--font-ui);
+  font-size: 0.62em;
+  font-weight: 600;
+  line-height: 0;
+  color: var(--season-ink);
+}
+
+.note-mark {
+  position: relative;
+  margin: -8px -4px;
+  padding: 8px 4px;
+  border: 0;
+  font: inherit;
+  line-height: 1;
+  background: none;
+}
+
+.note-mark::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+}
+
+.notes-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-faint);
+  background: none;
+}
+
+.notes-toggle::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentcolor;
+  border-bottom: 1.5px solid currentcolor;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+.notes-toggle[aria-expanded='true']::after {
+  transform: rotate(-135deg);
+}
+
+.passage-list li,
+.note-list li {
+  padding: 4px 0 10px 1rem;
+  border-left: 2px solid var(--season-pale);
+}
+
+.passage-list p {
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.passage-list .passage-long {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+}
+
+.passage-place {
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--season-ink);
+  background: none;
+}
+
+.passage-place .icon {
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  vertical-align: -3px;
+}
+
+.passage-place sup,
+.note-list sup {
+  margin: 0 0.4em 0 0;
+}
+
+.note-list li {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+}
+
+.catechism-table {
+  padding: 0 0 18px;
+  font-family: var(--font-body);
+  font-size: 1.14rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.source-number {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  background: none;
+}

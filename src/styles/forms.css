@@ -195,6 +195,7 @@
   padding: 0;
   border: 0;
   border-radius: 14px 14px 0 0;
+  font-family: var(--font-ui);
   background: var(--card);
   box-shadow: 0 -20px 60px -20px rgba(60, 40, 10, 0.5);
 }
@@ -232,13 +233,43 @@
   font-size: 1.8rem;
 }
 
+.bottom-sheet {
+  max-width: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.bottom-sheet .sheet-head {
+  gap: 10px;
+  margin: -4px -8px -4px 0;
+}
+
+.bottom-sheet .sheet-head h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.4rem;
+}
+
+.sheet-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink-soft);
+  background: none;
+}
+
 .sheet-text {
   max-height: 60dvh;
   overflow-y: auto;
 }
 
 @media (min-width: 700px) {
-  .sheet {
+  .sheet,
+  .bottom-sheet {
     margin: auto;
     border-radius: var(--radius);
   }

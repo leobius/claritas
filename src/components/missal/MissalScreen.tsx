@@ -66,7 +66,7 @@ export function MissalScreen({ parte, data }: Props) {
         <>
           <WeekStrip selectedKey={dateKey} onSelect={setDateKey} />
           <DaySummary day={day} />
-          <ReadingsCard day={day} onReadGospel={() => open({ kind: 'evangelho', data: dateKey })} />
+          <ReadingsCard day={day} onRead={(leitura) => open({ kind: 'evangelho', data: dateKey, leitura })} />
           <WeekContextCard key={dateKey} context={weekContext(day)} />
           <DayLinks day={day} onWrite={() => setView('caderno')} />
         </>

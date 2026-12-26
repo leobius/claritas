@@ -1,0 +1,234 @@
+.wall-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 18px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.wall-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.wall-field textarea {
+  padding: 14px 16px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.42;
+  background: #fff;
+  resize: vertical;
+}
+
+.wall-field textarea:focus {
+  outline: 2px solid var(--marian);
+  outline-offset: 1px;
+}
+
+.wall-field textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+.wall-hint {
+  font-size: 0.92rem;
+  color: var(--ink-faint);
+}
+
+.wall-hint [aria-live]:not(:empty) {
+  display: block;
+  margin-top: 2px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.wall-composer .switch-row {
+  padding: 6px 0;
+}
+
+.wall-failure {
+  font-size: 0.95rem;
+  color: #8a2a2a;
+}
+
+.wall-failure:empty {
+  display: none;
+}
+
+.wall-composer .setting-row {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.wall-composer-foot .button {
+  padding: 0 14px;
+}
+
+.wall-composer-foot,
+.wall-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wall-composer-foot > *,
+.wall-confirm > * {
+  flex: 1 1 auto;
+}
+
+.wall-sheet-text {
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.wall-sheet-foot {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 10px;
+  margin: 0 -18px calc(-22px - var(--safe-bottom));
+  padding: 14px 18px calc(22px + var(--safe-bottom));
+  background: linear-gradient(transparent, var(--card) 14px);
+}
+
+.wall-choices,
+.wall-rules,
+.wall-blocks,
+.wall-comment-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wall-choice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 0;
+  border: 0;
+  font-size: 1.05rem;
+  text-align: left;
+  background: none;
+}
+
+.wall-choice .icon {
+  color: var(--ink-soft);
+}
+
+.wall-choices li + li,
+.wall-rules li + li,
+.wall-blocks li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.wall-rules li {
+  padding: 12px 0;
+  font-size: 1.02rem;
+  line-height: 1.42;
+}
+
+.wall-blocks li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 0;
+}
+
+.wall-blocks small {
+  display: block;
+  color: var(--ink-faint);
+}
+
+.wall-report {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wall-report fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wall-report legend {
+  padding: 0;
+  color: var(--ink-soft);
+}
+
+.wall-reason {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 50px;
+  font-size: 1.02rem;
+}
+
+.wall-reason input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.wall-reason + .wall-reason {
+  border-top: 1px solid var(--line-soft);
+}
+
+.wall-report .name-field {
+  width: 100%;
+  margin: 0;
+}
+
+.wall-danger {
+  display: grid;
+  gap: 10px;
+}
+
+.wall-comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.wall-comment-form h3 {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.wall-comment-form .wall-field {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.wall-comment-form textarea {
+  color: var(--ink);
+}
+
+.wall-ready {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wall-ready .filter-chip {
+  flex: 0 1 auto;
+  padding: 8px 16px;
+  text-align: left;
+  white-space: normal;
+}

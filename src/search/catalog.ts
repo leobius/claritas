@@ -1,5 +1,8 @@
+import { sectionsOf } from '../catechism/outline'
+import { UNITS } from '../catechism/units'
 import { CHANTS } from '../chants/catalog'
 import { CUSTOMS } from '../customs'
+import { WORDS } from '../glossary'
 import { TOPICS } from '../learn/topics'
 import type { Page } from '../navigation/routes'
 import { PATHS } from '../paths'
@@ -9,14 +12,17 @@ import { QUESTIONS } from '../questions'
 import { SAINTS } from '../saints'
 import { coverOf } from '../saints/encontros'
 import type { Saint } from '../saints/types'
+import { foldSpelling } from '../text/oldSpelling'
 import { STATIONS } from '../viaSacra/stations'
+import { BIBLE_ITEMS } from './bibleItems'
 import type { Searchable } from './match'
 
-export type SearchGroupId = 'ajuda' | 'oracoes' | 'aprender' | 'costumes' | 'santos' | 'perguntas' | 'cantos'
+export type SearchGroupId = 'ajuda' | 'oracoes' | 'aprender' | 'costumes' | 'santos' | 'biblia' | 'palavras' | 'catecismo' | 'perguntas' | 'cantos'
 
 export interface SearchItem extends Searchable {
   readonly id: string
   readonly leva: PathTarget
+  readonly pedeNuvem?: true
 }
 
 export interface SearchGroup {
@@ -33,18 +39,23 @@ const DEVOTIONS: readonly SearchItem[] = [
 ]
 
 const PLACES: readonly SearchItem[] = [
+  { id: 'biblia', titulo: 'Bíblia', detalhe: 'Antigo e Novo Testamento, capítulo a capítulo', corpo: ['Sagrada Escritura', 'Palavra de Deus', 'Ave-Maria', 'os 73 livros'], leva: page({ kind: 'biblia' }) },
+  { id: 'catecismo', titulo: 'Catecismo da Igreja Católica', detalhe: 'O que a Igreja crê e ensina, por tema', corpo: ['doutrina', 'CIC', 'dogmas'], leva: page({ kind: 'catecismo' }) },
+  { id: 'glossario', titulo: 'Glossário', detalhe: 'O que é cada palavra da Igreja', corpo: ['dicionário', 'significado'], leva: page({ kind: 'glossario' }) },
   { id: 'calendario', titulo: 'Calendário', detalhe: 'O ano litúrgico, dia a dia', corpo: ['festas', 'solenidades', 'cores'], leva: page({ kind: 'calendario' }) },
   { id: 'tridentina', titulo: 'Missa Tridentina', detalhe: 'O rito antigo, em latim', corpo: ['forma extraordinária', 'Missa em latim'], leva: { tipo: 'aba', tab: 'missario', parte: 'tridentina' } },
   { id: 'paroquia', titulo: 'Minha paróquia', detalhe: 'Horários da Missa, fotos e anotações', corpo: ['Igreja perto de mim'], leva: page({ kind: 'paroquia' }) },
   { id: 'rotina', titulo: 'Meu dia com Deus', detalhe: 'Lembretes para rezar na hora que você escolher', corpo: ['hábito', 'notificação', 'aviso', 'despertador', 'manhã e noite'], leva: page({ kind: 'rotina' }) },
   { id: 'junto', titulo: 'Rezar junto', detalhe: 'O terço, uma novena ou um pedido, com os amigos', corpo: ['grupo', 'convite', 'família', 'pedir oração'], leva: page({ kind: 'junto' }) },
+  { id: 'mural', titulo: 'Mural de orações', detalhe: 'Peça oração e reze por quem pediu', outrosNomes: ['pedido de oração', 'intenções'], corpo: ['comunidade', 'pedir oração', 'intercessão'], leva: page({ kind: 'mural' }), pedeNuvem: true },
+  { id: 'conta', titulo: 'Sua conta', detalhe: 'Entrar, sair e levar o que é seu para outro celular', outrosNomes: ['login', 'criar conta', 'senha'], corpo: ['Google', 'e-mail', 'cópia', 'apagar a conta', 'trocar de celular'], leva: page({ kind: 'conta' }), pedeNuvem: true },
   { id: 'rosario-vivo', titulo: 'Rosário Vivo', detalhe: 'Um grupo reza o Rosário inteiro, uma dezena cada um', corpo: ['Paulina Jaricot', 'grupo de oração'], leva: page({ kind: 'rosario-vivo' }) },
   { id: 'pessoas', titulo: 'Rezar por alguém', detalhe: 'Os nomes que você quer lembrar diante de Deus', corpo: ['intenção', 'doente', 'falecido', 'quem morreu', 'amigo'], leva: page({ kind: 'pessoas' }) },
   { id: 'convites', titulo: 'Chamar alguém para a Missa', detalhe: 'O convite pronto para mandar', corpo: ['convidar', 'companhia'], leva: page({ kind: 'convites' }) },
   { id: 'novenas', titulo: 'Novenas', detalhe: 'Nove dias de oração', corpo: ['nove dias'], leva: { tipo: 'aba', tab: 'oracoes', parte: 'novenas' } },
-  { id: 'evangelho', titulo: 'Evangelho do dia', detalhe: 'E as outras leituras da Missa', corpo: ['leituras', 'salmo do dia', 'liturgia diária', 'Bíblia'], leva: { tipo: 'aba', tab: 'missario', parte: 'dia' } },
+  { id: 'evangelho', titulo: 'Liturgia do dia', detalhe: 'As leituras, o salmo, o Evangelho e uma reflexão', outrosNomes: ['Evangelho do dia', 'liturgia diária', 'leituras da Missa', 'homilia'], corpo: ['leituras', 'salmo do dia', 'reflexão do dia', 'Bíblia'], leva: { tipo: 'aba', tab: 'missario', parte: 'dia' } },
   { id: 'caderno', titulo: 'Caderno da Missa', detalhe: 'O que tocou você em cada celebração', corpo: ['anotações', 'diário', 'homilia', 'escrever'], leva: { tipo: 'aba', tab: 'missario', parte: 'caderno' } },
-  { id: 'salvos', titulo: 'Salvos', detalhe: 'As orações e os santos que você guardou', corpo: ['favoritos'], leva: page({ kind: 'salvos' }) },
+  { id: 'salvos', titulo: 'Salvos', detalhe: 'As orações, os santos e as passagens que você guardou', corpo: ['favoritos'], leva: page({ kind: 'salvos' }) },
   { id: 'imagens', titulo: 'Que imagem é esta?', detalhe: 'Descubra quem está no altar', corpo: ['estátua', 'altar', 'reconhecer o santo'], leva: page({ kind: 'imagens' }) },
   { id: 'devocao', titulo: 'Santo de devoção', detalhe: 'Escolher um intercessor', corpo: ['padroeiro'], leva: page({ kind: 'devocao' }) },
   { id: 'ajustes', titulo: 'Ajustes', detalhe: 'Letra, nome, cópia das anotações', corpo: ['configurações', 'tamanho da letra', 'widget', 'tela inicial do celular', 'cópia de segurança', 'apagar dados', 'privacidade'], leva: page({ kind: 'ajustes' }) },
@@ -87,6 +98,17 @@ export function searchGroups(): readonly SearchGroup[] {
       id: 'santos',
       titulo: 'Santos',
       itens: SAINTS.map((saint) => ({ id: saint.id, titulo: saint.nome, detalhe: `${saint.subtitulo} · ${saint.dataFesta}`, corpo: saintWords(saint), leva: page({ kind: 'santo', id: saint.id }) })),
+    },
+    { id: 'biblia', titulo: 'Bíblia', itens: BIBLE_ITEMS },
+    {
+      id: 'palavras',
+      titulo: 'Glossário',
+      itens: WORDS.map(({ id, termo, curta, outrosNomes, oQueE, uso }) => ({ id: `palavra-${id}`, titulo: termo, detalhe: curta, outrosNomes, corpo: [oQueE, uso], leva: page({ kind: 'palavra', id }) })),
+    },
+    {
+      id: 'catecismo',
+      titulo: 'Catecismo',
+      itens: UNITS.map((unit) => ({ id: `catecismo-${unit.from}`, titulo: unit.title, detalhe: unit.line, corpo: sectionsOf(unit).flatMap(({ title }) => [title, foldSpelling(title)]), leva: page({ kind: 'catecismo-tema', id: String(unit.from) }) })),
     },
     {
       id: 'perguntas',

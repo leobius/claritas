@@ -6,6 +6,7 @@ import { readingMinutes } from '../../paths/readingTime'
 import type { GuidedPath, PathId } from '../../paths/types'
 import { reachStep, resumeAt } from '../../storage/journey'
 import { ImmersiveFrame } from '../immersive/ImmersiveFrame'
+import { Sources } from '../ui/Sources'
 import { pathViews, type PathView } from './pathScreens'
 import { SceneArt } from './SceneArt'
 
@@ -29,19 +30,6 @@ function View({ view }: { readonly view: PathView }) {
         </button>
       )}
     </>
-  )
-}
-
-function Sources({ path }: { readonly path: GuidedPath }) {
-  return (
-    <details className="path-sources">
-      <summary>Fontes</summary>
-      <ul>
-        {path.fontes.map((source) => (
-          <li key={source}>{source}</li>
-        ))}
-      </ul>
-    </details>
   )
 }
 
@@ -79,7 +67,7 @@ function Path({ path }: { readonly path: GuidedPath }) {
     >
       <View view={view} />
       {index === 0 && <p className="path-note">Leitura de {minutes === 1 ? 'um minuto' : `uns ${minutes} minutos`}. Pode parar e voltar depois.</p>}
-      {isLast && <Sources path={path} />}
+      {isLast && <Sources sources={path.fontes} />}
     </ImmersiveFrame>
   )
 }

@@ -1,54 +1,88 @@
 import type { LiturgicalDay } from '../../liturgy/types'
 import { readingsFor } from '../../missal/lectionary'
-import { readingOptions, type Citation, type ReadingOption } from '../../missal/lectionary/citation'
+import { bookName } from '../../missal/lectionary/citation'
+import { dayReadings, isVigil, type DayReading } from '../../missal/readings'
+import type { Passage } from '../../missal/readings/passage'
 import { Icon } from '../ui/Icon'
+import { PlaceText } from './PlaceText'
+import { DAY_LABELS, READING_KINDS, VIGIL_LABELS } from './readingLabels'
 import { HowToFind, OtherReadings } from './ReadingsHelp'
 
-const PSALM = { label: 'Salmo', abbreviation: 'Sl' }
+const PSALMS = 'Sl'
 
-const DAY_LABELS = { primeira: '1ª leitura', salmo: PSALM.label, segunda: '2ª leitura' }
-const VIGIL_LABELS = { primeira: 'Antigo Testamento', salmo: 'Salmos e cânticos', segunda: 'Epístola' }
-
-function Place({ label, citation }: { readonly label: string; readonly citation: Citation }) {
-  if (label === PSALM.label && citation.abbreviation === PSALM.abbreviation) return citation.place
+function Place({ label, passage: { book, place } }: { readonly label: string; readonly passage: Passage }) {
+  if (label === DAY_LABELS.salmo && book === PSALMS) return <PlaceText place={place} />
   return (
     <>
-      <span className="reading-book">{citation.book}</span> {citation.place}
+      <span className="reading-book">{bookName(book)}</span> <PlaceText place={place} />
     </>
   )
 }
 
-function Options({ label, options }: { readonly label: string; readonly options: readonly ReadingOption[] }) {
-  return options.map(({ main, others }) => (
-    <span key={`${main.abbreviation} ${main.place}`} className="reading-option">
-      <Place label={label} citation={main} />
-      {others.map((other) => (
-        <small key={other}>ou {other}</small>
-      ))}
-    </span>
-  ))
+function OtherForm({ passage: { book, place }, first }: { readonly passage: Passage; readonly first: Passage }) {
+  return (
+    <small>
+      ou {book === first.book ? '' : `${bookName(book)} `}
+      <PlaceText place={place} />
+    </small>
+  )
 }
 
-function Reading({ label, cell }: { readonly label: string; readonly cell?: string }) {
-  const options = cell ? readingOptions(cell) : []
-  if (options.length === 0) return null
+function Forms({ label, passages }: { readonly label: string; readonly passages: readonly Passage[] }) {
+  const [first, ...others] = passages
   return (
-    <li className="reading-row">
-      <span className="reading-label">{label}</span>
-      <span className="reading-options">
-        <Options label={label} options={options} />
-      </span>
+    <span className="reading-option">
+      <Place label={label} passage={first} />
+      {others.map((passage) => (
+        <OtherForm key={`${passage.book} ${passage.place}`} passage={passage} first={first} />
+      ))}
+    </span>
+  )
+}
+
+interface RowProps {
+  readonly label: string
+  readonly readings: readonly DayReading[]
+  readonly onRead: (id: string) => void
+}
+
+function Reading({ label, readings: [reading], onRead }: RowProps) {
+  return (
+    <li>
+      <button type="button" className="missal-reading" onClick={() => onRead(reading.id)}>
+        <span className="reading-label">{label}</span>
+        <span className="reading-options">
+          <Forms label={label} passages={reading.passages} />
+        </span>
+        <Icon name="avancar" />
+      </button>
     </li>
   )
 }
 
-function Gospel({ cell, onRead }: { readonly cell: string; readonly onRead: () => void }) {
+function ManyReadings({ label, readings, onRead }: RowProps) {
+  return (
+    <li className="reading-many">
+      <span className="reading-label">{label}</span>
+      {readings.map(({ id, passages }) => (
+        <button key={id} type="button" className="missal-reading" onClick={() => onRead(id)}>
+          <span className="reading-options">
+            <Forms label={label} passages={passages} />
+          </span>
+          <Icon name="avancar" />
+        </button>
+      ))}
+    </li>
+  )
+}
+
+function Gospel({ label, readings: [reading], onRead }: RowProps) {
   return (
     <li>
-      <button type="button" className="gospel-open" onClick={onRead}>
+      <button type="button" className="gospel-open" onClick={() => onRead(reading.id)}>
         <span className="reading-options">
-          <span className="reading-label">Evangelho</span>
-          <Options label="Evangelho" options={readingOptions(cell)} />
+          <span className="reading-label">{label}</span>
+          <Forms label={label} passages={reading.passages} />
         </span>
         <span className="gospel-cue">
           Ler
@@ -59,23 +93,36 @@ function Gospel({ cell, onRead }: { readonly cell: string; readonly onRead: () =
   )
 }
 
-export function ReadingsCard({ day, onReadGospel }: { readonly day: LiturgicalDay; readonly onReadGospel: () => void }) {
+function rowOf({ kind }: DayReading, count: number) {
+  if (kind === 'evangelho') return Gospel
+  return count > 1 ? ManyReadings : Reading
+}
+
+interface Props {
+  readonly day: LiturgicalDay
+  readonly onRead: (id: string) => void
+}
+
+export function ReadingsCard({ day, onRead }: Props) {
   const readings = readingsFor(day)
   if (!readings) return null
-  const isVigil = readings.primeira?.includes(' + ')
-  const labels = isVigil ? VIGIL_LABELS : DAY_LABELS
+  const isEasterVigil = isVigil(readings)
+  const labels = isEasterVigil ? VIGIL_LABELS : DAY_LABELS
+  const all = dayReadings(readings)
   return (
     <section className="panel readings-card" aria-labelledby="readings-title">
       <h2 id="readings-title">O que você vai ouvir</h2>
-      {isVigil && readings.nota && <p className="readings-note">{readings.nota}</p>}
-      <ol className={isVigil ? 'reading-list is-vigil' : 'reading-list'}>
-        <Reading label={labels.primeira} cell={readings.primeira} />
-        <Reading label={labels.salmo} cell={readings.salmo} />
-        <Reading label={labels.segunda} cell={readings.segunda} />
-        <Gospel cell={readings.evangelho} onRead={onReadGospel} />
+      {isEasterVigil && readings.nota && <p className="readings-note">{readings.nota}</p>}
+      <ol className="reading-list">
+        {READING_KINDS.map((kind) => {
+          const ofKind = all.filter((reading) => reading.kind === kind)
+          if (ofKind.length === 0) return null
+          const Row = rowOf(ofKind[0], ofKind.length)
+          return <Row key={kind} label={labels[kind]} readings={ofKind} onRead={onRead} />
+        })}
       </ol>
       <div className="accordion">
-        {!isVigil && readings.nota && <OtherReadings note={readings.nota} />}
+        {!isEasterVigil && readings.nota && <OtherReadings note={readings.nota} />}
         <HowToFind day={day} gospel={readings.evangelho} />
       </div>
     </section>

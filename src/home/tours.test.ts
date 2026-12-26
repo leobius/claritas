@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_PREFERENCES, markTourSeen, parsePreferences, resetTours } from '../storage/preferences'
 import { placeCard } from './tourPlacement'
-import { tourPlace, TOURS } from './tours'
+import { tourKey, tourPlace, TOURS, tourSteps } from './tours'
 
 describe('tutorial guiado', () => {
   it('cada aba tem passos com destaque e texto', () => {
@@ -29,6 +29,14 @@ describe('tutorial guiado', () => {
     expect(placeCard({ top: 600, bottom: 700 }, 150, 800)).toEqual({ bottom: 216 })
     expect(placeCard({ top: 50, bottom: 760 }, 150, 800)).toEqual({ bottom: 16 })
     expect(placeCard(null, 150, 800)).toEqual({ bottom: 16 })
+  })
+
+  it('quem já fez o passeio do menu vê só o que entrou depois', () => {
+    expect(tourSteps('menu', [])).toBe(TOURS.menu)
+    const news = tourSteps('menu', ['hoje:2', 'menu:2'])
+    expect(news.length).toBeGreaterThan(0)
+    expect(news.length).toBeLessThan(TOURS.menu.length)
+    expect(tourKey('menu')).toBe('menu:3')
   })
 
   it('lembra as abas já vistas e permite rever', () => {

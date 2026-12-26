@@ -19,7 +19,7 @@ import { AmbienceProvider } from './ambience/AmbienceProvider'
 import { MiniPlayer } from './components/chants/MiniPlayer'
 import { StorageNotice } from './components/ui/StorageNotice'
 import { Tour } from './components/ui/Tour'
-import { TOUR_LABEL, tourKey, tourPlace, TOURS } from './home/tours'
+import { TOUR_LABEL, tourKey, tourPlace, tourSteps } from './home/tours'
 import { ChantPlayerProvider } from './chants/player'
 import { liturgicalDay } from './liturgy/calendar'
 import { fromIsoKey, isoKey, sundayOnOrAfter, todayKey as computeTodayKey } from './liturgy/dates'
@@ -54,13 +54,14 @@ export default function App() {
   const {
     prefs, updatePrefs, saved, updateSaved, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine,
     novenas, updateNovenas, livingRosary, updateLivingRosary, appointments, updateAppointments, journey, updateJourney,
-    notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, readingStops, updateReadingStops, saveFailed,
+    notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, readingStops, updateReadingStops, bibleStop, updateBibleStop, catechismStop, updateCatechismStop, saveFailed,
   } = useAppData()
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const page = currentPage(nav)
   const place = tourPlace({ tab: nav.tab, parte: nav.view?.parte, isMenuOpen: menuOpen, isCovered: Boolean(page || selected) })
   const tour = place && prefs.onboardingSeen && !prefs.toursSeen.includes(tourKey(place)) ? place : null
+  const steps = useMemo(() => (tour ? tourSteps(tour, prefs.toursSeen) : []), [tour, prefs.toursSeen])
   const finishTour = useCallback(() => {
     if (!tour) return
     updatePrefs((p) => markTourSeen(p, tourKey(tour)))
@@ -182,8 +183,12 @@ export default function App() {
       updateWayStop,
       readingStops,
       updateReadingStops,
+      bibleStop,
+      updateBibleStop,
+      catechismStop,
+      updateCatechismStop,
     }),
-    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas, livingRosary, updateLivingRosary, journey, updateJourney, appointments, updateAppointments, notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, readingStops, updateReadingStops],
+    [todayKey, open, replace, back, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine, saved, updateSaved, prefs, updatePrefs, novenas, updateNovenas, livingRosary, updateLivingRosary, journey, updateJourney, appointments, updateAppointments, notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, readingStops, updateReadingStops, bibleStop, updateBibleStop, catechismStop, updateCatechismStop],
   )
 
   const enter = ({ page: next, motivo }: Arrival = {}) => {
@@ -260,7 +265,7 @@ export default function App() {
       )}
       <MiniPlayer />
       <StorageNotice saveFailed={saveFailed} />
-      {tour && <Tour key={tour} label={TOUR_LABEL[tour]} steps={TOURS[tour]} onDone={finishTour} />}
+      {tour && <Tour key={tour} label={TOUR_LABEL[tour]} steps={steps} onDone={finishTour} />}
       </AmbienceProvider>
       </ChantPlayerProvider>
     </AppContext>

@@ -22,6 +22,17 @@ describe('navegação', () => {
     expect(replacePage(story, { kind: 'santo', id: 'x' }).stack).toEqual([{ kind: 'santo', id: 'x' }])
   })
 
+  it('ao passar para o capítulo de outro livro, voltar leva aos capítulos desse livro', () => {
+    const genesis = openPage(openPage(INITIAL_NAV, { kind: 'livro', id: 'Gn' }), { kind: 'capitulo', id: 'Gn 50' })
+    expect(replacePage(genesis, { kind: 'capitulo', id: 'Ex 1' }).stack).toEqual([{ kind: 'livro', id: 'Ex' }, { kind: 'capitulo', id: 'Ex 1' }])
+    expect(replacePage(genesis, { kind: 'livro', id: 'Gn' }).stack).toEqual([{ kind: 'livro', id: 'Gn' }])
+  })
+
+  it('no Catecismo, voltar leva ao tema da seção que se lê', () => {
+    const reading = openPage(openPage(INITIAL_NAV, { kind: 'catecismo-tema', id: '1322' }), { kind: 'paragrafo', id: '1406' })
+    expect(replacePage(reading, { kind: 'paragrafo', id: '1420' }).stack).toEqual([{ kind: 'catecismo-tema', id: '1420' }, { kind: 'paragrafo', id: '1420' }])
+  })
+
   it('trocar de aba limpa as páginas abertas', () => {
     const a = openPage(INITIAL_NAV, { kind: 'terco' })
     expect(selectTab(a, 'oracoes')).toEqual({ tab: 'oracoes', stack: [] })

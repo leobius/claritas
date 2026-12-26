@@ -7,6 +7,7 @@ import { fromIsoKey } from '../../liturgy/dates'
 import { COLOR_NAME } from '../../liturgy/labels'
 import { MASS_PARTS } from '../../missal'
 import type { MassPart } from '../../missal/types'
+import { ExplainedText } from '../glossary/ExplainedText'
 import { Icon } from '../ui/Icon'
 import { SceneTop } from './SceneTop'
 import { useChapters } from './useChapters'
@@ -63,7 +64,9 @@ export function MassGuide() {
           som={massPlan(part.id)}
         />
       </Suspense>
-      <p className="reading">{part.oQueAcontece}</p>
+      <div className="reading">
+        <ExplainedText key={part.id} text={part.oQueAcontece} />
+      </div>
       {part.resposta && <p className="mass-response">{part.resposta}</p>}
       <details className="mass-parts">
         <summary>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { PRAYERS } from '../prayers'
 import { LATIN_SETS, latinMystery } from '../rosary/latinWords'
 import { hasStress, latinSound, plainLatin } from './latinSound'
+import { SPOKEN_PRAYERS } from './unrecorded'
 
 const LONG = 3
 const syllables = (word: string) =>
@@ -36,7 +36,7 @@ describe('latim como a Igreja pronuncia', () => {
 
   it('toda palavra comprida das orações tem a sílaba forte marcada', () => {
     const mysteries = LATIN_SETS.flatMap((set) => [0, 1, 2, 3, 4].flatMap((index) => latinMystery(set, index)))
-    const words = [...PRAYERS.flatMap(({ latim = [] }) => latim), ...mysteries].flatMap((text) => text.match(/\p{L}+/gu) ?? [])
+    const words = [...SPOKEN_PRAYERS.flatMap(({ latim = [] }) => latim), ...mysteries].flatMap((text) => text.match(/\p{L}+/gu) ?? [])
     expect([...new Set(words.filter((word) => syllables(word) >= LONG && !hasStress(word)))]).toEqual([])
   })
 })

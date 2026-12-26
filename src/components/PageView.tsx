@@ -1,11 +1,21 @@
 import { placeAt, PLACES } from '../livingRosary/places'
+import { AccountScreen } from './account/AccountScreen'
+import { TermsScreen } from './account/TermsScreen'
+import { BibleScreen } from './bible/BibleScreen'
+import { BookScreen } from './bible/BookScreen'
+import { ChapterScreen } from './bible/ChapterScreen'
 import { Calendar } from './calendar/Calendar'
+import { CatechismScreen } from './catechism/CatechismScreen'
+import { SectionScreen } from './catechism/SectionScreen'
+import { UnitScreen } from './catechism/UnitScreen'
 import { ChantScreen } from './chants/ChantScreen'
 import { CustomScreen } from './customs/CustomScreen'
 import { CustomsScreen } from './customs/CustomsScreen'
 import { DevotionScreen } from './customize/DevotionScreen'
 import { SettingsScreen } from './customize/SettingsScreen'
 import { EncounterScreen } from './encounter/EncounterScreen'
+import { GlossaryScreen, GlossarySubjectScreen } from './glossary/GlossaryScreen'
+import { WordScreen } from './glossary/WordScreen'
 import { EncountersScreen } from './gospel/EncountersScreen'
 import { JesusScreen } from './gospel/JesusScreen'
 import { HelpScreen } from './help/HelpScreen'
@@ -14,7 +24,7 @@ import { ParentsScreen } from './help/ParentsScreen'
 import { ImagesScreen } from './iconography/ImagesScreen'
 import { IntentionsScreen } from './intentions/IntentionsScreen'
 import { TopicScreen } from './learn/TopicScreen'
-import { GospelScreen } from './missal/GospelScreen'
+import { LiturgyScreen } from './missal/LiturgyScreen'
 import { ParishScreen } from './parish/ParishScreen'
 import { PathScreen } from './paths/PathScreen'
 import { GuidedPrayerScreen } from './prayers/GuidedPrayerScreen'
@@ -40,6 +50,9 @@ import { AskPrayerScreen } from './together/AskPrayerScreen'
 import { InviteScreen } from './together/InviteScreen'
 import { RosaryTogetherScreen } from './together/RosaryTogetherScreen'
 import { TogetherScreen } from './together/TogetherScreen'
+import { ModerationScreen } from './wall/ModerationScreen'
+import { WallIntentionScreen } from './wall/WallIntentionScreen'
+import { WallScreen } from './wall/WallScreen'
 import type { Page } from '../navigation/routes'
 import { saintById } from '../saints'
 
@@ -55,7 +68,7 @@ export function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'perguntas') return <QuestionsScreen />
   if (page.kind === 'pergunta') return <QuestionScreen key={page.id} id={page.id} />
   if (page.kind === 'evangelhos') return <EncountersScreen />
-  if (page.kind === 'evangelho') return <GospelScreen key={page.data} dateKey={page.data} />
+  if (page.kind === 'evangelho') return <LiturgyScreen key={page.data} dateKey={page.data} wanted={page.leitura} />
   if (page.kind === 'jesus') return <JesusScreen key={page.id} id={page.id} />
   if (page.kind === 'imagens') return <ImagesScreen />
   if (page.kind === 'pessoas') return <IntentionsScreen />
@@ -69,6 +82,20 @@ export function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'rosario-vivo') return <LivingRosaryScreen />
   if (page.kind === 'rezar-dezena') return <DecadePrayer eyesClosed={page.olhosFechados} />
   if (page.kind === 'costumes') return <CustomsScreen />
+  if (page.kind === 'glossario') return <GlossaryScreen />
+  if (page.kind === 'palavra') return <WordScreen key={page.id} id={page.id} />
+  if (page.kind === 'biblia') return <BibleScreen text={page.texto} />
+  if (page.kind === 'livro') return <BookScreen key={page.id} id={page.id} />
+  if (page.kind === 'capitulo') return <ChapterScreen key={page.id} id={page.id} wanted={page.versiculo} />
+  if (page.kind === 'catecismo') return <CatechismScreen text={page.texto} />
+  if (page.kind === 'catecismo-tema') return <UnitScreen key={page.id} id={page.id} />
+  if (page.kind === 'paragrafo') return <SectionScreen key={page.id} id={page.id} />
+  if (page.kind === 'glossario-assunto') return <GlossarySubjectScreen key={page.id} id={page.id} />
+  if (page.kind === 'conta') return <AccountScreen />
+  if (page.kind === 'termos') return <TermsScreen />
+  if (page.kind === 'mural') return <WallScreen />
+  if (page.kind === 'pedido') return <WallIntentionScreen key={page.id} id={page.id} />
+  if (page.kind === 'moderacao') return <ModerationScreen />
   if (page.kind === 'costume') return <CustomScreen key={page.id} id={page.id} />
   if (page.kind === 'ajuda') return <HelpScreen />
   if (page.kind === 'buscar') return <SearchScreen text={page.texto} />

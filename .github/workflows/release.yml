@@ -66,7 +66,36 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - name: Conta e mural, se já ligados
+        env:
+          GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          API_URL: ${{ vars.VITE_API_URL }}
+          FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+        run: |
+          MISSING=()
+          for NAME in GOOGLE_SERVICES API_URL FIREBASE_API_KEY FIREBASE_AUTH_DOMAIN FIREBASE_PROJECT_ID FIREBASE_APP_ID; do
+            if [ -z "${!NAME}" ]; then MISSING+=("$NAME"); fi
+          done
+          if [ "${#MISSING[@]}" -eq 6 ]; then
+            echo "Versão sem conta: nenhum valor dela foi preenchido."
+            exit 0
+          fi
+          if [ "${#MISSING[@]}" -gt 0 ]; then
+            echo "::error::A conta está ligada pela metade. Falta: ${MISSING[*]}. Veja servidor/LEIA-ME.md"
+            exit 1
+          fi
+          echo "$GOOGLE_SERVICES" | base64 -d > android/app/google-services.json
       - run: npm run build
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_AUDIO_URL: ${{ vars.VITE_AUDIO_URL }}
       - run: npx cap sync android
       - name: AAB e APK assinados
         working-directory: android

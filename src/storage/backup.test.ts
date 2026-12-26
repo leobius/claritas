@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { DEFAULT_ROUTINE, loadRoutine, persistRoutine, setMomentHour, switchMoment } from './routine'
 import { backupFileName, createBackup, mergeNotes, mergePreferences, restoreBackup } from './backup'
 import { addAppointment, loadAppointments, persistAppointments } from './appointments'
+import { loadBibleStop, persistBibleStop } from './bibleStop'
+import { loadCatechismStop, persistCatechismStop } from './catechismStop'
 import { loadLivingRosary, namePlace, persistLivingRosary, setDecadeHour, startGroup } from './livingRosary'
 import { loadMet, meetSaint, persistMet } from './encounters'
 import { loadMemories, persistMemories } from './memories'
@@ -132,6 +134,30 @@ describe('cópia das anotações', () => {
     expect(restoreBackup(createBackup(filledStore()), full)).toEqual({ ok: false, reason: 'sem-espaco' })
   })
 
+  it('leva onde a leitura da Bíblia e do Catecismo parou, sem trocar a deste aparelho', () => {
+    const source = memoryStore()
+    persistBibleStop({ book: 'Lc', chapter: 15, verse: 11 }, source)
+    persistCatechismStop(1324, source)
+    const empty = memoryStore()
+    restoreBackup(createBackup(source), empty)
+    expect(loadBibleStop(empty)).toEqual({ book: 'Lc', chapter: 15, verse: 11 })
+    expect(loadCatechismStop(empty)).toBe(1324)
+
+    const reading = memoryStore()
+    persistBibleStop({ book: 'Jo', chapter: 3 }, reading)
+    restoreBackup(createBackup(source), reading)
+    expect(loadBibleStop(reading)).toEqual({ book: 'Jo', chapter: 3 })
+    expect(loadCatechismStop(reading)).toBe(1324)
+  })
+
+  it('leva as passagens e os parágrafos salvos', () => {
+    const source = memoryStore()
+    persistSaved(toggleSaved(toggleSaved([], 'passagem', 'Jo 3,16-17', EARLY), 'catecismo', '1324', LATE), source)
+    const target = memoryStore()
+    restoreBackup(createBackup(source), target)
+    expect(loadSaved(target).map(({ type, id }) => `${type}:${id}`).toSorted()).toEqual(['catecismo:1324', 'passagem:Jo 3,16-17'])
+  })
+
   it('dá ao arquivo o nome com a data', () => {
     expect(backupFileName(EARLY)).toBe('claritas-copia-2027-01-01.json')
   })
@@ -146,5 +172,11 @@ describe('cópia das anotações', () => {
     expect(loadMemories(target)).toEqual({ angelus: 'O sino tocava às seis.', promessa: 'A pé até a gruta.' })
     loadSaved(source)
     expect(JSON.parse(createBackup(source)).danificado).toEqual({ salvos: '[quebrado' })
+  })
+
+  it('não leva as pessoas por quem se reza nem a conta, mesmo quando se estragam', () => {
+    const source = memoryStore({ 'missario:danificado': JSON.stringify({ pessoas: '[{"nome":"Davi"', conta: '{"email":"a@b.c"', salvos: '[quebrado' }) })
+    expect(JSON.parse(createBackup(source)).danificado).toEqual({ salvos: '[quebrado' })
+    expect(createBackup(memoryStore({ 'missario:danificado': JSON.stringify({ pessoas: '[{"nome":"Davi"' }) }))).not.toContain('Davi')
   })
 })

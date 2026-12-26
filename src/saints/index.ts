@@ -65,6 +65,10 @@ export function saintForCelebration(celebrationId: string | undefined): Saint | 
   return celebrationId ? BY_CELEBRATION.get(celebrationId) : undefined
 }
 
+export function saintNamed(name: string): Saint | undefined {
+  return SAINTS.find(({ nome }) => nome === name)
+}
+
 export function saintById(id: string): Saint | undefined {
   return SAINTS.find((saint) => saint.id === id)
 }

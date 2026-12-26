@@ -93,7 +93,7 @@ export const CELEBRACOES: Readonly<Record<string, Celebration | ByCycle<Celebrat
     C: ['Ez 34,11-16', 'Sl 22(23),1-3a.3b-4.5.6', 'Rm 5,5b-11', 'Lc 15,3-7'],
   },
   finados: ['Jó 19,1.23-27a', 'Sl 22(23),1-3a.3b-4.5.6', '1Cor 15,20-24a.25-28', 'Lc 12,35-40', 'Outras opções no Lecionário: primeira leitura 2Mc 12,43-46, Sb 3,1-9 ou Sb 4,7-15; segunda leitura Rm 5,5-11 ou Rm 5,17-21; Evangelho Mt 5,1-12 ou Mt 11,25-30.'],
-  'nossa-senhora-aparecida': ['Est 5,1b-2; 7,2b-3', 'Sl 44(45)', 'Ap 12,1.5.13a.15-16a', 'Jo 2,1-11'],
+  'nossa-senhora-aparecida': ['Est 5,1b-2; 7,2b-3', 'Sl 44(45),11-12a.12b-13.14-15a.15b-16', 'Ap 12,1.5.13a.15-16a', 'Jo 2,1-11'],
   'nossa-senhora-de-guadalupe': ['Gl 4,4-7', 'Sl 95(96),1-2a.2b-3.10', '', 'Lc 1,39-47'],
   transfiguracao: {
     A: ['Dn 7,9-10.13-14', 'Sl 96(97),1-2.5-6.9', '2Pd 1,16-19', 'Mt 17,1-9'],

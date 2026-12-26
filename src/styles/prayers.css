@@ -103,6 +103,10 @@
   text-align: center;
 }
 
+.prayer-text .verse p {
+  text-wrap: balance;
+}
+
 .prayer-text .verse {
   scroll-margin-block: 28vh;
   transition: opacity 400ms ease;

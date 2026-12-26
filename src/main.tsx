@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './styles/fonts.css'
 import './styles/index.css'
 import App from './App.tsx'
+import { CloudProvider } from './cloud/CloudProvider'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { clearSharedFiles } from './share/sharedFiles'
 
@@ -14,7 +15,9 @@ void clearSharedFiles()
 createRoot(root).render(
   <StrictMode>
     <ErrorBoundary>
-      <App />
+      <CloudProvider>
+        <App />
+      </CloudProvider>
     </ErrorBoundary>
   </StrictMode>,
 )

@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { useApp } from '../../app/context'
+import { useCloud } from '../../cloud/client'
 import type { Page } from '../../navigation/routes'
 import { isPrayedOn } from '../../storage/livingRosary'
 import { removeAppointment, upcomingAppointments, type Appointment } from '../../storage/appointments'
@@ -118,11 +119,13 @@ function PasteInvite() {
 }
 
 export function TogetherScreen() {
+  const { session } = useCloud()
   const detail = useLivingRosaryDetail()
   return (
     <div className="page">
       <PageHeader showBack title="Rezar junto" intro="Jesus prometeu estar no meio de dois ou três reunidos em nome dele (Mt 18,20)." />
       <ul className="question-list">
+        {session.status !== 'desligada' && <WayRow page={{ kind: 'mural' }} icon="maos" title="Mural de orações" detail="Peça oração e reze por quem pediu" />}
         <WayRow page={{ kind: 'rosario-vivo' }} icon="estrela" title="Rosário Vivo" detail={detail} />
         {WAYS.map((way) => (
           <WayRow key={way.title} {...way} />
@@ -130,7 +133,7 @@ export function TogetherScreen() {
       </ul>
       <Appointments />
       <PasteInvite />
-      <p className="path-note">O convite vai direto do seu celular para a conversa. A Claritas não fica com nomes nem com pedidos.</p>
+      <p className="path-note">Os convites vão direto do seu celular para a conversa, e a Claritas não fica com eles.</p>
     </div>
   )
 }

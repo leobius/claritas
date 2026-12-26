@@ -1,13 +1,14 @@
 export interface TourStep {
   readonly focus: string
   readonly text: string
+  readonly isNew?: boolean
 }
 
 export type TourId = 'hoje' | 'santos' | 'missario' | 'oracoes' | 'aprender' | 'menu'
 
-const EDITION = 2
+const EDITIONS: Readonly<Record<TourId, number>> = { hoje: 2, santos: 2, missario: 2, oracoes: 2, aprender: 2, menu: 3 }
 
-export const tourKey = (id: TourId): string => `${id}:${EDITION}`
+export const tourKey = (id: TourId, edition = EDITIONS[id]): string => `${id}:${edition}`
 
 interface Place {
   readonly tab: Exclude<TourId, 'menu'>
@@ -68,8 +69,15 @@ export const TOURS: Readonly<Record<TourId, readonly TourStep[]>> = {
     { focus: '.menu-search', text: 'Procura em tudo: santos, orações, temas e costumes.' },
     { focus: '[data-tour="Meu dia com Deus"]', text: 'Lembretes para rezar, na hora que você escolher. Todos começam desligados.' },
     { focus: '[data-tour="Minha paróquia"]', text: 'Encontre a sua Igreja e guarde os horários de Missa. Eles aparecem em Hoje.' },
+    { focus: '[data-tour="Mural de orações"]', text: 'Peça oração por algo que você está vivendo e reze pelo que os outros pediram.', isNew: true },
     { focus: '[data-tour="Rezar junto"]', text: 'Para rezar com outras pessoas, na mesma sala ou cada um na sua casa.' },
+    { focus: '.menu-group[aria-label="Ler e consultar"]', text: 'A Bíblia inteira, o Catecismo e o que é cada palavra que você ouve na Igreja. Toque num versículo para guardar, enviar ou entender melhor.', isNew: true },
     { focus: '[data-tour="Costumes e tradições"]', text: 'Festas e costumes de cada época, com a história e o jeito de fazer.' },
     { focus: '[data-tour="Ajustes"]', text: 'Letra maior, cartões da tela Hoje e a cópia dos seus dados. É lá também que você revê este passeio.' },
   ],
+}
+
+export function tourSteps(id: TourId, seen: readonly string[]): readonly TourStep[] {
+  const isReturning = seen.includes(tourKey(id, EDITIONS[id] - 1))
+  return isReturning ? TOURS[id].filter(({ isNew }) => isNew) : TOURS[id]
 }

@@ -3,6 +3,7 @@ import { useAmbienceApi } from '../../ambience/context'
 import { useApp } from '../../app/context'
 import { useKeepAwake } from '../../app/presence'
 import { useChantPlayer } from '../../chants/context'
+import { wholeResponse } from '../../prayers/response'
 import type { Passage } from '../../prayers/spoken'
 import { useReader } from '../../rosary/useReader'
 import { VOICE_CLIPS } from '../../rosary/voiceClips'
@@ -38,8 +39,8 @@ function VerseText({ verse: { pt, la }, spokenIn }: { readonly verse: Verse; rea
   }, [spokenIn])
   return (
     <div ref={place} className={spokenIn ? `verse is-spoken is-spoken-${spokenIn}` : 'verse'}>
-      {pt && <p lang="pt-BR">{pt}</p>}
-      {la && <p lang="la" className="latin">{la}</p>}
+      {pt && <p lang="pt-BR">{wholeResponse(pt)}</p>}
+      {la && <p lang="la" className="latin">{wholeResponse(la)}</p>}
     </div>
   )
 }
@@ -62,7 +63,7 @@ interface ListenProps {
 
 function ListenButton({ passage: { nome, linhas }, tongue, onSpeak }: ListenProps) {
   const { prefs } = useApp()
-  const { stop: hushChant } = useChantPlayer()
+  const { pause: hushChant } = useChantPlayer()
   const { current, playing, ended, toggle, pause, goToLine } = useReader({ lines: linhas, startStep: linhas[0].passo, pace: prefs.rosaryPace, voice: 'junto', waits: true })
   const { verso } = linhas[current]
   useEffect(() => pause, [pause])

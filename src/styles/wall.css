@@ -1,0 +1,395 @@
+@import './wall-forms.css';
+
+.wall-page {
+  gap: 20px;
+}
+
+.wall-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wall-page [aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.wall-list,
+.wall-cases {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wall-intention,
+.wall-case {
+  display: grid;
+  gap: 8px;
+  padding: 22px 0 14px;
+  border-top: 1px solid var(--line);
+}
+
+.wall-list > .wall-intention:first-child,
+.wall-cases > .wall-case:first-child,
+.wall-page > .wall-intention {
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.wall-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+}
+
+.wall-who h2,
+.wall-who strong {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.wall-who time {
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+}
+
+.wall-text {
+  font-family: var(--font-body);
+  font-size: 1.32rem;
+  line-height: 1.42;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.wall-others {
+  font-size: 0.92rem;
+  color: var(--season-ink);
+}
+
+.wall-mine {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.92rem;
+  color: var(--ink-faint);
+}
+
+.wall-mine strong {
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--season-ink);
+}
+
+.wall-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.wall-actions > [role='status'] {
+  grid-column: 1 / -1;
+}
+
+.wall-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.wall-round {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink-soft);
+  background: transparent;
+  transition: transform 140ms ease;
+}
+
+.wall-round:active,
+.wall-pray:active {
+  transform: scale(0.95);
+}
+
+.wall-dots {
+  grid-column: 2;
+  margin-right: -12px;
+}
+
+.wall-dots .icon {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.2;
+}
+
+.wall-heart {
+  border: 1px solid var(--hairline-strong);
+  background: var(--card);
+}
+
+.wall-heart path {
+  transition: fill 240ms ease;
+}
+
+.wall-heart[aria-pressed='true'] {
+  color: #a8323a;
+}
+
+.wall-heart[aria-pressed='true'] path {
+  fill: currentcolor;
+}
+
+.wall-pray {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px 0 14px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary-deep);
+  background: var(--card);
+  transition: transform 140ms ease, background-color 400ms ease;
+}
+
+.wall-pray[data-done] {
+  border-color: transparent;
+  color: var(--season-ink);
+  background: var(--season-pale);
+}
+
+.wall-moment {
+  display: grid;
+  gap: 8px;
+  padding: 26px 12px 22px;
+  text-align: center;
+  background: radial-gradient(closest-side, rgba(246, 212, 120, 0.4), rgba(246, 212, 120, 0.16) 55%, transparent);
+  animation: wall-moment 1400ms ease-out both;
+}
+
+.wall-moment p {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  font-weight: 460;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.wall-moment small {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+@keyframes wall-moment {
+  from {
+    opacity: 0;
+  }
+}
+
+.wall-open {
+  display: flex;
+  margin-top: -6px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--season-ink);
+  background: none;
+}
+
+.wall-open .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.wall-stale {
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.wall-more {
+  align-self: center;
+  margin-top: 14px;
+}
+
+.wall-door {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.wall-door h2 {
+  font-size: 1.7rem;
+}
+
+.wall-door > p:not(.path-note) {
+  font-family: var(--font-body);
+  font-size: 1.24rem;
+  line-height: 1.48;
+}
+
+.wall-door-icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 0 0 4px -10px;
+  border-radius: 50%;
+  color: var(--season-ink);
+  background: radial-gradient(circle, var(--season-aura), transparent 70%);
+}
+
+.wall-door-icon .icon {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.2;
+}
+
+.wall-door-actions {
+  display: grid;
+  gap: 10px;
+  align-self: stretch;
+  margin-top: 6px;
+}
+
+.wall-comments {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 30svh;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.wall-comments > h2 {
+  font-size: 1.3rem;
+}
+
+.wall-comment {
+  padding: 8px 0 12px;
+}
+
+.wall-comment + .wall-comment {
+  border-top: 1px solid var(--line-soft);
+}
+
+.wall-comment .wall-who {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.wall-comment .wall-dots {
+  margin-left: auto;
+}
+
+.wall-comment > p {
+  font-family: var(--font-body);
+  font-size: 1.16rem;
+  line-height: 1.42;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.wall-retry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.wall-reasons {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.wall-reasons[data-urgent] {
+  color: #8a2a2a;
+}
+
+.wall-motive {
+  margin: 2px 0;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--gold-light);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.wall-suspended {
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  background: var(--bg-deep);
+}
+
+.wall-decisions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 0 8px;
+}
+
+.wall-waiting {
+  display: grid;
+  gap: 28px;
+  padding-top: 8px;
+}
+
+.wall-waiting i {
+  height: 92px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--bg-deep), var(--card), var(--bg-deep)) 0 0 / 200% 100%;
+  animation: wall-waiting 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes wall-waiting {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+.wall-notice p {
+  position: fixed;
+  right: 12px;
+  bottom: calc(92px + var(--safe-bottom) + var(--player-space, 0px));
+  left: 12px;
+  z-index: 45;
+  pointer-events: none;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 14px 18px;
+  border-radius: 18px;
+  color: #fff;
+  background: var(--primary);
+  box-shadow: 0 10px 28px rgb(60 40 20 / 0.24);
+  animation: page-in 260ms ease-out;
+}
+
+[data-texto='enorme'] .wall-comment .wall-who {
+  flex-wrap: wrap;
+}
+
+[data-texto='enorme'] .wall-decisions .button {
+  flex: 1 1 100%;
+  padding-block: 10px;
+}

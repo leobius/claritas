@@ -1,4 +1,6 @@
 import { loadAppointments, persistAppointments } from '../storage/appointments'
+import { loadBibleStop, persistBibleStop } from '../storage/bibleStop'
+import { loadCatechismStop, persistCatechismStop } from '../storage/catechismStop'
 import { loadMet, persistMet } from '../storage/encounters'
 import { loadIntentions, persistIntentions } from '../storage/intentions'
 import { loadJourney, persistJourney } from '../storage/journey'
@@ -30,10 +32,12 @@ export function useAppData() {
   const [rosaryStop, updateRosaryStop, stopFailed] = usePersisted(loadRosaryStop, persistRosaryStop)
   const [wayStop, updateWayStop, wayFailed] = usePersisted(loadWayStop, persistWayStop)
   const [readingStops, updateReadingStops, readingFailed] = usePersisted(loadReadingStops, persistReadingStops)
-  const saveFailed = [prefsFailed, savedFailed, metFailed, peopleFailed, parishFailed, routineFailed, novenasFailed, rosaryFailed, appointmentsFailed, journeyFailed, memoriesFailed, stopFailed, wayFailed, readingFailed].some(Boolean)
+  const [bibleStop, updateBibleStop, bibleFailed] = usePersisted(loadBibleStop, persistBibleStop)
+  const [catechismStop, updateCatechismStop, catechismFailed] = usePersisted(loadCatechismStop, persistCatechismStop)
+  const saveFailed = [prefsFailed, savedFailed, metFailed, peopleFailed, parishFailed, routineFailed, novenasFailed, rosaryFailed, appointmentsFailed, journeyFailed, memoriesFailed, stopFailed, wayFailed, readingFailed, bibleFailed, catechismFailed].some(Boolean)
   return {
     prefs, updatePrefs, saved, updateSaved, met, updateMet, people, updatePeople, parish, updateParish, routine, updateRoutine,
     novenas, updateNovenas, livingRosary, updateLivingRosary, appointments, updateAppointments, journey, updateJourney,
-    notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, readingStops, updateReadingStops, saveFailed,
+    notes, updateNotes, notesFailed, memories, updateMemories, rosaryStop, updateRosaryStop, wayStop, updateWayStop, readingStops, updateReadingStops, bibleStop, updateBibleStop, catechismStop, updateCatechismStop, saveFailed,
   }
 }

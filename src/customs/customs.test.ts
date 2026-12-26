@@ -53,6 +53,7 @@ describe('costumes desta época', () => {
     expect(ids('2027-01-05')).toEqual(expect.arrayContaining(['folia-de-reis', 'bencao-das-casas-na-epifania']))
     expect(ids('2027-01-10')).toEqual([])
     expect(ids('2027-06-23')).toContain('fogueira-e-mastro-de-sao-joao')
+    expect(ids('2027-08-20')).toEqual(['quaresma-de-sao-miguel'])
   })
 
   it('acompanha a data da Páscoa', () => {
@@ -60,6 +61,9 @@ describe('costumes desta época', () => {
     expect(ids('2027-03-29')).not.toContain('malhacao-do-judas')
     expect(ids('2027-05-27')).toContain('tapetes-de-corpus-christi')
     expect(ids('2028-04-15')).toContain('malhacao-do-judas')
+    expect(ids('2027-02-07')).toContain('quarenta-horas')
+    expect(ids('2027-03-25')).toEqual(expect.arrayContaining(['visita-as-sete-igrejas', 'oficio-de-trevas']))
+    expect(ids('2027-03-27')).not.toContain('visita-as-sete-igrejas')
   })
 
   it('o que acaba primeiro vem primeiro', () => {

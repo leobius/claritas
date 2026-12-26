@@ -1,4 +1,7 @@
-import { HELP_GROUP, searchGroups, type SearchGroup, type SearchItem } from './catalog'
+import { referencesIn, type BibleReference } from '../bible/reference'
+import { chapterTitle, placeId } from '../bible/books'
+import { numbersIn, passageTitle } from '../bible/verses'
+import { HELP_GROUP, searchGroups, type SearchGroup, type SearchGroupId, type SearchItem } from './catalog'
 import { isCallForHelp } from './crisis'
 import { prepare, scoreOf, termsOf, type Prepared } from './match'
 
@@ -15,6 +18,7 @@ interface ReadyGroup {
 
 export const SHOWN = 5
 const WEAK = 1
+const YIELDS: Partial<Record<SearchGroupId, number>> = { palavras: 2, catecismo: 2.5 }
 
 let index: readonly ReadyGroup[] | undefined
 
@@ -25,17 +29,43 @@ function readyIndex(): readonly ReadyGroup[] {
 
 const isHelp = ({ leva }: SearchItem) => leva.tipo === 'pagina' && leva.page.kind === 'ajuda'
 
-function withHelp(found: readonly FoundGroup[]): readonly FoundGroup[] {
-  const others = found.map((group) => {
-    const itens = group.itens.filter((item) => !isHelp(item))
-    return { ...group, itens, total: itens.length }
-  })
-  return [{ ...HELP_GROUP, total: HELP_GROUP.itens.length }, ...others.filter(({ total }) => total > 0)]
+function onlyWhere(found: readonly FoundGroup[], keeps: (item: SearchItem) => boolean): readonly FoundGroup[] {
+  return found.map((group) => ({ ...group, itens: group.itens.filter(keeps) })).flatMap((group) => (group.itens.length > 0 ? [{ ...group, total: group.itens.length }] : []))
 }
 
-export function searchAll(query: string): readonly FoundGroup[] {
-  const found = searchIndex(query)
+function withHelp(found: readonly FoundGroup[]): readonly FoundGroup[] {
+  return [{ ...HELP_GROUP, total: HELP_GROUP.itens.length }, ...onlyWhere(found, (item) => !isHelp(item))]
+}
+
+function referenceItem({ place, verses, note }: BibleReference): SearchItem {
+  return {
+    id: `ir-${placeId(place)}`,
+    titulo: verses ? passageTitle({ place, verses: numbersIn(verses.join('-')) }) : chapterTitle(place),
+    detalhe: note ?? 'Abrir na Bíblia',
+    corpo: [],
+    leva: { tipo: 'pagina', page: { kind: 'capitulo', id: placeId(place), versiculo: verses?.[0] } },
+  }
+}
+
+function referenceGroup(query: string): readonly FoundGroup[] {
+  const itens = referencesIn(query).map(referenceItem)
+  return itens.length > 0 ? [{ id: 'biblia', titulo: 'Bíblia', itens, total: itens.length }] : []
+}
+
+export function searchAll(query: string, { hasCloud = false }: { readonly hasCloud?: boolean } = {}): readonly FoundGroup[] {
+  const references = referenceGroup(query)
+  const listed = onlyWhere(searchIndex(query), ({ pedeNuvem }) => hasCloud || !pedeNuvem)
+  const found = [...references, ...listed.filter(({ id }) => references.length === 0 || id !== 'biblia')]
   return isCallForHelp(query) ? withHelp(found) : found
+}
+
+interface Hits {
+  readonly group: SearchGroup
+  readonly hits: readonly { readonly score: number }[]
+}
+
+function rankOf({ group, hits }: Hits): number {
+  return hits[0].score - (YIELDS[group.id] ?? 0)
 }
 
 function searchIndex(query: string): readonly FoundGroup[] {
@@ -49,6 +79,6 @@ function searchIndex(query: string): readonly FoundGroup[] {
   return scored
     .map(({ group, hits }) => ({ group, hits: best > WEAK ? hits.filter(({ score }) => score > WEAK) : hits }))
     .filter(({ hits }) => hits.length > 0)
-    .toSorted((a, b) => b.hits[0].score - a.hits[0].score)
+    .toSorted((a, b) => rankOf(b) - rankOf(a))
     .map(({ group, hits }) => ({ ...group, itens: hits.map(({ item }) => item), total: hits.length }))
 }

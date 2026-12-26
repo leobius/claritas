@@ -4,7 +4,7 @@ import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
 import { ReadingsCard } from './ReadingsCard'
 
-const render = (key: string) => renderToStaticMarkup(<ReadingsCard day={liturgicalDay(fromIsoKey(key))} onReadGospel={() => undefined} />)
+const render = (key: string) => renderToStaticMarkup(<ReadingsCard day={liturgicalDay(fromIsoKey(key))} onRead={() => undefined} />)
 
 const outsideDetails = (html: string) => html.replace(/<details[\s\S]*?<\/details>/g, '')
 
@@ -25,7 +25,7 @@ describe('cartão das leituras', () => {
 
   it('não escreve Salmo duas vezes, mas diz o livro quando é um cântico', () => {
     expect(render('2026-12-24').match(/Salmo/g)).toHaveLength(1)
-    expect(outsideDetails(render('2026-12-22'))).toContain('1º Samuel</span> 2,1')
+    expect(outsideDetails(render('2026-12-22'))).toContain('1º Samuel</span> <span class="place-piece">2,1.')
   })
 
   it('mostra a segunda leitura no Natal e recolhe as outras Missas, com o nome de cada uma à vista', () => {

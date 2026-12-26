@@ -45,9 +45,47 @@ describe('busca em todo o app', () => {
 
   it('acha pergunta feita com começo, e todo lugar do app pelo nome', () => {
     expect(titles('como rezar o terço')).toContain('Rezar o terço')
-    ;['Meu dia com Deus', 'Rezar junto', 'Rosário Vivo', 'Rezar por alguém', 'Novenas', 'Caderno da Missa', 'Salvos', 'Ajustes', 'Evangelho do dia', 'Minha paróquia', 'Santo de devoção', 'Preciso de ajuda'].forEach((place) => expect(titles(place), place).toContain(place))
+    ;['Meu dia com Deus', 'Rezar junto', 'Rosário Vivo', 'Rezar por alguém', 'Novenas', 'Caderno da Missa', 'Salvos', 'Ajustes', 'Liturgia do dia', 'Minha paróquia', 'Santo de devoção', 'Preciso de ajuda'].forEach((place) => expect(titles(place), place).toContain(place))
     expect(first('ajustes')).toBe('Ajustes')
     expect(titles('caderno')).toContain('Caderno da Missa')
+    expect(titles('Evangelho do dia')).toContain('Liturgia do dia')
+  })
+
+  it('o mural e a conta só aparecem na versão que tem conta', () => {
+    const online = (query: string) => searchAll(query, { hasCloud: true }).flatMap(({ itens }) => itens.map(({ titulo }) => titulo))
+    expect(titles('mural de orações')).not.toContain('Mural de orações')
+    expect(online('mural de orações')).toContain('Mural de orações')
+    expect(titles('login')).not.toContain('Sua conta')
+    expect(online('login')).toContain('Sua conta')
+  })
+
+  it('o que se reza e se vive vem antes da definição, e a palavra é achada pelo nome do povo', () => {
+    expect(first('ladainha')).toBe('Ladainha de Nossa Senhora')
+    expect(first('escapulário')).toBe('Escapulário do Carmo')
+    expect(first('confissão')).toBe('A confissão, passo a passo')
+    expect(titles('ladainha')).toContain('Ladainha')
+    expect(titles('confissão')).toContain('A Confissão')
+    expect(first('catecismo')).toBe('Catecismo da Igreja Católica')
+    expect(['INRI', 'camauro', 'turíbulo', 'cajado'].map(first)).toEqual(['INRI', 'Camauro', 'Turíbulo', 'Báculo'])
+  })
+
+  it('acha o livro da Bíblia pelo nome, pela sigla e por outros nomes', () => {
+    expect(first('bíblia')).toBe('Bíblia')
+    expect(first('antigo testamento')).toBe('Bíblia')
+    expect(first('gênesis')).toBe('Gênesis')
+    expect(first('jó')).toBe('Jó')
+    expect(first('1 coríntios')).toBe('1ª Coríntios')
+    expect(first('primeira aos coríntios')).toBe('1ª Coríntios')
+    expect(first('cântico dos cânticos')).toBe('Cântico dos Cânticos')
+    ;[['1Cor', '1ª Coríntios'], ['2Mc', '2º Macabeus'], ['Eclo', 'Eclesiástico'], ['Hab', 'Habacuc'], ['sirácida', 'Eclesiástico'], ['evangelho de lucas', 'Evangelho de Lucas'], ['João', 'Evangelho de João']].forEach(([query, book]) => expect(titles(query), query).toContain(book))
+  })
+
+  it('quem procura um santo pelo nome encontra o santo antes do livro da Bíblia', () => {
+    const place = (name: string, id: string) => searchAll(name).findIndex((group) => group.id === id)
+    ;['João', 'Lucas', 'Marcos', 'Mateus', 'Pedro', 'Tiago', 'Judas'].forEach((name) => {
+      expect(place(name, 'santos'), name).toBeGreaterThanOrEqual(0)
+      expect(place(name, 'santos'), name).toBeLessThan(place(name, 'biblia'))
+    })
   })
 
   it('não traz tudo quando a busca é vazia, curta ou só de ligação', () => {

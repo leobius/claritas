@@ -1,0 +1,393 @@
+.account-page {
+  gap: 20px;
+}
+
+.account-ways,
+.account-form,
+.account-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-form {
+  gap: 20px;
+}
+
+.account-form > .button + .button,
+.account-form > .button + .account-error {
+  margin-top: -8px;
+}
+
+.account-page [aria-disabled='true'],
+.account-stage [aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.button.account-google {
+  padding-inline: 14px;
+  gap: 12px;
+  color: #1f1f1f;
+  background: #fff;
+  border-color: #747775;
+}
+
+.button.account-google:hover {
+  background: #f8f8f7;
+}
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.account-field > label,
+.account-field > legend {
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.account-hint {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.account-field > .account-hint {
+  margin-top: 2px;
+}
+
+.account-lead {
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.account-input {
+  position: relative;
+  display: flex;
+  margin-top: 8px;
+}
+
+.account-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid #8a8178;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 1.1rem;
+}
+
+.account-field input:focus {
+  outline: 2px solid var(--marian);
+  outline-offset: 1px;
+}
+
+.account-field.is-wrong input {
+  border: 2px solid #8a2a2a;
+}
+
+.account-input input:not(:last-child) {
+  padding-right: 7.2em;
+}
+
+.account-reveal {
+  position: absolute;
+  inset: 0 4px 0 auto;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--marian);
+}
+
+[data-texto='enorme'] .account-input {
+  flex-direction: column;
+  align-items: start;
+}
+
+[data-texto='enorme'] .account-input input:not(:last-child) {
+  padding-right: 16px;
+}
+
+[data-texto='enorme'] .account-reveal {
+  position: static;
+  margin-top: 8px;
+}
+
+.account-error {
+  font-size: 0.95rem;
+  font-weight: 550;
+  color: #8a2a2a;
+}
+
+.account-error:empty,
+.account-hint:empty {
+  display: none;
+}
+
+.account-field > .account-error {
+  margin-top: 8px;
+}
+
+.account-birth-parts {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.account-birth-parts label {
+  flex: 0 1 5rem;
+  min-width: 0;
+}
+
+.account-birth-parts .is-ano {
+  flex-basis: 7rem;
+}
+
+.account-birth-parts span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.92rem;
+}
+
+.account-turns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.account-turns .button {
+  flex: 1 1 auto;
+}
+
+.account-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: var(--ink-faint);
+}
+
+.account-or::before,
+.account-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.account-consent label {
+  display: flex;
+  gap: 14px;
+  min-height: 48px;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.account-consent input {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.account-consent-more {
+  padding-left: 40px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.account-consent-more > .button {
+  margin-top: 8px;
+}
+
+.account-consent.is-strong {
+  padding: 18px 16px;
+  border-radius: 18px;
+  background: var(--season-pale);
+}
+
+.account-consent.is-strong label {
+  font-weight: 600;
+}
+
+.account-consent.is-strong .account-consent-more {
+  margin-top: 8px;
+}
+
+.account-consent .account-error {
+  margin-top: 8px;
+  padding-left: 40px;
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.account-row span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-row small {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.account-answers {
+  margin-top: 18px;
+}
+
+.account-rules {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.account-term + .account-term {
+  margin-top: 10px;
+}
+
+.account-stage:not([hidden]) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.account-stage .opening-step {
+  gap: 18px;
+}
+
+.account-step {
+  gap: 0;
+}
+
+.account-step > .opening-step:last-child {
+  margin-bottom: calc(-22px - var(--safe-bottom));
+  padding-bottom: calc(28px + var(--safe-bottom));
+}
+
+.account-stage .opening-title {
+  font-size: clamp(1.9rem, 8.6vw, 2.6rem);
+}
+
+.account-reading {
+  flex: 1;
+  overflow-y: auto;
+  padding: calc(16px + var(--safe-top)) 18px calc(24px + var(--safe-bottom));
+}
+
+.account-notice {
+  background: var(--season-pale);
+}
+
+.account-notice > .account-answers ~ :is(.account-hint, .account-error) {
+  margin-top: 12px;
+}
+
+.wall-confirm {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.account-lines {
+  border-bottom: 1px solid var(--line);
+}
+
+.account-line {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  background: none;
+}
+
+button.account-line,
+.account-line summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 10px 4px 10px 0;
+}
+
+.account-line summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.account-line summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-line summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 2px;
+  border-right: 1.5px solid var(--gold-text);
+  border-bottom: 1.5px solid var(--gold-text);
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform 180ms ease;
+}
+
+.account-line[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.account-line strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.account-line small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.account-line > .icon {
+  flex: none;
+  color: var(--gold-text);
+}
+
+.account-line-body {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 2px 0 20px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.account-line-body > form {
+  width: 100%;
+}

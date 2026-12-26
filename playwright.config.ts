@@ -1,10 +1,13 @@
+import { existsSync } from 'node:fs'
 import { defineConfig } from '@playwright/test'
 
 const PORT = 4199
+const CLOUD_PORT = 4200
+
+const CLOUD_BUILD = existsSync('dist-simulada') ? '' : 'npx vite build --mode simulada --outDir dist-simulada --logLevel error && '
 
 export default defineConfig({
   testDir: 'e2e',
-  testMatch: '*.e2e.ts',
   outputDir: 'node_modules/.tmp/e2e',
   fullyParallel: true,
   workers: 4,
@@ -24,5 +27,12 @@ export default defineConfig({
     actionTimeout: 5_000,
     screenshot: 'only-on-failure',
   },
-  webServer: { command: `npx vite preview --port ${PORT} --strictPort`, port: PORT, reuseExistingServer: !process.env.CI },
+  projects: [
+    { name: 'app', testMatch: '*.e2e.ts', testIgnore: 'nuvem/**' },
+    { name: 'nuvem', testMatch: 'nuvem/*.e2e.ts', use: { baseURL: `http://localhost:${CLOUD_PORT}` } },
+  ],
+  webServer: [
+    { command: `npx vite preview --port ${PORT} --strictPort`, port: PORT, reuseExistingServer: !process.env.CI },
+    { command: `${CLOUD_BUILD}npx vite preview --mode simulada --outDir dist-simulada --port ${CLOUD_PORT} --strictPort`, port: CLOUD_PORT, timeout: 180_000, reuseExistingServer: !process.env.CI },
+  ],
 })

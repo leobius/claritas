@@ -111,7 +111,7 @@ export default [
     ],
     gesto: 'Reze por uma criança que precisa de proteção. Se é você quem precisa, conte hoje a um adulto em quem confia.',
     frase: null,
-    laco: { id: 'santo-ambrosio', sentido: 'ligado', texto: 'Santo Ambrósio, poucas décadas depois, escreveu sobre a coragem dela.' },
+    laco: { id: 'santo-ambrosio', sentido: 'ligado', texto: 'Santo Ambrósio escreveu sobre a coragem dela ainda no século IV.' },
   },
   {
     id: 'sao-francisco-de-sales',

@@ -28,6 +28,11 @@ describe('salvos', () => {
     expect(once).toHaveLength(1)
   })
 
+  it('guarda também versículos e parágrafos do Catecismo', () => {
+    const items = toggleSaved(toggleSaved([], 'passagem', 'Jo 3,16-17', NOW), 'catecismo', '1324', NOW)
+    expect(parseSaved(JSON.parse(JSON.stringify(items)))).toEqual(items)
+  })
+
   it('distingue o tipo', () => {
     const items = toggleSaved([], 'santo', 'x', NOW)
     expect(isSaved(items, 'oracao', 'x')).toBe(false)

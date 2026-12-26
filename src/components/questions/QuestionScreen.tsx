@@ -1,6 +1,7 @@
 import { useFollow } from '../../app/useFollow'
 import { questionById, relatedTo } from '../../questions'
 import { PageHeader } from '../ui/PageHeader'
+import { Sources } from '../ui/Sources'
 import { QuestionList } from './QuestionsScreen'
 
 export function QuestionScreen({ id }: { readonly id: string }) {
@@ -35,14 +36,7 @@ export function QuestionScreen({ id }: { readonly id: string }) {
           <QuestionList questions={related} />
         </section>
       )}
-      <details className="path-sources">
-        <summary>Fontes</summary>
-        <ul>
-          {question.fontes.map((source) => (
-            <li key={source}>{source}</li>
-          ))}
-        </ul>
-      </details>
+      <Sources sources={question.fontes} />
     </article>
   )
 }

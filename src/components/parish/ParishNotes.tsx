@@ -15,7 +15,7 @@ export function ParishNotes() {
           onChange={(event) => updateParish((current) => writeParishNotes(current, event.target.value))}
         />
       </label>
-      <p className="path-note">Guarda sozinho, só neste aparelho.</p>
+      <p className="path-note">Guarda sozinho.</p>
     </section>
   )
 }

@@ -1,5 +1,6 @@
 import { useApp } from '../../app/context'
 import { ABOUT_TEXT, PLAY_STORE_URL, PRIVACY_URL } from '../../share/appLinks'
+import { AccountRow } from '../account/AccountRow'
 import { PageHeader } from '../ui/PageHeader'
 import { CurrentDevotion } from './CurrentDevotion'
 import { BackupPanel } from './BackupPanel'
@@ -14,6 +15,7 @@ export function SettingsScreen() {
   return (
     <div className="page">
       <PageHeader showBack eyebrow="Perfil e preferências" title="Ajustes" />
+      <AccountRow />
       <section className="panel">
         <h2 className="panel-title">Seu nome</h2>
         <NameField />

@@ -2,6 +2,7 @@ import { useCallback, useState, type MouseEvent } from 'react'
 import { useBackHandler } from '../../app/backHandlers'
 import { AppContext, useApp } from '../../app/context'
 import { feelTouch } from '../../app/presence'
+import { useCloud } from '../../cloud/client'
 import type { Point } from '../../design/glass'
 import type { Page } from '../../navigation/routes'
 import { faceOf, paintingOf } from '../../content/artLight'
@@ -12,6 +13,7 @@ import { StainedGlass } from '../encounter/StainedGlass'
 import { firstPage } from '../../paths/nextStep'
 import { sceneFile } from '../../paths/sceneFile'
 import type { Motive } from '../../storage/journey'
+import { AccountStep } from './AccountStep'
 import { FIRST_LIVES } from './lives'
 import { Motives } from './Motives'
 import { OpeningTitle } from './OpeningTitle'
@@ -25,7 +27,7 @@ interface Props {
   readonly onFinish: (arrival?: Arrival) => void
 }
 
-type Stage = 'entrada' | 'motivo' | 'vidas'
+type Stage = 'entrada' | 'conta' | 'motivo' | 'vidas'
 
 const DOOR_FOCUS: Point = { x: 0.5, y: 0.42 }
 
@@ -120,6 +122,9 @@ export function Opening({ onFinish }: Props) {
   const [touch, setTouch] = useState<Point | null>(null)
   const [stage, setStage] = useState<Stage>('entrada')
   const [reading, setReading] = useState(false)
+  const [isSkipping, setIsSkipping] = useState(false)
+  const { session } = useCloud()
+  const canHaveAccount = session.status === 'fora' || session.status === 'sem-perfil'
   const stopReading = useCallback(() => setReading(false), [])
   const isInside = stage !== 'entrada'
   useBackHandler(reading, stopReading)
@@ -127,6 +132,12 @@ export function Opening({ onFinish }: Props) {
   const light = (point: Point) => {
     setTouch(point)
     feelTouch('luz')
+  }
+  const goOn = (skips: boolean) => {
+    setIsSkipping(skips)
+    if (canHaveAccount) setStage('conta')
+    else if (skips) onFinish()
+    else setStage('motivo')
   }
   if (reading) {
     return (
@@ -139,12 +150,13 @@ export function Opening({ onFinish }: Props) {
     <div className={['opening', (isInside || touch) && 'is-lit', isInside && 'is-people'].filter(Boolean).join(' ')} role="dialog" aria-modal="true" aria-label="Entrada da Claritas">
       {stage === 'entrada' && (
         <>
-          <button type="button" className="glass-pill opening-skip" onClick={() => onFinish()}>
+          <button type="button" className="glass-pill opening-skip" onClick={() => goOn(true)}>
             Pular
           </button>
-          <Door touch={touch} onLight={light} onContinue={() => setStage('motivo')} onParents={() => setReading(true)} />
+          <Door touch={touch} onLight={light} onContinue={() => goOn(false)} onParents={() => setReading(true)} />
         </>
       )}
+      {stage === 'conta' && <AccountStep key="conta" onDone={() => (isSkipping ? onFinish() : setStage('motivo'))} />}
       {stage === 'motivo' && <Motives key="motivo" onChoose={(motivo) => onFinish({ motivo, page: firstPage(motivo) })} onLook={() => setStage('vidas')} />}
       {stage === 'vidas' && <Lives key="vidas" onFinish={onFinish} />}
     </div>

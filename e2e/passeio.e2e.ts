@@ -28,7 +28,7 @@ test('quem entra pela primeira vez vê onde fica cada coisa, uma vez em cada lug
     await followTour(page, TOURS[tab].map(({ text }) => text))
   }
   await page.locator('.menu-button:visible').first().click()
-  await followTour(page, TOURS.menu.map(({ text }) => text))
+  await followTour(page, TOURS.menu.filter(({ focus }) => !focus.includes('Mural')).map(({ text }) => text))
   await expect(page.locator('dialog.side-menu[open]')).toBeVisible()
   expect(await page.evaluate(() => [document.querySelector('.side-menu-panel')?.scrollTop, document.activeElement?.closest('.side-menu') !== null])).toEqual([0, true])
   expect(await kept(page, 'preferencias')).toContain(tourKey('menu'))

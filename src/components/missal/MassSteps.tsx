@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { MassPart } from '../../missal/types'
+import { ExplainedText } from '../glossary/ExplainedText'
 
 function groupByRite(parts: readonly MassPart[]): readonly (readonly [string, readonly MassPart[]])[] {
   const rites = parts.map((part) => part.rito).filter((rito, index, all) => all.indexOf(rito) === index)
@@ -15,7 +16,9 @@ function Part({ part, index }: { readonly part: MassPart; readonly index: number
           <h4>{part.nome}</h4>
           <span className={`posture posture-${part.postura.replace(/\s/g, '-')}`}>{part.postura}</span>
         </div>
-        <p>{part.oQueAcontece}</p>
+        <div className="mass-part-text">
+          <ExplainedText text={part.oQueAcontece} />
+        </div>
         {part.resposta && <p className="mass-response">{part.resposta}</p>}
       </div>
     </li>

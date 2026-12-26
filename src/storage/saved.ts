@@ -1,6 +1,6 @@
 import { browserStore, isRecord, readJson, writeJson, type KeyValueStore } from './store'
 
-export type SavedType = 'oracao' | 'salmo' | 'santo'
+export type SavedType = 'oracao' | 'salmo' | 'santo' | 'passagem' | 'catecismo'
 
 export interface SavedItem {
   readonly type: SavedType
@@ -9,7 +9,7 @@ export interface SavedItem {
 }
 
 const KEY = 'salvos'
-const TYPES: readonly SavedType[] = ['oracao', 'salmo', 'santo']
+const TYPES: readonly SavedType[] = ['oracao', 'salmo', 'santo', 'passagem', 'catecismo']
 
 function isSavedType(value: unknown): value is SavedType {
   return typeof value === 'string' && (TYPES as readonly string[]).includes(value)

@@ -10,7 +10,7 @@ import { wayOfTheCross } from '../../viaSacra/way'
 import { VoiceChoice } from '../rosary/VoiceChoice'
 import { ArtCredit } from '../ui/ArtCredit'
 import { PageHeader } from '../ui/PageHeader'
-import { SourceText } from '../ui/SourceText'
+import { Sources } from '../ui/Sources'
 import { useWayStop } from './useWayStop'
 import '../../styles/way.css'
 
@@ -102,16 +102,7 @@ export function WayScreen() {
           ))}
         </ol>
       </section>
-      <details className="path-sources">
-        <summary>Fontes</summary>
-        <ul>
-          {WAY_SOURCES.map((source) => (
-            <li key={source}>
-              <SourceText source={source} />
-            </li>
-          ))}
-        </ul>
-      </details>
+      <Sources sources={WAY_SOURCES} />
     </div>
   )
 }

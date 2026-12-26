@@ -124,3 +124,19 @@
 .sources[open] summary {
   margin-bottom: 10px;
 }
+
+.story-voice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.story-voice .song-control {
+  align-items: flex-start;
+}
+
+.story-voice small {
+  color: var(--ink-faint);
+}

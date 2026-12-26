@@ -1,10 +1,10 @@
 # Plano da Claritas
 
-Atualizado em 24 de dezembro de 2026. Diz para que o app existe, o que já está de pé e o que vem depois. O detalhe de cada parte está no README.
+Atualizado em 25 de dezembro de 2026. Diz para que o app existe, o que já está de pé e o que vem depois. O detalhe de cada parte está no README.
 
 ## Para quem e para quê
 
-Jovens de 13 a 25 anos que querem se converter ou voltar à fé católica. O app é gratuito, funciona sem internet, não tem conta nem servidor e não guarda nada fora do aparelho. Ele leva a pessoa à Igreja, à Missa e aos sacramentos, e não fica no lugar deles.
+Jovens de 13 a 25 anos que querem se converter ou voltar à fé católica. O app é gratuito e funciona inteiro sem internet e sem conta. Quem quiser pode criar uma, para levar o que guardou a outro celular e para usar o mural de orações; sem ela, nada sai do aparelho. Ele leva a pessoa à Igreja, à Missa e aos sacramentos, e não fica no lugar deles.
 
 Quatro coisas andam juntas: a tradição que os avós viviam, a conversa com a vida de hoje, a fé rezada com outras pessoas e o hábito de rezar todo dia. Tudo dito com sutileza, sem explicar demais e sem tratar o jovem como criança.
 
@@ -30,11 +30,14 @@ Fontes de referência, por assunto:
 
 ## O que já está de pé
 
-- **Hoje, Calendário e Missário:** ano litúrgico com cores e celebrações, o Evangelho do dia com o texto e as referências das outras leituras, a Missa parte por parte em cenas, a Missa Tridentina e o caderno.
+- **Hoje, Calendário e Missário:** ano litúrgico com cores e celebrações, a liturgia do dia com o texto de todas as leituras e uma reflexão dos santos sobre o Evangelho, a Missa parte por parte em cenas, a Missa Tridentina e o caderno.
 - **Santos:** 310 encontros, com história, provas e fontes.
+- **História do santo em voz:** toca com a tela bloqueada. Nove gravadas, até 21 de janeiro.
+- **Bíblia, Catecismo e Glossário:** a Bíblia inteira, com o que o Catecismo ensina ao citar cada versículo; o Catecismo por tema, ligado às perguntas em linguagem simples; e cem palavras da Igreja.
 - **Orações:** orações em português e latim, guiadas, novenas e salmos. O **terço** e a **Via-Sacra** correm sozinhos, com pintura antiga, cordão e som de Igreja.
-- **Costumes e tradições:** quarenta costumes de casa e festas do povo, com pintura, fonte e a pergunta para quem viveu.
+- **Costumes e tradições:** quarenta e cinco costumes de casa e festas do povo, com pintura, fonte e a pergunta para quem viveu.
 - **Comunidade sem servidor:** Rosário Vivo, terço na mesma hora, novena, pedido de oração e convite para a Missa, por link. Minha paróquia guarda horários, fotos e anotações.
+- **Conta e mural de orações:** prontos no código e testados com um servidor de mentira. Faltam as contas do Firebase e da Cloudflare para ligar.
 - **Hábito:** Meu dia com Deus, com lembretes na hora escolhida.
 - **Depois do primeiro mês:** três caminhos curtos (o ritmo de quem ficou, achar um grupo, quando a vontade esfria). Entram em Hoje três semanas depois do último caminho lido.
 - **Tela inicial do celular:** o santo, a pintura e a cor do dia num widget, que troca sozinho à meia-noite.
@@ -42,9 +45,14 @@ Fontes de referência, por assunto:
 
 ## O que vem depois
 
-1. **Vozes.** São da ElevenLabs desde 24/12/2026, no terço, na Via-Sacra e nas orações, com o latim em duas vozes italianas (o terço inteiro também pode ser rezado em latim), e continuam com o aviso na tela. Se um dia aparecer uma pessoa de voz calma, com autorização assinada, são cerca de nove minutos de fala para o terço. A folha para ler, a autorização e o montador, que reconhece cada áudio sozinho, estão em `claritas-tools/voz/gravar`.
-2. **Revisão de padre** dos textos novos: agradecimento do terço, Via-Sacra, costumes e os três caminhos de depois do primeiro mês.
-3. **Teste com cinco jovens** rezando o terço inteiro, em aparelho simples, com letra grande e com leitor de tela.
+O lançamento ficou para 2027.
+
+1. **Ligar a conta e o mural.** O passo a passo está em `servidor/LEIA-ME.md`. Junto com isso mudam as respostas da Play e a política de privacidade.
+2. **Gravar as histórias dos outros santos.** São cerca de 300, uns 200 MB: não cabem no app, e por isso ele já sabe buscar as próximas na internet.
+3. **Reflexões do resto do ano.** Há 48, de 26 de dezembro a 11 de fevereiro.
+4. **Vozes.** São da ElevenLabs desde 24/12/2026, no terço, na Via-Sacra e nas orações, com o latim em duas vozes italianas (o terço inteiro também pode ser rezado em latim), e continuam com o aviso na tela. Se um dia aparecer uma pessoa de voz calma, com autorização assinada, são cerca de nove minutos de fala para o terço. A folha para ler, a autorização e o montador, que reconhece cada áudio sozinho, estão em `claritas-tools/voz/gravar`.
+5. **Revisão de padre** dos textos novos: agradecimento do terço, Via-Sacra, costumes, os três caminhos de depois do primeiro mês, a página sobre escrúpulos, as reflexões e as frases do mural.
+6. **Teste com cinco jovens** rezando o terço inteiro, em aparelho simples, com letra grande e com leitor de tela.
 
 ## Imagens dos cartões e dos santos
 

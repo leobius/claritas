@@ -1,6 +1,6 @@
 import { rosaryWalk } from '../content/learn/rosaryWalk'
 import { PRAYER_RECORDINGS, recordedPrayer } from '../gospel'
-import { PRAYERS, ROSARY_MYSTERIES } from '../prayers'
+import { ROSARY_MYSTERIES } from '../prayers'
 import { GUIDED_PRAYERS } from '../prayers/data/guiadas'
 import { passagesOf, spokenStep, spokenTexts } from '../prayers/spoken'
 import { latinPassagesOf } from '../prayers/spokenLatin'
@@ -10,6 +10,7 @@ import { WORDINGS } from '../rosary/latin'
 import { rosaryScript, type Line, type Script } from '../rosary/script'
 import { recordedClip, SPECIALS } from '../specials'
 import { wayOfTheCross } from '../viaSacra/way'
+import { SPOKEN_PRAYERS } from './unrecorded'
 
 function guidedLines(): readonly (readonly Line[])[] {
   const guides = [...GUIDED_PRAYERS, ...SPECIALS.flatMap(({ guiadas }) => guiadas)]
@@ -31,11 +32,11 @@ export function everyReading(): readonly (readonly Line[])[] {
     ...ROSARY_MYSTERIES.map((set) => rosaryScript(rosaryWalk(set), set).linhas),
     ...ROSARY_MYSTERIES.map((set) => toRecord(rosaryScript(rosaryWalk(set), set, undefined, WORDINGS.latim))),
     ...[false, true].map((isShort) => wayOfTheCross(isShort).linhas),
-    ...PRAYERS.flatMap(passagesOf).map(({ linhas }) => linhas),
+    ...SPOKEN_PRAYERS.flatMap(passagesOf).map(({ linhas }) => linhas),
     ...guidedLines(),
     ...specialLines(),
     ...gospelLines(),
-    ...PRAYERS.flatMap(latinPassagesOf).map((passage) => passage?.linhas ?? []),
+    ...SPOKEN_PRAYERS.flatMap(latinPassagesOf).map((passage) => passage?.linhas ?? []),
   ]
 }
 

@@ -1,5 +1,7 @@
 import { todayKey } from '../liturgy/dates'
 import { addAppointment, loadAppointments, parseAppointments, persistAppointments } from './appointments'
+import { bibleStopId, loadBibleStop, parseBibleStop, persistBibleStop } from './bibleStop'
+import { loadCatechismStop, parseCatechismStop, persistCatechismStop } from './catechismStop'
 import { loadLivingRosary, parseLivingRosary, persistLivingRosary, setDecadeHour } from './livingRosary'
 import { loadMet, mergeMet, parseMet, persistMet } from './encounters'
 import { loadMemories, mergeMemories, parseMemories, persistMemories } from './memories'
@@ -9,11 +11,19 @@ import { loadParish, mergeParish, parseParish, persistParish } from './parish'
 import { DEFAULT_PREFERENCES, loadPreferences, parsePreferences, savePreferences, type Preferences } from './preferences'
 import { loadRoutine, mergeRoutine, parseRoutine, persistRoutine } from './routine'
 import { loadSaved, parseSaved, persistSaved } from './saved'
-import { browserStore, isRecord, readDamaged, type KeyValueStore } from './store'
+import { browserStore, isRecord, readDamaged, type DamagedTexts, type KeyValueStore } from './store'
 import { writeAtOnce } from './writeAtOnce'
 
 const APP_ID = 'claritas'
 const VERSION = 1
+
+const CARRIED_KEYS: ReadonlySet<string> = new Set([
+  'caderno', 'salvos', 'encontros', 'novenas', 'paroquia', 'rotina', 'rosario-vivo', 'combinados', 'memorias', 'preferencias', 'biblia-parada', 'catecismo-parada',
+])
+
+function damagedToCarry(store: KeyValueStore | undefined): DamagedTexts {
+  return Object.fromEntries(Object.entries(readDamaged(store)).filter(([key]) => CARRIED_KEYS.has(key)))
+}
 
 export type RestoreResult = { readonly ok: true; readonly notes: number } | { readonly ok: false; readonly reason: 'invalido' | 'versao-nova' | 'sem-espaco' }
 
@@ -21,9 +31,9 @@ export function backupFileName(now: Date = new Date()): string {
   return `claritas-copia-${todayKey(now)}.json`
 }
 
-export function createBackup(store: KeyValueStore | undefined = browserStore(), now: Date = new Date()): string {
-  const damaged = readDamaged(store)
-  const content = {
+function contentOf(store: KeyValueStore | undefined, now: Date) {
+  const bibleStop = loadBibleStop(store)
+  return {
     app: APP_ID,
     versao: VERSION,
     criadaEm: now.toISOString(),
@@ -37,9 +47,23 @@ export function createBackup(store: KeyValueStore | undefined = browserStore(), 
     combinados: loadAppointments(store),
     memorias: loadMemories(store),
     preferencias: loadPreferences(store),
-    ...(Object.keys(damaged).length > 0 && { danificado: damaged }),
+    biblia: bibleStop && bibleStopId(bibleStop),
+    catecismo: loadCatechismStop(store),
   }
-  return JSON.stringify(content, null, 2)
+}
+
+export function createBackup(store: KeyValueStore | undefined = browserStore(), now: Date = new Date()): string {
+  const content = contentOf(store, now)
+  const damaged = damagedToCarry(store)
+  return JSON.stringify(Object.keys(damaged).length > 0 ? { ...content, danificado: damaged } : content, null, 2)
+}
+
+export function createCloudCopy(store: KeyValueStore | undefined = browserStore()): string {
+  return JSON.stringify(contentOf(store, new Date()), null, 2)
+}
+
+export function damageStamp(store: KeyValueStore | undefined = browserStore()): string {
+  return Object.entries(damagedToCarry(store)).map(([key, text]) => `${key}:${text.length}`).toSorted().join()
 }
 
 function mergeText(older: string, newer: string): string {
@@ -111,6 +135,8 @@ export function restoreBackup(text: string, store: KeyValueStore | undefined = b
     persistAppointments(parseAppointments(raw.combinados).reduce(addAppointment, loadAppointments(store)), draft)
     persistMemories(mergeMemories(loadMemories(store), parseMemories(raw.memorias)), draft)
     persistRoutine(mergeRoutine(loadRoutine(store), parseRoutine(raw.rotina)), draft)
+    persistBibleStop(loadBibleStop(store) ?? parseBibleStop(raw.biblia), draft)
+    persistCatechismStop(loadCatechismStop(store) ?? parseCatechismStop(raw.catecismo), draft)
     if (isRecord(raw.preferencias)) savePreferences(mergePreferences(loadPreferences(store), parsePreferences(raw.preferencias)), draft)
   })
   return isWritten ? { ok: true, notes: Object.keys(incoming).length } : { ok: false, reason: 'sem-espaco' }
