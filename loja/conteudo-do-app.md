@@ -14,7 +14,7 @@ Só é preciso antes da produção. Os nomes das perguntas podem mudar um pouco.
 10. **App de notícias:** não.
 11. **ID de publicidade:** não usa.
 12. **Serviço em primeiro plano:** tipo **reprodução de mídia**.
-    - Descrição: "Mantém o canto gregoriano tocando quando a pessoa sai do app ou apaga a tela, com os controles na notificação. Começa só quando ela toca em Ouvir e termina quando ela pausa ou fecha."
+    - Descrição: "Mantém o canto gregoriano e a história do santo tocando quando a pessoa sai do app ou apaga a tela, com os controles na notificação. Começa só quando ela toca em Ouvir e termina quando ela pausa ou fecha."
     - Vídeo: a Play pede um link. Grave a tela: abrir Aprender → Canto, tocar em Ouvir, sair do app, mostrar o controle na notificação e pausar. Suba no YouTube como "não listado".
 
 ## Quando a conta e o mural forem ligados

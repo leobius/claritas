@@ -89,12 +89,15 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.5.2
+## Notas da versão 1.6.0
 
 ```
-A pintura do Hoje agora mostra a cena do Evangelho do dia: 45 pinturas novas, quase todas da vida de Cristo de James Tissot.
-Na semana antes do Natal, cada antífona do Ó tem a sua cena.
-A ceia de Natal abre em tela cheia, com o Menino na manjedoura e "Noite feliz" para cantar junto.
-As orações dos encontros com Jesus também podem ser ouvidas.
-Feliz e santo Natal!
+Bíblia por livros e capítulos, com o que o Catecismo diz dos versículos.
+Catecismo inteiro, com busca e "Em palavras simples".
+Glossário com 100 palavras da Igreja, muitas com imagem.
+Todas as leituras da Missa do dia, com reflexões dos santos.
+A história do santo do dia em áudio, até com a tela bloqueada.
+Ladainha de Nossa Senhora, Quaresma de São Miguel, Quarenta Horas, Sete Igrejas e o toque dos sinos.
+Uma página sobre escrúpulos.
+Se achar algum erro, conte para nós. Deus lhe pague!
 ```
