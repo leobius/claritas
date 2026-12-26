@@ -5,7 +5,7 @@ const NOTE = { [TODAY]: { date: TODAY, antes: 'nota antiga', durante: '', depois
 
 test('as graças guardadas no especial continuam no caderno que já estava aberto', async ({ page }) => {
   await enter(page, { caderno: NOTE })
-  await openMenu(page, 'Caderno da Missa')
+  await openMenu(page, 'Caderno da Santa Missa')
   await expect(page.locator('.note-field textarea').first()).toHaveValue('nota antiga')
   await openMenu(page, 'Natal')
   const grace = page.locator('.grace-field input').first()
@@ -53,7 +53,7 @@ test('caderno que não abre fica guardado à parte, e a pessoa é avisada', asyn
   await enter(page, { caderno: broken })
   await expect(page.getByText('Uma parte do que estava guardado não abriu')).toBeVisible()
   await page.getByRole('button', { name: 'Entendi' }).click()
-  await openMenu(page, 'Caderno da Missa')
+  await openMenu(page, 'Caderno da Santa Missa')
   await page.locator('.note-field textarea').first().fill('oi')
   await expect.poll(() => kept(page, 'caderno')).toContain('oi')
   expect(JSON.parse(await kept(page, 'danificado'))).toEqual({ caderno: broken })

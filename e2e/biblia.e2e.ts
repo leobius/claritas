@@ -26,6 +26,19 @@ test('a Bíblia abre pelo menu, corre de capítulo em capítulo e lembra onde pa
   await expect(page.locator('h1:visible')).toHaveText('Bíblia')
 })
 
+test('a tela Hoje leva à Bíblia num toque e diz onde a leitura parou', async ({ page }) => {
+  await enter(page)
+  await expect(page.locator('.bible-tile')).toHaveText(/Bíblia\s*Os 73 livros/)
+  await page.locator('.bible-tile').click()
+  await expect(page.locator('h1:focus')).toHaveText('Bíblia')
+  await page.getByRole('button', { name: 'Novo Testamento' }).click()
+  await page.getByRole('button', { name: 'Lucas', exact: true }).click()
+  await page.getByRole('button', { name: 'Capítulo 15', exact: true }).click()
+  await expect(page.locator('h1:visible')).toHaveText('Lucas 15')
+  await page.locator('.tab-bar button', { hasText: 'Hoje' }).click()
+  await expect(page.locator('.bible-tile')).toContainText('Você parou em Lucas\u00a015')
+})
+
 test('o Novo Testamento, o salmo com os dois números e o livro de um capítulo só', async ({ page }) => {
   await enter(page, { 'biblia-parada': '"Sl 22"' })
   await openMenu(page, 'Bíblia')

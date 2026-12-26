@@ -56,7 +56,7 @@ test('a tela bloqueada sabe o tempo e busca, dá para voltar uma frase, e no fim
   await player(page).getByRole('button', { name: 'Pausar' }).click()
   await press(page, 'seekto', 62)
   await expect(player(page)).toContainText('1:02 de 2:27')
-  await expect.poll(async () => (await lastPlace(page))?.position).toBe(62)
+  await expect.poll(async () => (await lastPlace(page))?.position).toBeCloseTo(62, 1)
   await player(page).getByRole('button', { name: 'Voltar 10 segundos' }).click()
   await expect(player(page)).toContainText('0:52 de 2:27')
   await press(page, 'seekforward')

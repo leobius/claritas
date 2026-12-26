@@ -1,12 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
   DEFAULT_PREFERENCES,
-  enabledWidgets,
   finishOpening,
   loadPreferences,
   markNoticeSeen,
   markTourSeen,
-  moveWidget,
   parsePreferences,
   savePreferences,
   setDevotion,
@@ -14,8 +12,6 @@ import {
   setOnboardingSeen,
   setRosaryLanguage,
   setTextSize,
-  toggleWidget,
-  WIDGET_IDS,
 } from './preferences'
 import { memoryStore } from './store'
 
@@ -26,21 +22,9 @@ describe('preferências', () => {
     expect(parsePreferences([1, 2])).toEqual(DEFAULT_PREFERENCES)
   })
 
-  it('descarta widgets desconhecidos e repetidos e completa os que faltam', () => {
-    const prefs = parsePreferences({
-      homeLayout: DEFAULT_PREFERENCES.homeLayout,
-      widgets: [{ id: 'proxima-festa', enabled: false }, { id: 'inventado' }, { id: 'proxima-festa' }, 'x'],
-    })
-    expect(prefs.widgets[0]).toEqual({ id: 'proxima-festa', enabled: false })
-    expect(prefs.widgets.map((w) => w.id).toSorted()).toEqual([...WIDGET_IDS].toSorted())
-  })
-
-  it('a página Hoje nova começa limpa, mesmo para quem tinha todos os cartões ligados', () => {
-    const old = parsePreferences({ name: 'Ana', widgets: WIDGET_IDS.map((id) => ({ id, enabled: true })) })
-    expect(enabledWidgets(old)).toEqual([])
-    expect(old.name).toBe('Ana')
-    const chosen = toggleWidget(old, 'reflexao')
-    expect(enabledWidgets(parsePreferences(JSON.parse(JSON.stringify(chosen))))).toEqual(['reflexao'])
+  it('esquece os cartões de Hoje que versões antigas guardavam', () => {
+    const old = parsePreferences({ name: 'Ana', homeLayout: 2, widgets: [{ id: 'reflexao', enabled: true }] })
+    expect(old).toEqual({ ...DEFAULT_PREFERENCES, name: 'Ana' })
   })
 
   it('valida devoção e apresentação vista', () => {
@@ -63,22 +47,6 @@ describe('preferências', () => {
     savePreferences(setRosaryLanguage(DEFAULT_PREFERENCES, 'latim'), store)
     expect(loadPreferences(store).rosaryLanguage).toBe('latim')
     expect(parsePreferences({ rosaryLanguage: 'grego' }).rosaryLanguage).toBe('portugues')
-  })
-
-  it('liga e desliga um widget sem alterar o original', () => {
-    const next = toggleWidget(DEFAULT_PREFERENCES, 'reflexao')
-    expect(enabledWidgets(next)).toEqual(['reflexao'])
-    expect(enabledWidgets(DEFAULT_PREFERENCES)).toEqual([])
-    expect(enabledWidgets(toggleWidget(next, 'reflexao'))).toEqual([])
-  })
-
-  it('move widgets para cima e para baixo respeitando os limites', () => {
-    const down = moveWidget(DEFAULT_PREFERENCES, 'dia-liturgico', 1)
-    expect(down.widgets[1].id).toBe('dia-liturgico')
-    expect(DEFAULT_PREFERENCES.widgets[0].id).toBe('dia-liturgico')
-    expect(moveWidget(DEFAULT_PREFERENCES, 'dia-liturgico', -1)).toBe(DEFAULT_PREFERENCES)
-    const last = WIDGET_IDS[WIDGET_IDS.length - 1]
-    expect(moveWidget(DEFAULT_PREFERENCES, last, 1)).toBe(DEFAULT_PREFERENCES)
   })
 
   it('define devoção e apresentação', () => {
@@ -111,7 +79,7 @@ describe('preferências', () => {
 
   it('salva e carrega do armazenamento', () => {
     const store = memoryStore()
-    const prefs = setDevotion(toggleWidget(DEFAULT_PREFERENCES, 'devocao'), 'natal')
+    const prefs = setDevotion(DEFAULT_PREFERENCES, 'natal')
     savePreferences(prefs, store)
     expect(loadPreferences(store)).toEqual(prefs)
   })

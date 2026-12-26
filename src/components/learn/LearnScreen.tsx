@@ -13,6 +13,8 @@ import { QuestionList } from '../questions/QuestionsScreen'
 import { PageHeader } from '../ui/PageHeader'
 import { TileGrid } from '../ui/TileGrid'
 
+const ROSARY_TILE = { id: 'terco', label: 'Terço', icon: 'terco' } as const
+const THEMES = [...TOPICS.slice(0, 2), ROSARY_TILE, ...TOPICS.slice(2)]
 const FIRST_PATH = 'primeira-vez'
 const QUESTIONS_SHOWN = 3
 const SHELF: readonly { readonly id: PathId; readonly scene: PathScene }[] = [
@@ -98,7 +100,7 @@ export function LearnScreen() {
       {first && <FirstTime path={first} />}
       <section className="saints-block">
         <h2>Temas</h2>
-        <TileGrid label="Temas" tiles={TOPICS} value={null} onChange={(id) => open({ kind: 'tema', id })} className="topic-picker" />
+        <TileGrid label="Temas" tiles={THEMES} value={null} onChange={(id) => open(id === 'terco' ? { kind: 'terco' } : { kind: 'tema', id })} className="topic-picker" />
       </section>
       <PathShelf />
       <CustomsBlock />

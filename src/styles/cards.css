@@ -1,0 +1,125 @@
+.card {
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 0;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  min-height: 52px;
+  padding: 16px 20px 0;
+}
+
+.card-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--season-ink);
+}
+
+.card-head h3::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: var(--season);
+  transform: rotate(45deg);
+}
+
+.card-text {
+  color: var(--ink-soft);
+}
+
+.card-quote {
+  padding-left: 12px;
+  border-left: 2px solid var(--gold);
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.row-links {
+  margin: 8px -20px -20px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.row-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 20px;
+  text-align: left;
+  border: 0;
+  background: transparent;
+}
+
+.row-link + .row-link {
+  border-top: 1px solid var(--line-soft);
+}
+
+.row-link:hover {
+  background: var(--gold-pale);
+}
+
+.row-link span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.row-link strong {
+  font-weight: 650;
+}
+
+.row-link small {
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+}
+
+.row-link .icon {
+  color: var(--ink-faint);
+}
+
+.saint-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.saint-row > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.saint-row strong {
+  font-weight: 600;
+}
+
+.saint-row small {
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+}

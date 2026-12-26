@@ -17,7 +17,7 @@ function NewMassTime({ onDone }: { readonly onDone: () => void }) {
   }
   return (
     <form className="mass-time-form" onSubmit={submit}>
-      <div className="mass-days" role="group" aria-label="Dia da Missa">
+      <div className="mass-days" role="group" aria-label="Dia da Santa Missa">
         {WEEKDAY_SHORT.map((label, index) => (
           <button key={label} type="button" className="filter-chip" aria-label={WEEKDAY_NAMES[index]} aria-pressed={index === dia} onClick={() => setDia(index)}>
             {label}

@@ -8,9 +8,9 @@ export function GospelTile({ day }: { readonly day: LiturgicalDay }) {
   const gospel = readingOptions(readingsFor(day)?.evangelho ?? '')[0]?.main
   const read = () => (gospel ? open({ kind: 'evangelho', data: day.key }) : selectTab('missario', { parte: 'dia', data: day.key }))
   return (
-    <button type="button" className="gospel-tile" onClick={read}>
+    <button type="button" className="day-tile gospel-tile" onClick={read}>
       <small>{gospel ? 'Evangelho' : 'Missário'}</small>
-      <strong>{gospel ? gospel.book : 'Preparar a Missa'}</strong>
+      <strong>{gospel ? gospel.book : 'Preparar a Santa Missa'}</strong>
       {gospel && <span>{gospel.place}</span>}
     </button>
   )

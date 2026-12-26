@@ -19,7 +19,7 @@ interface Way {
 const WAYS: readonly Way[] = [
   { page: { kind: 'terco-juntos' }, icon: 'terco', title: 'O terço na mesma hora', detail: 'Com um amigo ou com a família' },
   { page: { kind: 'pedir-oracao' }, icon: 'coracao', title: 'Pedir oração', detail: 'Uma mensagem com a sua intenção' },
-  { page: { kind: 'convites' }, icon: 'igreja', title: 'Ir à Missa com alguém', detail: 'O convite pronto para mandar' },
+  { page: { kind: 'convites' }, icon: 'igreja', title: 'Ir à Santa Missa com alguém', detail: 'O convite pronto para mandar' },
 ]
 
 function useLivingRosaryDetail(): string {

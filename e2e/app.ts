@@ -4,7 +4,7 @@ import { TOURS, tourKey, type TourId } from '../src/home/tours'
 export const TODAY = '2027-01-02'
 
 const NOTICES = ['natal', 'caminho', 'noite', 'natal-dia', 'reis']
-const PREFERENCES = { homeLayout: 2, onboardingSeen: true, toursSeen: Object.keys(TOURS).map((id) => tourKey(id as TourId)), noticesSeen: NOTICES, name: '', textSize: 'normal', devotionId: null, widgets: [] }
+export const PREFERENCES = { onboardingSeen: true, toursSeen: Object.keys(TOURS).map((id) => tourKey(id as TourId)), noticesSeen: NOTICES, name: '', textSize: 'normal', devotionId: null }
 
 type Kept = Readonly<Record<string, unknown>>
 

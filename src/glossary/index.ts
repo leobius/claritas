@@ -12,7 +12,7 @@ import type { GlossaryGroup, GlossaryWord } from './types'
 
 export const GROUP_NAMES: Readonly<Record<GlossaryGroup, string>> = {
   igreja: 'Na Igreja',
-  objetos: 'Objetos da Missa',
+  objetos: 'Objetos da Santa Missa',
   roupas: 'Roupas e insígnias',
   pessoas: 'Pessoas e cargos',
   palavras: 'Missa e oração',

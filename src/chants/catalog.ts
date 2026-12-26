@@ -10,7 +10,7 @@ export const GROUPS: readonly { readonly id: ChantGroup; readonly titulo: string
   { id: 'quaresma', titulo: 'Quaresma' },
   { id: 'pascoa', titulo: 'Páscoa' },
   { id: 'maria', titulo: 'Nossa Senhora' },
-  { id: 'missa', titulo: 'A Missa' },
+  { id: 'missa', titulo: 'A Santa Missa' },
   { id: 'defuntos', titulo: 'Pelos que morreram' },
 ]
 

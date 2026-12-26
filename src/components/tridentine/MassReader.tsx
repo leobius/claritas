@@ -103,7 +103,7 @@ export function MassReader() {
         extra={
           isResumed && (
             <button type="button" className="button secondary small" onClick={() => goTo(0)}>
-              Voltar ao começo da Missa
+              Voltar ao começo da Santa Missa
             </button>
           )
         }

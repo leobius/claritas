@@ -2,9 +2,9 @@ import { NOTE_FIELDS, type MassNote, type NoteField } from '../../storage/notes'
 import { Icon } from '../ui/Icon'
 
 const FIELD_INFO: Readonly<Record<NoteField, { readonly label: string; readonly hint: string }>> = {
-  antes: { label: 'Antes da Missa', hint: 'Uma intenção, algo para entregar, como você chega hoje.' },
-  durante: { label: 'Durante a Missa', hint: 'Uma frase das leituras ou da homilia que ficou.' },
-  depois: { label: 'Depois da Missa', hint: 'O que levar para a semana. Um propósito pequeno.' },
+  antes: { label: 'Antes da Santa Missa', hint: 'Uma intenção, algo para entregar, como você chega hoje.' },
+  durante: { label: 'Durante a Santa Missa', hint: 'Uma frase das leituras ou da homilia que ficou.' },
+  depois: { label: 'Depois da Santa Missa', hint: 'O que levar para a semana. Um propósito pequeno.' },
 }
 
 interface Props {
@@ -24,7 +24,7 @@ export function Notebook({ note, onChange, onDelete, saveFailed = false }: Props
   return (
     <section className="panel notebook" aria-labelledby="notebook-title">
       <div className="notebook-head">
-        <h2 id="notebook-title" className="panel-title">Caderno da Missa</h2>
+        <h2 id="notebook-title" className="panel-title">Caderno da Santa Missa</h2>
         {saveFailed ? (
           <p className="save-state is-failed" role="alert">
             Não foi possível salvar neste aparelho

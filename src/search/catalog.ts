@@ -34,7 +34,7 @@ export interface SearchGroup {
 const page = (target: Page): PathTarget => ({ tipo: 'pagina', page: target })
 
 const DEVOTIONS: readonly SearchItem[] = [
-  { id: 'terco', titulo: 'Rezar o terço', detalhe: 'Cinco mistérios com Nossa Senhora', corpo: ['rosário', 'mistérios gozosos, luminosos, dolorosos e gloriosos', 'dezena'], leva: page({ kind: 'terco' }) },
+  { id: 'terco', titulo: 'Rezar o terço', detalhe: 'Cinco mistérios com Nossa Senhora', corpo: ['como rezar o terço', 'rosário', 'mistérios gozosos, luminosos, dolorosos e gloriosos', 'dezena'], leva: page({ kind: 'terco' }) },
   { id: 'via-sacra', titulo: 'Via-Sacra', detalhe: 'As catorze estações do caminho da cruz', corpo: ['Quaresma', 'Paixão', ...STATIONS.map(({ titulo }) => titulo)], leva: page({ kind: 'via-sacra' }) },
 ]
 
@@ -43,18 +43,18 @@ const PLACES: readonly SearchItem[] = [
   { id: 'catecismo', titulo: 'Catecismo da Igreja Católica', detalhe: 'O que a Igreja crê e ensina, por tema', corpo: ['doutrina', 'CIC', 'dogmas'], leva: page({ kind: 'catecismo' }) },
   { id: 'glossario', titulo: 'Glossário', detalhe: 'O que é cada palavra da Igreja', corpo: ['dicionário', 'significado'], leva: page({ kind: 'glossario' }) },
   { id: 'calendario', titulo: 'Calendário', detalhe: 'O ano litúrgico, dia a dia', corpo: ['festas', 'solenidades', 'cores'], leva: page({ kind: 'calendario' }) },
-  { id: 'tridentina', titulo: 'Missa Tridentina', detalhe: 'O rito antigo, em latim', corpo: ['forma extraordinária', 'Missa em latim'], leva: { tipo: 'aba', tab: 'missario', parte: 'tridentina' } },
-  { id: 'paroquia', titulo: 'Minha paróquia', detalhe: 'Horários da Missa, fotos e anotações', corpo: ['Igreja perto de mim'], leva: page({ kind: 'paroquia' }) },
+  { id: 'tridentina', titulo: 'Missa tridentina', detalhe: 'O rito antigo, em latim', corpo: ['forma extraordinária', 'Missa em latim'], leva: { tipo: 'aba', tab: 'missario', parte: 'tridentina' } },
+  { id: 'paroquia', titulo: 'Minha paróquia', detalhe: 'Horários da Santa Missa, fotos e anotações', corpo: ['Igreja perto de mim'], leva: page({ kind: 'paroquia' }) },
   { id: 'rotina', titulo: 'Meu dia com Deus', detalhe: 'Lembretes para rezar na hora que você escolher', corpo: ['hábito', 'notificação', 'aviso', 'despertador', 'manhã e noite'], leva: page({ kind: 'rotina' }) },
   { id: 'junto', titulo: 'Rezar junto', detalhe: 'O terço, uma novena ou um pedido, com os amigos', corpo: ['grupo', 'convite', 'família', 'pedir oração'], leva: page({ kind: 'junto' }) },
   { id: 'mural', titulo: 'Mural de orações', detalhe: 'Peça oração e reze por quem pediu', outrosNomes: ['pedido de oração', 'intenções'], corpo: ['comunidade', 'pedir oração', 'intercessão'], leva: page({ kind: 'mural' }), pedeNuvem: true },
   { id: 'conta', titulo: 'Sua conta', detalhe: 'Entrar, sair e levar o que é seu para outro celular', outrosNomes: ['login', 'criar conta', 'senha'], corpo: ['Google', 'e-mail', 'cópia', 'apagar a conta', 'trocar de celular'], leva: page({ kind: 'conta' }), pedeNuvem: true },
   { id: 'rosario-vivo', titulo: 'Rosário Vivo', detalhe: 'Um grupo reza o Rosário inteiro, uma dezena cada um', corpo: ['Paulina Jaricot', 'grupo de oração'], leva: page({ kind: 'rosario-vivo' }) },
   { id: 'pessoas', titulo: 'Rezar por alguém', detalhe: 'Os nomes que você quer lembrar diante de Deus', corpo: ['intenção', 'doente', 'falecido', 'quem morreu', 'amigo'], leva: page({ kind: 'pessoas' }) },
-  { id: 'convites', titulo: 'Chamar alguém para a Missa', detalhe: 'O convite pronto para mandar', corpo: ['convidar', 'companhia'], leva: page({ kind: 'convites' }) },
+  { id: 'convites', titulo: 'Chamar para a Santa Missa', detalhe: 'O convite pronto para mandar', corpo: ['convidar', 'chamar alguém', 'companhia'], leva: page({ kind: 'convites' }) },
   { id: 'novenas', titulo: 'Novenas', detalhe: 'Nove dias de oração', corpo: ['nove dias'], leva: { tipo: 'aba', tab: 'oracoes', parte: 'novenas' } },
   { id: 'evangelho', titulo: 'Liturgia do dia', detalhe: 'As leituras, o salmo, o Evangelho e uma reflexão', outrosNomes: ['Evangelho do dia', 'liturgia diária', 'leituras da Missa', 'homilia'], corpo: ['leituras', 'salmo do dia', 'reflexão do dia', 'Bíblia'], leva: { tipo: 'aba', tab: 'missario', parte: 'dia' } },
-  { id: 'caderno', titulo: 'Caderno da Missa', detalhe: 'O que tocou você em cada celebração', corpo: ['anotações', 'diário', 'homilia', 'escrever'], leva: { tipo: 'aba', tab: 'missario', parte: 'caderno' } },
+  { id: 'caderno', titulo: 'Caderno da Santa Missa', detalhe: 'O que tocou você em cada celebração', corpo: ['anotações', 'diário', 'homilia', 'escrever'], leva: { tipo: 'aba', tab: 'missario', parte: 'caderno' } },
   { id: 'salvos', titulo: 'Salvos', detalhe: 'As orações, os santos e as passagens que você guardou', corpo: ['favoritos'], leva: page({ kind: 'salvos' }) },
   { id: 'imagens', titulo: 'Que imagem é esta?', detalhe: 'Descubra quem está no altar', corpo: ['estátua', 'altar', 'reconhecer o santo'], leva: page({ kind: 'imagens' }) },
   { id: 'devocao', titulo: 'Santo de devoção', detalhe: 'Escolher um intercessor', corpo: ['padroeiro'], leva: page({ kind: 'devocao' }) },

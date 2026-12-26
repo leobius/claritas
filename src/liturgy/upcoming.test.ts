@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { utc } from './dates'
 import { daysAwayLabel, longDate, weekLabel, weekLine } from './labels'
-import { nextMajorFeast, nextOccurrence, nominalFeast } from './upcoming'
+import { daysToFeast, nextMajorFeast, nextOccurrence, nominalFeast } from './upcoming'
 
 describe('próximas celebrações', () => {
   it('encontra a festa no próprio dia', () => {
@@ -18,6 +18,15 @@ describe('próximas celebrações', () => {
     expect(nominalFeast('santa-luzia', utc(2026, 12, 12))?.daysAway).toBe(1)
     expect(nominalFeast('santa-luzia', utc(2026, 12, 14))?.date.getUTCFullYear()).toBe(2027)
     expect(nominalFeast('pascoa', utc(2026, 12, 12))).toBeUndefined()
+  })
+
+  it('conta os dias pela data própria, ou pela transferida quando a Igreja muda a festa', () => {
+    expect(daysToFeast('santa-luzia', utc(2026, 12, 12))).toBe(1)
+    expect(daysToFeast('santa-luzia', utc(2026, 12, 13))).toBe(0)
+    expect(daysToFeast('sao-jose', utc(2026, 12, 26))).toBe(83)
+    expect(daysToFeast('sao-jose', utc(2028, 3, 19))).toBe(1)
+    expect(daysToFeast('sao-jose', utc(2028, 3, 20))).toBe(0)
+    expect(daysToFeast('inexistente', utc(2026, 12, 12))).toBeUndefined()
   })
 
   it('devolve undefined para celebração inexistente', () => {

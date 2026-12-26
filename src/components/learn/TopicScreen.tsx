@@ -9,14 +9,12 @@ import { Gestures } from './Gestures'
 import { LiturgicalYear } from './LiturgicalYear'
 import { MassGuide } from './MassGuide'
 import { NovenaGuide } from './NovenaGuide'
-import { RosaryGuide } from './RosaryGuide'
 import { SacramentsGuide } from './SacramentsGuide'
 
 const GUIDES: Readonly<Record<TopicId, () => ReactNode>> = {
   missa: () => <MassGuide />,
   gestos: () => <Gestures />,
   ano: () => <LiturgicalYear />,
-  terco: () => <RosaryGuide />,
   confissao: () => <ConfessionGuide />,
   sacramentos: () => <SacramentsGuide />,
   novena: () => <NovenaGuide />,

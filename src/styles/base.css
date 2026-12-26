@@ -120,8 +120,7 @@ img {
 .eyebrow,
 .info-label,
 .callout-label,
-.note-label,
-.card-overline {
+.note-label {
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--season-ink);
@@ -256,13 +255,6 @@ img {
   border-radius: 50%;
   background: var(--lit);
   box-shadow: 0 0 0 1px rgba(60, 50, 35, 0.3);
-}
-
-.dotted-panel {
-  background-color: #f3ead6;
-  background-image: var(--dots);
-  background-size: 12px 12px;
-  border-radius: var(--radius-sm);
 }
 
 .ornament {

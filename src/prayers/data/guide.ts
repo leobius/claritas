@@ -54,15 +54,6 @@ export const GUIDE_SECTIONS: readonly GuideSection[] = [
     ],
   },
   {
-    id: 'o-que-e-novena',
-    titulo: 'O que é uma novena',
-    paragrafos: [
-      'Novena é uma oração feita durante nove dias seguidos, por uma intenção ou em preparação para uma festa. O modelo está nos Atos dos Apóstolos: entre a Ascensão de Cristo e Pentecostes, os apóstolos perseveravam unânimes em oração, com Maria, a mãe de Jesus (At 1,14). Foram cerca de nove dias de espera, e no fim veio o Espírito Santo.',
-      'A novena não é fórmula mágica nem contrato com Deus. É uma forma de perseverar no pedido, como Cristo ensinou na parábola da viúva insistente (Lc 18,1-8), e de preparar o coração para uma festa.',
-      'Se esquecer um dia, continue do ponto em que parou; não é preciso começar de novo por escrúpulo.',
-    ],
-  },
-  {
     id: 'terco-e-rosario',
     titulo: 'O terço e o rosário',
     paragrafos: [

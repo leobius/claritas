@@ -36,9 +36,9 @@ export const TOURS: Readonly<Record<TourId, readonly TourStep[]>> = {
   hoje: [
     { focus: '.day-hero-text', text: 'O que a Igreja celebra hoje. Em "Mensagem do dia" você lê a história e, se quiser, manda para alguém.' },
     { focus: '.week-strip', text: 'Toque num dia da semana e a tela muda para ele. O ponto dourado marca uma festa.' },
-    { focus: '.home-tiles', text: 'O Evangelho da Missa de hoje e uma oração para este momento do dia.' },
+    { focus: '.home-tiles', text: 'O Evangelho da Missa de hoje, a Bíblia inteira e uma oração para este momento do dia.' },
     { focus: '.home-rows', text: 'O que está acontecendo agora: o canto do dia, uma novena em andamento, uma festa que se aproxima.' },
-    { focus: '.menu-button', text: 'Neste menu ficam a sua paróquia, o calendário, os costumes e tradições, o caderno da Missa e os ajustes.' },
+    { focus: '.menu-button', text: 'Neste menu ficam a sua paróquia, o calendário, os costumes e tradições, o caderno da Santa Missa e os ajustes.' },
     { focus: '.tab-bar', text: 'E aqui embaixo, os Santos, o Missário, as Orações e o Aprender. Cada um mostra o que tem na primeira vez que você abre.' },
   ],
   santos: [
@@ -48,7 +48,7 @@ export const TOURS: Readonly<Record<TourId, readonly TourStep[]>> = {
     { focus: '.cloud', text: 'Todos os santos. Procure pelo nome, pelo dia ou por uma palavra.' },
   ],
   missario: [
-    { focus: '.page .segmented', text: '"O dia" prepara você para a Missa, "A Missa" mostra cada parte da celebração, "Tridentina" apresenta a Missa do Missal de 1962, e no "Caderno" você anota o que tocou o seu coração.' },
+    { focus: '.page .segmented', text: '"O dia" prepara você para a Missa, "Missa tridentina" apresenta a do Missal de 1962, e no "Caderno" você anota o que tocou o seu coração.' },
     { focus: '.week-strip', text: 'Escolha a Missa que quer preparar, por exemplo a do próximo domingo. Deslize para mudar de semana.' },
     { focus: '.readings-card', text: 'As leituras que você vai ouvir. Logo abaixo, o sentido da semana, para ler antes de ir à Igreja.' },
     { focus: '.day-links', text: 'A mensagem do dia traz os costumes, algo para viver e o que rezar. No caderno você guarda o que ficou da Missa.' },
@@ -61,7 +61,7 @@ export const TOURS: Readonly<Record<TourId, readonly TourStep[]>> = {
   ],
   aprender: [
     { focus: '.first-path', text: 'Nunca foi à Missa, ou faz tempo? Comece por aqui. São poucas telas, uma de cada vez.' },
-    { focus: '.topic-picker', text: 'A Missa, o terço, a confissão e outros temas. Muitos têm animações que mostram como se faz.' },
+    { focus: '.topic-picker', text: 'A Santa Missa, o terço, a confissão e outros temas. Muitos têm animações que mostram como se faz.' },
     { focus: '.path-shelf', text: 'Caminhos curtos para quando a vontade esfria, para ser batizado ou para achar o seu lugar na Igreja.' },
     { focus: '.custom-shelf', text: 'O que nossos avós faziam em cada época do ano, de onde vem e como fazer hoje.' },
   ],
@@ -73,7 +73,7 @@ export const TOURS: Readonly<Record<TourId, readonly TourStep[]>> = {
     { focus: '[data-tour="Rezar junto"]', text: 'Para rezar com outras pessoas, na mesma sala ou cada um na sua casa.' },
     { focus: '.menu-group[aria-label="Ler e consultar"]', text: 'A Bíblia inteira, o Catecismo e o que é cada palavra que você ouve na Igreja. Toque num versículo para guardar, enviar ou entender melhor.', isNew: true },
     { focus: '[data-tour="Costumes e tradições"]', text: 'Festas e costumes de cada época, com a história e o jeito de fazer.' },
-    { focus: '[data-tour="Ajustes"]', text: 'Letra maior, cartões da tela Hoje e a cópia dos seus dados. É lá também que você revê este passeio.' },
+    { focus: '[data-tour="Ajustes"]', text: 'Letra maior, o santo de devoção e a cópia dos seus dados. É lá também que você revê este passeio.' },
   ],
 }
 

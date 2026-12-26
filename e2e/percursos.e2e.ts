@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { enter, goBack, kept, openMenu } from './app'
+import { enter, goBack, kept, openMenu, PREFERENCES } from './app'
 
 test('quem chega diz o que o trouxe, para no meio do caminho e continua dali', async ({ page }) => {
   await enter(page, { preferencias: { onboardingSeen: false } })
@@ -59,6 +59,29 @@ test('a Via-Sacra abre em Orações, corre sozinha e continua na estação em qu
   await page.locator('.tab-bar button', { hasText: 'Hoje' }).click()
   await expect(page.locator('.home-row', { hasText: 'Continuar o terço' })).toBeVisible()
   await expect(page.locator('.home-row', { hasText: 'Continuar a Via-Sacra' })).toBeVisible()
+})
+
+test('Hoje conta os dias para a próxima festa e para a do santo de devoção', async ({ page }) => {
+  await enter(page, { preferencias: { ...PREFERENCES, devotionId: 'sao-sebastiao' } })
+  await expect(page.locator('.home-row', { hasText: 'São Sebastião' })).toContainText('Seu santo de devoção · festa em 18 dias')
+  await expect(page.locator('.home-row', { hasText: 'Próxima festa · amanhã' })).toContainText('Epifania')
+  await page.locator('.menu-button').first().click()
+  await expect(page.locator('.menu-patron')).toContainText('Faltam 18 dias para a festa')
+})
+
+test('a festa do santo de devoção espera no menu enquanto está longe', async ({ page }) => {
+  await enter(page, { preferencias: { ...PREFERENCES, devotionId: 'sao-jose' } })
+  await expect(page.locator('.home-row', { hasText: 'Próxima festa' })).toBeVisible()
+  await expect(page.locator('.home-row', { hasText: 'santo de devoção' })).toHaveCount(0)
+  await page.locator('.menu-button').first().click()
+  await expect(page.locator('.menu-patron')).toContainText('Faltam 76 dias para a festa')
+})
+
+test('o Terço do Aprender abre a tela de rezar o terço', async ({ page }) => {
+  await enter(page)
+  await page.locator('.tab-bar button', { hasText: 'Aprender' }).click()
+  await page.getByRole('button', { name: 'Terço', exact: true }).click()
+  await expect(page.locator('h1:focus')).toHaveText('Rezar o terço')
 })
 
 test('a busca acha em todo o app e guarda o que foi escrito', async ({ page }) => {
@@ -163,7 +186,7 @@ test('o Evangelho do dia abre com o texto e leva ao caderno', async ({ page }) =
   await expect(page.locator('.gospel-verse').first()).toContainText('Este foi o testemunho de João')
   await expect(page.getByText('Glória a vós, Senhor.')).toBeVisible()
   await page.getByRole('button', { name: 'Escrever no caderno' }).click()
-  await expect(page.getByRole('heading', { name: 'Caderno da Missa' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Caderno da Santa Missa' })).toBeVisible()
 })
 
 const openMissal = (page: Page) => page.locator('.tab-bar button', { hasText: 'Missário' }).click()
@@ -179,7 +202,7 @@ test('no Missário o Evangelho cabe na primeira tela, mesmo com segunda leitura'
   await expect(page.getByText('Glória a vós, Senhor.')).toBeVisible()
 })
 
-test('as quatro partes do Missário aparecem inteiras num celular estreito', async ({ page }) => {
+test('as partes do Missário aparecem inteiras num celular estreito', async ({ page }) => {
   await enter(page)
   await openMissal(page)
   const [last, row] = await Promise.all([page.locator('.segment', { hasText: 'Caderno' }).boundingBox(), page.locator('.page:visible .segmented').boundingBox()])
@@ -196,14 +219,14 @@ test('os costumes e as orações do dia abrem na mensagem, a partir do Missário
   await expect(message.locator('.pray-item').first()).toBeVisible()
   await message.getByRole('button', { name: 'Fechar' }).click()
   await page.getByRole('button', { name: /^Anotar no caderno/ }).click()
-  await expect(page.getByRole('heading', { name: 'Caderno da Missa' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Caderno da Santa Missa' })).toBeVisible()
 })
 
 test('nada sai da tela do Missário com a letra no máximo', async ({ page }) => {
   await enter(page)
   await openMissal(page)
   await page.addStyleTag({ content: ':root { font-size: 200% !important }' })
-  for (const tab of ['O dia', 'A Missa', 'Tridentina', 'Caderno']) {
+  for (const tab of ['O dia', 'Missa tridentina', 'Caderno']) {
     await page.locator('.segment', { hasText: tab }).click()
     await page.locator('.page:visible details').evaluateAll((all) => all.forEach((el) => el.setAttribute('open', '')))
     const outside = await page.locator('.page:visible :is(.day-summary, .panel, .day-picker) *').evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().right > innerWidth + 1).length)

@@ -28,9 +28,9 @@ const RITE_SIZES = RITES.map((rite) => rite.parts.length)
 
 const ENTRY: AnimationEntry = {
   id: 'missa',
-  title: 'A Missa parte por parte',
+  title: 'A Santa Missa, parte por parte',
   description: '',
-  label: 'Animação da Missa: o sacerdote no altar, o leitor no ambão e a assembleia nos bancos, que fica de pé, senta e ajoelha a cada parte',
+  label: 'Animação da Santa Missa: o sacerdote no altar, o leitor no ambão e a assembleia nos bancos, que fica de pé, senta e ajoelha a cada parte',
   notes: [],
   load: () => import('../../animations/massGuidePose').then((m) => m.massGuide),
 }
@@ -70,7 +70,7 @@ export function MassGuide() {
       {part.resposta && <p className="mass-response">{part.resposta}</p>}
       <details className="mass-parts">
         <summary>
-          Todas as partes da Missa
+          Todas as partes da Santa Missa
           <Icon name="baixo" />
         </summary>
         {RITES.map(({ nome, from, parts }) => (

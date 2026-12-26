@@ -8,8 +8,15 @@ O código não leva comentários. As decisões que não se adivinham lendo o có
 - **`PickBar` vai direto no `body`** porque cobre a barra de abas, que fica fora do `main`. Ela recebe o foco ao abrir, porque está longe do trecho para quem ouve a tela, e o devolve ao fechar.
 - **Com a letra enorme, os seletores quebram em linhas.** Uma opção escondida à direita ninguém acha.
 
+## Hoje
+
+- **A tela não tem cartões para ligar e desligar.** Eles repetiam o que as abas e o menu já mostram. Quem os tinha ligado não perde nada: as preferências e as cópias antigas continuam abrindo, e essa parte é ignorada.
+- **A contagem de dias é automática.** A próxima festa aparece sempre em Hoje. A do santo de devoção aparece no menu o ano todo e em Hoje quando falta um mês, para não ocupar a tela à toa.
+- **A festa do santo de devoção conta pela data própria,** mesmo quando o domingo a impede naquele ano. Se a Igreja a transfere para um dia próximo, como São José em 2028, vale a data transferida.
+
 ## Leitura
 
+- **A Bíblia fica na tela Hoje, ao lado do Evangelho, e não no rodapé.** O rodapé já tem cinco abas, e uma sexta apertaria todas nos celulares estreitos e na letra maior. O quadro abre sempre a lista de livros, que já oferece continuar de onde a pessoa parou.
 - **A linha de leitura sai do `scroll-margin-top` do próprio trecho.** Um número fixo gravaria o versículo anterior em celulares com barra de status alta.
 - **A Bíblia é preparada para a busca livro por livro,** para a tela não travar. O trecho com a palavra marcada só é montado para o que aparece: uma palavra comum acha milhares.
 - **`moveBibleStop` devolve o mesmo objeto quando a parada não mudou,** para não gravar nem mandar cópia à toa.
@@ -86,3 +93,13 @@ O código não leva comentários. As decisões que não se adivinham lendo o có
 - **Todas as gravações ficam no mesmo volume** (cerca de -20 LUFS), para ninguém levar susto ao passar de um canto para outro. Ficam em estéreo: as de coro perdem corpo em mono.
 - **O que é de compositor vivo não vai dentro do app.** Marco Frisina abre no YouTube, nas gravações que a editora Paoline pôs lá, sem cópia do áudio.
 - **O grupo do dia já vem aberto na lista,** e os outros ficam fechados, para a tela não virar um catálogo.
+
+## Terço e novena no Aprender
+
+- **O Terço do Aprender abre a tela de rezar.** Havia ali outro terço, passado conta por conta à mão, sem voz e sem guardar onde a pessoa parou. O passo a passo está na própria tela do terço.
+- **"O que é uma novena" fica só no Aprender.** O mesmo texto aparecia também na ajuda das Orações.
+
+## A Santa Missa
+
+- **A explicação parte por parte fica só no Aprender.** O Missário tinha a mesma lista, com os mesmos textos e sem a animação. Ele cuida do dia: leituras, Missa tridentina e caderno.
+- **Botões e títulos dizem "a Santa Missa"; os textos corridos dizem "a Missa".** Nos textos a palavra se repete muito, e alguns já têm voz gravada. Missa com nome próprio (do Galo, tridentina) e o que é fala da pessoa ("Nunca fui à Missa") ficam como estão.

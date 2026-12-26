@@ -32,7 +32,7 @@ export function RoutineScreen() {
         ))}
       </ul>
       <section className="routine-block">
-        <h2 className="group-title">A Missa</h2>
+        <h2 className="group-title">A Santa Missa</h2>
         <MassPart />
       </section>
       <section className="routine-block">

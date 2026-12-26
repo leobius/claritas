@@ -45,9 +45,9 @@ describe('busca em todo o app', () => {
 
   it('acha pergunta feita com começo, e todo lugar do app pelo nome', () => {
     expect(titles('como rezar o terço')).toContain('Rezar o terço')
-    ;['Meu dia com Deus', 'Rezar junto', 'Rosário Vivo', 'Rezar por alguém', 'Novenas', 'Caderno da Missa', 'Salvos', 'Ajustes', 'Liturgia do dia', 'Minha paróquia', 'Santo de devoção', 'Preciso de ajuda'].forEach((place) => expect(titles(place), place).toContain(place))
+    ;['Meu dia com Deus', 'Rezar junto', 'Rosário Vivo', 'Rezar por alguém', 'Novenas', 'Caderno da Santa Missa', 'Salvos', 'Ajustes', 'Liturgia do dia', 'Minha paróquia', 'Santo de devoção', 'Preciso de ajuda'].forEach((place) => expect(titles(place), place).toContain(place))
     expect(first('ajustes')).toBe('Ajustes')
-    expect(titles('caderno')).toContain('Caderno da Missa')
+    expect(titles('caderno')).toContain('Caderno da Santa Missa')
     expect(titles('Evangelho do dia')).toContain('Liturgia do dia')
   })
 

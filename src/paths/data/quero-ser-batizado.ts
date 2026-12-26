@@ -96,7 +96,7 @@ const path: GuidedPath = {
       'Quem entra na preparação costuma ouvir uma pergunta na porta da Igreja: "Que pedes à Igreja de Deus?" A resposta é curta: "A fé." Isso você já pode pedir hoje.',
     acoes: [
       { rotulo: 'Começar a rezar', leva: { tipo: 'caminho', id: 'comecar-a-rezar' } },
-      { rotulo: 'Ir à Missa pela primeira vez', leva: { tipo: 'caminho', id: 'primeira-vez' } },
+      { rotulo: 'Primeira vez na Santa Missa', leva: { tipo: 'caminho', id: 'primeira-vez' } },
       { rotulo: 'Pedir companhia', leva: { tipo: 'convite', id: 'pedir-companhia' } },
     ],
   },

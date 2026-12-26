@@ -1,13 +1,15 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useBackHandler } from '../../app/backHandlers'
 import { useApp } from '../../app/context'
 import { useClockValue } from '../../app/useClockValue'
 import { faceOf } from '../../content/artLight'
 import { devotionById } from '../../content/devotions'
+import { daysLeftLine } from '../../home/countdown'
 import { greeting } from '../../home/greeting'
 import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
 import { longDate, weekLine } from '../../liturgy/labels'
+import { daysToFeast } from '../../liturgy/upcoming'
 import { Icon } from '../ui/Icon'
 import { MenuPlaces } from './MenuPlaces'
 
@@ -18,6 +20,7 @@ function Header({ onPatron }: { readonly onPatron: () => void }) {
   const hour = useClockValue(readHour)
   const day = liturgicalDay(fromIsoKey(todayKey))
   const devotion = devotionById(prefs.devotionId)
+  const daysLeft = useMemo(() => (devotion ? daysToFeast(devotion.id, fromIsoKey(todayKey)) : undefined), [devotion, todayKey])
   return (
     <header className="menu-header">
       <p className="menu-praise">Louvado seja Nosso Senhor Jesus Cristo</p>
@@ -32,6 +35,7 @@ function Header({ onPatron }: { readonly onPatron: () => void }) {
         <span>
           <small>Santo de devoção</small>
           <strong>{devotion ? devotion.nome : 'Escolher um intercessor'}</strong>
+          {daysLeft !== undefined && <small>{daysLeftLine(daysLeft)}</small>}
         </span>
       </button>
     </header>

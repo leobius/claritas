@@ -36,7 +36,7 @@ export function InvitesScreen() {
   const mass = nextMass(parish.missas, new Date(useClockValue(readMinute)))
   const mine = mass && messageFor({ tipo: 'missa', igreja: parish.lugar?.id ?? '', ...mass, de: prefs.name }, { todayKey, igreja: parish.nome })
   const inviteToMine = async () => {
-    if (mass && mine && (await send('Chamar para a Missa', mine))) await make({ tipo: 'missa', ...mass, com: '', lugar: parish.nome })
+    if (mass && mine && (await send('Chamar para a Santa Missa', mine))) await make({ tipo: 'missa', ...mass, com: '', lugar: parish.nome })
   }
   return (
     <div className="page">

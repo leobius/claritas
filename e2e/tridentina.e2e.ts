@@ -5,7 +5,7 @@ const SIDEWAYS = () => document.documentElement.scrollWidth - document.documentE
 
 async function openTridentine(page: Page): Promise<void> {
   await page.locator('.tab-bar button', { hasText: 'Missário' }).click()
-  await page.locator('.segment', { hasText: 'Tridentina' }).click()
+  await page.locator('.segment', { hasText: 'Missa tridentina' }).click()
   await expect(page.getByRole('heading', { name: 'A Missa tridentina' })).toBeVisible()
 }
 
@@ -15,20 +15,20 @@ const next = (page: Page) => page.getByRole('button', { name: 'Próxima parte' }
 test('acompanhar a Missa vai da entrada do padre ao Deo gratias', async ({ page }) => {
   await enter(page)
   await openTridentine(page)
-  await page.getByRole('button', { name: /^Acompanhar a Missa/ }).click()
+  await page.getByRole('button', { name: /^Acompanhar a Santa Missa/ }).click()
   await expect(reader(page).getByRole('heading', { name: 'Entrada do sacerdote' })).toBeVisible()
   await expect(page.locator('.tab-bar')).toBeHidden()
   await next(page).click()
   await expect(reader(page).locator('[lang="la"]').first()).toBeVisible()
   for (let i = 0; i < 60 && (await next(page).isVisible()); i++) await next(page).click()
   await page.getByRole('button', { name: 'Deo gratias' }).click()
-  await expect(page.getByRole('button', { name: /^Acompanhar a Missa/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Acompanhar a Santa Missa/ })).toBeVisible()
 })
 
 test('quem fecha no meio volta para a parte onde parou', async ({ page }) => {
   await enter(page)
   await openTridentine(page)
-  await page.getByRole('button', { name: /^Acompanhar a Missa/ }).click()
+  await page.getByRole('button', { name: /^Acompanhar a Santa Missa/ }).click()
   await page.getByRole('button', { name: 'Todas as partes' }).click()
   await page.locator('dialog[open]').getByRole('button', { name: 'Sanctus', exact: true }).click()
   await expect(reader(page).getByRole('heading', { name: 'Sanctus' })).toBeVisible()
@@ -58,7 +58,7 @@ test('com a letra no máximo, a parte da Missa continua cabendo e o botão conti
   await enter(page)
   await openTridentine(page)
   await page.addStyleTag({ content: ':root { font-size: 200% !important }' })
-  await page.getByRole('button', { name: /^Acompanhar a Missa/ }).click()
+  await page.getByRole('button', { name: /^Acompanhar a Santa Missa/ }).click()
   const wide = await reader(page).locator('.immersive-text *').evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().right > innerWidth + 1).length)
   expect(wide).toBe(0)
   await expect(next(page)).toBeInViewport()

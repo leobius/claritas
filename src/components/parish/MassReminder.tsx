@@ -9,7 +9,7 @@ export function MassReminder() {
   const toggle = () => void change(!parish.lembrar, (isOn) => updateParish((current) => setReminder(current, isOn)))
   return (
     <section className="parish-reminder">
-      <SwitchRow checked={parish.lembrar} title="Lembrar da Missa" detail="Umas duas horas antes. Se for cedo, na noite anterior." onToggle={toggle} />
+      <SwitchRow checked={parish.lembrar} title="Lembrar da Santa Missa" detail="Umas duas horas antes. Se for cedo, na noite anterior." onToggle={toggle} />
       <p className="summary-note" role="status">
         {blocked && BLOCKED}
       </p>

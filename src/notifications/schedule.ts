@@ -13,7 +13,7 @@ const HIGH = 4
 const NORMAL = 3
 
 const CHANNELS = {
-  missa: { id: 'missa', name: 'Lembrete da Missa', description: 'Avisa antes da Missa que você escolheu.', importance: HIGH },
+  missa: { id: 'missa', name: 'Lembrete da Santa Missa', description: 'Avisa antes da Missa que você escolheu.', importance: HIGH },
   rotina: { id: 'rotina', name: 'Meu dia com Deus', description: 'Avisa na hora de rezar que você escolheu.', importance: NORMAL },
   junto: { id: 'junto', name: 'Rezar junto', description: 'Avisa do terço ou da Missa que você combinou com alguém.', importance: HIGH },
 } as const

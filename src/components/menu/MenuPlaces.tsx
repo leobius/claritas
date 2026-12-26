@@ -51,7 +51,7 @@ function YourSpace({ go }: Props) {
       <PageItem go={go} icon="hoje" label="Meu dia com Deus" page={{ kind: 'rotina' }} />
       <PageItem go={go} icon="igreja" label="Minha paróquia" page={{ kind: 'paroquia' }} />
       <Item icon="oracoes" label="Novenas" detail={running > 0 ? `${running} em andamento` : undefined} onClick={go(() => selectTab('oracoes', { parte: 'novenas' }))} />
-      <Item icon="caderno" label="Caderno da Missa" onClick={go(() => selectTab('missario', { parte: 'caderno' }))} />
+      <Item icon="caderno" label="Caderno da Santa Missa" onClick={go(() => selectTab('missario', { parte: 'caderno' }))} />
       <PageItem go={go} icon="salvos" label="Salvos" detail={saved.length > 0 ? String(saved.length) : undefined} page={{ kind: 'salvos' }} />
     </Group>
   )
@@ -78,7 +78,7 @@ function Discover({ go }: Props) {
       <PageItem go={go} icon="casa" label="Costumes e tradições" page={{ kind: 'costumes' }} />
       <PageItem go={go} icon="ajuda" label="Perguntas" page={{ kind: 'perguntas' }} />
       <PageItem go={go} icon="nota" label="Cantos litúrgicos" page={{ kind: 'tema', id: 'canto' }} />
-      <Item icon="missario" label="Missa Tridentina" onClick={go(() => selectTab('missario', { parte: 'tridentina' }))} />
+      <Item icon="missario" label="Missa tridentina" onClick={go(() => selectTab('missario', { parte: 'tridentina' }))} />
     </Group>
   )
 }
@@ -102,7 +102,7 @@ export function MenuPlaces({ go }: Props) {
       <Discover go={go} />
       <Group title="Claritas">
         <PageItem go={go} icon="porta" label="Nunca fui, ou faz tempo" page={{ kind: 'caminho', id: 'primeira-vez' }} />
-        <PageItem go={go} icon="compartilhar" label="Chamar alguém para a Missa" page={{ kind: 'convites' }} />
+        <PageItem go={go} icon="compartilhar" label="Chamar para a Santa Missa" page={{ kind: 'convites' }} />
         <PageItem go={go} icon="telefone" label="Preciso de ajuda" page={{ kind: 'ajuda' }} />
         {isCloudOn && <PageItem go={go} icon="pessoa" {...accountLabel(session)} page={{ kind: 'conta' }} />}
         <PageItem go={go} icon="engrenagem" label="Ajustes" page={{ kind: 'ajustes' }} />

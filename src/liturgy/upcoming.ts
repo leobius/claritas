@@ -43,3 +43,12 @@ export function nominalFeast(celebrationId: string, from: Date): NominalFeast | 
   const date = thisYear.getTime() >= from.getTime() ? thisYear : utc(from.getUTCFullYear() + 1, fixed.month, fixed.day)
   return { date, daysAway: daysBetween(from, date) }
 }
+
+const TRANSFER_DAYS = 30
+
+export function daysToFeast(celebrationId: string, from: Date): number | undefined {
+  const own = nominalFeast(celebrationId, from)?.daysAway
+  const celebrated = nextOccurrence(celebrationId, from)?.daysAway
+  if (own === undefined || celebrated === undefined) return own ?? celebrated
+  return celebrated <= own + TRANSFER_DAYS ? celebrated : own
+}

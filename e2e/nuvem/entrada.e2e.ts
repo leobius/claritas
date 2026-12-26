@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { enter } from '../app'
 import { acceptAll, fillBirth, fillPassword } from './conta'
 
-const FIRST_TIME = { preferencias: { homeLayout: 2, onboardingSeen: false } }
+const FIRST_TIME = { preferencias: { onboardingSeen: false } }
 const ACCOUNT = 'Leve suas anotações para qualquer celular'
 
 test('no primeiro acesso, a conta é oferecida e dá para seguir sem ela', async ({ page }) => {

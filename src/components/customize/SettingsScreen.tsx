@@ -8,7 +8,6 @@ import { ErasePanel } from './ErasePanel'
 import { HomeScreenPanel } from './HomeScreenPanel'
 import { NameField } from './NameField'
 import { TextSizeField } from './TextSizeField'
-import { WidgetSettings } from './WidgetSettings'
 
 export function SettingsScreen() {
   const { prefs, open, showOnboarding, replayTours } = useApp()
@@ -30,11 +29,6 @@ export function SettingsScreen() {
         <button type="button" className="button secondary small" onClick={() => open({ kind: 'devocao' })}>
           {prefs.devotionId ? 'Trocar o santo de devoção' : 'Escolher o santo de devoção'}
         </button>
-      </section>
-      <section className="panel">
-        <h2 className="panel-title">Página Hoje</h2>
-        <p className="panel-intro">Ela já vem com o essencial. Se quiser mais, ligue um cartão: ele aparece no fim da página, na ordem que você escolher.</p>
-        <WidgetSettings />
       </section>
       <HomeScreenPanel />
       <BackupPanel />

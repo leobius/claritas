@@ -77,7 +77,7 @@ const CHURCH_QUESTIONS: readonly Question[] = [
       'O católico vai todo Domingo, o dia em que Jesus ressuscitou, ou na véspera, sábado à tarde. É um compromisso sério, e a Igreja pede que ninguém falte à toa. Quem ainda não recebeu o Batismo vai porque quer. E, se você adoeceu, cuida de alguém ou depende de uma pessoa que não pôde levar você, não se culpe. Nesse dia, reze em casa, com a família se der.',
     ],
     honesto: 'Nem toda Missa vai tocar você. O canto desafina, a fala do padre parece não acabar. Jesus vem do mesmo jeito.',
-    veja: { rotulo: 'Ir à Missa pela primeira vez', leva: { tipo: 'caminho', id: 'primeira-vez' } },
+    veja: { rotulo: 'Primeira vez na Santa Missa', leva: { tipo: 'caminho', id: 'primeira-vez' } },
     perto: ['aquele-pao-e-jesus', 'tem-lugar-para-mim'],
     fontes: [
       'Catecismo da Igreja Católica, nn. 2174 a 2183. A resposta de São João Crisóstomo está no n. 2179. https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap1_2083-2195_po.html',

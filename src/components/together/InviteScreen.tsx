@@ -13,7 +13,7 @@ const TITLES: Readonly<Record<Gathering['tipo'], string>> = {
   terco: 'Terço na mesma hora',
   novena: 'Rezar uma novena junto',
   pedido: 'Pedido de oração',
-  missa: 'Ir à Missa junto',
+  missa: 'Ir à Santa Missa junto',
 }
 
 function InviteCard({ invite }: { readonly invite: Gathering }) {

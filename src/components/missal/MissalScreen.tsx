@@ -3,7 +3,7 @@ import { useApp } from '../../app/context'
 import { useClockValue } from '../../app/useClockValue'
 import { liturgicalDay } from '../../liturgy/calendar'
 import { fromIsoKey } from '../../liturgy/dates'
-import { MASS_PARTS, weekContext } from '../../missal'
+import { weekContext } from '../../missal'
 import { writingDay, type Writing } from '../../missal/writingDay'
 import { PageHeader } from '../ui/PageHeader'
 import { Segmented } from '../ui/Segmented'
@@ -11,18 +11,16 @@ import { WeekStrip } from '../home/WeekStrip'
 import { DateButton } from './DateButton'
 import { DayLinks } from './DayLinks'
 import { DaySummary } from './DaySummary'
-import { MassSteps } from './MassSteps'
 import { NotebookView } from './NotebookView'
 import { ReadingsCard } from './ReadingsCard'
 import { TridentineView } from './TridentineView'
 import { WeekContextCard } from './WeekContextCard'
 
-type View = 'dia' | 'missa' | 'tridentina' | 'caderno'
+type View = 'dia' | 'tridentina' | 'caderno'
 
 const VIEWS: readonly { readonly id: View; readonly label: string }[] = [
   { id: 'dia', label: 'O dia' },
-  { id: 'missa', label: 'A Missa' },
-  { id: 'tridentina', label: 'Tridentina' },
+  { id: 'tridentina', label: 'Missa tridentina' },
   { id: 'caderno', label: 'Caderno' },
 ]
 
@@ -70,7 +68,6 @@ export function MissalScreen({ parte, data }: Props) {
           <DayLinks day={day} onWrite={() => setView('caderno')} />
         </>
       )}
-      {view === 'missa' && <MassSteps parts={MASS_PARTS} />}
       {view === 'tridentina' && <TridentineView />}
       {view === 'caderno' && <TonightNotebook chosenKey={chosenKey} writing={writing} onWrite={setWriting} onChangeDate={setDateKey} />}
     </div>

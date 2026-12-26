@@ -145,7 +145,7 @@ const DEUS: readonly Question[] = [
       'Ele está vivo agora e conhece você pelo nome. Pode falar com Ele de onde você estiver. Para ouvi-lo, abra os Evangelhos, os quatro livros da Bíblia que contam a vida dele. E dá para encontrá-lo na Missa, onde o pão e o vinho se tornam o Corpo e o Sangue de Jesus.',
     ],
     honesto: 'Ninguém entende Jesus por inteiro numa página. Os discípulos viviam com Ele e ainda se perguntavam quem Ele era (Mc 4,41). Dá para ir conhecendo aos poucos.',
-    veja: { rotulo: 'Ir à Missa pela primeira vez', leva: { tipo: 'caminho', id: 'primeira-vez' } },
+    veja: { rotulo: 'Primeira vez na Santa Missa', leva: { tipo: 'caminho', id: 'primeira-vez' } },
     perto: ['jesus-existiu', 'aquele-pao-e-jesus'],
     fontes: [
       'Papa Francisco, Evangelii gaudium (2013), n. 164, e Christus vivit (2019), nn. 111 a 130 (vatican.va).',

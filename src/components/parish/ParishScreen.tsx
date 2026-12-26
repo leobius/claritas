@@ -18,7 +18,7 @@ const DATA_SOURCE = 'Overture Maps Foundation (Meta, Microsoft, Foursquare e out
 type Part = 'missa' | 'fotos' | 'anotacoes'
 
 const PARTS: readonly { readonly id: Part; readonly label: string }[] = [
-  { id: 'missa', label: 'Missa' },
+  { id: 'missa', label: 'Santa Missa' },
   { id: 'fotos', label: 'Fotos' },
   { id: 'anotacoes', label: 'Anotações' },
 ]

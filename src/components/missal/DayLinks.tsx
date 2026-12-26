@@ -31,7 +31,7 @@ export function DayLinks({ day, onWrite }: { readonly day: LiturgicalDay; readon
   return (
     <ul className="panel day-links" aria-label="Mais sobre este dia">
       <DayLink icon="estrela" title="Mensagem do dia" note={messageSummary(dayCard(day))} onClick={() => openDay(day)} />
-      <DayLink icon="caderno" title="Anotar no caderno" note="Antes, durante e depois da Missa" onClick={onWrite} />
+      <DayLink icon="caderno" title="Anotar no caderno" note="Antes, durante e depois da Santa Missa" onClick={onWrite} />
     </ul>
   )
 }

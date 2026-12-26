@@ -29,7 +29,7 @@ export const ANIMATIONS: readonly AnimationEntry[] = [
   },
   {
     id: 'posturas',
-    title: 'Posturas na Missa',
+    title: 'Posturas na Santa Missa',
     description: 'De pé, sentado e de joelhos: cada postura acompanha um momento da celebração.',
     label: 'Animação de uma pessoa no banco da Igreja ficando de pé, sentando e ajoelhando',
     notes: ['Os costumes podem variar um pouco de uma paróquia para outra: acompanhe a assembleia.'],

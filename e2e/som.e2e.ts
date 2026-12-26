@@ -40,7 +40,7 @@ test('o órgão de fundo liga pelo botão, cala na Oração Eucarística e volta
   await listen(page)
   await enter(page)
   await page.locator('.tab-bar button', { hasText: 'Aprender' }).click()
-  await page.getByRole('button', { name: 'A Missa', exact: true }).click()
+  await page.getByRole('button', { name: 'A Santa Missa', exact: true }).click()
   expect(await heardIn(page)).toEqual({ starts: [], volume: -1 })
 
   await page.getByRole('button', { name: 'Som: Sem som' }).click()
@@ -57,7 +57,7 @@ test('se a música não carrega, o botão volta para "Sem som"', async ({ page }
   await page.route('**/sons/fundo.ogg', (route) => route.abort())
   await enter(page)
   await page.locator('.tab-bar button', { hasText: 'Aprender' }).click()
-  await page.getByRole('button', { name: 'A Missa', exact: true }).click()
+  await page.getByRole('button', { name: 'A Santa Missa', exact: true }).click()
   await page.getByRole('button', { name: 'Som: Sem som' }).click()
   await expect(page.getByRole('status').filter({ hasText: 'Órgão ao fundo' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Som: Sem som' })).toBeVisible()

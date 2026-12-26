@@ -21,6 +21,7 @@ import { novenaState, rowLabel } from '../../novenas/state'
 import { novenaFor, visibleNovenas } from '../../storage/novenas'
 import { Icon } from '../ui/Icon'
 import { WayRow } from '../viaSacra/WayRow'
+import { FeastRows } from './FeastRows'
 import { HomeRow } from './HomeRow'
 import { JourneyRow } from './JourneyRow'
 import { RosaryStopRow } from './RosaryStopRow'
@@ -134,6 +135,7 @@ export function HomeRows({ day }: { readonly day: LiturgicalDay }) {
       <NovenaSeasonRow />
       <StoryRow day={day} />
       <ChantRow day={day} />
+      <FeastRows />
     </div>
   )
 }

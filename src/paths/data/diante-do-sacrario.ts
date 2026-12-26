@@ -59,7 +59,7 @@ const path: GuidedPath = {
     texto: 'Volte quando quiser, nem que seja por cinco minutos. E vá à Missa num Domingo: é nela que o pão se torna o Corpo de Jesus. Há lugar para você, mesmo que ainda não receba a comunhão.',
     acoes: [
       { rotulo: 'Ver como dobrar o joelho', leva: { tipo: 'aba', tab: 'aprender', parte: 'gestos' } },
-      { rotulo: 'Ir à Missa pela primeira vez', leva: { tipo: 'caminho', id: 'primeira-vez' } },
+      { rotulo: 'Primeira vez na Santa Missa', leva: { tipo: 'caminho', id: 'primeira-vez' } },
       { rotulo: 'Começar a rezar', leva: { tipo: 'caminho', id: 'comecar-a-rezar' } },
     ],
   },

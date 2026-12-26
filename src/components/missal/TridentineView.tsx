@@ -25,7 +25,7 @@ function Cover() {
         <h2>A Missa tridentina</h2>
         <p>Em latim, com muito silêncio, o padre e o povo voltados para o mesmo lado. É a forma antiga da mesma Missa.</p>
         <button type="button" className="button primary big is-double" onClick={() => open({ kind: 'acompanhar-missa' })}>
-          {isResumed ? 'Continuar a acompanhar' : 'Acompanhar a Missa'}
+          {isResumed ? 'Continuar a acompanhar' : 'Acompanhar a Santa Missa'}
           <small>{isResumed ? TRIDENTINE_PARTS[index].nome : 'parte por parte, em latim e português'}</small>
         </button>
       </div>

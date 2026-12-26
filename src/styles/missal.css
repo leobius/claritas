@@ -231,12 +231,6 @@
   display: block;
 }
 
-.accordion .mass-parts {
-  margin: 0;
-  padding: 4px 0 18px;
-  border-top: 0;
-}
-
 .fold-body {
   display: flex;
   flex-direction: column;
@@ -252,50 +246,6 @@
 
 .fold-body .reading {
   margin-bottom: 0;
-}
-
-.mass-parts {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin: 0;
-  padding: 4px 18px 18px;
-  list-style: none;
-}
-
-.mass-part {
-  display: flex;
-  gap: 14px;
-}
-
-.mass-part > div {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.mass-index {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--gold-text);
-  background: var(--gold-pale);
-}
-
-.mass-part-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.mass-part-head h4 {
-  font-size: 1.3rem;
 }
 
 .posture {
