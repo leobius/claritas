@@ -10,6 +10,7 @@ import {
   setDevotion,
   setName,
   setOnboardingSeen,
+  setPrayerLanguage,
   setRosaryLanguage,
   setTextSize,
 } from './preferences'
@@ -47,6 +48,8 @@ describe('preferências', () => {
     savePreferences(setRosaryLanguage(DEFAULT_PREFERENCES, 'latim'), store)
     expect(loadPreferences(store).rosaryLanguage).toBe('latim')
     expect(parsePreferences({ rosaryLanguage: 'grego' }).rosaryLanguage).toBe('portugues')
+    expect(parsePreferences({ rosaryLanguage: 'latim' }).prayerLanguage).toBe('portugues')
+    expect(parsePreferences(setPrayerLanguage(DEFAULT_PREFERENCES, 'latim'))).toMatchObject({ prayerLanguage: 'latim', rosaryLanguage: 'portugues' })
   })
 
   it('define devoção e apresentação', () => {

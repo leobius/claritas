@@ -1,0 +1,383 @@
+.painted-page,
+.novena-praying,
+.painted-tile {
+  --petala: color-mix(in srgb, var(--tinta) 58%, #fff);
+  --petala-funda: color-mix(in srgb, var(--tinta) 80%, #20120c);
+}
+
+.painted-page {
+  --tom: var(--tinta);
+
+  gap: 34px;
+}
+
+.painted-cover .saint-cover-art {
+  height: clamp(280px, 46svh, 480px);
+}
+
+.painted-cover.is-short .saint-cover-art {
+  height: clamp(240px, 38svh, 400px);
+}
+
+.painted-cover-text {
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.painted-span {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.painted-cover-text h1 {
+  max-width: 15ch;
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  font-weight: 540;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.painted-hook {
+  max-width: 31ch;
+  font-family: var(--font-body);
+  font-size: 1.24rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.painted-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.painted-parts h2 {
+  margin-top: 6px;
+  font-size: 1.6rem;
+  font-weight: 520;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.painted-parts > p:not([class]),
+.painted-folds .fold > p,
+.painted-step-body > p:not([class]),
+.guided-words,
+.novena-steps details p {
+  font-family: var(--font-body);
+  font-size: 1.18rem;
+  line-height: 1.5;
+}
+
+.painted-picture {
+  margin: 0 -18px;
+}
+
+.painted-picture button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.painted-picture > button img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+
+.painted-picture > figcaption {
+  padding: 10px 18px 0;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.painted-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.painted-tiles .is-large {
+  grid-column: 1 / -1;
+}
+
+[data-texto='enorme'] .painted-tiles {
+  grid-template-columns: 1fr;
+}
+
+.prayer-group .painted-tile {
+  min-height: 200px;
+}
+
+.prayer-group .is-large .painted-tile {
+  min-height: 248px;
+}
+
+.pray-tiles .painted-tile {
+  min-height: 176px;
+}
+
+.pray-tiles .is-large .painted-tile {
+  min-height: 208px;
+}
+
+.painted-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  min-height: 218px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  text-align: left;
+  color: #fff;
+  background: var(--petala-funda);
+  box-shadow: var(--shadow-soft);
+  transition: transform 160ms ease;
+}
+
+.painted-tile:active {
+  transform: scale(0.975);
+}
+
+.is-large .painted-tile {
+  min-height: 288px;
+}
+
+.painted-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.painted-tile > span {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 64px 14px 14px;
+  background: linear-gradient(transparent, rgba(24, 14, 10, 0.62) 46%, rgba(24, 14, 10, 0.86));
+}
+
+.painted-tile strong {
+  font-family: var(--font-title);
+  font-size: 1.16rem;
+  font-weight: 540;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.painted-tile small {
+  font-size: 0.86rem;
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.is-large .painted-tile > span {
+  padding: 84px 20px 20px;
+}
+
+.is-large .painted-tile strong {
+  font-size: 1.62rem;
+}
+
+.is-large .painted-tile small {
+  font-size: 0.98rem;
+}
+
+.fold.is-sources {
+  border-block: 1px solid var(--hairline-strong);
+}
+
+.fold .art-caption,
+.painted-step-body .art-caption {
+  text-align: left;
+}
+
+.painted-actions,
+.painted-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-self: stretch;
+}
+
+.painted-choices {
+  gap: 14px;
+}
+
+.painted-now {
+  font-family: var(--font-title);
+  font-size: 1.28rem;
+  font-weight: 520;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.painted-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.painted-steps > li {
+  position: relative;
+}
+
+.painted-steps > li::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 35px;
+  width: 1.6px;
+  background: color-mix(in srgb, var(--tinta) 40%, transparent);
+}
+
+.painted-steps > li:first-child::before {
+  top: 60px;
+}
+
+.painted-steps > li:last-child::before {
+  bottom: auto;
+  height: 48px;
+}
+
+.painted-step summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 96px;
+  padding: 10px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.painted-step summary::-webkit-details-marker {
+  display: none;
+}
+
+.painted-step summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border: solid var(--ink-faint);
+  border-width: 0 1.8px 1.8px 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.painted-step[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.painted-step summary img {
+  background: var(--bg);
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.4px color-mix(in srgb, var(--tinta) 55%, transparent);
+}
+
+.painted-step summary span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.painted-step summary small {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--petala-funda);
+}
+
+.painted-step summary strong {
+  font-family: var(--font-title);
+  font-size: 1.24rem;
+  font-weight: 540;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.painted-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 0 22px 88px;
+}
+
+.painted-step-body > img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.painted-folds .fold {
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.painted-folds .fold > p + p {
+  margin-top: 12px;
+}
+
+.painted-folds + .fold.is-sources {
+  margin-top: -34px;
+}
+
+.guided-steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.guided-step {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guided-step > h2 {
+  font-size: 1.7rem;
+  font-weight: 520;
+  line-height: 1.12;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.guided-words {
+  text-align: center;
+}
+
+.guided-step > .prayer-reading,
+.guided-step > .prayer-text {
+  margin-top: 24px;
+}
+
+.painted-days {
+  margin-bottom: -8px;
+  font-weight: 600;
+  color: var(--petala-funda);
+}

@@ -2,11 +2,12 @@ import type { CSSProperties } from 'react'
 import type { Saint } from '../saints/types'
 import { ART_LIGHTS, type ArtLight } from './art/luzes'
 import { NOVENAS_LIGHTS } from './art/luzesNovenas'
+import { PRAYER_LIGHTS } from './art/luzesOracoes'
 import { TRIDENTINA_LIGHTS } from './art/luzesTridentina'
 import { STATION_LIGHTS } from './art/luzesViaSacra'
 import { IMAGES, type ArtImage } from './images'
 
-const LIGHTS: Readonly<Record<string, ArtLight>> = { ...TRIDENTINA_LIGHTS, ...NOVENAS_LIGHTS, ...STATION_LIGHTS, ...ART_LIGHTS }
+const LIGHTS: Readonly<Record<string, ArtLight>> = { ...TRIDENTINA_LIGHTS, ...PRAYER_LIGHTS, ...NOVENAS_LIGHTS, ...STATION_LIGHTS, ...ART_LIGHTS }
 const PLAIN_LIGHT: ArtLight = { foco: [50, 25], luz: ['#f7e3b5', '#dbe6f5', '#f6d8cb'] }
 
 export function nameOf({ arquivo }: ArtImage): string {

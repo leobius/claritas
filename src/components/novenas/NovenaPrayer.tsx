@@ -9,6 +9,7 @@ import { keepReading, resumeReading } from '../../storage/readingStops'
 import { ReadingPrayer } from '../rosary/ReadingPrayer'
 import { NovenaSymbol } from './NovenaSymbol'
 import '../../styles/novena.css'
+import '../../styles/painted.css'
 
 export function NovenaPrayer({ novena }: { readonly novena: Novena }) {
   const { back, novenas, todayKey, markNovenaPrayed, readingStops, updateReadingStops } = useApp()
@@ -26,7 +27,7 @@ export function NovenaPrayer({ novena }: { readonly novena: Novena }) {
     back()
   }
   return (
-    <div className="novena-praying" style={{ '--novena': novena.cor } as CSSProperties}>
+    <div className="novena-praying" style={{ '--tinta': novena.cor } as CSSProperties}>
       <ReadingPrayer label={`${novena.titulo}, ${ordinalOf(day)} dia`} guide={guide} start={start} mark={(isReached) => <NovenaSymbol name={novena.simbolo} isOpen={isReached} />} onStep={keepPlace} onAmen={finish} />
     </div>
   )

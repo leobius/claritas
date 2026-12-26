@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../../app/context'
 import { matchesQuery } from '../../home/search'
 import { PRAYERS } from '../../prayers'
-import type { PrayerCategory } from '../../prayers/types'
+import type { Prayer, PrayerCategory } from '../../prayers/types'
 import { EmptyState } from '../ui/EmptyState'
 import { Icon } from '../ui/Icon'
 import { PageHeader } from '../ui/PageHeader'
@@ -10,11 +10,10 @@ import { SearchField } from '../ui/SearchField'
 import { TileGrid, type Tile } from '../ui/TileGrid'
 import { CATEGORY_INFO, CATEGORY_ORDER, groupPrayers } from './categories'
 import { GuideSheet } from './GuideSheet'
-import { GuidedPrayerTeaser } from './GuidedPrayerScreen'
 import { NovenaList } from '../novenas/NovenaList'
 import { MomentCard } from './MomentCard'
-import { RosaryTeaser } from '../rosary/RosaryTeaser'
-import { WayTeaser } from '../viaSacra/WayTeaser'
+import { PrayerTiles } from './PrayerTiles'
+import { PrayTiles } from './PrayTiles'
 
 const CATEGORY_TILES: readonly Tile<PrayerCategory>[] = CATEGORY_ORDER.filter((id) => PRAYERS.some((p) => p.categoria === id)).map((id) => ({
   id,
@@ -26,8 +25,26 @@ function categoryFor(parte: string | undefined): PrayerCategory {
   return CATEGORY_TILES.find((tile) => tile.id === parte)?.id ?? 'basicas'
 }
 
-export function PrayersScreen({ parte }: { readonly parte?: string }) {
+function FoundPrayers({ prayers }: { readonly prayers: readonly Prayer[] }) {
   const { open } = useApp()
+  return (
+    <ul className="compact-list">
+      {prayers.map(({ id, titulo, resumo }) => (
+        <li key={id}>
+          <button type="button" className="compact-item" onClick={() => open({ kind: 'oracao', id })}>
+            <span>
+              <strong>{titulo}</strong>
+              <small>{resumo}</small>
+            </span>
+            <Icon name="avancar" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function PrayersScreen({ parte }: { readonly parte?: string }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<PrayerCategory>(() => categoryFor(parte))
   const [guideOpen, setGuideOpen] = useState(false)
@@ -51,11 +68,7 @@ export function PrayersScreen({ parte }: { readonly parte?: string }) {
     <div className="page">
       <PageHeader title="Orações" action={help} />
       <MomentCard />
-      <div className="duo">
-        <RosaryTeaser />
-        <GuidedPrayerTeaser />
-        <WayTeaser />
-      </div>
+      <PrayTiles />
       <SearchField value={query} onChange={setQuery} placeholder="Buscar uma oração ou salmo" />
       <TileGrid label="Tipos de oração" tiles={CATEGORY_TILES} value={isSearching ? null : category} onChange={chooseCategory} className="category-grid" />
       {PRAYERS.length === 0 && <EmptyState icon="oracoes" title="Em preparação">As orações estão sendo preparadas.</EmptyState>}
@@ -64,19 +77,7 @@ export function PrayersScreen({ parte }: { readonly parte?: string }) {
         <section key={id} ref={index === 0 ? firstGroup : undefined} className="prayer-group" aria-labelledby={`cat-${id}`}>
           <h2 id={`cat-${id}`} className="group-title">{CATEGORY_INFO[id].label}</h2>
           <p className="group-intro">{CATEGORY_INFO[id].intro}</p>
-          {id === 'novenas' && !isSearching ? <NovenaList /> : <ul className="compact-list">
-            {list.map((prayer) => (
-              <li key={prayer.id}>
-                <button type="button" className="compact-item" onClick={() => open({ kind: 'oracao', id: prayer.id })}>
-                  <span>
-                    <strong>{prayer.titulo}</strong>
-                    <small>{prayer.resumo}</small>
-                  </span>
-                  <Icon name="avancar" />
-                </button>
-              </li>
-            ))}
-          </ul>}
+          {isSearching ? <FoundPrayers prayers={list} /> : id === 'novenas' ? <NovenaList /> : <PrayerTiles prayers={list} />}
         </section>
       ))}
       <GuideSheet open={guideOpen} onClose={() => setGuideOpen(false)} />

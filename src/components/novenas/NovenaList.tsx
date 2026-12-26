@@ -5,7 +5,7 @@ import { seasonLabel } from '../../novenas/seasonText'
 import { novenaState, stateLine } from '../../novenas/state'
 import type { Novena } from '../../novenas/types'
 import { isActive, novenaFor } from '../../storage/novenas'
-import { NovenaCard } from './NovenaCard'
+import { PaintedTiles } from '../painted/PaintedTiles'
 
 export function NovenaList() {
   const { novenas, todayKey, open } = useApp()
@@ -15,13 +15,9 @@ export function NovenaList() {
   }
   const ordered = [...bySeason(NOVENAS, todayKey)].toSorted((a, b) => Number(isRunning(b)) - Number(isRunning(a)))
   const labelOf = (novena: Novena) => (isRunning(novena) ? stateLine(novenaState(novenaFor(novenas, novena.id), todayKey), novena.dias) : seasonLabel(nextSeason(novena, todayKey)))
-  return (
-    <ul className="novena-tiles">
-      {ordered.map((novena, index) => (
-        <li key={novena.id} className={index === 0 ? 'is-large' : undefined}>
-          <NovenaCard novena={novena} label={labelOf(novena)} onOpen={() => open({ kind: 'oracao', id: novena.id })} />
-        </li>
-      ))}
-    </ul>
-  )
+  const tiles = ordered.map((novena) => {
+    const { id, titulo, imagens, cor } = novena
+    return { id, titulo, cor, art: imagens.capa, rotulo: labelOf(novena), onOpen: () => open({ kind: 'oracao', id }) }
+  })
+  return <PaintedTiles tiles={tiles} />
 }

@@ -19,7 +19,9 @@ export interface Verse {
 interface Props {
   readonly passage?: Passage
   readonly latin?: Passage
+  readonly start?: number
   readonly verses: readonly Verse[]
+  readonly isLatinFirst?: boolean
 }
 
 type Tongue = 'pt' | 'la'
@@ -32,15 +34,32 @@ interface Spoken {
 const LISTEN: Readonly<Record<Tongue, string>> = { pt: 'Ouvir', la: 'Em latim' }
 const LISTEN_ALOUD: Readonly<Record<Tongue, string>> = { pt: 'Ouvir', la: 'Ouvir em latim' }
 
-function VerseText({ verse: { pt, la }, spokenIn }: { readonly verse: Verse; readonly spokenIn?: Tongue }) {
+interface VerseProps {
+  readonly verse: Verse
+  readonly spokenIn?: Tongue
+  readonly isLatinFirst: boolean
+}
+
+function VerseText({ verse: { pt, la }, spokenIn, isLatinFirst }: VerseProps) {
   const place = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (spokenIn) place.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }, [spokenIn])
+  const isMeaning = isLatinFirst && la !== undefined
+  const portuguese = pt && (
+    <p lang="pt-BR" className={isMeaning ? 'meaning' : undefined}>
+      {wholeResponse(pt)}
+    </p>
+  )
   return (
     <div ref={place} className={spokenIn ? `verse is-spoken is-spoken-${spokenIn}` : 'verse'}>
-      {pt && <p lang="pt-BR">{wholeResponse(pt)}</p>}
-      {la && <p lang="la" className="latin">{wholeResponse(la)}</p>}
+      {!isMeaning && portuguese}
+      {la && (
+        <p lang="la" className="latin">
+          {wholeResponse(la)}
+        </p>
+      )}
+      {isMeaning && portuguese}
     </div>
   )
 }
@@ -58,10 +77,11 @@ function WhileSpeaking() {
 interface ListenProps {
   readonly passage: Passage
   readonly tongue: Tongue
+  readonly isAlone: boolean
   readonly onSpeak: (tongue: Tongue, verso: number | null) => void
 }
 
-function ListenButton({ passage: { nome, linhas }, tongue, onSpeak }: ListenProps) {
+function ListenButton({ passage: { nome, linhas }, tongue, isAlone, onSpeak }: ListenProps) {
   const { prefs } = useApp()
   const { pause: hushChant } = useChantPlayer()
   const { current, playing, ended, toggle, pause, goToLine } = useReader({ lines: linhas, startStep: linhas[0].passo, pace: prefs.rosaryPace, voice: 'junto', waits: true })
@@ -84,12 +104,24 @@ function ListenButton({ passage: { nome, linhas }, tongue, onSpeak }: ListenProp
   return (
     <button type="button" className="button secondary small" aria-label={label} onClick={press}>
       <Icon name={playing ? 'pausa' : 'tocar'} />
-      {playing ? 'Pausar' : LISTEN[tongue]}
+      {playing ? 'Pausar' : LISTEN[isAlone ? 'pt' : tongue]}
     </button>
   )
 }
 
-function VoicedPassage({ passage, latin, verses }: Props & { readonly passage: Passage }) {
+interface Voice {
+  readonly tongue: Tongue
+  readonly passage: Passage
+}
+
+interface VoicedProps {
+  readonly voices: readonly Voice[]
+  readonly start: number
+  readonly verses: readonly Verse[]
+  readonly isLatinFirst: boolean
+}
+
+function VoicedPassage({ voices, start, verses, isLatinFirst }: VoicedProps) {
   const [spoken, setSpoken] = useState<Spoken | null>(null)
   const [hasBegun, setHasBegun] = useState(false)
   const speak = useCallback((tongue: Tongue, verso: number | null) => {
@@ -100,22 +132,25 @@ function VoicedPassage({ passage, latin, verses }: Props & { readonly passage: P
     <>
       <div className="passage-voice">
         <div className="passage-listen">
-          <ListenButton passage={passage} tongue="pt" onSpeak={speak} />
-          {latin && <ListenButton passage={latin} tongue="la" onSpeak={speak} />}
+          {voices.map(({ tongue, passage }) => (
+            <ListenButton key={tongue} passage={passage} tongue={tongue} isAlone={voices.length === 1} onSpeak={speak} />
+          ))}
         </div>
         {hasBegun && <small>{SYNTHETIC_NOTE}</small>}
       </div>
       {spoken && <WhileSpeaking />}
       {verses.map((verse, index) => (
-        <VerseText key={`${index}-${verse.pt.slice(0, 10)}`} verse={verse} spokenIn={spoken?.verso === passage.verso + index ? spoken.tongue : undefined} />
+        <VerseText key={`${index}-${verse.pt.slice(0, 10)}`} verse={verse} isLatinFirst={isLatinFirst} spokenIn={spoken?.verso === start + index ? spoken.tongue : undefined} />
       ))}
     </>
   )
 }
 
-const hasVoice = ({ linhas }: Passage) => linhas.length > 0 && linhas.every(({ clipe }) => clipe !== undefined && clipe in VOICE_CLIPS)
+const hasVoice = (passage: Passage | undefined): passage is Passage =>
+  passage !== undefined && passage.linhas.length > 0 && passage.linhas.every(({ clipe }) => clipe !== undefined && clipe in VOICE_CLIPS)
 
-export function SpokenPassage({ passage, latin, verses }: Props) {
-  if (passage && hasVoice(passage)) return <VoicedPassage passage={passage} latin={latin && hasVoice(latin) ? latin : undefined} verses={verses} />
-  return verses.map((verse, index) => <VerseText key={`${index}-${verse.pt.slice(0, 10)}`} verse={verse} />)
+export function SpokenPassage({ passage, latin, start = passage?.verso ?? 0, verses, isLatinFirst = false }: Props) {
+  const voices: readonly Voice[] = [...(hasVoice(passage) ? [{ tongue: 'pt' as const, passage }] : []), ...(hasVoice(latin) ? [{ tongue: 'la' as const, passage: latin }] : [])]
+  if (voices.length > 0) return <VoicedPassage voices={voices} start={start} verses={verses} isLatinFirst={isLatinFirst} />
+  return verses.map((verse, index) => <VerseText key={`${index}-${verse.pt.slice(0, 10)}`} verse={verse} isLatinFirst={isLatinFirst} />)
 }

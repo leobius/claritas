@@ -10,7 +10,7 @@ interface Props {
 export function NovenaPicture({ image }: Props) {
   const [isViewing, setViewing] = useState(false)
   return (
-    <figure className="novena-picture">
+    <figure className="painted-picture">
       <button type="button" aria-label={`Ver inteira: ${image.titulo}`} onClick={() => setViewing(true)}>
         <img src={image.arquivo} alt={image.titulo} loading="lazy" decoding="async" style={{ objectPosition: focusOf(image) }} />
       </button>

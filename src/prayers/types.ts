@@ -1,3 +1,5 @@
+import type { Milestone } from '../content/milestone'
+
 export type PrayerCategory = 'basicas' | 'marianas' | 'momentos' | 'santos' | 'salmos' | 'novenas'
 
 export interface Prayer {
@@ -7,6 +9,7 @@ export interface Prayer {
   readonly resumo: string
   readonly quando: string
   readonly porque: string
+  readonly marcos?: readonly Milestone[]
   readonly comoRezar: readonly string[]
   readonly texto: readonly string[]
   readonly latim?: readonly string[]

@@ -69,11 +69,13 @@ describe('cópia das anotações', () => {
 
   it('não troca o que a pessoa já escolheu neste aparelho nem repete avisos vistos', () => {
     const current = { ...DEFAULT_PREFERENCES, name: 'Inês', noticesSeen: ['natal:2026:ceia'], toursSeen: ['hoje'] }
-    const incoming = { ...DEFAULT_PREFERENCES, name: 'Teresa', devotionId: 'santa-luzia', noticesSeen: ['natal:2026:natal'], textSize: 'grande' as const }
+    const incoming = { ...DEFAULT_PREFERENCES, name: 'Teresa', devotionId: 'santa-luzia', noticesSeen: ['natal:2026:natal'], textSize: 'grande' as const, prayerLanguage: 'latim' as const }
     expect(mergePreferences(current, incoming)).toMatchObject({
       name: 'Inês',
       devotionId: 'santa-luzia',
       textSize: 'grande',
+      prayerLanguage: 'latim',
+      rosaryLanguage: 'portugues',
       toursSeen: ['hoje'],
       noticesSeen: ['natal:2026:ceia', 'natal:2026:natal'],
     })

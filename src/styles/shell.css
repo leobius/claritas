@@ -122,7 +122,6 @@
 
 .panel,
 .widget,
-.info-card,
 .empty-state {
   position: relative;
   padding: 22px 20px;
@@ -287,6 +286,16 @@
 .segment.is-active {
   color: #fff;
   background: var(--primary);
+}
+
+.segmented.is-tight {
+  gap: 0;
+}
+
+.segmented.is-tight .segment {
+  padding: 0 clamp(4px, 1vw, 14px);
+  font-size: 0.86rem;
+  letter-spacing: -0.01em;
 }
 
 [data-texto='enorme'] .segmented {

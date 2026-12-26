@@ -5,12 +5,13 @@ interface Props<T extends string> {
   readonly options: readonly { readonly id: T; readonly label: string }[]
   readonly value: T
   readonly onChange: (value: T) => void
+  readonly isTight?: boolean
 }
 
-export function Segmented<T extends string>({ label, options, value, onChange }: Props<T>) {
+export function Segmented<T extends string>({ label, options, value, onChange, isTight = false }: Props<T>) {
   const row = useSelectedInView<HTMLDivElement>(value)
   return (
-    <div ref={row} className="segmented" role="group" aria-label={label}>
+    <div ref={row} className={isTight ? 'segmented is-tight' : 'segmented'} role="group" aria-label={label}>
       {options.map((option) => (
         <button
           key={option.id}

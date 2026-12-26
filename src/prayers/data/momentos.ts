@@ -8,7 +8,7 @@ export const MOMENTOS: readonly Prayer[] = [
     categoria: 'momentos',
     resumo: 'A oração da manhã que entrega a Deus tudo o que o dia vai trazer.',
     quando: 'Logo ao acordar, antes de começar as atividades.',
-    porque: 'Quem oferece o dia a Deus de manhã transforma em oração o trabalho, o cansaço e as alegrias que vierem depois, mesmo nas horas em que não puder pensar nele. São Paulo pede: "quer comais, quer bebais, ou façais qualquer outra coisa, fazei tudo para a glória de Deus" (1Cor 10,31). Esta forma foi composta em 1844 pelo jesuíta francês François-Xavier Gautrelet para o Apostolado da Oração, que também a difundiu no Brasil, unida ao Sagrado Coração de Jesus e às intenções do papa para cada mês.',
+    porque: 'Quem oferece o dia a Deus de manhã transforma em oração o trabalho, o cansaço e as alegrias que vierem depois, mesmo nas horas em que não puder pensar nele. São Paulo pede: "quer comais, quer bebais, ou façais qualquer outra coisa, fazei tudo para a glória de Deus" (1Cor 10,31).\n\nEsta forma foi composta em 1844 pelo jesuíta francês François-Xavier Gautrelet para o Apostolado da Oração, que também a difundiu no Brasil, unida ao Sagrado Coração de Jesus e às intenções do papa para cada mês.',
     comoRezar: [
       'Reze ainda no quarto, depois do sinal da cruz.',
       'Pense rapidamente no que o dia vai trazer e coloque tudo nas mãos de Deus.',
@@ -27,7 +27,7 @@ export const MOMENTOS: readonly Prayer[] = [
     categoria: 'momentos',
     resumo: 'A bênção da mesa e a ação de graças depois de comer.',
     quando: 'Antes de começar a comer e ao terminar, em casa ou fora, sozinho ou em família.',
-    porque: 'Cristo abençoava o pão antes de parti-lo (Mt 14,19; Lc 24,30), e a Igreja conservou esse gesto. Rezar à mesa é reconhecer que tudo vem de Deus e lembrar de quem não tem o que comer. Num restaurante, basta um sinal da cruz discreto e a oração em silêncio: não é exibição, é gratidão.',
+    porque: 'Cristo abençoava o pão antes de parti-lo (Mt 14,19; Lc 24,30), e a Igreja conservou esse gesto. Rezar à mesa é reconhecer que tudo vem de Deus e lembrar de quem não tem o que comer.\n\nNum restaurante, basta um sinal da cruz discreto e a oração em silêncio: não é exibição, é gratidão.',
     comoRezar: [
       'Antes de comer: sinal da cruz e a bênção.',
       'Depois de comer: a ação de graças e o sinal da cruz.',
@@ -52,7 +52,7 @@ export const MOMENTOS: readonly Prayer[] = [
     categoria: 'momentos',
     resumo: 'A invocação do Espírito Santo antes de rezar, estudar, trabalhar ou decidir.',
     quando: 'Antes da oração mental e da leitura da Bíblia, antes do estudo e do trabalho, diante de uma decisão, e de modo especial entre a Ascensão e Pentecostes.',
-    porque: 'Ninguém pode dizer "Jesus é o Senhor" senão pelo Espírito Santo (1Cor 12,3), e é ele quem ensina a rezar (Rm 8,26). Por isso a Igreja o invoca antes de tudo o que importa. A primeira parte é uma antífona antiga do tempo de Pentecostes; o versículo vem do Salmo 103 (104),30; a oração final é a coleta da Missa votiva do Espírito Santo.',
+    porque: 'Ninguém pode dizer "Jesus é o Senhor" senão pelo Espírito Santo (1Cor 12,3), e é ele quem ensina a rezar (Rm 8,26). Por isso a Igreja o invoca antes de tudo o que importa.\n\nA primeira parte é uma antífona antiga do tempo de Pentecostes; o versículo vem do Salmo 103 (104),30; a oração final é a coleta da Missa votiva do Espírito Santo.',
     comoRezar: [
       'Faça o sinal da cruz e fique um instante em silêncio.',
       'Reze a antífona pedindo, de verdade, que o Espírito venha.',
@@ -76,7 +76,7 @@ export const MOMENTOS: readonly Prayer[] = [
     categoria: 'momentos',
     resumo: 'A oração de intimidade com Cristo, tradicional na ação de graças depois da comunhão.',
     quando: 'Depois da comunhão, em silêncio; também diante do Santíssimo Sacramento ou ao fim do dia.',
-    porque: 'Cada invocação pede a Cristo que nos dê uma parte de si: a alma, o corpo, o sangue, a água do lado aberto, a Paixão. É do século XIV, de autor desconhecido; já foi atribuída ao papa João XXII, sem prova. Santo Inácio de Loyola a colocou no começo dos seus Exercícios Espirituais, e por isso muitos pensam que é dele, mas é anterior.',
+    porque: 'Cada invocação pede a Cristo que nos dê uma parte de si: a alma, o corpo, o sangue, a água do lado aberto, a Paixão.\n\nÉ do século XIV, de autor desconhecido; já foi atribuída ao papa João XXII, sem prova. Santo Inácio de Loyola a colocou no começo dos seus Exercícios Espirituais, e por isso muitos pensam que é dele, mas é anterior.',
     comoRezar: [
       'Depois de comungar, volte ao lugar, ajoelhe-se e feche os olhos.',
       'Reze uma invocação por vez, deixando cada uma assentar no coração.',
@@ -116,7 +116,7 @@ export const MOMENTOS: readonly Prayer[] = [
     categoria: 'momentos',
     resumo: 'O grande hino de louvor e ação de graças da Igreja, cantado nas ocasiões solenes.',
     quando: 'No último dia do ano, em ação de graças pelo ano que termina; nas grandes festas; depois de uma graça recebida. No Ofício Divino, encerra as Matinas (hoje o Ofício das Leituras) dos domingos e das festas.',
-    porque: 'É um dos hinos mais antigos da Igreja latina, do século IV ou V. Uma lenda conta que Santo Ambrósio e Santo Agostinho o compuseram juntos, alternando os versos, no batismo de Agostinho; os estudiosos o atribuem hoje, com mais probabilidade, a Nicetas, bispo de Remesiana. Começa louvando a Trindade com os anjos, os apóstolos, os profetas e os mártires, passa a Cristo e termina em súplica. A Igreja concede indulgência plenária a quem o reza publicamente no último dia do ano.',
+    porque: 'É um dos hinos mais antigos da Igreja latina, do século IV ou V. Uma lenda conta que Santo Ambrósio e Santo Agostinho o compuseram juntos, alternando os versos, no batismo de Agostinho; os estudiosos o atribuem hoje, com mais probabilidade, a Nicetas, bispo de Remesiana.\n\nComeça louvando a Trindade com os anjos, os apóstolos, os profetas e os mártires, passa a Cristo e termina em súplica. A Igreja concede indulgência plenária a quem o reza publicamente no último dia do ano.',
     comoRezar: [
       'Reze ou cante de pé, de preferência em latim, com a tradução ao lado para entender.',
       'No verso "Te ergo quaesumus", em que se pede socorro aos servos remidos pelo sangue de Cristo, é costume ajoelhar-se.',
@@ -215,7 +215,13 @@ export const MOMENTOS: readonly Prayer[] = [
     categoria: 'santos',
     resumo: 'O pedido de proteção ao arcanjo São Miguel no combate espiritual, prescrita por Leão XIII.',
     quando: 'Todos os dias, de manhã ou depois do terço; nas tentações; ao fim da Missa rezada, onde se conserva o costume.',
-    porque: 'São Miguel é o chefe dos anjos fiéis, que combate o dragão (Ap 12,7-9) e protege o povo de Deus (Dn 12,1). O papa Leão XIII mandou, em 1884, rezar orações depois da Missa rezada, e em 1886 acrescentou esta oração a São Miguel. Conta-se que o papa a compôs depois de uma visão durante a Missa; é um relato difundido, mas sem documento que o confirme. As orações depois da Missa deixaram de ser obrigatórias em 1964, mas São João Paulo II, em 1994, pediu que esta oração não fosse esquecida.',
+    porque: 'São Miguel é o chefe dos anjos fiéis, que combate o dragão (Ap 12,7-9) e protege o povo de Deus (Dn 12,1).',
+    marcos: [
+      { quando: '1884', texto: 'O papa Leão XIII manda rezar orações depois da Missa rezada.' },
+      { quando: '1886', texto: 'O papa acrescenta esta oração a São Miguel. Conta-se que a compôs depois de uma visão durante a Missa; é um relato difundido, mas sem documento que o confirme.' },
+      { quando: '1964', texto: 'As orações depois da Missa deixam de ser obrigatórias.' },
+      { quando: '1994', texto: 'São João Paulo II pede que esta oração não seja esquecida.' },
+    ],
     comoRezar: [
       'Reze com firmeza e confiança, não com medo: a vitória de Cristo já está garantida.',
       'Use-a nas horas de tentação ou de perturbação.',

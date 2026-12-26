@@ -203,43 +203,6 @@
   stroke: #2a335e;
 }
 
-.duo {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.4rem, 1fr));
-  gap: 12px;
-}
-
-.duo .feature-card {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
-}
-
-.duo .feature-card:last-child:nth-child(odd) {
-  flex-direction: row;
-  grid-column: 1 / -1;
-  align-items: center;
-}
-
-.duo .feature-text {
-  flex: none;
-}
-
-.duo .feature-card:last-child:nth-child(odd) .feature-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.duo .feature-ornament {
-  width: 46px;
-  height: 46px;
-}
-
-.duo .feature-text small {
-  font-size: 0.92rem;
-}
-
 .tile-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(4.8rem, 1fr));

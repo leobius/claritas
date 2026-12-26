@@ -7,7 +7,7 @@ export const BASICAS: readonly Prayer[] = [
     categoria: 'basicas',
     resumo: 'O gesto com que o cristão começa e termina toda oração, professando a Santíssima Trindade e a cruz de Cristo.',
     quando: 'Ao acordar e ao deitar, no começo e no fim de toda oração, ao entrar na Igreja, ao passar diante dela, antes das refeições e nos momentos de perigo ou tentação.',
-    porque: 'Em poucas palavras e num só gesto está o essencial da fé: um só Deus em três Pessoas, e a salvação pela cruz. Tertuliano, por volta do ano 200, já contava que os cristãos marcavam a fronte com o sinal da cruz em todos os momentos do dia. No Brasil se conserva também o costume antigo de persignar-se, fazendo três pequenas cruzes com o polegar, na testa, na boca e no peito, para pedir que Deus guarde os pensamentos, as palavras e os desejos.',
+    porque: 'Em poucas palavras e num só gesto está o essencial da fé: um só Deus em três Pessoas, e a salvação pela cruz.\n\nTertuliano, por volta do ano 200, já contava que os cristãos marcavam a fronte com o sinal da cruz em todos os momentos do dia. No Brasil se conserva também o costume antigo de persignar-se, fazendo três pequenas cruzes com o polegar, na testa, na boca e no peito, para pedir que Deus guarde os pensamentos, as palavras e os desejos.',
     comoRezar: [
       'Com a mão direita aberta e os dedos unidos, toque a testa dizendo "Em nome do Pai".',
       'Desça a mão até o ventre, um pouco abaixo do peito, dizendo "e do Filho". Assim a linha de cima a baixo fica mais longa que a de ombro a ombro, como na cruz.',
@@ -32,7 +32,7 @@ export const BASICAS: readonly Prayer[] = [
     categoria: 'basicas',
     resumo: 'A oração que o próprio Cristo ensinou aos discípulos. É o modelo de toda oração cristã.',
     quando: 'Todos os dias, de manhã e à noite; em cada dezena do terço; na Missa, antes da comunhão.',
-    porque: 'Quando os discípulos pediram "Senhor, ensina-nos a rezar", Jesus respondeu com estas palavras (Lc 11,1-4; Mt 6,9-13). Tertuliano a chamou de resumo de todo o Evangelho, e o Catecismo Romano de Trento explica toda a doutrina da oração a partir dela. Primeiro se pede pelas coisas de Deus (o nome, o reino, a vontade), depois pelas nossas necessidades (o pão, o perdão, a proteção na tentação e contra o mal).',
+    porque: 'Quando os discípulos pediram "Senhor, ensina-nos a rezar", Jesus respondeu com estas palavras (Lc 11,1-4; Mt 6,9-13). Tertuliano a chamou de resumo de todo o Evangelho, e o Catecismo Romano de Trento explica toda a doutrina da oração a partir dela.\n\nPrimeiro se pede pelas coisas de Deus (o nome, o reino, a vontade), depois pelas nossas necessidades (o pão, o perdão, a proteção na tentação e contra o mal).',
     comoRezar: [
       'Antes de começar, lembre-se de que está falando com o Pai, e de que Cristo o autorizou a chamá-lo assim.',
       'Reze devagar, pedido por pedido. Se uma frase tocar o coração, pare nela um momento.',
@@ -60,7 +60,11 @@ export const BASICAS: readonly Prayer[] = [
     categoria: 'basicas',
     resumo: 'A saudação do anjo e de Isabel a Maria, seguida do pedido da Igreja pela sua intercessão.',
     quando: 'Todos os dias; dez vezes em cada dezena do terço; no Angelus; ao ouvir o sino; em qualquer aperto.',
-    porque: 'A primeira parte é Evangelho puro: a saudação do anjo Gabriel (Lc 1,28) e as palavras de Isabel cheia do Espírito Santo (Lc 1,42). A segunda parte, "Santa Maria, Mãe de Deus", foi acrescentada pela Igreja e fixada no Breviário de São Pio V, em 1568. Rezar a Ave-Maria é olhar para Cristo com a mãe dele e pedir que ela esteja conosco agora e na hora da morte, os dois momentos que de fato temos.',
+    porque: 'Rezar a Ave-Maria é olhar para Cristo com a mãe dele e pedir que ela esteja conosco agora e na hora da morte, os dois momentos que de fato temos.',
+    marcos: [
+      { quando: 'No Evangelho', texto: 'O anjo Gabriel saúda Maria (Lc 1,28), e Isabel, cheia do Espírito Santo, a chama bendita (Lc 1,42). É a primeira parte da oração.' },
+      { quando: '1568', texto: 'O Breviário de São Pio V fixa a segunda parte, "Santa Maria, Mãe de Deus", acrescentada pela Igreja.' },
+    ],
     comoRezar: [
       'Na primeira metade, louve: repita com o anjo a saudação a Maria.',
       'No nome de Jesus, que está no centro da oração, muitos inclinam levemente a cabeça.',
@@ -105,7 +109,7 @@ export const BASICAS: readonly Prayer[] = [
     categoria: 'basicas',
     resumo: 'O resumo da fé católica, transmitido desde a Igreja de Roma dos primeiros séculos como o Símbolo dos Apóstolos.',
     quando: 'No começo do terço, segurando o crucifixo; nas orações da manhã; sempre que quiser renovar a fé.',
-    porque: 'É o antigo símbolo batismal da Igreja de Roma: as perguntas que se faziam a quem ia ser batizado, e que cada cristão responde com a vida. A tradição o chama dos Apóstolos porque resume fielmente a fé que eles pregaram; a lenda de que cada apóstolo teria composto um artigo é só lenda. O Catecismo Romano de Trento dedica a ele toda a primeira parte. No Brasil se reza hoje "desceu à mansão dos mortos"; a forma mais antiga dizia "desceu aos infernos", tradução direta do latim ad inferos. As duas dizem o mesmo: Cristo desceu à morada dos mortos para libertar os justos que esperavam a redenção, e não ao inferno dos condenados (Catecismo da Igreja Católica, n. 632 a 635).',
+    porque: 'É o antigo símbolo batismal da Igreja de Roma: as perguntas que se faziam a quem ia ser batizado, e que cada cristão responde com a vida. A tradição o chama dos Apóstolos porque resume fielmente a fé que eles pregaram; a lenda de que cada apóstolo teria composto um artigo é só lenda. O Catecismo Romano de Trento dedica a ele toda a primeira parte.\n\nNo Brasil se reza hoje "desceu à mansão dos mortos"; a forma mais antiga dizia "desceu aos infernos", tradução direta do latim ad inferos. As duas dizem o mesmo: Cristo desceu à morada dos mortos para libertar os justos que esperavam a redenção, e não ao inferno dos condenados (Catecismo da Igreja Católica, n. 632 a 635).',
     comoRezar: [
       'Reze com o crucifixo na mão, ou olhando para ele.',
       'Diga cada artigo como quem assina embaixo: creio nisto.',
@@ -129,7 +133,11 @@ export const BASICAS: readonly Prayer[] = [
     categoria: 'basicas',
     resumo: 'A jaculatória que, segundo a Irmã Lúcia, Nossa Senhora pediu que se rezasse depois de cada dezena do terço.',
     quando: 'No terço, depois do Glória ao Pai que fecha cada dezena.',
-    porque: 'A Irmã Lúcia conta, nas suas Memórias, que na aparição de 13 de julho de 1917 Nossa Senhora ensinou aos três pastorinhos esta oração para ser dita depois de cada mistério do rosário. A Igreja reconheceu as aparições de Fátima como dignas de fé em 1930. A oração pede o perdão, a salvação de todos e socorro para os que estão mais longe de Deus.',
+    porque: 'A oração pede o perdão, a salvação de todos e socorro para os que estão mais longe de Deus.',
+    marcos: [
+      { quando: '13 de julho de 1917', texto: 'A Irmã Lúcia conta, nas suas Memórias, que nesta aparição Nossa Senhora ensinou aos três pastorinhos esta oração, para ser dita depois de cada mistério do rosário.' },
+      { quando: '1930', texto: 'A Igreja reconhece as aparições de Fátima como dignas de fé.' },
+    ],
     comoRezar: [
       'Reze logo depois do Glória ao Pai, no fim de cada dezena.',
       'Pense nas pessoas que mais precisam da misericórdia de Deus, inclusive você.',
@@ -150,7 +158,7 @@ export const BASICAS: readonly Prayer[] = [
     categoria: 'basicas',
     resumo: 'A oração de arrependimento dos pecados, com o propósito de não pecar mais.',
     quando: 'Todas as noites, depois do exame de consciência; na confissão, quando o padre pede; sempre que cair em pecado.',
-    porque: 'A contrição é a dor da alma por ter ofendido a Deus, com o propósito de não tornar a pecar. Quando nasce do amor a Deus, e não só do medo do castigo, chama-se contrição perfeita, e já obtém o perdão dos pecados, mesmo graves, desde que inclua o propósito de confessá-los assim que possível (Concílio de Trento, sessão XIV; Catecismo da Igreja Católica, n. 1451 e 1452). Por isso é bom rezá-la todas as noites: ninguém sabe quando será chamado.',
+    porque: 'A contrição é a dor da alma por ter ofendido a Deus, com o propósito de não tornar a pecar. Quando nasce do amor a Deus, e não só do medo do castigo, chama-se contrição perfeita, e já obtém o perdão dos pecados, mesmo graves, desde que inclua o propósito de confessá-los assim que possível (Concílio de Trento, sessão XIV; Catecismo da Igreja Católica, n. 1451 e 1452).\n\nPor isso é bom rezá-la todas as noites: ninguém sabe quando será chamado.',
     comoRezar: [
       'Antes, faça um breve exame de consciência: o que fiz de mal hoje, o que deixei de fazer de bem.',
       'Reze devagar, pensando mais na bondade de Deus que no medo do castigo.',

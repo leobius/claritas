@@ -11,7 +11,7 @@ async function openNovenas(page: Page): Promise<void> {
 
 async function openNovena(page: Page, id: string): Promise<void> {
   await openNovenas(page)
-  await page.locator(`.novena-tile[data-id="${id}"]`).click()
+  await page.locator(`.painted-tile[data-id="${id}"]`).click()
   await expect(garland(page)).toBeVisible()
 }
 
@@ -110,15 +110,15 @@ test('quem fecha a oração no meio volta à mesma conta', async ({ page }) => {
 test('toda novena cabe na largura da tela e mostra as três pinturas', async ({ page }) => {
   await enter(page)
   await openNovenas(page)
-  const ids = await page.locator('.novena-tile').evaluateAll((tiles) => tiles.map((tile) => (tile as HTMLElement).dataset.id ?? ''))
+  const ids = await page.locator('.prayer-group .painted-tile').evaluateAll((tiles) => tiles.map((tile) => (tile as HTMLElement).dataset.id ?? ''))
   expect(ids.length).toBeGreaterThan(10)
   for (const id of ids) {
-    await page.locator(`.novena-tile[data-id="${id}"]`).click()
-    await expect(page.locator('.novena-cover h1')).toBeVisible()
-    await expect(page.locator('.novena-page img')).not.toHaveCount(0)
+    await page.locator(`.painted-tile[data-id="${id}"]`).click()
+    await expect(page.locator('.painted-cover h1')).toBeVisible()
+    await expect(page.locator('.painted-page img')).not.toHaveCount(0)
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(wide, id).toBe(0)
-    await page.locator('.novena-cover').getByRole('button', { name: 'Voltar' }).click()
-    await expect(page.locator('.novena-tiles')).toBeVisible()
+    await page.locator('.painted-cover').getByRole('button', { name: 'Voltar' }).click()
+    await expect(page.locator('.prayer-group .painted-tiles')).toBeVisible()
   }
 })

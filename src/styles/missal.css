@@ -143,15 +143,13 @@
   flex-direction: column;
 }
 
-.accordion-item,
-.mystery-set {
+.accordion-item {
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.82);
   box-shadow: 0 0 0 1px var(--hairline);
 }
 
-.accordion-item summary,
-.mystery-set summary {
+.accordion-item summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -164,14 +162,11 @@
   cursor: pointer;
 }
 
-.accordion-item summary::-webkit-details-marker,
-.mystery-set summary::-webkit-details-marker {
+.accordion-item summary::-webkit-details-marker {
   display: none;
 }
 
-.accordion-item summary::after,
-.way-station summary::after,
-.mystery-set summary::after {
+.accordion-item summary::after {
   content: '';
   flex: none;
   width: 9px;
@@ -182,9 +177,7 @@
   transition: transform 180ms ease;
 }
 
-.accordion-item[open] summary::after,
-.way-station[open] summary::after,
-.mystery-set[open] summary::after {
+.accordion-item[open] summary::after {
   transform: rotate(-135deg);
 }
 

@@ -45,6 +45,15 @@ O código não leva comentários. As decisões que não se adivinham lendo o có
 - **Novena e santo levam um ao outro.** A novena mostra os seus santos logo abaixo da capa, e o santo tem "Rezar a novena" na capa e no fim da história. O laço fica em `santos`, no arquivo da novena, e cada santo leva a uma novena só.
 - **A Novena da Divina Misericórdia foi traduzida do polonês para o app.** O Terço da Misericórdia está como o povo o sabe de cor.
 
+## Páginas de oração
+
+- **O texto vem logo depois da pintura.** Antes havia uma tela e meia de explicação em caixas até a primeira palavra da oração. Quem abre o Pai-Nosso quer rezar; o porquê espera embaixo.
+- **Uma língua por vez.** Português e latim intercalados dobravam o tamanho e cansavam a leitura. No latim, o português vai menor, embaixo de cada verso. A escolha vale para todas as orações e fica separada da língua do terço.
+- **As datas só viram linha do tempo quando são duas ou mais.** Uma data sozinha continua na frase.
+- **O número do salmo fica na etiqueta,** e a explicação das duas numerações aparece uma vez, em "De onde vem". Na lista, repetida em cada salmo, ela escondia o que o salmo diz.
+- **A busca mostra lista simples, sem pinturas:** quem procura já sabe o que quer, e o resumo ajuda a escolher.
+- **Os mistérios de hoje não têm o botão "Rezar estes cinco mistérios".** Seria o mesmo "Rezar o terço" do alto da tela.
+
 ## Missa tridentina
 
 - **A aba tem uma coisa principal, acompanhar a Missa.** O resto são assuntos que abrem em página própria. Antes eram duas caixas com doze linhas iguais.

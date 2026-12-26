@@ -89,12 +89,12 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.7.2
+## Notas da versão 1.8.0
 
 ```
-O terço e o Rosário agora ficam juntos: você pode rezar os quatro terços do Rosário inteiro, ou escolher os mistérios que quiser, em qualquer dia.
-Na mesma tela, o passo a passo e a história do Rosário.
-A Bíblia fica na tela Hoje, que também mostra quantos dias faltam para a próxima festa.
-Os Ajustes mostram a versão do app.
+Todas as orações ganharam uma página nova: uma pintura, uma frase e logo a oração, sem rodeio.
+Escolha rezar em português ou em latim, com o sentido embaixo. O app guarda a sua escolha.
+Embaixo do texto, quando rezar, como rezar e de onde a oração vem.
+A oração da manhã e da noite, a Via-Sacra e o terço seguem o mesmo jeito.
 Se achar algum erro, conte para nós. Deus lhe pague!
 ```

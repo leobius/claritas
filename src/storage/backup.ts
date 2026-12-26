@@ -96,6 +96,7 @@ export function mergePreferences(current: Preferences, incoming: Preferences): P
     rosaryVoice: current.rosaryVoice === 'sem' ? incoming.rosaryVoice : current.rosaryVoice,
     rosaryPace: current.rosaryPace === 'normal' ? incoming.rosaryPace : current.rosaryPace,
     rosaryLanguage: current.rosaryLanguage === 'portugues' ? incoming.rosaryLanguage : current.rosaryLanguage,
+    prayerLanguage: current.prayerLanguage === 'portugues' ? incoming.prayerLanguage : current.prayerLanguage,
     noticesSeen: union(current.noticesSeen, incoming.noticesSeen),
   }
 }

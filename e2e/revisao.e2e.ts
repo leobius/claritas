@@ -6,7 +6,7 @@ const MORNING = Date.parse('2027-01-02T09:30:00-03:00')
 test('a oração da manhã volta ao passo em que parou e pode começar de novo', async ({ page }) => {
   await enter(page, { 'leitura-parada': { guiada: { conjunto: 'manha', passo: 2, em: MORNING }, encontro: null } })
   await page.locator('.tab-bar button', { hasText: 'Orações' }).click()
-  await page.locator('.feature-card', { hasText: 'Manhã e noite' }).click()
+  await page.locator('.painted-tile[data-id="guiada"]').click()
   await expect(page.getByRole('img', { name: /^Passo 3 de/ })).toBeVisible()
   await page.getByRole('button', { name: 'Começar de novo' }).click()
   await expect(page.getByRole('img', { name: /^Passo 1 de/ })).toBeVisible()

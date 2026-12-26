@@ -7,7 +7,7 @@ export const MARIANAS: readonly Prayer[] = [
     categoria: 'marianas',
     resumo: 'A antífona mariana que fecha o terço e, na tradição, o último ofício do dia.',
     quando: 'No fim do terço; à noite, antes de dormir. Na liturgia das horas, é cantada depois das Completas, sobretudo do domingo da Santíssima Trindade até o Advento.',
-    porque: 'É uma das mais antigas orações a Nossa Senhora ainda em uso, composta por volta do século XI. A tradição a atribui ao monge Hermano Contracto, de Reichenau, sem certeza. Os monges a cantavam ao fim do dia, antes do grande silêncio da noite. É a oração de quem se sabe exilado, longe da pátria do céu, e confia numa mãe que intercede. Conta-se que São Bernardo acrescentou as três últimas invocações; é uma tradição piedosa, sem prova histórica.',
+    porque: 'É uma das mais antigas orações a Nossa Senhora ainda em uso, composta por volta do século XI. A tradição a atribui ao monge Hermano Contracto, de Reichenau, sem certeza. Os monges a cantavam ao fim do dia, antes do grande silêncio da noite. É a oração de quem se sabe exilado, longe da pátria do céu, e confia numa mãe que intercede.\n\nConta-se que São Bernardo acrescentou as três últimas invocações; é uma tradição piedosa, sem prova histórica.',
     comoRezar: [
       'No terço, reze depois da última dezena, ainda segurando as contas ou o crucifixo.',
       'Termine com o versículo e a resposta: "Rogai por nós, santa Mãe de Deus. Para que sejamos dignos das promessas de Cristo".',
@@ -60,7 +60,13 @@ export const MARIANAS: readonly Prayer[] = [
     categoria: 'marianas',
     resumo: 'Cinquenta e quatro nomes de Maria, um por vez, e a cada um a mesma resposta: rogai por nós.',
     quando: 'Depois do terço, nas procissões e no mês de maio, quando é cantada nas paróquias com as coroações de Nossa Senhora. Também pode ser rezada sozinha, em qualquer dia: é uma oração completa.',
-    porque: 'Chama-se Lauretana por causa do santuário de Loreto, na Itália. A cópia impressa mais antiga que se conhece saiu por volta de 1558 e dizia que ela era rezada ali todos os sábados. A origem exata não é conhecida. Sisto V a aprovou em 1587, e desde então os papas acrescentaram alguns nomes: Rainha do santo Rosário foi estendida a toda a Igreja por Leão XIII, em 1883, e em 2020 Francisco incluiu Mãe de misericórdia, Mãe da esperança e Socorro dos migrantes.',
+    porque: 'Chama-se Lauretana por causa do santuário de Loreto, na Itália. A origem exata não é conhecida, e os papas foram acrescentando nomes com o tempo.',
+    marcos: [
+      { quando: 'Por volta de 1558', texto: 'Sai a cópia impressa mais antiga que se conhece. Ela diz que a ladainha era rezada em Loreto todos os sábados.' },
+      { quando: '1587', texto: 'O papa Sisto V a aprova.' },
+      { quando: '1883', texto: 'Leão XIII estende a toda a Igreja o nome Rainha do santo Rosário.' },
+      { quando: '2020', texto: 'Francisco inclui Mãe de misericórdia, Mãe da esperança e Socorro dos migrantes.' },
+    ],
     comoRezar: [
       'Uma pessoa diz a invocação e todos respondem: "rogai por nós".',
       'No começo, a resposta é "tende piedade de nós": os pedidos a Deus vêm antes dos nomes de Maria.',
@@ -218,7 +224,12 @@ export const MARIANAS: readonly Prayer[] = [
     categoria: 'marianas',
     resumo: 'A oração que lembra a Encarnação do Filho de Deus, rezada três vezes ao dia ao toque do sino.',
     quando: 'Às seis da manhã, ao meio-dia e às seis da tarde. Fora do tempo pascal; da Páscoa a Pentecostes reza-se no lugar dele o Regina Caeli.',
-    porque: 'O Angelus santifica o dia lembrando o momento em que Deus se fez homem no seio de Maria. O costume de rezar Ave-Marias ao toque do sino da tarde já existia no século XIII, ligado aos franciscanos; o do meio-dia se difundiu no século XV, e a forma atual aparece fixada no século XVI. É a oração dos lavradores que, como no quadro de Millet, param o trabalho no campo ao ouvir o sino.',
+    porque: 'O Angelus santifica o dia lembrando o momento em que Deus se fez homem no seio de Maria. É a oração dos lavradores que, como no quadro de Millet no alto desta página, param o trabalho no campo ao ouvir o sino.',
+    marcos: [
+      { quando: 'Século XIII', texto: 'Já existe o costume de rezar Ave-Marias ao toque do sino da tarde, ligado aos franciscanos.' },
+      { quando: 'Século XV', texto: 'Difunde-se o toque do meio-dia.' },
+      { quando: 'Século XVI', texto: 'A forma atual da oração aparece fixada.' },
+    ],
     comoRezar: [
       'Pare o que estiver fazendo. Tradicionalmente se reza de pé, e de joelhos fora dos domingos.',
       'Uma pessoa diz o versículo e as outras respondem; sozinho, diga as duas partes.',
@@ -278,7 +289,11 @@ export const MARIANAS: readonly Prayer[] = [
     categoria: 'marianas',
     resumo: 'A súplica confiante a Nossa Senhora, lembrando que ninguém que recorreu a ela foi desamparado.',
     quando: 'Nos momentos de aflição, diante de um pedido difícil, ao fim do terço ou das orações da noite.',
-    porque: 'É a oração de quem não tem mais a quem recorrer e se lança nos braços da mãe. É atribuída por tradição a São Bernardo de Claraval, por ecoar a sua pregação sobre Maria, mas o texto aparece no século XV e foi difundido no século XVII pelo padre francês Claude Bernard, chamado o Pobre Padre, que a rezava com os presos e condenados de Paris.',
+    porque: 'É a oração de quem não tem mais a quem recorrer e se lança nos braços da mãe.',
+    marcos: [
+      { quando: 'Século XV', texto: 'O texto só aparece agora, séculos depois de São Bernardo de Claraval, a quem a tradição o atribui porque ecoa a pregação dele sobre Maria.' },
+      { quando: 'Século XVII', texto: 'O padre francês Claude Bernard, chamado o Pobre Padre, difunde a oração, que rezava com os presos e condenados de Paris.' },
+    ],
     comoRezar: [
       'Diante de uma imagem de Nossa Senhora, se possível.',
       'Antes de rezar, diga a ela, com simplicidade, o que você precisa.',
@@ -302,7 +317,7 @@ export const MARIANAS: readonly Prayer[] = [
     categoria: 'marianas',
     resumo: 'As antífonas que a Igreja canta nas Vésperas da Imaculada Conceição, começando por "sois toda formosa, ó Maria".',
     quando: 'No dia 8 de dezembro e na sua novena; nos sábados e nas festas de Nossa Senhora; sempre que se quiser louvar a pureza de Maria.',
-    porque: 'Estas cinco antífonas acompanham os salmos das Vésperas da festa da Imaculada Conceição no Breviário Romano. São quase todas tiradas das Escrituras: o Cântico dos Cânticos (Ct 4,7; 1,3) e os louvores a Judite (Jt 13,23 e 15,10, na Vulgata). A primeira diz em uma frase o que a Igreja crê sobre a Conceição de Maria: nela não há a mancha do pecado original.',
+    porque: 'Estas cinco antífonas acompanham os salmos das Vésperas da festa da Imaculada Conceição no Breviário Romano. São quase todas tiradas das Escrituras: o Cântico dos Cânticos (Ct 4,7; 1,3) e os louvores a Judite (Jt 13,23 e 15,10, na Vulgata).\n\nA primeira diz em uma frase o que a Igreja crê sobre a Conceição de Maria: nela não há a mancha do pecado original.',
     comoRezar: [
       'Diante de uma imagem de Nossa Senhora, se possível.',
       'Reze as antífonas devagar, uma a uma, como pequenos louvores.',

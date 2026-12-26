@@ -29,6 +29,8 @@ const PAINTINGS: readonly ArtImage[] = FILES.map((file, index) => ({
   licenca: 'Domínio público, foto de Didier Descouens, CC BY-SA 4.0',
 }))
 
+export const WAY_COVER = 5
+
 export function stationArt(station: number): ArtImage {
   return PAINTINGS[Math.min(Math.max(station, 1), PAINTINGS.length) - 1]
 }

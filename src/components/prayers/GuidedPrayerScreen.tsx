@@ -1,23 +1,25 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useAmbience } from '../../ambience/context'
 import { useApp } from '../../app/context'
 import { useKeepAwake } from '../../app/presence'
 import { useReadingPlace } from '../../app/useReadingPlace'
+import { lightOf } from '../../content/artLight'
 import { hasReminders } from '../../notifications/schedule'
 import { prayerById } from '../../prayers'
-import { GUIDED_PRAYERS, guidedPrayerById, guidedPrayerForNow, type GuidedPrayer, type GuidedPrayerId } from '../../prayers/data/guiadas'
+import { GUIDED_PRAYERS, guidedPrayerById, type GuidedPrayer, type GuidedPrayerId } from '../../prayers/data/guiadas'
+import { guidedPage } from '../../prayers/pages'
 import { spokenStep } from '../../prayers/spoken'
 import { specialGuidedPrayer } from '../../specials'
 import { markInvited } from '../../storage/routine'
 import '../../styles/animations.css'
+import { PaintedCover } from '../painted/PaintedCover'
+import { PaintedSources } from '../painted/PaintedSources'
 import { EmptyState } from '../ui/EmptyState'
-import { Icon } from '../ui/Icon'
 import { PageHeader } from '../ui/PageHeader'
 import { Segmented } from '../ui/Segmented'
 import { SoundButton } from '../ui/SoundButton'
-import { SourceText } from '../ui/SourceText'
 import { RoutineInvite } from '../routine/RoutineInvite'
-import { PrayerText } from './PrayerText'
+import { PrayerReading } from './PrayerReading'
 import { SpokenPassage } from './SpokenPassage'
 import { TableGuide } from './TableGuide'
 
@@ -72,22 +74,28 @@ function GuidedSteps({ guided, onAmen }: { readonly guided: GuidedPrayer; readon
   }, [index])
 
   return (
-    <section ref={panel} className="panel guided-steps" aria-live="polite">
+    <section ref={panel} className="guided-steps">
       <StayAwake key={index} />
       <StepCandles index={index} total={guided.passos.length} />
+      <div aria-live="polite">
+        <div key={index} className="guided-step">
+          <h2>{step.titulo}</h2>
+          <p className="guided-words">{step.instrucao}</p>
+        </div>
+      </div>
       <div key={index} className="guided-step">
-        <h2 className="panel-heading">{step.titulo}</h2>
-        <p className="reading">{step.instrucao}</p>
         {step.leitura && <ReadingAloud paragraphs={step.leitura} />}
         {step.oracao && (
-          <section className="prayer-text" aria-label="Para rezar">
-            <SpokenPassage passage={step.voz && spokenStep(guided.id, index, step.oracao, step.voz)} verses={[{ pt: step.oracao }]} />
-          </section>
+          <div className="prayer-reading">
+            <section className="prayer-text" aria-label="Para rezar">
+              <SpokenPassage passage={step.voz && spokenStep(guided.id, index, step.oracao, step.voz)} verses={[{ pt: step.oracao }]} />
+            </section>
+          </div>
         )}
         {prayer && (
           <>
             <p className="info-label">{prayer.titulo}</p>
-            <PrayerText prayer={prayer} />
+            <PrayerReading prayer={prayer} />
           </>
         )}
       </div>
@@ -128,7 +136,8 @@ function GuidedPage({ id }: { readonly id: string }) {
     setInviting(true)
   }
   if (inviting && invited) return <RoutineInvite moment={invited} onDone={back} />
-  if (!guided) {
+  const cover = guided && guidedPage(guided.id)
+  if (!guided || !cover) {
     return (
       <div className="page">
         <PageHeader showBack title="Oração guiada" />
@@ -136,29 +145,14 @@ function GuidedPage({ id }: { readonly id: string }) {
       </div>
     )
   }
+  const { art, cor } = cover
   return (
-    <article className="page">
-      <PageHeader showBack eyebrow="Oração guiada" title={guided.titulo} intro={guided.resumo} action={<SoundButton />} />
-      {!special && <Segmented label="Momento do dia" options={OPTIONS} value={current} onChange={setCurrent} />}
+    <article className="page saint-page painted-page" style={{ ...lightOf(art), '--tinta': cor } as CSSProperties}>
+      <PaintedCover isShort art={art} label="Oração guiada" title={guided.titulo} hook={guided.resumo} tools={<SoundButton />}>
+        {!special && <Segmented label="Momento do dia" options={OPTIONS} value={current} onChange={setCurrent} />}
+      </PaintedCover>
       <GuidedSteps key={guided.id} guided={guided} onAmen={() => void finish()} />
-      <p className="source">
-        Fonte: <SourceText source={guided.fonte} />
-      </p>
+      <PaintedSources sources={[guided.fonte]} arts={[art]} />
     </article>
-  )
-}
-
-export function GuidedPrayerTeaser() {
-  const { open } = useApp()
-  return (
-    <button type="button" className="feature-card" onClick={() => open({ kind: 'guiada', id: guidedPrayerForNow() })}>
-      <span className="feature-ornament" aria-hidden="true">
-        <Icon name="oracoes" />
-      </span>
-      <span className="feature-text">
-        <strong>Manhã e noite</strong>
-        <small>Oração guiada, passo a passo</small>
-      </span>
-    </button>
   )
 }

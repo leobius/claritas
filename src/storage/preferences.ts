@@ -17,6 +17,7 @@ export interface Preferences {
   readonly rosaryVoice: VoiceMode
   readonly rosaryPace: Pace
   readonly rosaryLanguage: RosaryLanguage
+  readonly prayerLanguage: RosaryLanguage
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -29,6 +30,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   rosaryVoice: 'sem',
   rosaryPace: 'normal',
   rosaryLanguage: 'portugues',
+  prayerLanguage: 'portugues',
 }
 
 const KEY = 'preferencias'
@@ -42,6 +44,10 @@ function uniqueStrings(raw: unknown): readonly string[] {
   return Array.isArray(raw) ? [...new Set(raw.filter((item): item is string => typeof item === 'string'))] : []
 }
 
+function languageOf(raw: unknown): RosaryLanguage {
+  return ROSARY_LANGUAGES.find((language) => language === raw) ?? 'portugues'
+}
+
 export function parsePreferences(raw: unknown): Preferences {
   if (!isRecord(raw)) return DEFAULT_PREFERENCES
   return {
@@ -53,7 +59,8 @@ export function parsePreferences(raw: unknown): Preferences {
     textSize: TEXT_SIZES.find((size) => size === raw.textSize) ?? 'normal',
     rosaryVoice: VOICES.find((voice) => voice === raw.rosaryVoice) ?? 'sem',
     rosaryPace: PACES.find((pace) => pace === raw.rosaryPace) ?? 'normal',
-    rosaryLanguage: ROSARY_LANGUAGES.find((language) => language === raw.rosaryLanguage) ?? 'portugues',
+    rosaryLanguage: languageOf(raw.rosaryLanguage),
+    prayerLanguage: languageOf(raw.prayerLanguage),
   }
 }
 
@@ -96,6 +103,10 @@ export function setRosaryVoice(prefs: Preferences, rosaryVoice: VoiceMode): Pref
 
 export function setRosaryLanguage(prefs: Preferences, rosaryLanguage: RosaryLanguage): Preferences {
   return { ...prefs, rosaryLanguage }
+}
+
+export function setPrayerLanguage(prefs: Preferences, prayerLanguage: RosaryLanguage): Preferences {
+  return { ...prefs, prayerLanguage }
 }
 
 export function setRosaryPace(prefs: Preferences, rosaryPace: Pace): Preferences {

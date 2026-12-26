@@ -55,7 +55,7 @@ export const TOURS: Readonly<Record<TourId, readonly TourStep[]>> = {
   ],
   oracoes: [
     { focus: '.moment-card', text: 'Uma oração para este momento. Ela muda com a hora: manhã, Angelus, noite.' },
-    { focus: '.duo', text: 'O terço corre sozinho, com voz se você quiser. A oração da manhã e da noite e a Via-Sacra vão passo a passo.' },
+    { focus: '.pray-tiles', text: 'O terço corre sozinho, com voz se você quiser. A oração da manhã e da noite e a Via-Sacra vão passo a passo.' },
     { focus: '.category-grid', text: 'As primeiras orações, as de Nossa Senhora, as do dia a dia, os salmos e as novenas. A busca procura em todas.' },
     { focus: '.prayer-group', text: 'Toque numa oração para ler, ouvir e saber de onde ela vem. Muitas podem ser ouvidas também em latim.' },
   ],
