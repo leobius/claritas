@@ -13,7 +13,17 @@ export const STEPS: readonly string[] = [
   'Repita o mesmo para o segundo, o terceiro, o quarto e o quinto mistério: anunciar o mistério, um Pai-Nosso, dez Ave-Marias, um Glória ao Pai e a Oração de Fátima.',
   'Terminadas as cinco dezenas, reze, por costume, o agradecimento "Infinitas graças vos damos" e, em seguida, a Salve-Rainha, com o versículo "Rogai por nós, santa Mãe de Deus. Para que sejamos dignos das promessas de Cristo".',
   'Faça o sinal da cruz e beije o crucifixo, se quiser.',
-  'O rosário completo são os quatro terços: gozosos, luminosos, dolorosos e gloriosos. Na forma tradicional, de quinze mistérios, são três: gozosos, dolorosos e gloriosos.',
+]
+
+export const ABOUT_ROSARY: readonly string[] = [
+  'O Rosário tradicional tem quinze mistérios, em três grupos de cinco: gozosos, dolorosos e gloriosos, cada um com uma dezena de Ave-Marias. O terço é, como o nome diz, a terça parte dele: um grupo de cinco mistérios. A forma que conhecemos se fixou entre os séculos XV e XVI, ligada à pregação dos dominicanos, e o papa São Pio V a confirmou em 1569.',
+  'Em 2002, na carta Rosarium Virginis Mariae, São João Paulo II propôs acrescentar cinco mistérios luminosos, sobre a vida pública de Cristo, e sugeriu a distribuição atual pelos dias da semana. Antes disso, rezavam-se os gozosos na segunda e na quinta, os dolorosos na terça e na sexta, e os gloriosos na quarta, no sábado e no domingo.',
+  'O terço não é repetição vazia. As Ave-Marias são como o fundo de uma música, enquanto o pensamento fica no mistério: a cada dezena, olha-se uma cena da vida de Cristo com os olhos de Maria.',
+  'O Rosário inteiro pode ser rezado todos os dias, diz a carta de 2002, e há quem o faça. Muitos rezam só uma parte, seguindo os dias da semana, e essa ordem não tira a liberdade de meditar outros mistérios.',
+]
+
+export const ROSARY_SOURCES: readonly string[] = [
+  'São João Paulo II, Carta apostólica Rosarium Virginis Mariae, 16 de outubro de 2002, n. 19 e 38. https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html',
 ]
 
 export const MYSTERIES: readonly RosaryMysterySet[] = [

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { PRAYERS, PRAYER_GUIDE, ROSARY_MYSTERIES, ROSARY_STEPS, mysteriesForWeekday, prayerById } from './index'
+import { copyProblems } from '../text/copyCheck'
+import { ABOUT_ROSARY, PRAYERS, PRAYER_GUIDE, ROSARY_MYSTERIES, ROSARY_SOURCES, ROSARY_STEPS, mysteriesForWeekday, prayerById } from './index'
 
 describe('orações', () => {
   it('tem ids únicos', () => {
@@ -57,6 +58,13 @@ describe('guia de oração', () => {
 })
 
 describe('terço', () => {
+  it('explica o terço e o Rosário no mesmo lugar, com a fonte', () => {
+    expect(ABOUT_ROSARY.join(' ')).toMatch(/terça parte.*mistérios luminosos.*Rosário inteiro/)
+    expect(ABOUT_ROSARY.flatMap((text) => copyProblems(text, { max: 600 }))).toEqual([])
+    expect(ROSARY_SOURCES[0]).toContain('vatican.va')
+    expect(PRAYER_GUIDE.map(({ id }) => id)).not.toContain('terco-e-rosario')
+  })
+
   it('tem os passos', () => {
     expect(ROSARY_STEPS.length).toBeGreaterThan(5)
   })

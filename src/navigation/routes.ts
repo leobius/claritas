@@ -1,6 +1,7 @@
 import { paragraphOf, unitOf } from '../catechism/units'
 import type { TopicId } from '../learn/topics'
 import type { PathId } from '../paths/types'
+import type { RosaryMysterySet } from '../prayers/types'
 import type { DoorId } from '../saints/encontros'
 
 export type Tab = 'hoje' | 'santos' | 'missario' | 'oracoes' | 'aprender'
@@ -58,7 +59,7 @@ export type Page =
   | { readonly kind: 'oracao'; readonly id: string }
   | { readonly kind: 'terco' }
   | { readonly kind: 'rezar-misterio'; readonly lugar: number }
-  | { readonly kind: 'rezar-terco'; readonly olhosFechados?: boolean }
+  | { readonly kind: 'rezar-terco'; readonly olhosFechados?: boolean; readonly conjunto?: RosaryMysterySet['id'] }
   | { readonly kind: 'via-sacra' }
   | { readonly kind: 'rezar-via-sacra'; readonly curta?: boolean }
   | { readonly kind: 'tridentina'; readonly id: string }

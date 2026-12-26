@@ -1,4 +1,5 @@
 import { useApp } from '../../app/context'
+import { APP_VERSION } from '../../app/version'
 import { ABOUT_TEXT, PLAY_STORE_URL, PRIVACY_URL } from '../../share/appLinks'
 import { AccountRow } from '../account/AccountRow'
 import { PageHeader } from '../ui/PageHeader'
@@ -60,6 +61,7 @@ export function SettingsScreen() {
             Claritas na Google Play
           </a>
         </div>
+        <p className="path-note">Versão {APP_VERSION}</p>
       </section>
     </div>
   )

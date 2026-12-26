@@ -94,8 +94,10 @@ O código não leva comentários. As decisões que não se adivinham lendo o có
 - **O que é de compositor vivo não vai dentro do app.** Marco Frisina abre no YouTube, nas gravações que a editora Paoline pôs lá, sem cópia do áudio.
 - **O grupo do dia já vem aberto na lista,** e os outros ficam fechados, para a tela não virar um catálogo.
 
-## Terço e novena no Aprender
+## Terço, Rosário e novena no Aprender
 
+- **O terço e o Rosário ficam na mesma tela,** porque um é parte do outro. O Rosário inteiro são os quatro terços, e cada um pode ser rezado em qualquer dia: a ordem da semana é sugestão (*Rosarium Virginis Mariae*, 38). A explicação, que ficava escondida na ajuda das Orações, passou para lá.
+- **Escolher um terço pela lista começa do início,** mesmo que outro esteja parado no meio. Quem quer continuar usa "Continuar de onde parou".
 - **O Terço do Aprender abre a tela de rezar.** Havia ali outro terço, passado conta por conta à mão, sem voz e sem guardar onde a pessoa parou. O passo a passo está na própria tela do terço.
 - **"O que é uma novena" fica só no Aprender.** O mesmo texto aparecia também na ajuda das Orações.
 

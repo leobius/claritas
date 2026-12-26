@@ -77,11 +77,20 @@ test('a festa do santo de devoção espera no menu enquanto está longe', async 
   await expect(page.locator('.menu-patron')).toContainText('Faltam 76 dias para a festa')
 })
 
-test('o Terço do Aprender abre a tela de rezar o terço', async ({ page }) => {
+test('o Rosário fica com o terço, e dá para rezar os mistérios de outro dia', async ({ page }) => {
   await enter(page)
   await page.locator('.tab-bar button', { hasText: 'Aprender' }).click()
-  await page.getByRole('button', { name: 'Terço', exact: true }).click()
-  await expect(page.locator('h1:focus')).toHaveText('Rezar o terço')
+  await page.getByRole('button', { name: 'Terço e Rosário', exact: true }).click()
+  await expect(page.locator('h1:focus')).toHaveText('Terço e Rosário')
+  await expect(page.getByRole('heading', { name: 'O Rosário inteiro' })).toBeVisible()
+  await page.locator('.mystery-set summary', { hasText: 'Mistérios dolorosos' }).click()
+  await page.getByRole('button', { name: /^Rezar estes cinco mistérios/ }).click()
+  const next = page.getByRole('button', { name: 'Próxima oração' })
+  for (let prayer = 0; prayer < 9; prayer += 1) await next.click()
+  await expect(page.locator('.rosary-prayer')).toContainText('doloroso')
+  await page.getByRole('button', { name: 'Fechar' }).click()
+  await expect(page.getByRole('button', { name: 'Continuar de onde parou' })).toBeVisible()
+  await expect(page.locator('.rosary-now h2')).toContainText('doloroso')
 })
 
 test('a busca acha em todo o app e guarda o que foi escrito', async ({ page }) => {

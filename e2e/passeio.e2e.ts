@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { TOURS, tourKey } from '../src/home/tours'
-import { kept } from './app'
+import app from '../package.json' with { type: 'json' }
+import { enter, kept, openMenu } from './app'
 
 const balloon = (page: Page) => page.locator('dialog.tour[open]')
 
@@ -36,6 +37,12 @@ test('quem entra pela primeira vez vê onde fica cada coisa, uma vez em cada lug
   await expect(page.locator('.tab-bar')).toBeVisible()
   await page.waitForTimeout(600)
   await expect(balloon(page)).toHaveCount(0)
+})
+
+test('os Ajustes dizem a versão do app', async ({ page }) => {
+  await enter(page)
+  await openMenu(page, 'Ajustes')
+  await expect(page.locator('.about')).toContainText(`Versão ${app.version}`)
 })
 
 test('dá para pular o passeio e rever nos Ajustes', async ({ page }) => {

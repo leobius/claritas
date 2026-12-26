@@ -200,6 +200,15 @@
   color: var(--ink-faint);
 }
 
+.mystery-set > .button {
+  width: calc(100% - 36px);
+  margin: 4px 18px 16px;
+}
+
+.mystery-sets .fold-body {
+  padding: 2px 18px 18px;
+}
+
 .mystery-set.is-today {
   background: linear-gradient(150deg, var(--gold-pale), #fff 70%);
   box-shadow: 0 0 0 1.5px var(--gold), var(--shadow-soft);

@@ -34,7 +34,7 @@ export interface SearchGroup {
 const page = (target: Page): PathTarget => ({ tipo: 'pagina', page: target })
 
 const DEVOTIONS: readonly SearchItem[] = [
-  { id: 'terco', titulo: 'Rezar o terço', detalhe: 'Cinco mistérios com Nossa Senhora', corpo: ['como rezar o terço', 'rosário', 'mistérios gozosos, luminosos, dolorosos e gloriosos', 'dezena'], leva: page({ kind: 'terco' }) },
+  { id: 'terco', titulo: 'Rezar o terço', detalhe: 'Cinco mistérios, ou o Rosário inteiro', corpo: ['como rezar o terço', 'como rezar o rosário', 'rosário completo', 'mistérios gozosos, luminosos, dolorosos e gloriosos', 'dezena'], leva: page({ kind: 'terco' }) },
   { id: 'via-sacra', titulo: 'Via-Sacra', detalhe: 'As catorze estações do caminho da cruz', corpo: ['Quaresma', 'Paixão', ...STATIONS.map(({ titulo }) => titulo)], leva: page({ kind: 'via-sacra' }) },
 ]
 
@@ -58,7 +58,7 @@ const PLACES: readonly SearchItem[] = [
   { id: 'salvos', titulo: 'Salvos', detalhe: 'As orações, os santos e as passagens que você guardou', corpo: ['favoritos'], leva: page({ kind: 'salvos' }) },
   { id: 'imagens', titulo: 'Que imagem é esta?', detalhe: 'Descubra quem está no altar', corpo: ['estátua', 'altar', 'reconhecer o santo'], leva: page({ kind: 'imagens' }) },
   { id: 'devocao', titulo: 'Santo de devoção', detalhe: 'Escolher um intercessor', corpo: ['padroeiro'], leva: page({ kind: 'devocao' }) },
-  { id: 'ajustes', titulo: 'Ajustes', detalhe: 'Letra, nome, cópia das anotações', corpo: ['configurações', 'tamanho da letra', 'widget', 'tela inicial do celular', 'cópia de segurança', 'apagar dados', 'privacidade'], leva: page({ kind: 'ajustes' }) },
+  { id: 'ajustes', titulo: 'Ajustes', detalhe: 'Letra, nome, cópia das anotações', corpo: ['configurações', 'tamanho da letra', 'widget', 'tela inicial do celular', 'cópia de segurança', 'apagar dados', 'privacidade', 'versão do aplicativo'], leva: page({ kind: 'ajustes' }) },
   { id: 'ajuda', titulo: 'Preciso de ajuda', detalhe: 'Telefones para falar com alguém agora', corpo: ['CVV', 'socorro', 'telefone'], leva: page({ kind: 'ajuda' }) },
 ]
 

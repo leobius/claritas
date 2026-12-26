@@ -53,13 +53,4 @@ export const GUIDE_SECTIONS: readonly GuideSection[] = [
       'Quando falhar um dia, recomece no outro, sem drama. E procure um padre: para a confissão, quando já for batizado, e para orientar a caminhada. Ninguém aprende a rezar sozinho, e a Igreja existe também para isso.',
     ],
   },
-  {
-    id: 'terco-e-rosario',
-    titulo: 'O terço e o rosário',
-    paragrafos: [
-      'O rosário tradicional tem quinze mistérios, em três grupos de cinco: gozosos, dolorosos e gloriosos, cada um com uma dezena de Ave-Marias. O terço é, como o nome diz, a terça parte dele: um grupo de cinco mistérios. A forma que conhecemos se fixou entre os séculos XV e XVI, ligada à pregação dos dominicanos, e o papa São Pio V a confirmou em 1569.',
-      'Em 2002, na carta Rosarium Virginis Mariae, São João Paulo II propôs acrescentar cinco mistérios luminosos, sobre a vida pública de Cristo, e sugeriu a distribuição atual pelos dias da semana. Antes disso, rezavam-se os gozosos na segunda e na quinta, os dolorosos na terça e na sexta, e os gloriosos na quarta, no sábado e no domingo.',
-      'O terço não é repetição vazia. As Ave-Marias são como o fundo de uma música, enquanto o pensamento fica no mistério: a cada dezena, olha-se uma cena da vida de Cristo com os olhos de Maria.',
-    ],
-  },
 ]

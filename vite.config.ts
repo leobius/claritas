@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
+import app from './package.json' with { type: 'json' }
 import { readConfig } from './src/cloud/config.ts'
 
 const SIMULATED = 'simulada'
@@ -36,6 +37,7 @@ const contentPolicy = (mode: string): Plugin => ({
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), contentPolicy(mode)],
+  define: { __APP_VERSION__: JSON.stringify(app.version) },
   assetsInclude: ['**/*.bin'],
   build: { outDir: mode === SIMULATED ? 'dist-simulada' : 'dist' },
 }))

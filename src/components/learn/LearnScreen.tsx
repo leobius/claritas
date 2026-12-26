@@ -13,7 +13,7 @@ import { QuestionList } from '../questions/QuestionsScreen'
 import { PageHeader } from '../ui/PageHeader'
 import { TileGrid } from '../ui/TileGrid'
 
-const ROSARY_TILE = { id: 'terco', label: 'Terço', icon: 'terco' } as const
+const ROSARY_TILE = { id: 'terco', label: 'Terço e Rosário', icon: 'terco' } as const
 const THEMES = [...TOPICS.slice(0, 2), ROSARY_TILE, ...TOPICS.slice(2)]
 const FIRST_PATH = 'primeira-vez'
 const QUESTIONS_SHOWN = 3

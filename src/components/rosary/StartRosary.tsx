@@ -1,16 +1,13 @@
 import { useApp } from '../../app/context'
 import { focusOf } from '../../content/artLight'
 import { largeMysteryArt } from '../../content/learn/mysteryArt'
-import { rosaryWalk, type RosaryStep } from '../../content/learn/rosaryWalk'
+import { rosaryWalk } from '../../content/learn/rosaryWalk'
 import { decadeWalk, placeOf } from '../../livingRosary/places'
 import type { RosaryMysterySet } from '../../prayers/types'
-import { clipOf } from '../../rosary/clipOf'
-import { WORDINGS } from '../../rosary/latin'
-import { rosaryScript } from '../../rosary/script'
-import { voicedMinutes } from '../../rosary/voiceMinutes'
 import { DecadeButton } from './DecadeButton'
 import { EyesClosedButton } from './EyesClosedButton'
 import { LanguageChoice } from './LanguageChoice'
+import { useRosaryMinutes } from './useRosaryMinutes'
 import { useRosaryStop } from './useRosaryStop'
 import { VoiceChoice } from './VoiceChoice'
 
@@ -41,11 +38,11 @@ interface Props {
 }
 
 export function StartRosary({ set, mystery }: Props) {
-  const { open, prefs } = useApp()
+  const { open } = useApp()
+  const minutesOf = useRosaryMinutes()
   const stop = useRosaryStop()
   const art = stop?.art ?? largeMysteryArt(set.id, 0)
   const place = placeOf(set.id, mystery)
-  const minutesOf = (walk: readonly RosaryStep[]) => voicedMinutes(rosaryScript(walk, set, undefined, WORDINGS[prefs.rosaryLanguage]), prefs.rosaryPace, prefs.rosaryVoice, clipOf)
   return (
     <section className="rosary-now">
       {art && <img src={art.arquivo} alt={art.titulo} style={{ objectPosition: focusOf(art) }} />}
@@ -56,9 +53,9 @@ export function StartRosary({ set, mystery }: Props) {
           <h2>{set.nome}</h2>
           <button type="button" className="button primary big is-double" onClick={() => open({ kind: 'rezar-terco' })}>
             Rezar o terço
-            <small>cerca de {minutesOf(rosaryWalk(set))} minutos</small>
+            <small>cerca de {minutesOf(set, rosaryWalk(set))} minutos</small>
           </button>
-          {place && <DecadeButton place={place} minutes={minutesOf(decadeWalk(place))} />}
+          {place && <DecadeButton place={place} minutes={minutesOf(set, decadeWalk(place))} />}
         </>
       )}
       <LanguageChoice />

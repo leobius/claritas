@@ -110,7 +110,7 @@ export function PageView({ page }: { readonly page: Page }) {
   if (page.kind === 'devocao') return <DevotionScreen />
   if (page.kind === 'rezar-misterio') return <MysteryPrayer place={placeAt(page.lugar) ?? PLACES[0]} />
   if (page.kind === 'terco') return <RosaryScreen />
-  if (page.kind === 'rezar-terco') return <RosaryPrayer eyesClosed={page.olhosFechados} />
+  if (page.kind === 'rezar-terco') return <RosaryPrayer eyesClosed={page.olhosFechados} chosen={page.conjunto} />
   if (page.kind === 'via-sacra') return <WayScreen />
   if (page.kind === 'rezar-via-sacra') return <WayPrayer isShort={page.curta ?? false} />
   if (page.kind === 'guiada') return <GuidedPrayerScreen key={page.id} id={page.id} />
