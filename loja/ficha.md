@@ -89,12 +89,12 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
 
-## Notas da versão 1.7.1
+## Notas da versão 1.7.2
 
 ```
-A Bíblia agora fica na tela Hoje, e lembra onde você parou.
-Hoje mostra quantos dias faltam para a próxima festa, e o menu, para a do seu santo de devoção.
-O app ficou mais enxuto: saíram telas e textos que se repetiam em dois lugares.
-O Terço do Aprender abre a oração completa, com voz e passo a passo.
+O terço e o Rosário agora ficam juntos: você pode rezar os quatro terços do Rosário inteiro, ou escolher os mistérios que quiser, em qualquer dia.
+Na mesma tela, o passo a passo e a história do Rosário.
+A Bíblia fica na tela Hoje, que também mostra quantos dias faltam para a próxima festa.
+Os Ajustes mostram a versão do app.
 Se achar algum erro, conte para nós. Deus lhe pague!
 ```
