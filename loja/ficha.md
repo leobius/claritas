@@ -24,10 +24,11 @@ Como se comportar na Missa? O que responder? Como rezar o terço? Como se confes
 A MISSA EXPLICADA
 • Cada parte da Missa em animações, com o que se diz, o que se faz e por quê.
 • Os gestos, a confissão, os sacramentos e o ano litúrgico.
-• Uma apresentação da Missa tridentina.
+• A Missa tridentina, para acompanhar em latim e português.
 
 ORAÇÕES
-• Orações do cristão, orações marianas, salmos e novenas.
+• Orações do cristão, orações marianas e salmos. Muitas também em latim, com o sentido em português.
+• Treze novenas, de Santa Teresinha a Nossa Senhora Aparecida, cada uma com a sua história.
 • O terço corre sozinho, frase por frase, com a pintura do mistério. Se quiser, com duas vozes que rezam junto.
 • A Via-Sacra, estação por estação.
 • Oração guiada para a manhã e para a noite.
@@ -35,9 +36,15 @@ ORAÇÕES
 
 O DIA DE HOJE
 • A celebração do dia, com a cor litúrgica e uma pintura.
-• O Evangelho do dia, com o texto, e as passagens que serão lidas na Missa.
+• As leituras da Missa do dia, com o texto inteiro.
 • O santo e a cor do dia também na tela inicial do celular, se você quiser.
 • Uma mensagem do dia para compartilhar com quem você ama.
+
+BÍBLIA, CATECISMO E GLOSSÁRIO
+• A Bíblia inteira, com os 73 livros e busca por palavra ou versículo.
+• O Catecismo da Igreja Católica, organizado por temas.
+• Nos versículos que o Catecismo cita, a explicação fica a um toque.
+• Cem palavras da Igreja, do turíbulo ao INRI: o que são e de onde vêm.
 
 COSTUMES E TRADIÇÕES
 • O que nossos avós faziam, de pedir a bênção à fogueira de São João: de onde vem e como fazer hoje.
@@ -88,6 +95,14 @@ A Claritas não substitui a Missa, a catequese nem a orientação de um sacerdot
 | Ícone | `imagens/icone-512.png` |
 | Recurso gráfico | `imagens/destaque-1024x500.png` |
 | Capturas de telefone | `imagens/telas/01` a `08`, nessa ordem |
+
+## Notas da primeira versão aberta a todos
+
+```
+A Claritas chega à Play Store: a Missa explicada parte por parte, o terço que corre sozinho, orações e novenas, a Bíblia inteira, o Catecismo, mais de 300 santos e os costumes dos nossos avós.
+Gratuita, sem anúncios e sem cadastro.
+Se achar algum erro, conte para nós. Deus lhe pague!
+```
 
 ## Notas da versão 1.8.0
 
