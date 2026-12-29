@@ -13,8 +13,8 @@ export default [
         texto: 'O pai estava na Lituânia, e coube ao filho cuidar do reino. Os relatos da época falam de um jovem inteligente, humilde e gentil, que queria a justiça.',
       },
       {
-        rotulo: 'Um casamento recusado',
-        texto: 'Queriam casá-lo com a filha de um imperador. Ele disse não e preferiu viver em castidade. Rezava muito um hino que diz: "Todos os dias, louva a Maria".',
+        rotulo: 'Um casamento proposto',
+        texto: 'Queriam casá-lo com a filha de um imperador. Contam os biógrafos que ele disse não e preferiu viver em castidade. Rezava muito um hino que diz: "Todos os dias, louva a Maria".',
       },
       {
         rotulo: 'Grodno, 1484',
@@ -126,7 +126,7 @@ export default [
     cenas: [
       {
         rotulo: 'Espanha, 1579',
-        texto: 'Era jurista, tinha sido professor em Salamanca e nem padre era. Quando o nomearam arcebispo de Lima, respondeu que as leis da Igreja proibiam. No fim, aceitou.',
+        texto: 'Era jurista, presidia o tribunal da Inquisição em Granada e nem padre era. Quando o nomearam arcebispo de Lima, respondeu que as leis da Igreja proibiam. No fim, aceitou.',
       },
       {
         rotulo: 'Nos caminhos do Peru',

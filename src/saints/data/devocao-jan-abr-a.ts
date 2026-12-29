@@ -276,8 +276,8 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Já idosa, Apolônia não aceitou falar contra Cristo diante de uma multidão enfurecida, em Alexandria, no Egito, e morreu como mártir por volta do ano 249. Quem conta é um bispo da época, numa carta. Como foi ferida nos dentes, é invocada contra a dor de dente.',
     historia: [
       'A principal fonte sobre Santa Apolônia é uma carta do bispo Dionísio de Alexandria a Fábio, bispo de Antioquia, transcrita pelo historiador Eusébio de Cesareia na História Eclesiástica. Ela descreve a perseguição que, em Alexandria, aconteceu antes mesmo do decreto imperial de Décio, pela fúria de um grupo que incitava a multidão contra os cristãos.',
-      'Segundo essa carta, Apolônia era uma virgem de idade avançada, a quem o bispo chama de admirável. Os perseguidores a prenderam, e as agressões lhe feriram os dentes. Depois acenderam uma fogueira fora da cidade e a ameaçaram com o fogo se ela não falasse contra Cristo.',
-      'Apolônia não negou a sua fé e morreu ali, no fogo. O que a Igreja honra nela é a fidelidade a Cristo, e não o modo da morte: a vida é um dom de Deus, confiado aos nossos cuidados, e a fé nunca pede que alguém procure morrer. A carta resume o episódio com sobriedade e sem os relatos extraordinários que aparecem em versões posteriores.',
+      'Segundo essa carta, Apolônia era uma virgem de idade avançada, a quem o bispo chama de admirável. Os perseguidores a prenderam e lhe bateram no rosto até quebrar todos os seus dentes. Depois acenderam uma fogueira fora da cidade e ameaçaram queimá-la viva se ela não falasse contra Cristo.',
+      'Apolônia não negou a sua fé. A carta conta que ela pediu um momento, foi solta e se lançou no fogo, onde morreu. Santo Agostinho, ao falar de santas mulheres que se lançaram na água durante a perseguição, não quis julgá-las e admitiu que Deus lhes pudesse ter mandado aquilo. O que a Igreja honra nela é a fidelidade a Cristo, e não o modo da morte: a vida é um dom de Deus, confiado aos nossos cuidados, e a fé nunca pede que alguém procure morrer. A carta resume o episódio com sobriedade e sem os relatos extraordinários que aparecem em versões posteriores.',
       'A devoção a Santa Apolônia se difundiu cedo, no Oriente e no Ocidente. Por causa do tormento dos dentes, passou a ser invocada contra a dor de dente e adotada como padroeira dos dentistas. Na Idade Média, a pintura e a escultura a representaram com uma tenaz segurando um dente.',
     ],
     milagres: [
@@ -304,6 +304,7 @@ export const SAINTS_DEVOCAO_JAN_ABR_A: readonly Saint[] = [
       'Martirológio Romano, 9 de fevereiro.',
       'Eusébio de Cesareia, História Eclesiástica, VI, 41 (carta de Dionísio de Alexandria a Fábio de Antioquia).',
       'Butler, Vidas dos Santos, 9 de fevereiro.',
+      'Santo Agostinho, A Cidade de Deus, I, 26.',
       'Catecismo da Igreja Católica, n. 2280 (vatican.va).',
     ],
   },

@@ -11,7 +11,7 @@ export default [
     situacoes: [],
     jeitos: [],
     idades: [],
-    grupos: ['maria', 'festa'],
+    grupos: ['maria', 'brasil', 'festa'],
     trato: 'ela',
     tom: 'luz',
     vitrine: true,

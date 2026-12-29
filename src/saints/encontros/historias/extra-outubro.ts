@@ -332,7 +332,7 @@ export default [
       },
       {
         rotulo: 'Breslávia, 1453',
-        texto: 'Também errou, e gravemente. Participou de um processo contra os judeus da cidade, com acusações falsas, que terminou em mortes e expulsões. A Igreja hoje rejeita essas atitudes.',
+        texto: 'Também errou, e gravemente. Num processo contra os judeus da cidade, com acusações falsas, mandou usar a tortura. Dezessete foram condenados à morte, e os outros, expulsos. A Igreja hoje rejeita isso.',
       },
       {
         rotulo: 'Belgrado, 1456',

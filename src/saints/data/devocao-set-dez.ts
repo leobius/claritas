@@ -423,7 +423,7 @@ const SAINTS_DEVOCAO_SET_DEZ_A: readonly Saint[] = [
     oracao:
       'Santo Elesbão, rei que guardou a fé e deixou a coroa para servir a Deus na pobreza, intercedei por nós. Ajudai-nos a usar bem o que temos e a defender os que sofrem perseguição. Amém.',
     nota:
-      'O dia 27 de outubro é o da tradição ocidental e do antigo Martirológio; a edição atual o recorda em 15 de maio. As Igrejas da Etiópia o veneram como santo Kaleb em outras datas.',
+      'O dia 27 de outubro é o da tradição ocidental e do antigo Martirológio; a edição atual o recorda em 15 de maio. As Igrejas da Etiópia o veneram como santo Kaleb em outras datas. Segundo o Dictionary of African Christian Biography, Pantalewon era um dos Nove Santos, monges que fugiram para a Etiópia depois que os concílios de Éfeso (431) e de Calcedônia (451) condenaram o monofisismo, e que ali reforçaram essa doutrina, contrária à fé católica.',
     fontes: [
       'Procópio de Cesareia, História das Guerras, I, 19-20 (campanha do rei de Axum no Iêmen).',
       'Anderson José Machado de Oliveira, "Devoção e identidades: significados do culto de Santo Elesbão e Santa Efigênia no Rio de Janeiro e nas Minas Gerais no Setecentos", Topoi, v. 7, n. 12, 2006.',

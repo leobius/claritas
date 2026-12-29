@@ -38,7 +38,7 @@ export default [
       },
       {
         rotulo: 'Ilhas Molucas, 1546',
-        texto: 'Longe de todos, levava sempre consigo os nomes dos amigos, escritos pela mão de cada um e recortados das cartas que recebia. Contou a eles que aquilo o consolava.',
+        texto: 'Longe de todos, levava sempre consigo os nomes dos amigos, escritos pela mão de cada um e tirados das cartas que recebia. Contou a eles que aquilo o consolava.',
       },
       {
         rotulo: 'Japão, a partir de 1549',

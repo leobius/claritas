@@ -62,7 +62,7 @@ export default [
     ],
     jeitos: [],
     idades: [],
-    grupos: ['evangelho', 'convertidos'],
+    grupos: ['evangelho', 'martires', 'convertidos'],
     trato: 'ele',
     tom: 'luz',
     vitrine: true,

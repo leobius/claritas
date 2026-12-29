@@ -386,7 +386,7 @@ export default [
       },
     ],
     gesto: 'Ao passar por uma Igreja, entre um instante e diga a Jesus só isto: aqui estou eu. E diga o seu nome.',
-    frase: { texto: 'Senhor, aqui está este infeliz, que não sabe te amar como João, o leiteiro', fonte: 'Contado por ele mesmo, anos depois' },
+    frase: { texto: 'Senhor, aqui está este desgraçado, este sacerdote desgraçado que não te sabe amar como João, o leiteiro', fonte: 'Contado por ele mesmo, anos depois' },
     laco: { id: null, sentido: 'ajudou', texto: 'Um leiteiro chamado João lhe mostrou, sem saber, um jeito simples de rezar.' },
   },
 ] satisfies readonly EncounterStory[]

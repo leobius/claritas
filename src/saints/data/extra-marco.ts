@@ -10,7 +10,7 @@ const SAO_CASIMIRO: Saint = {
     'Filho do rei Casimiro IV da Polônia, viveu apenas 25 anos no século XV. Cresceu na corte, chegou a governar o reino na ausência do pai, mas é lembrado pela piedade, pela pureza de vida, pelo amor aos pobres e pela devoção à Eucaristia e a Nossa Senhora. É o padroeiro da Lituânia.',
   historia: [
     'Casimiro nasceu em Cracóvia em 3 de outubro de 1458, terceiro filho do rei Casimiro IV Jagelão, rei da Polônia e grão-duque da Lituânia, e de Isabel da Áustria. Teve como preceptor o padre e historiador João Długosz, que formou os príncipes na fé e nas letras. Desde cedo chamou a atenção pela seriedade e pela oração: os biógrafos contam que passava longas horas diante do Santíssimo e que, às vezes, de noite e com qualquer tempo, ficava horas ajoelhado às portas das Igrejas trancadas.',
-    'Em outubro de 1471, mal completados os treze anos, foi mandado pelo pai à Hungria à frente de um exército, porque parte da nobreza húngara lhe oferecia a coroa contra o rei Matias Corvino. A expedição fracassou, sem batalha, e Casimiro voltou. Długosz anotou que o rapaz sentiu grande tristeza e vergonha. Mais tarde, entre 1481 e 1483, enquanto o pai estava na Lituânia, administrou o reino da Polônia, e os relatos da época falam de um jovem inteligente, humilde e gentil, com senso de justiça. Recusou o casamento que lhe propunham com uma filha do imperador Frederico III, preferindo viver em castidade.',
+    'Em outubro de 1471, mal completados os treze anos, foi mandado pelo pai à Hungria à frente de um exército, porque parte da nobreza húngara lhe oferecia a coroa contra o rei Matias Corvino. A expedição fracassou, sem batalha, e Casimiro voltou. Długosz anotou que o rapaz sentiu grande tristeza e vergonha. Mais tarde, entre 1481 e 1483, enquanto o pai estava na Lituânia, administrou o reino da Polônia, e os relatos da época falam de um jovem inteligente, humilde e gentil, com senso de justiça. Contam os biógrafos que recusou o casamento que lhe propunham com uma filha do imperador Frederico III, preferindo viver em castidade.',
     'Vestia-se com simplicidade, sob as roupas de príncipe, e era generoso com os pobres, os doentes e os presos. Amava muito a Virgem Maria; a tradição liga a ele o longo hino latino "Omni die dic Mariae" ("Todos os dias, louva a Maria"), que ele rezava com frequência e que foi colocado no seu túmulo. O hino, na verdade, é mais antigo e costuma ser atribuído a Bernardo de Cluny, do século XII.',
     'Doente de tuberculose, morreu em Grodno, então no grão-ducado da Lituânia e hoje na Bielorrússia, em 4 de março de 1484, e foi sepultado na catedral de Vilnius, onde hoje uma capela barroca guarda as suas relíquias. O processo de canonização foi aberto a pedido do seu irmão, o rei Sigismundo, e concluído sob o papa Leão X, por volta de 1521; o culto foi confirmado e estendido no século XVII.',
   ],
@@ -39,7 +39,7 @@ const SAO_CASIMIRO: Saint = {
     'Butler, Vidas dos Santos, 4 de março.',
     'Zacarias Ferreri, Vita Beati Casimiri (1521), primeira biografia, escrita para o processo de canonização.',
     'Catholic Encyclopedia, St. Casimir (newadvent.org).',
-    'Małgorzata Duczmal, Jogailaičiai (Vilnius, 2012), sobre a expedição à Hungria e os relatos da época.',
+    'Wikipédia em inglês, verbete "Saint Casimir", sobre a expedição à Hungria e os relatos da época (cita Małgorzata Duczmal, Jogailaičiai, Vilnius, 2012).',
   ],
 }
 

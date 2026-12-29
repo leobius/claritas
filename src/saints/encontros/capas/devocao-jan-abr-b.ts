@@ -109,7 +109,7 @@ export default [
     gancho: 'Ganhou um relógio de ouro e não via a hora de sair à rua com ele.',
     onde: 'Lucca, Itália, fim do século XIX',
     seculo: 20,
-    virada: 'Ao voltar para casa, Santa Gema Galgani decidiu, por amor a Jesus, não usar mais o relógio. Quis ser freira e ouviu não. Viveu esse amor na casa de uma família de Lucca, que a acolheu.',
+    virada: 'Ao voltar, conta ela, viu o anjo da guarda, que lhe falou dos espinhos e da cruz. Por amor a Jesus, Santa Gema Galgani não usou mais o relógio. Quis ser freira e ouviu não. Uma família de Lucca a acolheu.',
     marcas: ['"Soberba em pessoa", dizia a professora', 'Um retrato debaixo do travesseiro', 'Órfã acolhida por outra família'],
     situacoes: [
       { id: 'perdi-alguem', fato: 'Perdeu a mãe aos oito anos e o pai aos 19.' },

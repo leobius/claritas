@@ -418,13 +418,14 @@ const SAO_PIO_V: Saint = {
   oracao:
     'Ó Deus, que suscitastes o papa São Pio V para defender a fé e renovar o culto da vossa Igreja, concedei-nos, por sua intercessão, celebrar com fé os vossos mistérios e recorrer a Maria no Rosário em todas as lutas. Por Cristo, nosso Senhor. Amém.',
   nota:
-    'O seu pontificado também teve decisões duras, próprias de um antigo inquisidor e do seu tempo: a ação severa da Inquisição, a excomunhão da rainha Isabel I da Inglaterra, em 1570, e a expulsão dos judeus de quase todos os Estados Pontifícios, em 1569. A santidade reconhecida pela Igreja diz respeito à sua vida pessoal de fé e virtude, não a todas as decisões de governo.',
+    'No seu pontificado, a Inquisição condenou pessoas à morte por heresia, como Pietro Carnesecchi, executado em 1567. Em 1569, Pio V expulsou os judeus dos Estados Pontifícios, menos de Roma, Ancona e Avignon. Em 1570, excomungou a rainha Isabel I da Inglaterra. A santidade reconhecida pela Igreja diz respeito à sua vida pessoal de fé e virtude, não a todas as decisões de governo.',
   fontes: [
     'Martirológio Romano, 30 de abril.',
     'São Pio V, constituição apostólica Quo primum tempore, 1570.',
     'Ludwig von Pastor, História dos Papas, volumes XVII e XVIII.',
     'Alban Butler, Vidas dos Santos, São Pio V.',
     'Catholic Encyclopedia (1911), "Pope St. Pius V".',
+    'Dizionario Biografico degli Italiani (Treccani), verbete "Pio V, papa, santo".',
   ],
 }
 

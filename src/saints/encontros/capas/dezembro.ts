@@ -22,10 +22,10 @@ export default [
     onde: 'Carta enviada à Europa, 1544',
     seculo: 16,
     virada: 'Era São Francisco Xavier, na Índia, onde faltava quem falasse de Jesus. Ele também tinha sido um estudante ambicioso, até Inácio lhe repetir a pergunta do Evangelho: de que adianta ganhar o mundo inteiro?',
-    marcas: ['Recortava das cartas o nome dos amigos', 'Ambicioso e difícil de convencer', 'Viajou no lugar de quem adoeceu'],
+    marcas: ['Levava consigo os nomes dos amigos', 'Ambicioso e difícil de convencer', 'Viajou no lugar de quem adoeceu'],
     situacoes: [
       { id: 'riram-de-mim', fato: 'Pregava nas ruas do Japão, e os meninos iam atrás dele, zombando.' },
-      { id: 'amizade', fato: 'Longe, levava sempre consigo os nomes dos amigos, recortados das cartas.' },
+      { id: 'amizade', fato: 'Longe, levava sempre consigo os nomes dos amigos, tirados das cartas.' },
       { id: 'nao-deu-certo', fato: 'Sonhava entrar na China e morreu esperando o barco.' },
     ],
     jeitos: [

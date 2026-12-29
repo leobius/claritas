@@ -182,11 +182,11 @@ export default [
       },
       {
         rotulo: 'A oração do povo',
-        texto: 'Naquele dia, feriram os dentes dela. Por isso, desde a Idade Média, o povo lhe pede ajuda na dor de dente. É um costume de devoção, e não uma promessa da Igreja.',
+        texto: 'Naquele dia, bateram nela até quebrar todos os seus dentes. Por isso, desde a Idade Média, o povo lhe pede ajuda na dor de dente. É um costume de devoção, e não uma promessa da Igreja.',
       },
       {
         rotulo: '9 de fevereiro',
-        texto: 'É o dia dela, lembrado sobretudo pelos dentistas. O que a Igreja honra nela é a fidelidade a Cristo, de quem ela não quis falar mal.',
+        texto: 'É o dia dela. Diante da fogueira, ela mesma se lançou no fogo, conta a carta. A Igreja honra a sua fidelidade a Cristo, não o modo da morte: a vida é dom de Deus, e a fé nunca pede que alguém procure morrer.',
       },
     ],
     gesto: 'Visite ou telefone para uma pessoa idosa que você conhece. Pergunte quem a ensinou a rezar e escute com calma.',

@@ -38,7 +38,7 @@ export default [
       },
       {
         rotulo: 'Na capela, 1569',
-        texto: 'Um frade de uma ordem que ele tentava reformar atirou nele enquanto rezava. Ferido de leve, Carlos continuou a oração. Depois quis perdoar os culpados.',
+        texto: 'Um frade de uma ordem que ele tentava reformar atirou nele enquanto rezava. Ferido de leve, Carlos continuou a oração. Quis perdoar os culpados, mas quatro foram executados.',
       },
       {
         rotulo: 'A peste, 1576',

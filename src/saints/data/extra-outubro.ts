@@ -559,7 +559,7 @@ const SAO_JOAO_DE_CAPISTRANO: Saint = {
   oracao:
     'São João de Capistrano, pregador do Nome de Jesus, ajudai-nos a confiar nesse Nome nas horas de perigo e a anunciá-lo com coragem e caridade. Amém.',
   nota:
-    'A sua santidade não apaga os erros do seu tempo: como inquisidor e pregador, ele apoiou medidas duras contra judeus e hussitas. Em Breslávia, em 1453, participou de um processo contra os judeus da cidade, com acusações que a história mostrou serem falsas: dezessete pessoas foram condenadas à morte, e as outras, expulsas. A Igreja hoje rejeita essas atitudes.',
+    'A sua santidade não apaga os erros do seu tempo: como inquisidor e pregador, ele agiu contra judeus e hussitas. Em Breslávia, em 1453, participou de um processo contra os judeus da cidade, com acusações que a história mostrou serem falsas, e, conta o seu biógrafo, mandou usar a tortura nas investigações. Dezessete pessoas foram condenadas à morte, e as outras perderam os bens e foram expulsas. A Igreja hoje rejeita essas atitudes.',
   fontes: [
     'Martirológio Romano, 23 de outubro.',
     'Catholic Encyclopedia (1910), verbete "St. John Capistran".',

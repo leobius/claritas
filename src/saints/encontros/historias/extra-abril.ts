@@ -259,8 +259,8 @@ export default [
         texto: 'Eleito papa, visitava os doentes nos hospitais e cortou gastos da própria corte. Exigiu também que cada bispo morasse na sua diocese, a região confiada aos seus cuidados.',
       },
       {
-        rotulo: 'Decisões duras',
-        texto: 'Tinha sido inquisidor, encarregado de julgar questões de fé, e também governou com dureza. A santidade que a Igreja reconhece nele é a da sua vida de fé, não a de todas as suas decisões.',
+        rotulo: 'Inquisidor e papa',
+        texto: 'Tinha sido inquisidor. No seu governo, a Inquisição condenou pessoas à morte, e ele expulsou os judeus de quase todas as terras do papa. A Igreja honra a sua vida de fé, não todas as suas decisões.',
       },
       {
         rotulo: 'Outubro de 1571',
