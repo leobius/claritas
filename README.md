@@ -256,7 +256,7 @@ O material do "Ordo Doméstica" em `exemplos/` é produto comprado e licenciado 
 O código vai direto para o `main` de github.com/m0ndr4g0n/claritas. A cada push, o GitHub Actions roda três workflows:
 
 - **CI** (`.github/workflows/ci.yml`): lint, testes e build, depois um APK de teste, que fica nos artefatos da execução com o nome `Claritas-debug-apk`.
-- **iOS** (`.github/workflows/ios.yml`): compila num Mac do GitHub e gera um `.ipa` sem assinatura (`Claritas-ios-unsigned-ipa`). Em paralelo, abre o app num iPhone simulado, confere que ele não fecha sozinho e guarda uma captura da tela (`Claritas-ios-simulador-captura`). O `.ipa` sem assinatura não instala num iPhone comum: para a App Store falta uma conta de desenvolvedor da Apple e a assinatura.
+- **iOS** (`.github/workflows/ios.yml`): compila num Mac do GitHub e gera um `.ipa` sem assinatura (`Claritas-ios-unsigned-ipa`). Depois, no mesmo Mac, abre o app num iPhone simulado, confere que ele não fecha sozinho e guarda uma captura da tela (`Claritas-ios-simulador-captura`). Às vezes o GitHub não tem Mac livre e desiste depois de 15 minutos; nesse caso, `ios-de-novo.yml` pede outra vez, até cinco tentativas. O `.ipa` sem assinatura não instala num iPhone comum: para a App Store falta uma conta de desenvolvedor da Apple e a assinatura.
 - **Release** (`.github/workflows/release.yml`): roda com uma tag `v*`. Testa, gera o AAB (para a Play Store) e o APK assinados e publica os dois num release do GitHub. A versão vem da tag e o código da versão é o número de commits do `main`; tags com sufixo (`v1.0.0-rc.1`) viram pré-release.
 
 ```bash

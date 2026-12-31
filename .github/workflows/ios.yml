@@ -12,8 +12,10 @@ concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
 
+# Um Mac só para tudo: o GitHub às vezes não tem Mac livre, e pedir dois aumentava a chance de falhar.
+# Quando falta Mac, ios-de-novo.yml tenta outra vez.
 jobs:
-  ipa:
+  app:
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
@@ -49,22 +51,6 @@ jobs:
         with:
           name: Claritas-ios-unsigned-ipa
           path: Claritas-unsigned.ipa
-
-  simulador:
-    runs-on: macos-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v4
-      - uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: latest-stable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npx cap sync ios
       - name: Compilar para o simulador
         run: |
           xcodebuild \
